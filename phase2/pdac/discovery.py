@@ -19,6 +19,7 @@ from .common import atomic, digest, key_for, read
 DAY = 86400
 LIMIT = 2_000_000
 HOSTS = {"www.ebi.ac.uk", "www.ncbi.nlm.nih.gov", "api.figshare.com"}
+EPMC_INDEX_SORT = "FIRST_IDATE_D desc"
 GSE = re.compile(r"GSE[1-9][0-9]{2,8}")
 MED = re.compile(r"MED:[1-9][0-9]{0,8}")
 PMC = re.compile(r"(?:(?:PMC|PMCID):)?(PMC[1-9][0-9]{0,8})")
@@ -201,7 +202,8 @@ def check_url(url):
         scan = lookup | {"cursorMark", "sort"}
         if (query.get("format") == "json" and query.get("query") and
                 ((set(query) == lookup and query["resultType"] == "core" and query["pageSize"] == "1") or
-                 (set(query) == scan and query["resultType"] == "idlist" and query["pageSize"] == "10"))):
+                 (set(query) == scan and query["resultType"] == "idlist" and query["pageSize"] == "10"
+                  and query["sort"] == EPMC_INDEX_SORT))):
             return
     elif (parsed.hostname == "api.figshare.com" and not query
           and re.fullmatch(r"/v2/articles/[0-9]+(?:/versions/[0-9]+)?", parsed.path)):
@@ -453,7 +455,7 @@ def search(root, db, stream, fetcher=fetch, lane="recent"):
     cursor = state["cursor"]
     url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?" + urllib.parse.urlencode(
         {"query": state["query"], "format": "json", "resultType": "idlist", "pageSize": 10,
-         "cursorMark": cursor, "sort": "FIRST_IDATE desc"})
+         "cursorMark": cursor, "sort": EPMC_INDEX_SORT})
     try:
         data = fetcher(url)
         hits, next_cursor, members = search_page(data)

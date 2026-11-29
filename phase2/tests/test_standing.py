@@ -76,10 +76,12 @@ class StandingTests(unittest.TestCase):
 
     def test_install_keeps_owned_plist_on_bootstrap_failure_and_retries(self):
         accepted = {"mode": "real", "paused": False, "released": True, "pilot_verified": True,
-                    "counts": {"metadata_qualifications_completed": 1}, "jobs": [],
+                    "counts": {"metadata_qualifications_completed": 1}, "jobs": [{"key": "pilot", "state": "verified", "output_hash": "fixture"}],
                     "last_successful_discovery_uk": "2026-11-29", "installed_revision": "fixture"}
         with patch.object(Path, "home", return_value=self.home), \
                 patch.object(runner, "verify_snapshot", return_value=self.cfg), \
+                patch.object(standing, "activation_evidence", return_value={"cycle_id": 1, "worker_key": "pilot"}), \
+                patch.object(standing, "current_output", return_value=True), \
                 patch.object(standing, "check_predecessor"), patch.object(standing, "predecessor_paused", return_value=True), \
                 patch.object(standing, "status", return_value=accepted), \
                 patch.object(standing.health, "probe", return_value={"healthy": True}):
@@ -95,6 +97,21 @@ class StandingTests(unittest.TestCase):
                 retry.assert_called_once_with(self.path)
             self.assertEqual(self.path.read_bytes(), first)
             self.assertTrue(json.loads((self.root / "cutover.json").read_bytes())["new_registered"])
+
+    def test_inherited_or_searchless_pilot_cannot_activate_changed_revision(self):
+        with closing(discovery.connect(self.root)) as db:
+            base = {"source_revision": "old", "worker": {"status": "verified", "post_health": True, "key": "fixture"},
+                    "discovery": {"searches": [{"sha256": "fixture"}]}}
+            db.execute("INSERT INTO cycles(started,finished,trigger,receipt) VALUES(0,1,'manual',?)", (json.dumps(base),))
+            db.commit()
+            with self.assertRaises(ValueError): standing.activation_evidence(self.root, "new")
+            base["source_revision"] = "new"
+            base["discovery"]["searches"] = []
+            db.execute("UPDATE cycles SET receipt=?", (json.dumps(base),)); db.commit()
+            with self.assertRaises(ValueError): standing.activation_evidence(self.root, "new")
+            base["discovery"]["searches"] = [{"sha256": "fixture"}]
+            db.execute("UPDATE cycles SET receipt=?", (json.dumps(base),)); db.commit()
+            self.assertEqual(standing.activation_evidence(self.root, "new")["successful_public_searches"], 1)
 
     def test_predecessor_requires_exact_inventory_and_snapshot_custody(self):
         source = self.old / "snapshot/control.py"

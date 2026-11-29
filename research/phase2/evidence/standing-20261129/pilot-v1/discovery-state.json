@@ -1,0 +1,333 @@
+{
+  "faults": [
+    {
+      "component": "search:PCR-002:recent",
+      "id": 1,
+      "observed": 1795968011.39416,
+      "reason": "HTTPError"
+    },
+    {
+      "component": "search:PCR-003:recent",
+      "id": 2,
+      "observed": 1795968019.874725,
+      "reason": "HTTPError"
+    },
+    {
+      "component": "search:PCR-004:recent",
+      "id": 3,
+      "observed": 1795968020.981198,
+      "reason": "HTTPError"
+    },
+    {
+      "component": "search:PCR-005:recent",
+      "id": 4,
+      "observed": 1795968033.712598,
+      "reason": "HTTPError"
+    },
+    {
+      "component": "search:PCR-001:recent",
+      "id": 5,
+      "observed": 1795968046.575289,
+      "reason": "HTTPError"
+    },
+    {
+      "component": "search:PCR-001:backfill",
+      "id": 6,
+      "observed": 1795968047.666037,
+      "reason": "HTTPError"
+    },
+    {
+      "component": "search:PCR-005:backfill",
+      "id": 7,
+      "observed": 1795968048.7624562,
+      "reason": "HTTPError"
+    },
+    {
+      "component": "search:PCR-004:backfill",
+      "id": 8,
+      "observed": 1795968055.323775,
+      "reason": "HTTPError"
+    },
+    {
+      "component": "search:PCR-003:backfill",
+      "id": 9,
+      "observed": 1795968061.2074602,
+      "reason": "HTTPError"
+    },
+    {
+      "component": "search:PCR-002:backfill",
+      "id": 10,
+      "observed": 1795968067.348795,
+      "reason": "HTTPError"
+    }
+  ],
+  "searches": [
+    {
+      "coverage": "unavailable",
+      "cursor": "*",
+      "cutoff": "2026-08-31",
+      "hits": null,
+      "key": "PCR-001:backfill",
+      "lane": "backfill",
+      "last_success": null,
+      "next_due": 1795971647.666037,
+      "query": "(pancreatic AND organoid AND (pharmacotyping OR \"drug response\" OR transcriptome)) AND FIRST_IDATE:[2010-01-01 TO 2026-08-31]",
+      "stream": "PCR-001",
+      "window_start": "2010-01-01"
+    },
+    {
+      "coverage": "unavailable",
+      "cursor": "*",
+      "cutoff": "2026-11-29",
+      "hits": null,
+      "key": "PCR-001:recent",
+      "lane": "recent",
+      "last_success": null,
+      "next_due": 1795971646.575289,
+      "query": "(pancreatic AND organoid AND (pharmacotyping OR \"drug response\" OR transcriptome)) AND FIRST_IDATE:[2026-08-31 TO 2026-11-29]",
+      "stream": "PCR-001",
+      "window_start": "2026-08-31"
+    },
+    {
+      "coverage": "unavailable",
+      "cursor": "*",
+      "cutoff": "2026-08-31",
+      "hits": null,
+      "key": "PCR-002:backfill",
+      "lane": "backfill",
+      "last_success": null,
+      "next_due": 1795971667.348795,
+      "query": "(pancreatic AND (organoid OR \"cell line\") AND (CRISPR OR dependency OR CDS2)) AND FIRST_IDATE:[2010-01-01 TO 2026-08-31]",
+      "stream": "PCR-002",
+      "window_start": "2010-01-01"
+    },
+    {
+      "coverage": "unavailable",
+      "cursor": "*",
+      "cutoff": "2026-11-29",
+      "hits": null,
+      "key": "PCR-002:recent",
+      "lane": "recent",
+      "last_success": null,
+      "next_due": 1795971611.39416,
+      "query": "(pancreatic AND (organoid OR \"cell line\") AND (CRISPR OR dependency OR CDS2)) AND FIRST_IDATE:[2026-08-31 TO 2026-11-29]",
+      "stream": "PCR-002",
+      "window_start": "2026-08-31"
+    },
+    {
+      "coverage": "unavailable",
+      "cursor": "*",
+      "cutoff": "2026-08-31",
+      "hits": null,
+      "key": "PCR-003:backfill",
+      "lane": "backfill",
+      "last_success": null,
+      "next_due": 1795971661.2074602,
+      "query": "(pancreatic AND adagrasib AND (resistance OR progression)) AND FIRST_IDATE:[2010-01-01 TO 2026-08-31]",
+      "stream": "PCR-003",
+      "window_start": "2010-01-01"
+    },
+    {
+      "coverage": "unavailable",
+      "cursor": "*",
+      "cutoff": "2026-11-29",
+      "hits": null,
+      "key": "PCR-003:recent",
+      "lane": "recent",
+      "last_success": null,
+      "next_due": 1795971619.874725,
+      "query": "(pancreatic AND adagrasib AND (resistance OR progression)) AND FIRST_IDATE:[2026-08-31 TO 2026-11-29]",
+      "stream": "PCR-003",
+      "window_start": "2026-08-31"
+    },
+    {
+      "coverage": "unavailable",
+      "cursor": "*",
+      "cutoff": "2026-08-31",
+      "hits": null,
+      "key": "PCR-004:backfill",
+      "lane": "backfill",
+      "last_success": null,
+      "next_due": 1795971655.323775,
+      "query": "(pancreatic AND organoid AND (combination OR synergy)) AND FIRST_IDATE:[2010-01-01 TO 2026-08-31]",
+      "stream": "PCR-004",
+      "window_start": "2010-01-01"
+    },
+    {
+      "coverage": "unavailable",
+      "cursor": "*",
+      "cutoff": "2026-11-29",
+      "hits": null,
+      "key": "PCR-004:recent",
+      "lane": "recent",
+      "last_success": null,
+      "next_due": 1795971620.981198,
+      "query": "(pancreatic AND organoid AND (combination OR synergy)) AND FIRST_IDATE:[2026-08-31 TO 2026-11-29]",
+      "stream": "PCR-004",
+      "window_start": "2026-08-31"
+    },
+    {
+      "coverage": "unavailable",
+      "cursor": "*",
+      "cutoff": "2026-08-31",
+      "hits": null,
+      "key": "PCR-005:backfill",
+      "lane": "backfill",
+      "last_success": null,
+      "next_due": 1795971648.7624562,
+      "query": "(\"LockedDesign\" AND RNA) AND FIRST_IDATE:[2010-01-01 TO 2026-08-31]",
+      "stream": "PCR-005",
+      "window_start": "2010-01-01"
+    },
+    {
+      "coverage": "unavailable",
+      "cursor": "*",
+      "cutoff": "2026-11-29",
+      "hits": null,
+      "key": "PCR-005:recent",
+      "lane": "recent",
+      "last_success": null,
+      "next_due": 1795971633.712598,
+      "query": "(\"LockedDesign\" AND RNA) AND FIRST_IDATE:[2026-08-31 TO 2026-11-29]",
+      "stream": "PCR-005",
+      "window_start": "2026-08-31"
+    }
+  ],
+  "sources": [
+    {
+      "blocker": "scientific_suitability_not_established",
+      "fingerprint": "fde3a428a362b9b65957d8fefc5cc029a0a7830e51859efa2412f4959db5e8be",
+      "identifier": "GSE194249",
+      "job_key": "0be53107d40b71396f6a01709c7656865c6ff09ad63e249015767425768cacb0",
+      "key": "5d95f55ae0df57177d4c219255f416c8364682f2124c7493fd0be696121a45f2",
+      "kind": "geo",
+      "last_checked": 1795968074.497528,
+      "next_action": "Revisit when metadata, methods or source files change; independent analysis gates remain",
+      "next_due": 1796054474.497528,
+      "question": "Does the series now list a separately versioned, complete processed expression matrix?",
+      "source_id": "GSE194249",
+      "state": "qualified_metadata",
+      "stream": "PCR-001"
+    },
+    {
+      "blocker": null,
+      "fingerprint": "7527dba0fc82ef478b676b219a1b2ce9127c8ba57602bcb7d7022404c1d2cbaf",
+      "identifier": "22533046",
+      "job_key": null,
+      "key": "6ac28eaa17d9be1cf9f376d98066ef9d33f315ef0d6a219529c77ba98c6cfff0",
+      "kind": "figshare",
+      "last_checked": 1795968078.2960699,
+      "next_action": "Retain the already reviewed v1 identity and assess metadata differences before considering any later version.",
+      "next_due": 1796054478.2960699,
+      "question": "Does AACR still identify the versioned Tiriac Table S5 signature source and its declared licence?",
+      "source_id": "FIGSHARE:22533046.v1",
+      "state": "qualify",
+      "stream": "PCR-001"
+    },
+    {
+      "blocker": null,
+      "fingerprint": "9b16eb1f93241e109da0346876e541a716f7950cfce5f44a75a8710020d5e773",
+      "identifier": "10.1158/2159-8290.cd-18-0349",
+      "job_key": null,
+      "key": "a9893ed2e780f0e2fc4db1e3518688e6854aad198a218c9adf13e8c4ff33390d",
+      "kind": "europepmc",
+      "last_checked": 1795968077.1432261,
+      "next_action": "Resolve S8 or original scoring code, exact expression input provenance, and a numerical development-only control.",
+      "next_due": 1796054477.1432261,
+      "question": "Does the indexed Tiriac record point to an amended or newly accessible methods or development-input source?",
+      "source_id": "MED:29853643",
+      "state": "qualify",
+      "stream": "PCR-001"
+    },
+    {
+      "blocker": null,
+      "fingerprint": "0917169265b1a0521107f661ce4a4c6ca811acf0ac49b5a43a805660e24f0e3e",
+      "identifier": "GSE195623",
+      "job_key": null,
+      "key": "b4b5bd4c61a31f9e85139851bb376a36ead1558e38f5f39e1c149bc4dbeb4cab",
+      "kind": "geo",
+      "last_checked": 1795968075.744988,
+      "next_action": "Reconcile any new processed-expression locator with GSE194249. Keep AUC and other response files unopened.",
+      "next_due": 1796054475.744988,
+      "question": "Does the related series name a permitted independent processed RNA expression package for the same specimens?",
+      "source_id": "GSE195623",
+      "state": "qualify",
+      "stream": "PCR-001"
+    },
+    {
+      "blocker": null,
+      "fingerprint": "1e21d3a0dfef1377a07d780df0cd09a2181a1cf0aaa7e045399fb9db5a301882",
+      "identifier": "10.1038/s41586-026-10830-y",
+      "job_key": null,
+      "key": "1ad5f747494e91d9e95fb0898c5da4637ab5cd564b83de1e964003908f57d44e",
+      "kind": "europepmc",
+      "last_checked": 1795968083.477291,
+      "next_action": "Retain the accepted four-donor receipt and require a separate measured, donor-adjudicated cohort before confirmation.",
+      "next_due": 1796054483.477291,
+      "question": "Does the original Sanger paper identify a new separately measured series beyond the four audited paired pancreatic donors?",
+      "source_id": "MED:42557320",
+      "state": "qualify",
+      "stream": "PCR-002"
+    },
+    {
+      "blocker": null,
+      "fingerprint": "2c818c871635f0b82dc4485f6bae6e949e504851b1fe9517ec853c1d3cf21b75",
+      "identifier": "10.1016/j.celrep.2025.116191",
+      "job_key": null,
+      "key": "a65c652229d2871f9f912c2db28af7eeb5fc1341700db733f4b435670c5294f4",
+      "kind": "europepmc",
+      "last_checked": 1795968098.36466,
+      "next_action": "Preserve the published cell-line findings as prior evidence. Qualify any new PDO cohort by matched measured endpoints and donor provenance.",
+      "next_due": 1796054498.36466,
+      "question": "Does the dependency source link any donor-disjoint paired PDAC organoid measurements for the locked endpoint?",
+      "source_id": "MED:40848256",
+      "state": "qualify",
+      "stream": "PCR-002"
+    },
+    {
+      "blocker": null,
+      "fingerprint": "4906f31f5448617624b4e0fde46967a17233a8034cca2abf493369078e2d8a47",
+      "identifier": "32699721",
+      "job_key": "647a3fd879e1f4da460c0e4a97b41a2b2b3fde47f98cae052780ffa0ae489d09",
+      "key": "a52530b37e69d0c81a81aea642e010a03e97c46be35fd02fb07737619522cb5b",
+      "kind": "figshare",
+      "last_checked": 1795968080.962293,
+      "next_action": "Await independent metadata verification; scientific suitability remains separately gated",
+      "next_due": 1796054480.962293,
+      "question": "Can the original-cohort supplement be identified and distinguished from pooled Table 2 by versioned metadata?",
+      "source_id": "FIGSHARE:32699721.v1",
+      "state": "admitted",
+      "stream": "PCR-003"
+    },
+    {
+      "blocker": null,
+      "fingerprint": "d92a668bf7df8cb176b91efa0fcb02e327e5b7dce465242af6c75dd60a3b24b3",
+      "identifier": "10.1158/2159-8290.cd-24-0177",
+      "job_key": null,
+      "key": "1c574ccea4e5db6fe18df79e5838a4fa396410f5428f7cd570903c663eb631c5",
+      "kind": "europepmc",
+      "last_checked": 1795968103.771534,
+      "next_action": "Verify any assay amendments and rule out cross-study or mixed-inhibitor reuse before assessing precision.",
+      "next_due": 1796054503.771534,
+      "question": "Is there an amended source with per-timepoint H95 coverage and sensitivity for paired adagrasib-only PDAC samples?",
+      "source_id": "MED:38975874",
+      "state": "qualify",
+      "stream": "PCR-003"
+    },
+    {
+      "blocker": null,
+      "fingerprint": "79f129081938fc0f00efea4855304788dfe83d3f3a27651b6ef5f648be85dcd0",
+      "identifier": "10.1073/pnas.1911273116",
+      "job_key": null,
+      "key": "8f19a91f5f07d846920bc261fb747f92a95c120ef56aaa8b06a616829eb16de4",
+      "kind": "europepmc",
+      "last_checked": 1795968109.322159,
+      "next_action": "Verify appendix availability, expected response formula, controls, replicate identity and file-level terms independently of article-index flags.",
+      "next_due": 1796054509.322159,
+      "question": "Can the supplement inventory lead to accessible exact methods and permitted replicate-level fixed-anchor data?",
+      "source_id": "MED:31818951",
+      "state": "qualify",
+      "stream": "PCR-004"
+    }
+  ]
+}

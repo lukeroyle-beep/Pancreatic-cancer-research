@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-11-29T16:11:34.010614+00:00",
+  "reviewer": "independent coding reviewer admission",
+  "reviewed_pilot_revision": "3e1e2b432508ca58e9fcd42cc28d7cad44a16ef9",
+  "verdict": "clear_for_bounded_migration_and_manual_pilot",
+  "reviewed_files": [
+    {
+      "path": "research/phase2/evidence/standing-20261129/migrate_successor.py",
+      "git_blob_sha1": "179bf146bcdff6c7c99a441b56a26f58ba5d667b"
+    },
+    {
+      "path": "phase2/tests/test_migration.py",
+      "git_blob_sha1": "9b050614c33de40d341cc3b5726c7a2051e52993"
+    },
+    {
+      "path": "phase2/pdac/discovery.py",
+      "git_blob_sha1": "bb8b6b611a5724454af88c24a02c0bfc542d429a"
+    },
+    {
+      "path": "phase2/tests/test_discovery.py",
+      "git_blob_sha1": "3d29a1278592c573ea9bfaaddaadcb93bf3b882d"
+    },
+    {
+      "path": "phase2/pdac/standing.py",
+      "git_blob_sha1": "7337a95b686aa23866d11b54c76e08cc86db6900"
+    },
+    {
+      "path": "phase2/tests/test_standing.py",
+      "git_blob_sha1": "75bbd0257603e9a49d296f505397f97b70da4335"
+    },
+    {
+      "path": "research/phase2/evidence/standing-20261129/pilot-v1/discovery-state.json",
+      "git_blob_sha1": "24c9a527f84a5483df76014d0c0e70d775b30294"
+    },
+    {
+      "path": "research/phase2/evidence/standing-20261129/pilot-v1/runtime-status.json",
+      "git_blob_sha1": "9508fd154e8a8671401d3562701407ca2c223c78"
+    },
+    {
+      "path": "research/phase2/evidence/standing-20261129/search-sort-diagnosis.json",
+      "git_blob_sha1": "9c15e4b4f824057bd36ac3eb834b0a473cfc914e"
+    }
+  ],
+  "verification": {
+    "command": "/Users/lukesmacminim41/Research/environments/phase1/bin/python -m pytest phase2/tests/test_migration.py phase2/tests/test_discovery.py phase2/tests/test_standing.py -q",
+    "passed": 26,
+    "subtests_passed": 5,
+    "live_runtime_mutations": 0,
+    "live_provider_requests": 0
+  },
+  "findings": [
+    "Pilot evidence records ten unavailable search lanes, all at the initial cursor, and one verified plus one queued qualification with one total attempt.",
+    "The one-off migration rejects a noninitial cursor in either search table and refuses retained old-sort search pages before initializing the fresh target. It keeps old operational faults and resets only discovery due dates in the new database.",
+    "The paused pilot is held under lifecycle, cycle and dispatcher locks. The migration binds both database logical digests, locked assignments, verified outputs and copied evidence, and retains the original predecessor for rollback. Active control, heartbeat and schedule files are outside the copied evidence.",
+    "Discovery retains the FIRST_IDATE window filter and uses the diagnosed FIRST_IDATE_D sort in the provider request and endpoint allowlist.",
+    "Activation requires a finished cycle from the installed revision with a successful public search, verified worker and healthy postflight. It binds the pilot worker key to a currently verified job and checks output custody alongside existing service ownership and host gates."
+  ],
+  "remaining_live_gates": [
+    "Read back the migrated paused runtime and preserve the verified and queued source qualifications before any worker execution.",
+    "Run the corrected revision's bounded manual pilot and inspect its actual accepted query evidence and retained output before schedule activation."
+  ]
+}

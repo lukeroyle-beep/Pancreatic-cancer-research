@@ -1,0 +1,21 @@
+{
+  "checked_at": 1795968134.789442,
+  "effort": "medium",
+  "medium_advertised": null,
+  "model": "gpt-6.2-sol",
+  "model_calls": 0,
+  "model_visible": false,
+  "observed_at": 1795968134,
+  "standard_advertised": null,
+  "state": "paused_unprotected_subscription_reserve",
+  "subscription_observed": true,
+  "telemetry": "weekly_observed",
+  "tier": "standard",
+  "weekly_model_bucket_verified": false,
+  "weekly_windows": [
+    {
+      "remaining_percent": 0,
+      "resets_at": 1796280723
+    }
+  ]
+}

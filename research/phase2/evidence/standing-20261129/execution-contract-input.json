@@ -5,7 +5,7 @@
   "repository": "/private/tmp/pdac-standing-discovery",
   "context_candidates": [
     {
-      "source": "Current user instruction, merged PR4 b845b82883f07012ad8a0f0c2a9fa0416bb05919 and repository protocols/runbook",
+      "source": "Current standing mandate, freshly fetched merged PR6 e9e5f10434d5f4747714f365835e2da4f1817251, live frozen finite worker/ledger and current repository protocols/runbook",
       "authority": "canonical",
       "available": true,
       "verified": true,

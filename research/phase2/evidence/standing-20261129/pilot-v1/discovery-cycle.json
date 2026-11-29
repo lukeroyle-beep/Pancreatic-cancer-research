@@ -1,0 +1,191 @@
+{
+  "changed_sources": 9,
+  "coverage": "bounded_metadata_only; per-source failures and partial pagination retained",
+  "finished": 1795968123.899076,
+  "measurement_files_opened": 0,
+  "methods_watch": {
+    "attachment_bodies_downloaded": 0,
+    "changed": false,
+    "content_type": "text/html",
+    "file_rights": "unresolved",
+    "index_response_bytes": 21393,
+    "index_response_hash_scope": "complete_body",
+    "index_response_sha256": "1cb37c7ba3401a53446de54229af99182c18f3729837f808d2f74fa1d5984bc6",
+    "index_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6936689/",
+    "last_good_receipt": null,
+    "last_good_semantic_sha256": null,
+    "next_action": "Review any changed appendix locator and obtain terms before opening the appendix.",
+    "observed_utc_epoch_ns": 1795968011219620000,
+    "reason": "provider_browser_challenge",
+    "scientific_suitability": "unresolved",
+    "source_id": "PMC6936689",
+    "status": "unavailable",
+    "status_code": 200,
+    "stream": "PCR-004"
+  },
+  "new_leads": 0,
+  "next_due": 1795996800,
+  "searches": [
+    {
+      "cutoff": "2026-11-29",
+      "lane": "recent",
+      "reason": "HTTPError",
+      "status": "unavailable",
+      "stream": "PCR-002",
+      "window_start": "2026-08-31"
+    },
+    {
+      "cutoff": "2026-11-29",
+      "lane": "recent",
+      "reason": "HTTPError",
+      "status": "unavailable",
+      "stream": "PCR-003",
+      "window_start": "2026-08-31"
+    },
+    {
+      "cutoff": "2026-11-29",
+      "lane": "recent",
+      "reason": "HTTPError",
+      "status": "unavailable",
+      "stream": "PCR-004",
+      "window_start": "2026-08-31"
+    },
+    {
+      "cutoff": "2026-11-29",
+      "lane": "recent",
+      "reason": "HTTPError",
+      "status": "unavailable",
+      "stream": "PCR-005",
+      "window_start": "2026-08-31"
+    },
+    {
+      "cutoff": "2026-11-29",
+      "lane": "recent",
+      "reason": "HTTPError",
+      "status": "unavailable",
+      "stream": "PCR-001",
+      "window_start": "2026-08-31"
+    },
+    {
+      "cutoff": "2026-08-31",
+      "lane": "backfill",
+      "reason": "HTTPError",
+      "status": "unavailable",
+      "stream": "PCR-001",
+      "window_start": "2010-01-01"
+    },
+    {
+      "cutoff": "2026-08-31",
+      "lane": "backfill",
+      "reason": "HTTPError",
+      "status": "unavailable",
+      "stream": "PCR-005",
+      "window_start": "2010-01-01"
+    },
+    {
+      "cutoff": "2026-08-31",
+      "lane": "backfill",
+      "reason": "HTTPError",
+      "status": "unavailable",
+      "stream": "PCR-004",
+      "window_start": "2010-01-01"
+    },
+    {
+      "cutoff": "2026-08-31",
+      "lane": "backfill",
+      "reason": "HTTPError",
+      "status": "unavailable",
+      "stream": "PCR-003",
+      "window_start": "2010-01-01"
+    },
+    {
+      "cutoff": "2026-08-31",
+      "lane": "backfill",
+      "reason": "HTTPError",
+      "status": "unavailable",
+      "stream": "PCR-002",
+      "window_start": "2010-01-01"
+    }
+  ],
+  "sources": [
+    {
+      "changed": true,
+      "linked_leads": 0,
+      "semantic_sha256": "fde3a428a362b9b65957d8fefc5cc029a0a7830e51859efa2412f4959db5e8be",
+      "sha256": "b9c38e5396e288daa2762bb2f6aa89a77ce873b249c0582b3396cecf2176299a",
+      "source_id": "GSE194249",
+      "source_key": "5d95f55ae0df57177d4c219255f416c8364682f2124c7493fd0be696121a45f2"
+    },
+    {
+      "changed": true,
+      "linked_leads": 0,
+      "semantic_sha256": "0917169265b1a0521107f661ce4a4c6ca811acf0ac49b5a43a805660e24f0e3e",
+      "sha256": "78a5594c0b5d91eaf38eef8d744ea69a2961490476a2d0d4dc253ca21b8346be",
+      "source_id": "GSE195623",
+      "source_key": "b4b5bd4c61a31f9e85139851bb376a36ead1558e38f5f39e1c149bc4dbeb4cab"
+    },
+    {
+      "changed": true,
+      "linked_leads": 0,
+      "semantic_sha256": "9b16eb1f93241e109da0346876e541a716f7950cfce5f44a75a8710020d5e773",
+      "sha256": "8b2db6cc9e6c0b559bb47b95414936806a838883b8c062fa5e62de41212dccd9",
+      "source_id": "MED:29853643",
+      "source_key": "a9893ed2e780f0e2fc4db1e3518688e6854aad198a218c9adf13e8c4ff33390d"
+    },
+    {
+      "changed": true,
+      "linked_leads": 0,
+      "semantic_sha256": "7527dba0fc82ef478b676b219a1b2ce9127c8ba57602bcb7d7022404c1d2cbaf",
+      "sha256": "05d404f17e90d53b15e26d8a0f4f2f338ce1efaf2f4714ed3f90e63858e88b87",
+      "source_id": "FIGSHARE:22533046.v1",
+      "source_key": "6ac28eaa17d9be1cf9f376d98066ef9d33f315ef0d6a219529c77ba98c6cfff0"
+    },
+    {
+      "changed": true,
+      "linked_leads": 0,
+      "semantic_sha256": "4906f31f5448617624b4e0fde46967a17233a8034cca2abf493369078e2d8a47",
+      "sha256": "c2a50c4cb51b7f7717e62f3494546bb02163602ca3b84085b08a1094705d2cbf",
+      "source_id": "FIGSHARE:32699721.v1",
+      "source_key": "a52530b37e69d0c81a81aea642e010a03e97c46be35fd02fb07737619522cb5b"
+    },
+    {
+      "changed": true,
+      "linked_leads": 0,
+      "semantic_sha256": "1e21d3a0dfef1377a07d780df0cd09a2181a1cf0aaa7e045399fb9db5a301882",
+      "sha256": "e44b114c1d8a5778d93260b1ddaa484371b2bb58b7ed81070b45b8819ab135c2",
+      "source_id": "MED:42557320",
+      "source_key": "1ad5f747494e91d9e95fb0898c5da4637ab5cd564b83de1e964003908f57d44e"
+    },
+    {
+      "changed": true,
+      "linked_leads": 0,
+      "semantic_sha256": "2c818c871635f0b82dc4485f6bae6e949e504851b1fe9517ec853c1d3cf21b75",
+      "sha256": "863ee35caeb634d09a587ef9d3ead54462cde5100e32b267c5076896f7d6cdb5",
+      "source_id": "MED:40848256",
+      "source_key": "a65c652229d2871f9f912c2db28af7eeb5fc1341700db733f4b435670c5294f4"
+    },
+    {
+      "changed": true,
+      "linked_leads": 0,
+      "semantic_sha256": "d92a668bf7df8cb176b91efa0fcb02e327e5b7dce465242af6c75dd60a3b24b3",
+      "sha256": "8911e27ac5e0fe04c8352b599e5ed89f0dbfa1b96f175da1b2e7d3b05b26c71f",
+      "source_id": "MED:38975874",
+      "source_key": "1c574ccea4e5db6fe18df79e5838a4fa396410f5428f7cd570903c663eb631c5"
+    },
+    {
+      "changed": true,
+      "linked_leads": 0,
+      "semantic_sha256": "79f129081938fc0f00efea4855304788dfe83d3f3a27651b6ef5f648be85dcd0",
+      "sha256": "a56b7a7ec56fa6840416a56a9e3a524fb776f2fea1eb082a4aa038f4cd7fdeb9",
+      "source_id": "MED:31818951",
+      "source_key": "8f19a91f5f07d846920bc261fb747f92a95c120ef56aaa8b06a616829eb16de4"
+    }
+  ],
+  "started": 1795968011.21927,
+  "status": "partial",
+  "unavailable": {
+    "methods_watch": 1,
+    "searches": 10,
+    "sources": 0
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "observed_utc_date": "2026-11-29",
+  "classification": "bounded_public_index_api_diagnostic",
+  "diagnosed_source_revision": "3e1e2b432508ca58e9fcd42cc28d7cad44a16ef9",
+  "pilot_context": {
+    "known_metadata_sources_succeeded": 9,
+    "literature_search_http_503": 10,
+    "original_sort": "FIRST_IDATE desc"
+  },
+  "provider_docs": "https://dev.europepmc.org/RestfulWebService",
+  "retrieval": {
+    "method": "GET",
+    "search_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+    "fields_endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/fields",
+    "client": "Python 3.14.4 urllib.request on macOS arm64",
+    "spacing_seconds": 1,
+    "timeout_seconds": 12,
+    "max_response_bytes_read": 120001,
+    "base_search_parameters": {
+      "query": "(pancreatic AND organoid AND (pharmacotyping OR \"drug response\" OR transcriptome)) AND FIRST_IDATE:[2026-08-31 TO 2026-11-29]",
+      "format": "json",
+      "resultType": "idlist",
+      "pageSize": 10,
+      "cursorMark": "*"
+    }
+  },
+  "probes": [
+    {
+      "case": "same_query_no_sort",
+      "sort": null,
+      "provider_echoed_sort": "",
+      "http_status": 200,
+      "response_bytes": 1695,
+      "response_sha256": "96f3fcac2c2a82f50a9ee1cb959ac662f70fdb9d938cd937817b48d7af73100c",
+      "reported_hit_count": 245,
+      "page_ids": 10,
+      "continuation_cursor_present": true
+    },
+    {
+      "case": "same_query_index_date_field",
+      "sort": "FIRST_IDATE_D desc",
+      "provider_echoed_sort": "FIRST_IDATE_D desc",
+      "http_status": 200,
+      "response_bytes": 1889,
+      "response_sha256": "d12f8b1c710e37aa0b2eabc8122555cad129229a14b6dc7bbde5b48a58ec37db",
+      "reported_hit_count": 245,
+      "page_ids": 10,
+      "continuation_cursor_present": true
+    },
+    {
+      "case": "exact_worker_query",
+      "sort": "FIRST_IDATE desc",
+      "transport_failure": "TimeoutError",
+      "http_status": null,
+      "response_sha256": null
+    },
+    {
+      "case": "official_search_fields",
+      "parameters": {"format": "json"},
+      "http_status": 200,
+      "response_bytes": 3044,
+      "response_sha256": "07d1bede0b87369e95ba77753ac0be7a1f954f327b45e4ba9fb87bdcd281888d",
+      "matched_field_names": ["FIRST_IDATE", "FIRST_IDATE_D", "FIRST_PDATE"]
+    }
+  ],
+  "resolution": {
+    "filter_field": "FIRST_IDATE",
+    "sort": "FIRST_IDATE_D desc",
+    "scope": "One bounded query verified request acceptance, reported counts and cursor presence. Absolute sort-order verification and complete index coverage are outside this receipt."
+  },
+  "raw_abstracts_exported": 0,
+  "measurement_files_opened": 0,
+  "random_seed": null
+}

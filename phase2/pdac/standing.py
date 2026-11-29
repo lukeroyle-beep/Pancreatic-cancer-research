@@ -319,6 +319,22 @@ def bootstrap(path):
                    check=True, capture_output=True, timeout=15)
 
 
+def activation_evidence(root, revision):
+    """An inherited successful pilot cannot certify a changed installed revision."""
+    with closing(discovery.connect(root)) as db:
+        rows = db.execute("SELECT id,receipt FROM cycles WHERE finished IS NOT NULL ORDER BY id DESC").fetchall()
+    for row in rows:
+        receipt = json.loads(row["receipt"])
+        worker = receipt.get("worker", {})
+        searches = receipt.get("discovery", {}).get("searches", [])
+        if (receipt.get("source_revision") == revision and worker.get("status") == "verified"
+                and worker.get("post_health") is True
+                and any(item.get("sha256") for item in searches)):
+            return {"cycle_id": row["id"], "source_revision": revision,
+                    "worker_key": worker["key"], "successful_public_searches": sum(bool(x.get("sha256")) for x in searches)}
+    raise ValueError("current revision needs a real public search and verified qualification pilot")
+
+
 def install(root):
     cfg = runner.verify_snapshot(root, require_execution=True)
     old = Path(cfg["predecessor"])
@@ -335,6 +351,9 @@ def install(root):
             if (state["mode"] != "real" or state["paused"] or not state["released"] or not state["pilot_verified"]
                     or not state["counts"]["metadata_qualifications_completed"] or not state["last_successful_discovery_uk"]):
                 raise ValueError("verified real discovery and qualification pilot required")
+            pilot = activation_evidence(root, cfg["source_revision"])
+            if not any(job["key"] == pilot["worker_key"] and job["state"] == "verified" for job in state["jobs"]):
+                raise ValueError("current revision pilot no longer verified")
             if (predecessor_paused(old) is not True or launch_state(runner.LABEL, old_args) != "absent"
                     or schedule_path(runner.LABEL).exists() or schedule_path(runner.LABEL).is_symlink()):
                 raise ValueError("predecessor consumer must be paused and verified unregistered before cutover")
@@ -368,7 +387,8 @@ def install(root):
                 raise RuntimeError("exclusive successor registration not verified")
             atomic(root / "cutover.json", {"installed_revision": state["installed_revision"],
                                            "observed_uk": uk_time(time.time()), "old_registered": False,
-                                           "new_registered": True, "label": LABEL, "interval_seconds": INTERVAL})
+                                           "new_registered": True, "label": LABEL, "interval_seconds": INTERVAL,
+                                           "current_revision_pilot": pilot})
 
 
 def uninstall_owned(root):

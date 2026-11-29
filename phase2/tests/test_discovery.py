@@ -85,7 +85,10 @@ def test_cursor_resumes_after_inconsistent_empty_page_and_proves_exhaustion(tmp_
     cursors = []
 
     def fetch(url):
+        discovery.check_url(url)
         query = parse_qs(urlsplit(url).query)
+        assert query["sort"] == ["FIRST_IDATE_D desc"]
+        assert " AND FIRST_IDATE:[" in query["query"][0]
         cursors.append(query["cursorMark"][0])
         return next(payloads)
 

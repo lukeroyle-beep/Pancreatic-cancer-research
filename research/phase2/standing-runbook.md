@@ -1,12 +1,13 @@
 # Standing successor operator instructions
 
 The verified installation path and revision are recorded in
-`standing-acceptance-2026-11-29.md`. The predecessor at `runtime/pdac` is retained
+`standing-acceptance-2026-11-29.md`. The failed-query pilot at `runtime/pdac-standing-v1` is retained paused and unregistered.
+The predecessor at `runtime/pdac` is retained
 for rollback and its PCR-005 job stays at one attempt. These commands operate
 only the new frozen runtime; code changes require a new versioned installation.
 
 ```sh
-PDAC_CONTROL='/Users/lukesmacminim41/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac-standing-v1/control'
+PDAC_CONTROL='/Users/lukesmacminim41/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac-standing-v2/control'
 "$PDAC_CONTROL" status
 ```
 
