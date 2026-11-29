@@ -5,3 +5,10 @@ __pycache__/
 .ipynb_checkpoints/
 datasets/raw/
 datasets/private/
+# Phase 2 runtime evidence and acquired inputs stay outside Git.
+/runtime/
+.phase2-runtime/
+.snakemake/
+.pytest_cache/
+*.sqlite3
+*.sqlite3-*

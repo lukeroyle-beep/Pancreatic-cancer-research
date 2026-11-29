@@ -1,0 +1,141 @@
+{
+  "classification": {
+    "applicable": true,
+    "confidence": "model_semantic",
+    "mode": "execute",
+    "reason": "semantic_intent"
+  },
+  "dependency_status": {
+    "runtime_root": "/Users/lukesmacminim41/Documents/Codex/Skill-Runtime",
+    "skill_runtime": "available"
+  },
+  "execution_contract": {
+    "acceptance_criteria": [
+      "All five streams have scientific gate, next job, stop condition and source evidence",
+      "SQLite keyed claims, bounded attempts, atomic outputs and interruption recovery",
+      "Successful fixture, failing control, no-op, concurrency, blocked progress and restart tests pass",
+      "Prespecified archived RNA protocol and independent aggregate reader",
+      "Actual-host fixture batch passes household health checks",
+      "Real queue paused and launchd inactive",
+      "Committed source, runbook and sanitized receipts in draft PR"
+    ],
+    "affected_systems": [
+      "PDAC worktree",
+      "isolated PDAC runtime directories"
+    ],
+    "authoritative_context": {
+      "conflicts": [],
+      "fallback_reason": null,
+      "fallback_used": false,
+      "selected": {
+        "authority": "canonical",
+        "available": true,
+        "content_sha256": "ce3530eb023dab274d18750bde3ab8f8797c19584b98348606cb38ab0a635364",
+        "source": "explicit user implementation request and verified merged repository AGENTS/protocols",
+        "verified": true,
+        "write_back_allowed": false
+      },
+      "status": "selected",
+      "warnings": [],
+      "write_back_allowed": false
+    },
+    "complexity": "material",
+    "complexity_reason": "repository_or_material_signal",
+    "constraints": [
+      "Real research paused; launchd inactive",
+      "Use unchanged Phase1 environment",
+      "One PDAC task, combined research ceiling2",
+      "No external response values or raw research inputs in Git",
+      "Zero unattended model calls and additional spend",
+      "No merging"
+    ],
+    "durable_outcomes_to_assess": [
+      "completed milestone",
+      "material project-state change",
+      "architectural decision",
+      "dependency or known limitation",
+      "validated reusable procedure"
+    ],
+    "expected_outputs": [
+      "work_result",
+      "validation_evidence",
+      "completion_report"
+    ],
+    "non_goals": [
+      "held-out response testing",
+      "original discovery",
+      "sequence design",
+      "real research before pause release",
+      "publication or merge"
+    ],
+    "objective": "Implement and fixture-verify Phase 2 PDAC workflow, register five streams, retain real pause, and open a draft PR.",
+    "plan_gate": {
+      "required": true,
+      "satisfied": true
+    },
+    "recursion": {
+      "active": true,
+      "depth": 0,
+      "prompt_only_is_future_task": false
+    },
+    "repository": {
+      "agents_instructions": "AGENTS.md",
+      "architecture_files": [],
+      "branch": "research/pdac-phase2-local-workflow",
+      "dependency_files": [],
+      "dirty": true,
+      "readme": "README.md",
+      "recent_changes": [
+        "b983132 (HEAD -> research/pdac-phase2-local-workflow, origin/main, origin/HEAD, main) Merge pull request #3 from lukeroyle-beep/research/pcr-001-pcr-005-evidence-audit",
+        "9517f08 Merge pull request #2 from lukeroyle-beep/research/pcr-001-005-initial-evidence",
+        "c34d7fd (origin/research/pcr-001-pcr-005-evidence-audit, origin/pr-3) Checkpoint PCR-001 evidence review and PCR-005 proof and research audit",
+        "7280512 (origin/research/pcr-001-005-initial-evidence) Record preliminary PCR-001 and PCR-005 evidence and verification gates",
+        "ce4111e Add Apache License 2.0 to the project"
+      ],
+      "remotes": [
+        "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (fetch) [blob:none]",
+        "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (push)"
+      ],
+      "requested": "/Users/lukesmacminim41/.codex/worktrees/pdac-phase2/repository",
+      "resolution_source": "explicit",
+      "root": "/Users/lukesmacminim41/.codex/worktrees/pdac-phase2/repository",
+      "status": "resolved",
+      "status_lines": [
+        " M .gitignore",
+        "?? phase2/",
+        "?? research/phase2/"
+      ],
+      "test_paths": [
+        "tests"
+      ]
+    },
+    "required_permissions": {
+      "action_class": "external_reversible",
+      "gate_result": {
+        "action_gate_satisfied": true,
+        "allowed": true,
+        "reasons": [
+          "contract-capability-and-task-authority-satisfied"
+        ],
+        "requested_class": "external_reversible",
+        "skill_maximum_class": "external_reversible"
+      }
+    },
+    "resolved_project": {
+      "confidence": "high",
+      "name": "Pancreatic Cancer Research",
+      "source": "explicit",
+      "status": "resolved"
+    },
+    "rollback_considerations": [],
+    "task_mode": "execute",
+    "test_plan": [
+      "pytest fixtures and actual-host bounded fixture batch"
+    ]
+  },
+  "failures": [],
+  "next_stage": "execute",
+  "ready_for_execution": true,
+  "status": "ready",
+  "warnings": []
+}

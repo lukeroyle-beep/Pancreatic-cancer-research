@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "protocol_revision": "phase2-r1",
+  "as_of": "2026-11-29",
+  "real_jobs_paused": true,
+  "launchd_active": false,
+  "max_active_pdac_jobs": 1,
+  "max_combined_research_cores": 2,
+  "model_calls_allowed": false,
+  "additional_spend_gbp": 0,
+  "workstreams": [
+    {
+      "id": "PCR-001",
+      "priority": 1,
+      "scientific_gate": "blocked_full_130_gene_score",
+      "operational_gate": "paused",
+      "next_job": "approved_complete_expression_and_blinded_identity_audit",
+      "stop_condition": "missing_genes_rights_identity_or_normalisation; no reduced score without Luke approval",
+      "evidence": "research/phase2/scientific-gates.md#pcr-001-full-score-recovery-and-development-reproduction",
+      "gate": "paused"
+    },
+    {
+      "id": "PCR-002",
+      "priority": 3,
+      "scientific_gate": "blocked_independent_measured_cohort",
+      "operational_gate": "blocked",
+      "next_job": "qualify_new_donor_disjoint_measured_pdac_cohort",
+      "stop_condition": "overlap_unknown_histology_missing_measurements_or_inadequate_precision",
+      "reuse_receipt": "datasets/organoid-feasibility.json",
+      "receipt_sha256": "ada5cdde1499fa00f9a685e792e7b1cd7898f8bf77a6e27df4a488aada231e89",
+      "evidence": "research/phase2/overlap-register.tsv",
+      "gate": "blocked"
+    },
+    {
+      "id": "PCR-003",
+      "priority": 3,
+      "scientific_gate": "candidate_pair_pending_assay_pairing_rights_and_precision",
+      "operational_gate": "blocked",
+      "next_job": "qualify_adagrasib_h95_family_in_original_dilly_pdac_cohort",
+      "stop_condition": "wrong_inhibitor_or_allele_unpaired_unevaluable_or_nonindependent_material",
+      "evidence": "research/phase2/scientific-gates.md#pcr-003-one-inhibitor-specific-resistance-marker",
+      "gate": "blocked"
+    },
+    {
+      "id": "PCR-004",
+      "priority": 3,
+      "scientific_gate": "candidate_combination_pending_measurements_and_model",
+      "operational_gate": "blocked",
+      "next_job": "qualify_driehuis_combination_identity_controls_doses_replicates_and_delta_fauc",
+      "stop_condition": "single_agent_only_missing_controls_replicates_doses_rights_or_model",
+      "evidence": "research/phase2/scientific-gates.md#pcr-004-one-published-combination-dataset",
+      "gate": "blocked"
+    },
+    {
+      "id": "PCR-005",
+      "priority": 1,
+      "scientific_gate": "protocol_lock_then_archived_paired_replication",
+      "operational_gate": "paused",
+      "next_job": "lockeddesign_1_0_0_archived_paired_success_replication",
+      "stop_condition": "hash_metadata_endpoint_or_independent_reader_disagreement",
+      "evidence": "research/PCR-005/audit.md",
+      "gate": "paused"
+    }
+  ]
+}

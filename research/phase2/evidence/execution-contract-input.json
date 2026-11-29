@@ -1,0 +1,69 @@
+{
+  "objective": "Implement and fixture-verify Phase 2 PDAC workflow, register five streams, retain real pause, and open a draft PR.",
+  "semantic_intent": "execute",
+  "project": "Pancreatic Cancer Research",
+  "repository": "/Users/lukesmacminim41/.codex/worktrees/pdac-phase2/repository",
+  "context_candidates": [
+    {
+      "source": "explicit user implementation request and verified merged repository AGENTS/protocols",
+      "authority": "canonical",
+      "available": true,
+      "verified": true,
+      "write_back_allowed": false,
+      "content_sha256": "ce3530eb023dab274d18750bde3ab8f8797c19584b98348606cb38ab0a635364"
+    }
+  ],
+  "constraints": [
+    "Real research paused; launchd inactive",
+    "Use unchanged Phase1 environment",
+    "One PDAC task, combined research ceiling2",
+    "No external response values or raw research inputs in Git",
+    "Zero unattended model calls and additional spend",
+    "No merging"
+  ],
+  "acceptance_criteria": [
+    "All five streams have scientific gate, next job, stop condition and source evidence",
+    "SQLite keyed claims, bounded attempts, atomic outputs and interruption recovery",
+    "Successful fixture, failing control, no-op, concurrency, blocked progress and restart tests pass",
+    "Prespecified archived RNA protocol and independent aggregate reader",
+    "Actual-host fixture batch passes household health checks",
+    "Real queue paused and launchd inactive",
+    "Committed source, runbook and sanitized receipts in draft PR"
+  ],
+  "expected_outputs": [
+    "five-stream plan",
+    "workflow and tests",
+    "source audits",
+    "runbook",
+    "reproducibility receipts",
+    "draft PR"
+  ],
+  "non_goals": [
+    "held-out response testing",
+    "original discovery",
+    "sequence design",
+    "real research before pause release",
+    "publication or merge"
+  ],
+  "affected_systems": [
+    "PDAC worktree",
+    "isolated PDAC runtime directories"
+  ],
+  "plan_confirmed": true,
+  "plan_recording_note": "Contract serialized after initial implementation; task plan and scope were stated before changes.",
+  "execution_authority": {
+    "task_authorized": true,
+    "action_gate": {
+      "authorized": true,
+      "action_class": "external_reversible",
+      "scope": "/Users/lukesmacminim41/.codex/worktrees/pdac-phase2/repository",
+      "source": "Pasted Phase2 request and follow-up Please proceed"
+    }
+  },
+  "rollback": [
+    "pause/uninstall own worker; retain evidence; revert branch; preserve shared services/environment"
+  ],
+  "test_plan": [
+    "pytest fixtures and actual-host bounded fixture batch"
+  ]
+}
