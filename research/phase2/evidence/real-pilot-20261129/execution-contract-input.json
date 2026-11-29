@@ -1,0 +1,67 @@
+{
+  "objective": "Initiate merged PR4 real PDAC workflow: release pause, execute bounded preregistered PCR-005 pilot, independently verify and activate existing launchd worker only after healthy verified pilot; submit aggregate receipts in draft PR.",
+  "semantic_intent": "execute",
+  "project": "Pancreatic Cancer Research",
+  "repository": "/Users/lukesmacminim41/.codex/worktrees/pdac-phase2/repository",
+  "context_candidates": [
+    {
+      "source": "Current user instruction, merged PR4 b845b82883f07012ad8a0f0c2a9fa0416bb05919 and repository protocols/runbook",
+      "authority": "canonical",
+      "available": true,
+      "verified": true,
+      "write_back_allowed": false
+    }
+  ],
+  "constraints": [
+    "Retain frozen source/environment/protocol",
+    "PCR-001 to PCR-004 stay blocked",
+    "No raw inputs or individual response values in Git",
+    "One PDAC compute thread with existing host/resource gates",
+    "No original discovery, held-out response analysis, sequence design, clinical claim or publication",
+    "Zero unattended model calls and additional spend",
+    "No merge or memory write"
+  ],
+  "acceptance_criteria": [
+    "User release attestation durably recorded",
+    "One real PCR-005 pilot reaches verified state with independent agreement and retained aggregate outputs",
+    "Household health and configuration preservation verified",
+    "Existing launchd worker registered only after pilot verification and healthy services",
+    "Subsequent dispatch idle with no repeat attempt or output mutation",
+    "Aggregate evidence independently reviewed and submitted in draft PR"
+  ],
+  "expected_outputs": [
+    "real runtime pilot result and provenance",
+    "health and preservation receipts",
+    "run receipt and draft PR"
+  ],
+  "non_goals": [
+    "scientific blocker removal",
+    "new biological findings",
+    "publication or merging"
+  ],
+  "affected_systems": [
+    "PDAC repository",
+    "existing PDAC runtime",
+    "uk.lukeroyle.pdac.phase2 user LaunchAgent"
+  ],
+  "plan_confirmed": true,
+  "execution_authority": {
+    "task_authorized": true,
+    "action_gate": {
+      "authorized": true,
+      "action_class": "external_reversible",
+      "scope": "existing PDAC runtime, its user LaunchAgent, research branch and draft PR",
+      "source": "Luke 2026-11-29: PR 4 now merged. Please initiate the real research workflow."
+    }
+  },
+  "rollback": [
+    "pause and uninstall only PDAC LaunchAgent, retain evidence; revert documentation branch"
+  ],
+  "test_plan": [
+    "frozen source/environment hash check",
+    "actual-host bounded pilot with primary, independent SQL and historical readers",
+    "health/configuration checks",
+    "no-op dispatch",
+    "independent review"
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "classification": {
+    "applicable": true,
+    "confidence": "model_semantic",
+    "mode": "execute",
+    "reason": "semantic_intent"
+  },
+  "dependency_status": {
+    "runtime_root": "/Users/lukesmacminim41/Documents/Codex/Skill-Runtime",
+    "skill_runtime": "available"
+  },
+  "execution_contract": {
+    "acceptance_criteria": [
+      "User release attestation durably recorded",
+      "One real PCR-005 pilot reaches verified state with independent agreement and retained aggregate outputs",
+      "Household health and configuration preservation verified",
+      "Existing launchd worker registered only after pilot verification and healthy services",
+      "Subsequent dispatch idle with no repeat attempt or output mutation",
+      "Aggregate evidence independently reviewed and submitted in draft PR"
+    ],
+    "affected_systems": [
+      "PDAC repository",
+      "existing PDAC runtime",
+      "uk.lukeroyle.pdac.phase2 user LaunchAgent"
+    ],
+    "authoritative_context": {
+      "conflicts": [],
+      "fallback_reason": null,
+      "fallback_used": false,
+      "selected": {
+        "authority": "canonical",
+        "available": true,
+        "source": "Current user instruction, merged PR4 b845b82883f07012ad8a0f0c2a9fa0416bb05919 and repository protocols/runbook",
+        "verified": true,
+        "write_back_allowed": false
+      },
+      "status": "selected",
+      "warnings": [],
+      "write_back_allowed": false
+    },
+    "complexity": "material",
+    "complexity_reason": "repository_or_material_signal",
+    "constraints": [
+      "Retain frozen source/environment/protocol",
+      "PCR-001 to PCR-004 stay blocked",
+      "No raw inputs or individual response values in Git",
+      "One PDAC compute thread with existing host/resource gates",
+      "No original discovery, held-out response analysis, sequence design, clinical claim or publication",
+      "Zero unattended model calls and additional spend",
+      "No merge or memory write"
+    ],
+    "durable_outcomes_to_assess": [
+      "completed milestone",
+      "material project-state change",
+      "architectural decision",
+      "dependency or known limitation",
+      "validated reusable procedure"
+    ],
+    "expected_outputs": [
+      "work_result",
+      "validation_evidence",
+      "completion_report"
+    ],
+    "non_goals": [
+      "scientific blocker removal",
+      "new biological findings",
+      "publication or merging"
+    ],
+    "objective": "Initiate merged PR4 real PDAC workflow: release pause, execute bounded preregistered PCR-005 pilot, independently verify and activate existing launchd worker only after healthy verified pilot; submit aggregate receipts in draft PR.",
+    "plan_gate": {
+      "required": true,
+      "satisfied": true
+    },
+    "recursion": {
+      "active": true,
+      "depth": 0,
+      "prompt_only_is_future_task": false
+    },
+    "repository": {
+      "agents_instructions": "AGENTS.md",
+      "architecture_files": [],
+      "branch": "research/pdac-real-pilot-20261129",
+      "dependency_files": [],
+      "dirty": true,
+      "readme": "README.md",
+      "recent_changes": [
+        "b845b82 (HEAD -> research/pdac-real-pilot-20261129, origin/main, origin/HEAD) Merge pull request #4 from lukeroyle-beep/research/pdac-phase2-local-workflow",
+        "6d41196 (origin/research/pdac-phase2-local-workflow, research/pdac-phase2-local-workflow) Record fixture pilot, service preservation and independent review receipts",
+        "6a45a05 Require intact real-pilot evidence before worker activation",
+        "27e6bbe Implement paused five-stream PDAC workflow with fixture verification",
+        "b983132 (main) Merge pull request #3 from lukeroyle-beep/research/pcr-001-pcr-005-evidence-audit"
+      ],
+      "remotes": [
+        "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (fetch) [blob:none]",
+        "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (push)"
+      ],
+      "requested": "/Users/lukesmacminim41/.codex/worktrees/pdac-phase2/repository",
+      "resolution_source": "explicit",
+      "root": "/Users/lukesmacminim41/.codex/worktrees/pdac-phase2/repository",
+      "status": "resolved",
+      "status_lines": [
+        "?? research/phase2/evidence/real-pilot-20261129/"
+      ],
+      "test_paths": [
+        "tests"
+      ]
+    },
+    "required_permissions": {
+      "action_class": "external_reversible",
+      "gate_result": {
+        "action_gate_satisfied": true,
+        "allowed": true,
+        "reasons": [
+          "contract-capability-and-task-authority-satisfied"
+        ],
+        "requested_class": "external_reversible",
+        "skill_maximum_class": "external_reversible"
+      }
+    },
+    "resolved_project": {
+      "confidence": "high",
+      "name": "Pancreatic Cancer Research",
+      "source": "explicit",
+      "status": "resolved"
+    },
+    "rollback_considerations": [],
+    "task_mode": "execute",
+    "test_plan": [
+      "frozen source/environment hash check",
+      "actual-host bounded pilot with primary, independent SQL and historical readers",
+      "health/configuration checks",
+      "no-op dispatch",
+      "independent review"
+    ]
+  },
+  "failures": [],
+  "next_stage": "execute",
+  "ready_for_execution": true,
+  "status": "ready",
+  "warnings": []
+}

@@ -1,5 +1,11 @@
 # PDAC Phase 2 local workflow
 
+Current operation, 29 November 2026: Luke released the real-work pause after
+PR #4 merged. The [real PCR-005 pilot](../research/phase2/real-pilot-2026-11-29.md)
+passed; the 900-second user LaunchAgent is registered. The finite queue is now
+idle with PCR-005 verified and PCR-001–004 blocked. Registration and manual
+dispatch are verified; a timer-triggered execution is not claimed here.
+
 This worker executes only the approved archived RNA replication and synthetic
 software controls. The other four streams are registered with explicit scientific
 blockers. It never trains a score, reads held-out drug responses, designs RNA,

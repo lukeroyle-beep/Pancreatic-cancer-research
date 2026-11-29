@@ -1,0 +1,16 @@
+{
+  "dispatch": {
+    "status": "idle"
+  },
+  "before": {
+    "sha256": "54688aa8f4543acb5e395aa03502d58b6640cd38af1d69ab83cb3b2f9727a57e",
+    "mtime_ns": 1795959748343708000,
+    "attempts": 1
+  },
+  "after": {
+    "sha256": "54688aa8f4543acb5e395aa03502d58b6640cd38af1d69ab83cb3b2f9727a57e",
+    "mtime_ns": 1795959748343708000,
+    "attempts": 1
+  },
+  "unchanged": true
+}

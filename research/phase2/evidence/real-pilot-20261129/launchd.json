@@ -1,0 +1,16 @@
+{
+  "label": "uk.lukeroyle.pdac.phase2",
+  "launchctl_print_returncode": 0,
+  "observation": "registration readback, no scheduled interval execution claimed",
+  "fields": {
+    "active count": "0",
+    "type": "LaunchAgent",
+    "state": "not running",
+    "program": "/Users/lukesmacminim41/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac/control",
+    "working directory": "/Users/lukesmacminim41/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac",
+    "runs": "0",
+    "last exit code": "(never exited)",
+    "run interval": "900 seconds",
+    "properties": "inferred program"
+  }
+}

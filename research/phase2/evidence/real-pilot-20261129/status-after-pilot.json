@@ -1,0 +1,57 @@
+{
+  "additional_spend_gbp": 0,
+  "jobs": [
+    {
+      "attempts": 0,
+      "key": "1e5ab9965370a46cab028beb9ab63cb9e069d160c8bd725f5545074086b358ee",
+      "output_hash": null,
+      "protocol": "phase2-r1:ef751c8d5953635068cded5058b6f2ea26d3bd2cb8a14f25d4dd148e213c20d4",
+      "reason": "blocked_full_130_gene_score",
+      "state": "blocked",
+      "stream": "PCR-001"
+    },
+    {
+      "attempts": 1,
+      "key": "716aa7442668b976587d2719cf8652de3556f88f06f7daa304c74e9b56cdb346",
+      "output_hash": "54688aa8f4543acb5e395aa03502d58b6640cd38af1d69ab83cb3b2f9727a57e",
+      "protocol": "phase2-r1:ef751c8d5953635068cded5058b6f2ea26d3bd2cb8a14f25d4dd148e213c20d4",
+      "reason": null,
+      "state": "verified",
+      "stream": "PCR-005"
+    },
+    {
+      "attempts": 0,
+      "key": "4c6a1baa93b3a7fbe9532d89479f44737657995b22a026bfe8279a178e6da897",
+      "output_hash": null,
+      "protocol": "phase2-r1:ef751c8d5953635068cded5058b6f2ea26d3bd2cb8a14f25d4dd148e213c20d4",
+      "reason": "blocked_independent_measured_cohort",
+      "state": "blocked",
+      "stream": "PCR-002"
+    },
+    {
+      "attempts": 0,
+      "key": "592a9ec6cb70c70fe1d82fe64e2950c72c9b3cc708146cc6552836018db2d14a",
+      "output_hash": null,
+      "protocol": "phase2-r1:ef751c8d5953635068cded5058b6f2ea26d3bd2cb8a14f25d4dd148e213c20d4",
+      "reason": "candidate_pair_pending_assay_pairing_rights_and_precision",
+      "state": "blocked",
+      "stream": "PCR-003"
+    },
+    {
+      "attempts": 0,
+      "key": "2a44c334063c6aec027f1bca0cae9d44d7533f18a7b2956bee750081fbe7e774",
+      "output_hash": null,
+      "protocol": "phase2-r1:ef751c8d5953635068cded5058b6f2ea26d3bd2cb8a14f25d4dd148e213c20d4",
+      "reason": "candidate_combination_pending_measurements_and_model",
+      "state": "blocked",
+      "stream": "PCR-004"
+    }
+  ],
+  "mode": "real",
+  "pause_reason": "",
+  "paused": false,
+  "pilot_verified": true,
+  "released": true,
+  "unattended_model_calls": 0,
+  "worker_seconds": 5.202289819717407
+}

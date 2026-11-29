@@ -1,0 +1,104 @@
+{
+  "archive_bytes": 1039675,
+  "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -B /Users/lukesmacminim41/.codex/worktrees/pdac-phase2/repository/research/phase2/evidence/real-pilot-20261129/independent-audit.py --runtime '/Users/lukesmacminim41/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac' --evidence /Users/lukesmacminim41/.codex/worktrees/pdac-phase2/repository/research/phase2/evidence/real-pilot-20261129 --protocol /Users/lukesmacminim41/.codex/worktrees/pdac-phase2/repository/research/phase2/pcr005-protocol.md",
+  "counts": {
+    "pairs": 1960,
+    "parameter_cells": 49,
+    "rows": 3920,
+    "structures": 1884
+  },
+  "draw_effect_exact_pp": "395/14",
+  "draw_effect_pp": 28.214285714285715,
+  "environment": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_sha256": "5c3ea934d18a7979253ca08ff16151db78a896be29dbc37fd9bf7e7c549593b8",
+    "python_version": "3.14.4"
+  },
+  "equal_structure_effect_exact_pp": "27625/942",
+  "equal_structure_effect_pp": 29.325902335456476,
+  "limitations": [
+    "No independent bootstrap rerun",
+    "Same published synthetic archive, not held-out biological evidence",
+    "No recovery or rerun of author folding software",
+    "Health receipts establish observed probes, not physical household-device behaviour"
+  ],
+  "method": "Separate standard-library CSV/Decimal parser and exact Fraction arithmetic; no project imports",
+  "observed_utc": "2026-11-29T13:45:45.329514+00:00",
+  "operational_acceptance": {
+    "attempt": 1,
+    "elapsed_seconds": 5.201,
+    "minimum_sampled_free_bytes": 43663126528,
+    "other_streams_blocked_zero_attempts": true,
+    "peak_sampled_rss_bytes": 170934272,
+    "post_health_passed": true,
+    "pre_health_passed": true
+  },
+  "paired_table": {
+    "both_success": 870,
+    "locked_only": 562,
+    "neither": 519,
+    "random_only": 9,
+    "unresolved_pairs": 0
+  },
+  "report_capture": "Redirect stdout to independent-audit.json; the script writes no files",
+  "reuse": {
+    "distinct_seeds": 40,
+    "extra_target_draws": 76,
+    "seeds_in_multiple_parameter_cells": 40,
+    "structures_in_multiple_parameter_cells": 34
+  },
+  "rows_by_method": {
+    "locked2C": 1960,
+    "rndC": 1960
+  },
+  "runtime_source_revision": "6a45a0516929bac3cd594d8681cbbb8546e216d9",
+  "scope": "Independent scalar aggregates and artifact identity; no bootstrap rerun or author folding reproduction",
+  "seed_grid": "100..139, all 49 cells; 40 pairs per cell",
+  "signed_boundary_counts": {
+    "locked2C": {
+      "negative_5": 349,
+      "other": 1605,
+      "positive_5": 0,
+      "ties": 6
+    },
+    "rndC": {
+      "negative_5": 467,
+      "other": 1414,
+      "positive_5": 0,
+      "ties": 79
+    }
+  },
+  "snapshot_file_count": 19,
+  "snapshot_manifest_match": true,
+  "source_hashes": {
+    "archive_sha256": "e8d326a068dcebced14ca727869d1323405b37da26020e913b6c4ac0370a14cd",
+    "audit_script_sha256": "ad6d1e1d8613860344b951113e2409c0e1e2941d9fa2ab3e70436d42ee21727b",
+    "batch_receipt_sha256": "02839b8ef8d0444dfde1225997dca2e884c549c850b9c15652c298ba238f4284",
+    "health_receipt_sha256": "53dc9db4d5ea1b61568e84e499c988d9d272843a293525abaebed4a12c0f94f9",
+    "protocol_sha256": "ef751c8d5953635068cded5058b6f2ea26d3bd2cb8a14f25d4dd148e213c20d4",
+    "requirements_lock_sha256": "db0f45fca3b9d020404a36b6fe67f9993eafa2fd740554d27126c17cdc4fa745",
+    "result_sha256": "54688aa8f4543acb5e395aa03502d58b6640cd38af1d69ab83cb3b2f9727a57e",
+    "runtime_config_sha256": "7931a60beab50567b98893c09c45e085938d03d7c6f87b9e0affe2d7e0cbcef6",
+    "runtime_python_sha256": "1988a0dd685f91bbaf20b5267046e13cb78859dbb3b5f030e89b448c1fbfe8d4",
+    "status_receipt_sha256": "e873b254d708e81673c86bef257c94f964e13fea155ecc550b2544f4e082e584"
+  },
+  "status": "pass",
+  "structure_multiplicity_histogram": {
+    "1": 1843,
+    "2": 24,
+    "3": 8,
+    "4": 5,
+    "5": 2,
+    "6": 1,
+    "9": 1
+  },
+  "success_rates_percent": {
+    "locked2C": 73.06122448979592,
+    "rndC": 44.8469387755102
+  },
+  "successes": {
+    "locked2C": 1432,
+    "rndC": 879
+  }
+}
