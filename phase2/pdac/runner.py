@@ -164,6 +164,7 @@ def dispatch(root):
                 output = root / "results" / (completed["key"] + ".json")
                 if not output.is_file() or digest(output) != completed["output_hash"]:
                     ledger.finish(db, completed["key"], "blocked", "durable_output_integrity")
+                    ledger.setting(db, "pilot_verified", "0")
             if not db.execute("SELECT 1 FROM jobs WHERE state='queued' AND attempts<max_attempts").fetchone():
                 return {"status": "idle"}
             # Conservative integration: hold an existing mathematics dispatcher lock.
@@ -276,6 +277,7 @@ def run_claim(root, config, db, inherited_fds):
                 "other_eligible_jobs_continue": True, "model_calls": 0})
     if not post["healthy"]:
         pause(root, "postflight_health")
+        ledger.setting(db, "pilot_verified", "0")
     cpu_after = resource.getrusage(resource.RUSAGE_CHILDREN)
     atomic(root / "batches" / (key + f"-{attempt}.json"), {
         "mode": config["mode"], "key": key, "attempt": attempt,
@@ -295,6 +297,13 @@ def install_launchd(root):
     state = status(root)
     if config["mode"] != "real" or state["paused"] or not state["released"] or not state["pilot_verified"]:
         raise ValueError("real pilot and explicit release required before launchd")
+    certified = [j for j in state["jobs"] if j["state"] == "verified" and j["stream"] == "PCR-005"]
+    if not certified:
+        raise ValueError("current verified real pilot required")
+    for job in certified:
+        output = root / "results" / (job["key"] + ".json")
+        if not output.is_file() or digest(output) != job["output_hash"] or read(output).get("kind") != "real":
+            raise ValueError("real pilot output integrity required")
     if not health.probe(root)["healthy"]:
         raise ValueError("host health gate")
     path = Path.home() / "Library/LaunchAgents" / (LABEL + ".plist")

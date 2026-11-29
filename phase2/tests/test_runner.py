@@ -129,6 +129,7 @@ def test_source_drift_and_output_drift_fail_closed(runtime):
     output.write_text("{}")
     assert runner.dispatch(runtime)["status"] == "idle"
     assert job(runtime, output.stem)["reason"] == "durable_output_integrity"
+    assert not runner.status(runtime)["pilot_verified"]
     (runtime / "snapshot/worker.py").write_text("pass\n")
     with pytest.raises(ValueError, match="source changed"):
         runner.dispatch(runtime)
@@ -252,3 +253,15 @@ def test_uninstall_failure_retains_plist(runtime, monkeypatch, tmp_path):
     with pytest.raises(RuntimeError, match="not verified"):
         runner.uninstall_launchd(runtime)
     assert path.exists()
+
+
+def test_activation_checks_current_certificate_not_sticky_flag(runtime, monkeypatch):
+    result = runner.dispatch(runtime)
+    db = ledger.connect(runtime)
+    ledger.setting(db, "released", "1")
+    db.close()
+    assert runner.status(runtime)["pilot_verified"]
+    (runtime / "results" / (result["key"] + ".json")).unlink()
+    monkeypatch.setattr(runner, "verify_snapshot", lambda *a, **k: {"mode": "real"})
+    with pytest.raises(ValueError, match="output integrity"):
+        runner.install_launchd(runtime)
