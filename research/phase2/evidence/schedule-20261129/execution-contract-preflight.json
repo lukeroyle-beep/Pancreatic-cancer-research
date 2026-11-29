@@ -1,0 +1,141 @@
+{
+  "classification": {
+    "applicable": true,
+    "confidence": "model_semantic",
+    "mode": "execute",
+    "reason": "semantic_intent"
+  },
+  "dependency_status": {
+    "runtime_root": "/Users/lukesmacminim41/Documents/Codex/Skill-Runtime",
+    "skill_runtime": "available"
+  },
+  "execution_contract": {
+    "acceptance_criteria": [
+      "Permission-stalled process exited and current schedule read back",
+      "At least one natural timer-triggered invocation observed to finish successfully, without agent manual dispatch or kickstart",
+      "Live ledger and result checks establish actual work performed and retained scientific blockers",
+      "Current household health and frozen environment/source/configuration preserved",
+      "Independent review and draft PR submitted with truthful schedule versus research distinction",
+      "PCR-001 primary-source expression and scoring qualification documented with identifiers, versions, access/rights and unresolved requirements; concrete next assignment prepared or precise infeasibility boundary retained"
+    ],
+    "affected_systems": [
+      "PDAC worktree documentation and observation scripts",
+      "Read-only existing PDAC runtime and user LaunchAgent"
+    ],
+    "authoritative_context": {
+      "conflicts": [],
+      "fallback_reason": null,
+      "fallback_used": false,
+      "selected": {
+        "authority": "canonical",
+        "available": true,
+        "source": "Current user instruction, merged PR4 b845b82883f07012ad8a0f0c2a9fa0416bb05919 and repository protocols/runbook",
+        "verified": true,
+        "write_back_allowed": false
+      },
+      "status": "selected",
+      "warnings": [],
+      "write_back_allowed": false
+    },
+    "complexity": "material",
+    "complexity_reason": "repository_or_material_signal",
+    "constraints": [
+      "Preserve frozen runtime/protocol/environment",
+      "No new data analysis without qualified assignment and preregistration",
+      "Do not mutate scientific ledger to manufacture work",
+      "Zero unattended model calls or additional worker spend",
+      "No merge or memory writes",
+      "No held-out response magnitudes or controlled raw sequencing opened",
+      "No 123-gene substitution or missing-gene imputation",
+      "No donor or sequence rows in Git"
+    ],
+    "durable_outcomes_to_assess": [
+      "completed milestone",
+      "material project-state change",
+      "architectural decision",
+      "dependency or known limitation",
+      "validated reusable procedure"
+    ],
+    "expected_outputs": [
+      "work_result",
+      "validation_evidence",
+      "completion_report"
+    ],
+    "non_goals": [
+      "Artificial requeue or reset of completed PCR-005",
+      "Unreviewed scientific gate changes",
+      "Claim new research when queue is idle",
+      "Merge or publication"
+    ],
+    "objective": "Verify and repair the PDAC 900-second schedule after user resolved Documents permission; observe a genuine timer execution, audit actual queue work and record evidence without inventing research progress. Begin newly authorized PCR-001 blinded data qualification using primary metadata/method sources, retain exact blockers, and prepare the next eligible assignment without unmasking external outcomes.",
+    "plan_gate": {
+      "required": true,
+      "satisfied": true
+    },
+    "recursion": {
+      "active": true,
+      "depth": 0,
+      "prompt_only_is_future_task": false
+    },
+    "repository": {
+      "agents_instructions": "AGENTS.md",
+      "architecture_files": [],
+      "branch": "research/pdac-schedule-verification-20261129",
+      "dependency_files": [],
+      "dirty": true,
+      "readme": "README.md",
+      "recent_changes": [
+        "027e797 (HEAD -> research/pdac-schedule-verification-20261129, origin/main, origin/HEAD) Merge pull request #5 from lukeroyle-beep/research/pdac-real-pilot-20261129",
+        "88bbb51 (origin/research/pdac-real-pilot-20261129, research/pdac-real-pilot-20261129) Record verified real PCR-005 pilot and gated worker activation",
+        "b845b82 Merge pull request #4 from lukeroyle-beep/research/pdac-phase2-local-workflow",
+        "6d41196 (origin/research/pdac-phase2-local-workflow, research/pdac-phase2-local-workflow) Record fixture pilot, service preservation and independent review receipts",
+        "6a45a05 Require intact real-pilot evidence before worker activation"
+      ],
+      "remotes": [
+        "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (fetch) [blob:none]",
+        "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (push)"
+      ],
+      "requested": "/Users/lukesmacminim41/.codex/worktrees/pdac-phase2/repository",
+      "resolution_source": "explicit",
+      "root": "/Users/lukesmacminim41/.codex/worktrees/pdac-phase2/repository",
+      "status": "resolved",
+      "status_lines": [
+        "?? research/phase2/evidence/schedule-20261129/"
+      ],
+      "test_paths": [
+        "tests"
+      ]
+    },
+    "required_permissions": {
+      "action_class": "external_reversible",
+      "gate_result": {
+        "action_gate_satisfied": true,
+        "allowed": true,
+        "reasons": [
+          "contract-capability-and-task-authority-satisfied"
+        ],
+        "requested_class": "external_reversible",
+        "skill_maximum_class": "external_reversible"
+      }
+    },
+    "resolved_project": {
+      "confidence": "high",
+      "name": "Pancreatic Cancer Research",
+      "source": "explicit",
+      "status": "resolved"
+    },
+    "rollback_considerations": [],
+    "task_mode": "execute",
+    "test_plan": [
+      "Natural timer observation",
+      "Read-only SQLite, result digest and source/environment verification",
+      "Current household health probe",
+      "Independent receipt review and git diff check"
+    ]
+  },
+  "failures": [],
+  "next_stage": "execute",
+  "ready_for_execution": true,
+  "status": "ready",
+  "warnings": []
+}

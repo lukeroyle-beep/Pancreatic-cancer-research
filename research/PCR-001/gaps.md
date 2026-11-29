@@ -1,5 +1,12 @@
 # Research gap register
 
+29 November update: [blinded data qualification](../phase2/pcr001-next-assignment.md)
+rechecked expression-access and original scoring sources. The full-score input
+remains unavailable from verified public sources, and current GDC STAR-count
+files do not establish the original RSEM processing identity. Detailed findings
+and a concrete next input specification are retained; no external association
+has been analysed.
+
 The 2 October 2026 HUGO Gene Nomenclature Committee table confirms that none of the seven absent genes can be recovered by an approved, previous or alias symbol in the external expression matrix. The exact 130-gene test is blocked with that input. First seek a permitted complete matrix for the same models and reproduce the original score in development data. Any 123-gene adaptation needs explicit owner approval and a separately locked estimand. [Input verification](../../datasets/pharmacotyping.md).
 
 **27 November 2026.** Each entry identifies the proposed estimand or claim, what others already established, executable evidence, an independent challenge and the experiment ultimately needed for translation. “Candidate” means the reviewed material leaves a narrower question worth checking. It makes no priority claim. The [review](../../literature/review.md), [dataset inventory](../../datasets/inventory.md) and [ranking](opportunities.md) give the audit trail.

@@ -1,0 +1,10 @@
+{
+  "observed_utc": "2026-11-29T15:00:57.188758+00:00",
+  "python": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+  "python_version": "3.14.4",
+  "python_sha256": "5c3ea934d18a7979253ca08ff16151db78a896be29dbc37fd9bf7e7c549593b8",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "observer_command": "python3 -B research/phase2/evidence/schedule-20261129/observe_schedule.py --runtime '/Users/lukesmacminim41/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac' --output research/phase2/evidence/schedule-20261129/natural-timer.json --timeout 1000",
+  "model_calls_by_worker": 0,
+  "scope": "Observation interpreter, not the unchanged Phase1 research execution environment"
+}

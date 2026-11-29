@@ -1,0 +1,237 @@
+{
+  "after": {
+    "attempt_count": 1,
+    "eligible_queued_jobs": 0,
+    "jobs": [
+      {
+        "attempts": 0,
+        "key": "1e5ab9965370a46cab028beb9ab63cb9e069d160c8bd725f5545074086b358ee",
+        "max_attempts": 2,
+        "output_hash": null,
+        "reason": "blocked_full_130_gene_score",
+        "state": "blocked",
+        "stream": "PCR-001"
+      },
+      {
+        "attempts": 0,
+        "key": "4c6a1baa93b3a7fbe9532d89479f44737657995b22a026bfe8279a178e6da897",
+        "max_attempts": 2,
+        "output_hash": null,
+        "reason": "blocked_independent_measured_cohort",
+        "state": "blocked",
+        "stream": "PCR-002"
+      },
+      {
+        "attempts": 0,
+        "key": "592a9ec6cb70c70fe1d82fe64e2950c72c9b3cc708146cc6552836018db2d14a",
+        "max_attempts": 2,
+        "output_hash": null,
+        "reason": "candidate_pair_pending_assay_pairing_rights_and_precision",
+        "state": "blocked",
+        "stream": "PCR-003"
+      },
+      {
+        "attempts": 0,
+        "key": "2a44c334063c6aec027f1bca0cae9d44d7533f18a7b2956bee750081fbe7e774",
+        "max_attempts": 2,
+        "output_hash": null,
+        "reason": "candidate_combination_pending_measurements_and_model",
+        "state": "blocked",
+        "stream": "PCR-004"
+      },
+      {
+        "attempts": 1,
+        "key": "716aa7442668b976587d2719cf8652de3556f88f06f7daa304c74e9b56cdb346",
+        "max_attempts": 2,
+        "output_hash": "54688aa8f4543acb5e395aa03502d58b6640cd38af1d69ab83cb3b2f9727a57e",
+        "reason": null,
+        "state": "verified",
+        "stream": "PCR-005"
+      }
+    ],
+    "outputs": {
+      "PCR-005": {
+        "mtime_ns": 1795959748343708000,
+        "sha256": "54688aa8f4543acb5e395aa03502d58b6640cd38af1d69ab83cb3b2f9727a57e"
+      }
+    },
+    "runtime_configuration_sha256": "7931a60beab50567b98893c09c45e085938d03d7c6f87b9e0affe2d7e0cbcef6",
+    "settings": {
+      "pause_reason": "",
+      "paused": "0",
+      "pilot_verified": "1",
+      "released": "1"
+    }
+  },
+  "agent_kickstarts": 0,
+  "agent_manual_dispatches": 0,
+  "before": {
+    "attempt_count": 1,
+    "eligible_queued_jobs": 0,
+    "jobs": [
+      {
+        "attempts": 0,
+        "key": "1e5ab9965370a46cab028beb9ab63cb9e069d160c8bd725f5545074086b358ee",
+        "max_attempts": 2,
+        "output_hash": null,
+        "reason": "blocked_full_130_gene_score",
+        "state": "blocked",
+        "stream": "PCR-001"
+      },
+      {
+        "attempts": 0,
+        "key": "4c6a1baa93b3a7fbe9532d89479f44737657995b22a026bfe8279a178e6da897",
+        "max_attempts": 2,
+        "output_hash": null,
+        "reason": "blocked_independent_measured_cohort",
+        "state": "blocked",
+        "stream": "PCR-002"
+      },
+      {
+        "attempts": 0,
+        "key": "592a9ec6cb70c70fe1d82fe64e2950c72c9b3cc708146cc6552836018db2d14a",
+        "max_attempts": 2,
+        "output_hash": null,
+        "reason": "candidate_pair_pending_assay_pairing_rights_and_precision",
+        "state": "blocked",
+        "stream": "PCR-003"
+      },
+      {
+        "attempts": 0,
+        "key": "2a44c334063c6aec027f1bca0cae9d44d7533f18a7b2956bee750081fbe7e774",
+        "max_attempts": 2,
+        "output_hash": null,
+        "reason": "candidate_combination_pending_measurements_and_model",
+        "state": "blocked",
+        "stream": "PCR-004"
+      },
+      {
+        "attempts": 1,
+        "key": "716aa7442668b976587d2719cf8652de3556f88f06f7daa304c74e9b56cdb346",
+        "max_attempts": 2,
+        "output_hash": "54688aa8f4543acb5e395aa03502d58b6640cd38af1d69ab83cb3b2f9727a57e",
+        "reason": null,
+        "state": "verified",
+        "stream": "PCR-005"
+      }
+    ],
+    "outputs": {
+      "PCR-005": {
+        "mtime_ns": 1795959748343708000,
+        "sha256": "54688aa8f4543acb5e395aa03502d58b6640cd38af1d69ab83cb3b2f9727a57e"
+      }
+    },
+    "runtime_configuration_sha256": "7931a60beab50567b98893c09c45e085938d03d7c6f87b9e0affe2d7e0cbcef6",
+    "settings": {
+      "pause_reason": "",
+      "paused": "0",
+      "pilot_verified": "1",
+      "released": "1"
+    }
+  },
+  "ended_utc": "2026-11-29T15:02:05.471065+00:00",
+  "interval_seconds": 900,
+  "label": "uk.lukeroyle.pdac.phase2",
+  "new_research_attempts": 0,
+  "observed_run_count_increase": 1,
+  "plist_sha256": "19cd62c682e8a29c4627509ae16fa92dc92cb27ff55effc43942ba7059aa518f",
+  "plist_unchanged": true,
+  "samples": [
+    {
+      "fields": {
+        "active count": "0",
+        "last exit code": "0",
+        "run interval": "900 seconds",
+        "runs": "1",
+        "state": "not running"
+      },
+      "observed_utc": "2026-11-29T14:54:01.239510+00:00"
+    },
+    {
+      "fields": {
+        "active count": "0",
+        "last exit code": "0",
+        "run interval": "900 seconds",
+        "runs": "1",
+        "state": "not running"
+      },
+      "observed_utc": "2026-11-29T14:55:01.768805+00:00"
+    },
+    {
+      "fields": {
+        "active count": "0",
+        "last exit code": "0",
+        "run interval": "900 seconds",
+        "runs": "1",
+        "state": "not running"
+      },
+      "observed_utc": "2026-11-29T14:56:02.312464+00:00"
+    },
+    {
+      "fields": {
+        "active count": "0",
+        "last exit code": "0",
+        "run interval": "900 seconds",
+        "runs": "1",
+        "state": "not running"
+      },
+      "observed_utc": "2026-11-29T14:57:02.806851+00:00"
+    },
+    {
+      "fields": {
+        "active count": "0",
+        "last exit code": "0",
+        "run interval": "900 seconds",
+        "runs": "1",
+        "state": "not running"
+      },
+      "observed_utc": "2026-11-29T14:58:03.281201+00:00"
+    },
+    {
+      "fields": {
+        "active count": "0",
+        "last exit code": "0",
+        "run interval": "900 seconds",
+        "runs": "1",
+        "state": "not running"
+      },
+      "observed_utc": "2026-11-29T14:59:03.856097+00:00"
+    },
+    {
+      "fields": {
+        "active count": "0",
+        "last exit code": "0",
+        "run interval": "900 seconds",
+        "runs": "1",
+        "state": "not running"
+      },
+      "observed_utc": "2026-11-29T15:00:04.435161+00:00"
+    },
+    {
+      "fields": {
+        "active count": "0",
+        "last exit code": "0",
+        "run interval": "900 seconds",
+        "runs": "1",
+        "state": "not running"
+      },
+      "observed_utc": "2026-11-29T15:01:04.987197+00:00"
+    },
+    {
+      "fields": {
+        "active count": "0",
+        "last exit code": "0",
+        "run interval": "900 seconds",
+        "runs": "2",
+        "state": "not running"
+      },
+      "observed_utc": "2026-11-29T15:02:05.468519+00:00"
+    }
+  ],
+  "scope": "Natural timer observation and queue/output integrity; not new research analysis",
+  "script_sha256": "d4899f8d14751c152046c8aac219d668191b61c554a90151e8e80902d99ceadd",
+  "started_utc": "2026-11-29T14:54:01.250726+00:00",
+  "status": "passed",
+  "timeout_seconds": 1000,
+  "unchanged_ledger_and_output": true
+}

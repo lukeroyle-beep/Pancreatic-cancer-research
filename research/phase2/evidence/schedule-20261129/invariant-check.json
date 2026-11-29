@@ -1,0 +1,13 @@
+{
+  "scope": "Independent post-observation invariant assertions; timer success is separate from research computation",
+  "natural_timer_sha256": "bcc3f179b6cc3e2a7cc75ff94f99d8821d46605221d70461f1c1545b285bd13b",
+  "assertions_passed": [
+    "completed_new_invocation_exit_zero",
+    "unchanged_900_second_plist",
+    "unchanged_ledger_and_result_hash_mtime",
+    "zero_eligible_jobs_and_zero_new_research_attempts",
+    "observer_code_matches_recorded_hash"
+  ],
+  "exact_dispatch_stdout_status": "not captured; idle versus busy is not independently distinguished",
+  "status": "passed"
+}

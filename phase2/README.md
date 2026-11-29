@@ -4,7 +4,11 @@ Current operation, 29 November 2026: Luke released the real-work pause after
 PR #4 merged. The [real PCR-005 pilot](../research/phase2/real-pilot-2026-11-29.md)
 passed; the 900-second user LaunchAgent is registered. The finite queue is now
 idle with PCR-005 verified and PCR-001–004 blocked. Registration and manual
-dispatch are verified; a timer-triggered execution is not claimed here.
+dispatch are verified. After Luke resolved the macOS Documents-access prompt,
+a [natural timer invocation](../research/phase2/schedule-verification-2026-11-29.md)
+completed with exit code 0. It added no research attempt: the queue has no
+eligible analysis. Interactive [PCR-001 qualification](../research/phase2/pcr001-next-assignment.md)
+has progressed, but has not supplied an executable replacement job.
 
 This worker executes only the approved archived RNA replication and synthetic
 software controls. The other four streams are registered with explicit scientific

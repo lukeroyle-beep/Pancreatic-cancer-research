@@ -1,0 +1,268 @@
+{
+  "observed_date": "2026-11-29",
+  "scope": "Study metadata, directory listings, file descriptions and code inspection only; no new expression or response values retrieved",
+  "environment": {
+    "python": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_version": "3.14.4",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O"
+  },
+  "execution": {
+    "geo_fetch": "Python urllib.request.urlopen(url, timeout=25); cap 500000 bytes; SHA-256 exact response bytes; retain selected Series fields or filenames only",
+    "other_metadata_fetch": "Python urllib.request.urlopen(url, timeout=10); cap 1000000 bytes; SHA-256 exact response bytes; retain study-level metadata only",
+    "description_pdf": "urllib.request download of fixed public descriptive PDF; cap100000 bytes; SHA-256 then Apple PDFKit via osascript -l JavaScript; no measurement workbook opened",
+    "pdf_parser_fallback": "pdftotext unavailable; no pypdf/pdfplumber/fitz installed; no package installation performed"
+  },
+  "direct_sources": [
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194249&targ=self&form=text&view=brief",
+      "observed_utc": "2026-11-29T14:53:49.822158+00:00",
+      "final_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194249&targ=self&form=text&view=brief",
+      "status": 200,
+      "bytes": 6004,
+      "sha256": "b9c38e5396e288daa2762bb2f6aa89a77ce873b249c0582b3396cecf2176299a",
+      "last_modified": null,
+      "selected_series_metadata": {
+        "title": [
+          "Integrated profiling of human pancreatic cancer organoids reveals chromatin accessibility features associated with drug sensitivity"
+        ],
+        "status": [
+          "Public on Feb 23 2022"
+        ],
+        "submission_date": [
+          "Jan 24 2022"
+        ],
+        "last_update_date": [
+          "Feb 23 2022"
+        ],
+        "type": [
+          "Expression profiling by high throughput sequencing"
+        ],
+        "supplementary_file": [
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE194nnn/GSE194249/suppl/GSE194249_PDPCOs_FPKM.txt.gz"
+        ],
+        "relation": [
+          "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA799993"
+        ]
+      }
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE195623&targ=self&form=text&view=brief",
+      "observed_utc": "2026-11-29T14:53:50.206464+00:00",
+      "final_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE195623&targ=self&form=text&view=brief",
+      "status": 200,
+      "bytes": 5771,
+      "sha256": "78a5594c0b5d91eaf38eef8d744ea69a2961490476a2d0d4dc253ca21b8346be",
+      "last_modified": null,
+      "selected_series_metadata": {
+        "title": [
+          "Integrated profiling of human pancreatic cancer organoids reveals chromatin accessibility features associated with drug sensitivity (ATAC-Seq data)."
+        ],
+        "status": [
+          "Public on Feb 23 2022"
+        ],
+        "submission_date": [
+          "Jan 28 2022"
+        ],
+        "last_update_date": [
+          "Feb 23 2022"
+        ],
+        "type": [
+          "Genome binding/occupancy profiling by high throughput sequencing"
+        ],
+        "supplementary_file": [
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE195nnn/GSE195623/suppl/GSE195623_Exocrine_PDPCO_ATAC_openness.txt.gz",
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE195nnn/GSE195623/suppl/GSE195623_NEN_PDPCO_ATAC_openness.txt.gz",
+          "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE195nnn/GSE195623/suppl/GSE195623_PDPCO_drug_screening.txt.gz"
+        ],
+        "relation": [
+          "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA801501"
+        ]
+      }
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE194nnn/GSE194249/suppl/",
+      "observed_utc": "2026-11-29T14:53:50.568688+00:00",
+      "final_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE194nnn/GSE194249/suppl/",
+      "status": 200,
+      "bytes": 599,
+      "sha256": "6d1e5dedca652e939811b9272c19293d1bd9b0c3c990fd63f680b515f138a7c5",
+      "last_modified": null,
+      "filenames": [
+        "GSE194249_PDPCOs_FPKM.txt.gz"
+      ]
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE195nnn/GSE195623/suppl/",
+      "observed_utc": "2026-11-29T14:53:50.941633+00:00",
+      "final_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE195nnn/GSE195623/suppl/",
+      "status": 200,
+      "bytes": 904,
+      "sha256": "9122bd7d466f58381a23c5890762d5fe618a7fd7c4dc3b72e7ade698b85e8f9b",
+      "last_modified": null,
+      "filenames": [
+        "GSE195623_Exocrine_PDPCO_ATAC_openness.txt.gz",
+        "GSE195623_NEN_PDPCO_ATAC_openness.txt.gz",
+        "GSE195623_PDPCO_drug_screening.txt.gz"
+      ]
+    },
+    {
+      "url": "https://ngdc.cncb.ac.cn/gsa-human/browse/HRA002013",
+      "observed_utc": "2026-11-29T14:55:29.288765+00:00",
+      "error": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    {
+      "url": "https://www.biosino.org/node/project/detail/OEP001744",
+      "observed_utc": "2026-11-29T14:55:32.063268+00:00",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC9023604",
+      "observed_utc": "2026-11-29T14:55:33.606188+00:00",
+      "status": 200,
+      "bytes": 11771,
+      "sha256": "d851677470c7ce2b6aa22ca930feae6ff67a75a74775e28bd82b2951a6299b6d",
+      "final_url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC9023604",
+      "file_inventory": [
+        {
+          "path": "41467_2022_29857_MOESM10_ESM.xlsx",
+          "size": 51077,
+          "type": "file"
+        },
+        {
+          "path": "41467_2022_29857_MOESM11_ESM.xlsx",
+          "size": 37778,
+          "type": "file"
+        },
+        {
+          "path": "41467_2022_29857_MOESM12_ESM.xlsx",
+          "size": 383423,
+          "type": "file"
+        },
+        {
+          "path": "41467_2022_29857_MOESM13_ESM.xlsx",
+          "size": 16827,
+          "type": "file"
+        },
+        {
+          "path": "41467_2022_29857_MOESM14_ESM.xlsx",
+          "size": 11093,
+          "type": "file"
+        },
+        {
+          "path": "41467_2022_29857_MOESM15_ESM.pdf",
+          "size": 131203,
+          "type": "file"
+        },
+        {
+          "path": "41467_2022_29857_MOESM1_ESM.pdf",
+          "size": 19178426,
+          "type": "file"
+        },
+        {
+          "path": "41467_2022_29857_MOESM2_ESM.pdf",
+          "size": 4235739,
+          "type": "file"
+        },
+        {
+          "path": "41467_2022_29857_MOESM3_ESM.pdf",
+          "size": 77393,
+          "type": "file"
+        },
+        {
+          "path": "41467_2022_29857_MOESM4_ESM.xlsx",
+          "size": 23642,
+          "type": "file"
+        },
+        {
+          "path": "41467_2022_29857_MOESM5_ESM.xlsx",
+          "size": 73268064,
+          "type": "file"
+        },
+        {
+          "path": "41467_2022_29857_MOESM6_ESM.xlsx",
+          "size": 32879,
+          "type": "file"
+        },
+        {
+          "path": "41467_2022_29857_MOESM7_ESM.xlsx",
+          "size": 310255,
+          "type": "file"
+        },
+        {
+          "path": "41467_2022_29857_MOESM8_ESM.xlsx",
+          "size": 77828,
+          "type": "file"
+        },
+        {
+          "path": "41467_2022_29857_MOESM9_ESM.xlsx",
+          "size": 24012606,
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "url": "https://zenodo.org/api/records/5784804",
+      "observed_utc": "2026-11-29T14:55:33.811640+00:00",
+      "status": 200,
+      "bytes": 3715,
+      "sha256": "a7ab6e955752c0139faafdcab8d2b1bc9bdf3ffaf7c2e11877c2006ad5bb37f4",
+      "final_url": "https://zenodo.org/api/records/5784804",
+      "record_metadata": {
+        "title": "amssyqy/Pancreatic-cancer-organoids: Pancreatic-cancer-organoids-v1.0.0",
+        "version": "v1.0.0",
+        "publication_date": "2021-12-16",
+        "license": {
+          "id": "other-open"
+        },
+        "related_identifiers": [
+          {
+            "identifier": "https://github.com/amssyqy/Pancreatic-cancer-organoids/tree/v1.0.0",
+            "relation": "isSupplementTo",
+            "scheme": "url"
+          }
+        ]
+      },
+      "files": [
+        {
+          "key": "amssyqy/Pancreatic-cancer-organoids-v1.0.0.zip",
+          "size": 4981734,
+          "checksum": "md5:34e619f13df84cbc216a51f4fc14a756"
+        }
+      ]
+    }
+  ],
+  "supplement_description": {
+    "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC9023604/41467_2022_29857_MOESM3_ESM.pdf",
+    "bytes": 77393,
+    "sha256": "6d1ace2ada9bee6cba774d967a47de76e2dc88b3b9048b1821f3ef233a9fd56b",
+    "scope": "Read description of eleven supplemental data files; no complete expression matrix explicitly listed; Data8 is held-out drug AUC and remained unopened"
+  },
+  "search_queries": [
+    "site.ncbi.nlm.nih.gov/geo/query/acc.cgi \"GSE194249\"",
+    "site.ncbi.nlm.nih.gov/geo/query/acc.cgi \"GSE195623\"",
+    "site.ncbi.nlm.nih.gov/bioproject \"PRJNA799993\"",
+    "site.ncbi.nlm.nih.gov/bioproject \"PRJNA801501\"",
+    "\"GSE194249\" \"expression\" \"counts\" -site:ncbi.nlm.nih.gov/geo/query/acc.cgi",
+    "\"GSE194249\" \"CENPX\"",
+    "\"OEP001744\" expression RNA",
+    "\"Integrated profiling of human pancreatic cancer organoids\" \"unfiltered\"",
+    "site.ngdc.cncb.ac.cn/gsa-human \"HRA002013\"",
+    "site.biosino.org/node \"OEP001744\""
+  ],
+  "bounded_search_result": "No permitted complete matrix for the same38 was verified. Not an exhaustive absence claim. Search results with unrelated cohorts excluded.",
+  "limitations": [
+    "Prior 123/130 feature count and38 eligible samples inherited from merged audit; not recomputed",
+    "GEO metadata15,819 protein-coding genes versus prior file15,609 distinct symbols unresolved",
+    "GSA direct live page failed; indexed primary record (crawled5 months earlier) states controlled access; article current availability text also records noncommercial/MTA conditions",
+    "NODE direct page403; no login, access request or controlled download attempted",
+    "No donor-level identifiers or measurements retained in this receipt"
+  ],
+  "seed": "not applicable; no stochastic analysis",
+  "negative_results": [
+    "Only filtered FPKM file listed byGSE194249",
+    "GSE195623 lists twoATAC files and one drug-response file, not replacementRNA matrix",
+    "Author GitHub tag andmain trees identical; no license file; figure-specific inputs not qualified as complete matrix",
+    "No seven-gene recovery or count-definition reconciliation established"
+  ],
+  "next_file_required": "Permission-compatible unfiltered expression and annotation for the exact38 previously joined models; full130-gene measurements including7 missing symbols; precise sample/passage and processing provenance; no response magnitudes"
+}

@@ -1,0 +1,68 @@
+{
+  "objective": "Verify and repair the PDAC 900-second schedule after user resolved Documents permission; observe a genuine timer execution, audit actual queue work and record evidence without inventing research progress. Begin newly authorized PCR-001 blinded data qualification using primary metadata/method sources, retain exact blockers, and prepare the next eligible assignment without unmasking external outcomes.",
+  "semantic_intent": "execute",
+  "project": "Pancreatic Cancer Research",
+  "repository": "/Users/lukesmacminim41/.codex/worktrees/pdac-phase2/repository",
+  "context_candidates": [
+    {
+      "source": "Current user instruction, merged PR4 b845b82883f07012ad8a0f0c2a9fa0416bb05919 and repository protocols/runbook",
+      "authority": "canonical",
+      "available": true,
+      "verified": true,
+      "write_back_allowed": false
+    }
+  ],
+  "constraints": [
+    "Preserve frozen runtime/protocol/environment",
+    "No new data analysis without qualified assignment and preregistration",
+    "Do not mutate scientific ledger to manufacture work",
+    "Zero unattended model calls or additional worker spend",
+    "No merge or memory writes",
+    "No held-out response magnitudes or controlled raw sequencing opened",
+    "No 123-gene substitution or missing-gene imputation",
+    "No donor or sequence rows in Git"
+  ],
+  "acceptance_criteria": [
+    "Permission-stalled process exited and current schedule read back",
+    "At least one natural timer-triggered invocation observed to finish successfully, without agent manual dispatch or kickstart",
+    "Live ledger and result checks establish actual work performed and retained scientific blockers",
+    "Current household health and frozen environment/source/configuration preserved",
+    "Independent review and draft PR submitted with truthful schedule versus research distinction",
+    "PCR-001 primary-source expression and scoring qualification documented with identifiers, versions, access/rights and unresolved requirements; concrete next assignment prepared or precise infeasibility boundary retained"
+  ],
+  "expected_outputs": [
+    "Timer execution receipt",
+    "Current work eligibility report",
+    "Draft PR"
+  ],
+  "non_goals": [
+    "Artificial requeue or reset of completed PCR-005",
+    "Unreviewed scientific gate changes",
+    "Claim new research when queue is idle",
+    "Merge or publication"
+  ],
+  "affected_systems": [
+    "PDAC worktree documentation and observation scripts",
+    "Read-only existing PDAC runtime and user LaunchAgent"
+  ],
+  "plan_confirmed": true,
+  "execution_authority": {
+    "task_authorized": true,
+    "action_gate": {
+      "authorized": true,
+      "action_class": "external_reversible",
+      "scope": "PDAC user LaunchAgent if repair needed, verification scripts and research branch/PR",
+      "source": "Luke 2026-11-29: I\u2019ve fixed the permissions issue. Please fix the worker schedule and verify that it\u2019s doing real work. User follow-up: Yes\u2014begin PCR-001 data qualification."
+    }
+  },
+  "rollback": [
+    "pause and uninstall only PDAC LaunchAgent, retain evidence; revert documentation branch"
+  ],
+  "test_plan": [
+    "Natural timer observation",
+    "Read-only SQLite, result digest and source/environment verification",
+    "Current household health probe",
+    "Independent receipt review and git diff check"
+  ],
+  "plan_recording_note": "Plan stated before changes: inspect permission recovery, verify natural timer, compare ledger/results, repair only demonstrated defects, independently review and publish receipt."
+}

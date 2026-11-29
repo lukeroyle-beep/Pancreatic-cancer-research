@@ -1,0 +1,29 @@
+{
+  "observed_utc": "2026-11-29T15:04:56.066013+00:00",
+  "health": {
+    "observed_utc": "2026-11-29T15:04:56.066300+00:00",
+    "healthy": true,
+    "free_bytes": 41331027968,
+    "pressure": 1,
+    "available_percent": 49,
+    "rss_bytes": 34308096,
+    "runtime_bytes": 1199715,
+    "ha_ok": true,
+    "vm_running": true,
+    "ha_sha256": "68c80ec5dbf9987953618a871e9ed53a3857743b2e2c7948a1b78a97cd00cbc0",
+    "collector_ok": true,
+    "collector_age_seconds": 10.867,
+    "other_research": [],
+    "reasons": []
+  },
+  "frozen_snapshot_and_environment_verified": true,
+  "runtime_configuration_unchanged": true,
+  "household_configuration_unchanged": true,
+  "service_configuration_hashes": {
+    "ai.home-assistant-after-login.plist": "23c7c6d91d4d5c678e524f6b83f462b8c281dd0be750036571e82030f5333b80",
+    "com.homegreenhouse.collector.plist": "eda5786451e7cd1c2c40f0c4f0a887766a12dd0e2fd9d9013a12755821ed003b",
+    "com.homegreenhouse.controls.plist": "a7800173feb37eb97cba1a9e3c4b84c0c2095dbaa963cdc523260a636cc468c5",
+    "config.json": "4cf453202940608d8193cb9c477bf94dff5330898f146114115d503d6640f331"
+  },
+  "scope": "Separate after-timer health check; no dispatcher or job invocation"
+}

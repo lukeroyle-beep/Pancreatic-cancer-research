@@ -1,0 +1,355 @@
+{
+  "scope": "Public source methods, supplement metadata/legends and aggregate GDC metadata; full source figures PDF retrieved for failed S8 page isolation only, no plot viewed or response magnitudes analysed; no expression or response data tables downloaded",
+  "seed": null,
+  "environment": {
+    "python": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "version": "3.14.4",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "pdf_text_extraction": "system Swift + PDFKit; no environment packages installed"
+  },
+  "base_commit": "027e79744f01f7fe43f056449c13e5e23d41c55c",
+  "sources": [
+    {
+      "id": "figshare-s5-v1.json",
+      "url": "https://api.figshare.com/v2/articles/22533046/versions/1",
+      "observed_at": "2026-11-29T14:54:52.518270+00:00",
+      "status": 200,
+      "final_url": "https://api.figshare.com/v2/articles/22533046/versions/1",
+      "bytes": 18222,
+      "sha256": "05d404f17e90d53b15e26d8a0f4f2f338ce1efaf2f4714ed3f90e63858e88b87",
+      "metadata": {
+        "id": 22533046,
+        "title": "Table S5 from Organoid Profiling Identifies Common Responders to Chemotherapy in Pancreatic Cancer",
+        "version": 1,
+        "doi": "10.1158/2159-8290.22533046.v1",
+        "license": {
+          "value": 52,
+          "name": "CC BY",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "published_date": "2023-04-03T21:45:58Z",
+        "modified_date": "2024-03-04T06:44:09Z"
+      },
+      "files": [
+        {
+          "id": 39996292,
+          "name": "21598290cd180349-sup-199398_2_supp_4775181_p95dlk.xlsx",
+          "size": 36318,
+          "computed_md5": "d37e5171acde774b1c09705f535c0267",
+          "download_url": "https://ndownloader.figshare.com/files/39996292"
+        }
+      ]
+    },
+    {
+      "id": "figshare-s4-v1.json",
+      "url": "https://api.figshare.com/v2/articles/22533049/versions/1",
+      "observed_at": "2026-11-29T14:54:52.826042+00:00",
+      "status": 200,
+      "final_url": "https://api.figshare.com/v2/articles/22533049/versions/1",
+      "bytes": 18225,
+      "sha256": "8eca0bc557571377c3465911b6b01f287b509efc3316a4578a4e71be05d3c37a",
+      "metadata": {
+        "id": 22533049,
+        "title": "Table S4 from Organoid Profiling Identifies Common Responders to Chemotherapy in Pancreatic Cancer",
+        "version": 1,
+        "doi": "10.1158/2159-8290.22533049.v1",
+        "license": {
+          "value": 52,
+          "name": "CC BY",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "published_date": "2023-04-03T21:45:59Z",
+        "modified_date": "2024-03-04T06:44:17Z"
+      },
+      "files": [
+        {
+          "id": 39996295,
+          "name": "21598290cd180349-sup-199398_2_supp_4775187_p95dln.xlsx",
+          "size": 5332492,
+          "computed_md5": "421a11e22ed9daa67f81eb05ad69485e",
+          "download_url": "https://ndownloader.figshare.com/files/39996295"
+        }
+      ]
+    },
+    {
+      "id": "pmc-paper.html",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6125219/",
+      "observed_at": "2026-11-29T14:54:53.127809+00:00",
+      "status": 200,
+      "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6125219/",
+      "bytes": 21392,
+      "sha256": "d94e6e52d2e80b0345502feb77bfd20a5aec37165f006f7b51e59d2156ea89a7",
+      "content_validation": "browser challenge, not article",
+      "accepted_as_article_source": false
+    },
+    {
+      "id": "gdc-project-files-facets.json",
+      "url": "https://api.gdc.cancer.gov/files?filters=%7B%22op%22%3A+%22in%22%2C+%22content%22%3A+%7B%22field%22%3A+%22cases.project.project_id%22%2C+%22value%22%3A+%5B%22ORGANOID-PANCREATIC%22%5D%7D%7D&size=0&facets=data_type%2Canalysis.workflow_type%2Caccess",
+      "observed_at": "2026-11-29T14:54:53.310249+00:00",
+      "status": 200,
+      "final_url": "https://api.gdc.cancer.gov/files?filters=%7B%22op%22%3A+%22in%22%2C+%22content%22%3A+%7B%22field%22%3A+%22cases.project.project_id%22%2C+%22value%22%3A+%5B%22ORGANOID-PANCREATIC%22%5D%7D%7D&size=0&facets=data_type%2Canalysis.workflow_type%2Caccess",
+      "bytes": 1396,
+      "sha256": "8735726811694836d897d17dc2e308e046418e49e43a63fe1996bc5cf3a68ee3"
+    },
+    {
+      "id": "gdc-expression-facets.json",
+      "url": "https://api.gdc.cancer.gov/files?filters=%7B%22op%22%3A+%22and%22%2C+%22content%22%3A+%5B%7B%22op%22%3A+%22in%22%2C+%22content%22%3A+%7B%22field%22%3A+%22cases.project.project_id%22%2C+%22value%22%3A+%5B%22ORGANOID-PANCREATIC%22%5D%7D%7D%2C+%7B%22op%22%3A+%22in%22%2C+%22content%22%3A+%7B%22field%22%3A+%22data_type%22%2C+%22value%22%3A+%5B%22Gene+Expression+Quantification%22%5D%7D%7D%5D%7D&size=0&facets=analysis.workflow_type%2Caccess%2Ccases.samples.sample_type",
+      "observed_at": "2026-11-29T14:55:42.417586+00:00",
+      "status": 200,
+      "final_url": "https://api.gdc.cancer.gov/files?filters=%7B%22op%22%3A+%22and%22%2C+%22content%22%3A+%5B%7B%22op%22%3A+%22in%22%2C+%22content%22%3A+%7B%22field%22%3A+%22cases.project.project_id%22%2C+%22value%22%3A+%5B%22ORGANOID-PANCREATIC%22%5D%7D%7D%2C+%7B%22op%22%3A+%22in%22%2C+%22content%22%3A+%7B%22field%22%3A+%22data_type%22%2C+%22value%22%3A+%5B%22Gene+Expression+Quantification%22%5D%7D%7D%5D%7D&size=0&facets=analysis.workflow_type%2Caccess%2Ccases.samples.sample_type",
+      "bytes": 400,
+      "sha256": "1856b4428ae7ee980227a97dcbbcf7fb5455a2cb91c8d264575569c9efbb1943",
+      "metadata": {
+        "data": {
+          "hits": [],
+          "aggregations": {
+            "analysis.workflow_type": {
+              "buckets": [
+                {
+                  "doc_count": 55,
+                  "key": "STAR - Counts"
+                }
+              ]
+            },
+            "cases.samples.sample_type": {
+              "buckets": [
+                {
+                  "doc_count": 55,
+                  "key": "next generation cancer model"
+                }
+              ]
+            },
+            "access": {
+              "buckets": [
+                {
+                  "doc_count": 55,
+                  "key": "open"
+                }
+              ]
+            }
+          },
+          "pagination": {
+            "count": 0,
+            "total": 55,
+            "size": 0,
+            "from": 0,
+            "sort": "",
+            "page": 1,
+            "pages": 55
+          }
+        },
+        "warnings": {}
+      }
+    },
+    {
+      "id": "gdc-status.json",
+      "url": "https://api.gdc.cancer.gov/status",
+      "observed_at": "2026-11-29T14:55:43.269468+00:00",
+      "status": 200,
+      "final_url": "https://api.gdc.cancer.gov/status",
+      "bytes": 221,
+      "sha256": "a8b1c69f9cfc678486e1c897aee6d878f47fab9cb4c60eb6818598bbe30a7139",
+      "metadata": {
+        "commit": "8f7c2a51ab0084b216ad1b62a3fae8b945439c53",
+        "data_release": "Data Release 46.0 - August 10, 2026",
+        "data_release_version": {
+          "major": 46,
+          "minor": 0,
+          "release_date": "2026-08-10"
+        },
+        "status": "OK",
+        "tag": "8.5.0",
+        "version": 1
+      }
+    },
+    {
+      "id": "figshare-related.json",
+      "url": "https://api.figshare.com/v2/articles/search",
+      "method": "POST read-only search",
+      "payload": {
+        "resource_doi": "10.1158/2159-8290.CD-18-0349",
+        "page_size": 100
+      },
+      "observed_at": "2026-11-29T14:56:16.024625+00:00",
+      "bytes": 9422,
+      "sha256": "64b2b9e64dfcf7a37c6677afdff83d179b3ff57eb7b54bb1bc6a7c69f306bec3",
+      "records": 8
+    },
+    {
+      "id": "figshare-22533067-v1.json",
+      "url": "https://api.figshare.com/v2/articles/22533067/versions/1",
+      "observed_at": "2026-11-29T14:56:52.921806+00:00",
+      "bytes": 18392,
+      "sha256": "c8bf7ef824137895c2d02ce11438d3e1e585aa0afb51618f0fcab3bf4eaae39b",
+      "metadata": {
+        "id": 22533067,
+        "title": "Supplemental Figure Legends from Organoid Profiling Identifies Common Responders to Chemotherapy in Pancreatic Cancer",
+        "version": 1,
+        "doi": "10.1158/2159-8290.22533067.v1",
+        "license": {
+          "value": 52,
+          "name": "CC BY",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "files": [
+        {
+          "id": 39996313,
+          "name": "21598290cd180349-sup-199398_2_supp_4775184_p95dll.pdf",
+          "size": 29366,
+          "computed_md5": "c66aae2ecc5056b6d813ca5c26108895",
+          "download_url": "https://ndownloader.figshare.com/files/39996313"
+        }
+      ]
+    },
+    {
+      "id": "legends-22533067.pdf",
+      "url": "https://ndownloader.figshare.com/files/39996313",
+      "version_doi": "10.1158/2159-8290.22533067.v1",
+      "observed_at": "2026-11-29T14:56:53.197193+00:00",
+      "bytes": 29366,
+      "sha256": "c97a3d193d37cee97333e6e550b18106974e17cc925ce8793a4ae07a35d2a203",
+      "provider_md5": "c66aae2ecc5056b6d813ca5c26108895",
+      "md5_match": true
+    },
+    {
+      "id": "figshare-22533064-v1.json",
+      "url": "https://api.figshare.com/v2/articles/22533064/versions/1",
+      "observed_at": "2026-11-29T14:56:53.477639+00:00",
+      "bytes": 18362,
+      "sha256": "2fe9271a97a4aec094bdad4f7b2bd23692a0f15c032c7b00cb952c10c0b10b4f",
+      "metadata": {
+        "id": 22533064,
+        "title": "Supplemental Figures from Organoid Profiling Identifies Common Responders to Chemotherapy in Pancreatic Cancer",
+        "version": 1,
+        "doi": "10.1158/2159-8290.22533064.v1",
+        "license": {
+          "value": 52,
+          "name": "CC BY",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "files": [
+        {
+          "id": 39996310,
+          "name": "21598290cd180349-sup-199398_2_supp_4775179_p95dlc.pdf",
+          "size": 28684461,
+          "computed_md5": "e1cef1bb26a979398ea5e8d15b44afd4",
+          "download_url": "https://ndownloader.figshare.com/files/39996310"
+        }
+      ]
+    },
+    {
+      "id": "figshare-22533061-v1.json",
+      "url": "https://api.figshare.com/v2/articles/22533061/versions/1",
+      "observed_at": "2026-11-29T14:56:53.793458+00:00",
+      "bytes": 18386,
+      "sha256": "43d80d6b3615f9a6e06a19104a4323447f6f364b21658ccff078a2685f6bfda6",
+      "metadata": {
+        "id": 22533061,
+        "title": "Supplemental Table Legends from Organoid Profiling Identifies Common Responders to Chemotherapy in Pancreatic Cancer",
+        "version": 1,
+        "doi": "10.1158/2159-8290.22533061.v1",
+        "license": {
+          "value": 52,
+          "name": "CC BY",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "files": [
+        {
+          "id": 39996307,
+          "name": "21598290cd180349-sup-199398_2_supp_4775175_p95dlf.pdf",
+          "size": 27255,
+          "computed_md5": "9143ec611e584d671754557f4ebe6e55",
+          "download_url": "https://ndownloader.figshare.com/files/39996307"
+        }
+      ]
+    },
+    {
+      "id": "legends-22533061.pdf",
+      "url": "https://ndownloader.figshare.com/files/39996307",
+      "version_doi": "10.1158/2159-8290.22533061.v1",
+      "observed_at": "2026-11-29T14:56:54.006775+00:00",
+      "bytes": 27255,
+      "sha256": "f14f706f700af033b6ff6c1d1b386bc6bbcb7452988e688163f3c58d61c031ae",
+      "provider_md5": "9143ec611e584d671754557f4ebe6e55",
+      "md5_match": true
+    },
+    {
+      "id": "supplemental-figures-22533064.pdf",
+      "url": "https://ndownloader.figshare.com/files/39996310",
+      "version_doi": "10.1158/2159-8290.22533064.v1",
+      "observed_at": "2026-11-29T15:02:29.773713+00:00",
+      "bytes": 28684461,
+      "sha256": "1a8d3529cd3f874c4909111e43da4ded15457afb9a3807c4da51090eebb98df6",
+      "provider_md5": "e1cef1bb26a979398ea5e8d15b44afd4",
+      "md5_match": true,
+      "scope": "Source PDF retrieval for programmatic S8 page isolation only; no response data table",
+      "page_isolation": {
+        "method": "PDFKit per-page text scan for anchored Figure S8 / Fig. S8 label only",
+        "page_count": 13,
+        "matched_page_indices_zero_based": [],
+        "pages_rendered": 0,
+        "plots_inspected": 0,
+        "response_values_used": false,
+        "result": "No extractable S8 label; page isolation failed; stopped without viewing any page",
+        "pdf_location": "outside Git in temporary source directory"
+      }
+    }
+  ],
+  "web_primary_sources": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6125219/",
+      "sections": [
+        "RNA-seq analysis",
+        "Pharmacotranscriptomic analysis",
+        "Figure 6 caption"
+      ],
+      "retrieval": "web reader full text; direct HTTP was a challenge",
+      "content_sha256": null
+    },
+    {
+      "url": "https://docs.gdc.cancer.gov/Data/Bioinformatics_Pipelines/Expression_mRNA_Pipeline/",
+      "sections": [
+        "mRNA Expression Workflow",
+        "mRNA Expression Transformation"
+      ],
+      "retrieval": "web reader",
+      "content_sha256": null
+    },
+    {
+      "url": "https://registry.opendata.aws/organoid-pancreatic/",
+      "retrieval": "web reader",
+      "content_sha256": null
+    },
+    {
+      "url": "https://github.com/adeschen/SignatureHeatmap/blob/cdc1a3dac6c0ad7d983cee1e6822bdb0dec44e46/README.md",
+      "commit": "cdc1a3dac6c0ad7d983cee1e6822bdb0dec44e46",
+      "git_blob_sha": "fb284553f0abf403fb9c9ba7d8c27bf5b63871c0",
+      "retrieval": "GitHub fetch_file at exact commit",
+      "finding": "README describes basal/classical gene lists, not original GEM scoring implementation"
+    }
+  ],
+  "queries": [
+    "\"Tiriac\" \"mean z-score\" \"normalized\"",
+    "\"CD-18-0349\" code github",
+    "\"Belleau\" \"Tiriac\" \"github\" drug",
+    "\"Tiriac\" \"Gemcitabine\" \"z-score\" GitHub",
+    "\"Tiriac\" \"Figure S8\" pharmacotranscriptomic",
+    "\"Tiriac\" \"mean z-score\" standard deviation",
+    "site.aacr.figshare.com \"Organoid Profiling\" \"Supplementary\""
+  ],
+  "negative_results": [
+    "No exact scoring transform/reference parameters recovered in inspected methods/legends",
+    "No numerical development score-AUC target/tolerance verified",
+    "Full figures PDF retrieved for one bounded S8 page isolation attempt; 13 pages but no anchored S8 text label; no page rendered or inspected",
+    "Public source status200 PMC HTTP response was a CAPTCHA challenge",
+    "Initial sandbox DNS unavailable; approved network retry retrieved public metadata"
+  ],
+  "downloaded_data_matrices": 0,
+  "downloaded_response_tables": 0,
+  "source_code_executed": false,
+  "runtime_modified": false,
+  "current_conclusion": "qualification_only_scoring_and_original_expression_provenance_unresolved"
+}
