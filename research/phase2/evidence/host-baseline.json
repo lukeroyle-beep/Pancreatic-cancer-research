@@ -1,0 +1,54 @@
+{
+  "a398769_runtime_exists": false,
+  "available_percent": {
+    "rc": 0,
+    "value": 40
+  },
+  "collector": {
+    "age_seconds": 29.034337043762207,
+    "completed_at": "2026-11-29T13:18:14.525853Z",
+    "delivered_batches": 1,
+    "healthy": true,
+    "queued_batches": 1,
+    "status": "completed"
+  },
+  "crontab": {
+    "no_crontab": true,
+    "rc": 1,
+    "research_lines": [],
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "free_bytes": 43716304896,
+  "home_assistant": {
+    "html_sha256": "68c80ec5dbf9987953618a871e9ed53a3857743b2e2c7948a1b78a97cd00cbc0",
+    "marker": true,
+    "rc": 0,
+    "vm_probe_rc": 0,
+    "vm_running": true
+  },
+  "identified_research_processes": [],
+  "launchctl_rc": 0,
+  "observed_at": "2026-11-29T13:18:43.452597+00:00",
+  "pressure": {
+    "error": "",
+    "level": "2",
+    "rc": 0
+  },
+  "process_inventory_rc": 0,
+  "process_scan_at": "2026-11-29T13:19:13.701751+00:00",
+  "process_scan_scope": "Python, Snakemake, Lean/Lake executable arguments containing known A398769 or PDAC paths; excludes shell command bodies. No claim to identify arbitrary unnamed research.",
+  "relevant_launch_agents": [
+    "74021\t0\tcom.homegreenhouse.controls",
+    "-\t0\tai.home-assistant-after-login",
+    "-\t0\tcom.homegreenhouse.collector"
+  ],
+  "research_plist_names": [],
+  "research_plists_by_arguments": [],
+  "scope": "read-only pre-fixture baseline",
+  "service_configuration_hashes": {
+    "ai.home-assistant-after-login.plist": "23c7c6d91d4d5c678e524f6b83f462b8c281dd0be750036571e82030f5333b80",
+    "com.homegreenhouse.collector.plist": "eda5786451e7cd1c2c40f0c4f0a887766a12dd0e2fd9d9013a12755821ed003b",
+    "com.homegreenhouse.controls.plist": "a7800173feb37eb97cba1a9e3c4b84c0c2095dbaa963cdc523260a636cc468c5",
+    "config.json": "4cf453202940608d8193cb9c477bf94dff5330898f146114115d503d6640f331"
+  }
+}

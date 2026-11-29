@@ -1,0 +1,31 @@
+{
+  "reviewed_code_commit": "6a45a0516929bac3cd594d8681cbbb8546e216d9",
+  "reviewer_context_id": "/root/host_verification:6a45a05-review-20261129",
+  "builder_context_id": "/root",
+  "reviewed_utc": "2026-11-29T13:33:35.227762+00:00",
+  "scope": [
+    "runner, worker and CLI pause/execution identity",
+    "SQLite claims, inherited dispatcher flock and worker lock",
+    "bounded retries, durable output integrity, SIGKILL and stale Snakemake lock regression",
+    "host health/resources and bounded acquisition",
+    "launchd activation/uninstall gates",
+    "operational tests and runbook"
+  ],
+  "result": "no_outstanding_must_fix_findings_in_reviewed_scope",
+  "prior_finding": "Activation based on stale pilot_verified flag after certificate loss is closed: current verified PCR-005 output, retained digest and real evidence kind required; integrity/postflight failures invalidate pilot flag.",
+  "review_evidence": [
+    "Read full implementation and relevant tests at predecessor 27e6bbe5049afc9027c0aeade809eb3b65bb4d82",
+    "Reproduced prior activation finding with temporary directories and mocked launchctl only",
+    "Inspected exact remediation diff and confirmed HEAD plus no phase2 working-tree edits"
+  ],
+  "validation_by_reviewer": "Static review and isolated mocked regression reproduction; full final suite and actual-host fixture are builder-owned receipts.",
+  "limitations": [
+    "Real research acquisition and analysis remain paused; no real pilot executed by reviewer",
+    "Launchd activation and removal were not exercised on live services",
+    "No independently reproduced published outcome rates or new scientific findings claimed",
+    "No proof of exclusion of arbitrary unregistered future research processes; shared-host coordination limitations remain documented",
+    "Final receipts-only commit will have a different Git SHA; this review binds implementation commit above"
+  ],
+  "launchd_actions_by_reviewer": 0,
+  "research_jobs_by_reviewer": 0
+}

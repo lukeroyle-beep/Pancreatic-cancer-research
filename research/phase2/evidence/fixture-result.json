@@ -1,0 +1,107 @@
+{
+  "analysis": {
+    "counts": {
+      "pairs": 5,
+      "parameter_cells": 2,
+      "rows": 10,
+      "structures": 4
+    },
+    "difference_identification_bounds_pp": [
+      20.0,
+      20.0
+    ],
+    "difference_pp_locked_minus_random": 20.0,
+    "equal_weight_structure_difference_pp": 0.0,
+    "evidence_class": "synthetic_fixture",
+    "input_sha256": "b933b3af5e469d868c3c72fe62914fbe1383d8758f43596746bd30e0e871d553",
+    "methods": {
+      "locked2C": {
+        "intended_denominator": 5,
+        "missing": 0,
+        "observed_denominator": 5,
+        "row_states": {
+          "observed": 3,
+          "tie": 1,
+          "window_boundary": 1
+        },
+        "success_percent": 60.0,
+        "successes": 3
+      },
+      "rndC": {
+        "intended_denominator": 5,
+        "missing": 0,
+        "observed_denominator": 5,
+        "row_states": {
+          "observed": 3,
+          "tie": 1,
+          "window_boundary": 1
+        },
+        "success_percent": 40.0,
+        "successes": 2
+      }
+    },
+    "paired_table": {
+      "both_success": 1,
+      "locked_only": 2,
+      "neither": 1,
+      "random_only": 1,
+      "unresolved_pairs": 0
+    },
+    "protocol_revision": "pcr005-archived-v1",
+    "reuse": {
+      "distinct_seeds": 3,
+      "extra_target_draws": 1,
+      "seeds_in_multiple_parameter_cells": 2,
+      "structures_in_multiple_parameter_cells": 1
+    },
+    "status": "verified_aggregate",
+    "uncertainty": {
+      "equal_structure_weight_95_interval_pp": [
+        -75.0,
+        75.0
+      ],
+      "method": "paired cluster percentile bootstrap; ratio of sums for draw estimand",
+      "parameter_cell_block_sensitivity_95_interval_pp": [
+        0.0,
+        33.33333333333333
+      ],
+      "replicates": 2000,
+      "scope": "conditional synthetic benchmark only; sensitivities do not establish a population CI or remove crossed dependence",
+      "seed": 20261129,
+      "seed_block_sensitivity_95_interval_pp": [
+        -50.0,
+        100.0
+      ],
+      "structure_cluster_95_interval_pp": [
+        -75.0,
+        85.71428571428571
+      ]
+    }
+  },
+  "historical_integrity": null,
+  "independent": {
+    "counts": {
+      "pairs": 5,
+      "parameter_cells": 2,
+      "rows": 10,
+      "structures": 4
+    },
+    "difference_pp_locked_minus_random": 20.0,
+    "equal_weight_structure_difference_pp": 0.0,
+    "input_sha256": "b933b3af5e469d868c3c72fe62914fbe1383d8758f43596746bd30e0e871d553",
+    "paired_table": {
+      "both_success": 1,
+      "locked_only": 2,
+      "neither": 1,
+      "random_only": 1,
+      "unresolved_pairs": 0
+    },
+    "successes": {
+      "locked2C": 3,
+      "rndC": 2
+    }
+  },
+  "input_sha256": "b933b3af5e469d868c3c72fe62914fbe1383d8758f43596746bd30e0e871d553",
+  "kind": "fixture",
+  "verified": true
+}

@@ -1,0 +1,26 @@
+# Exactly one allowlisted producer per invocation. Numerical threads = 1.
+import sys
+from pathlib import Path
+
+runtime = Path(config["runtime"]).resolve()
+job_key = config["job_key"]
+worker = Path(workflow.basedir) / "worker.py"
+
+rule all:
+    input:
+        str(runtime / "results" / (job_key + ".json"))
+
+rule approved_job:
+    output:
+        str(runtime / "results" / (job_key + ".json"))
+    threads: 1
+    resources:
+        mem_mb=512,
+        disk_mb=100,
+    params:
+        python=sys.executable,
+        worker=str(worker),
+        root=str(runtime),
+        key=job_key,
+    shell:
+        "{params.python:q} -B {params.worker:q} --root {params.root:q} --key {params.key:q}"
