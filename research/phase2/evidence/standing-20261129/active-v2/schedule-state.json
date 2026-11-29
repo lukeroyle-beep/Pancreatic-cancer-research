@@ -1,0 +1,19 @@
+{
+  "observed_utc": "2026-11-29T16:36:36.958594+00:00",
+  "predecessor": {
+    "command_exit_code": 113,
+    "label": "uk.lukeroyle.pdac.phase2",
+    "observed_fields": {}
+  },
+  "successor": {
+    "command_exit_code": 0,
+    "label": "uk.lukeroyle.pdac.standing.v1",
+    "observed_fields": {
+      "active count": "0",
+      "last exit code": "0",
+      "run interval": "900 seconds",
+      "runs": "1",
+      "state": "not running"
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "copied_evidence_sha256": {
+    "admissions/0779e10182e3e07d39d183ebe08c15e4bc14c709d1cabe374a0bdf86c6f712a4.json": "1952f01fb32eb2e1e00a53c24910c70b08b72f6e8abb2642089d25b61c32ffb1",
+    "admissions/7c2767aba9c7c42548774066080b1f15c0beb613edf7dbdaaaca89347096d7d0.json": "29774b8b1a047906abdab0780d148e5c9a30e30e17d975ec82277bd7c9b3fde1",
+    "batches/0be53107d40b71396f6a01709c7656865c6ff09ad63e249015767425768cacb0-1.json": "59ff1e2e5768b25c91c77c64d264a07c69faf4ce88a43ba40fae148081b66e68",
+    "cycles/1.json": "8750f661aaffd6c418285ec2e3673bc8b88a2d37a3f14fe91a082db9750db266",
+    "digests/2026-W48.json": "b7e39e5180478fb469ba9b16d8f03c0db6c4b0ba32a0331abf94b31452a655a2",
+    "discovery/1795968123900098000.json": "7d90a3ae7e034ced6a538ceacc4e0b60012abfe5fba1def98566bc1bfaf6f456",
+    "discovery/latest.json": "7d90a3ae7e034ced6a538ceacc4e0b60012abfe5fba1def98566bc1bfaf6f456",
+    "health/0be53107d40b71396f6a01709c7656865c6ff09ad63e249015767425768cacb0-1.json": "4a4c875d3dcddb4d142d6dc41dc7f507a29d0af75617d6cceda9b5f272357c2f",
+    "health/latest-cycle.json": "47e321ed79cd518ca4853e712b8c03ea7723487baaea9dedd6795af7bc7416a6",
+    "health/latest-post.json": "df3a634dd25ff21bee6c12f9d58e96901cb790adecfb6e6c08329d60d37ca968",
+    "health/latest-pre.json": "7fff58de67f702742e37b3880f75e3a321747cb36856935f4422992a57cd2335",
+    "inputs/05d404f17e90d53b15e26d8a0f4f2f338ce1efaf2f4714ed3f90e63858e88b87.blob": "05d404f17e90d53b15e26d8a0f4f2f338ce1efaf2f4714ed3f90e63858e88b87",
+    "inputs/78a5594c0b5d91eaf38eef8d744ea69a2961490476a2d0d4dc253ca21b8346be.blob": "78a5594c0b5d91eaf38eef8d744ea69a2961490476a2d0d4dc253ca21b8346be",
+    "inputs/863ee35caeb634d09a587ef9d3ead54462cde5100e32b267c5076896f7d6cdb5.blob": "863ee35caeb634d09a587ef9d3ead54462cde5100e32b267c5076896f7d6cdb5",
+    "inputs/8911e27ac5e0fe04c8352b599e5ed89f0dbfa1b96f175da1b2e7d3b05b26c71f.blob": "8911e27ac5e0fe04c8352b599e5ed89f0dbfa1b96f175da1b2e7d3b05b26c71f",
+    "inputs/8b2db6cc9e6c0b559bb47b95414936806a838883b8c062fa5e62de41212dccd9.blob": "8b2db6cc9e6c0b559bb47b95414936806a838883b8c062fa5e62de41212dccd9",
+    "inputs/a56b7a7ec56fa6840416a56a9e3a524fb776f2fea1eb082a4aa038f4cd7fdeb9.blob": "a56b7a7ec56fa6840416a56a9e3a524fb776f2fea1eb082a4aa038f4cd7fdeb9",
+    "inputs/b9c38e5396e288daa2762bb2f6aa89a77ce873b249c0582b3396cecf2176299a.blob": "b9c38e5396e288daa2762bb2f6aa89a77ce873b249c0582b3396cecf2176299a",
+    "inputs/c2a50c4cb51b7f7717e62f3494546bb02163602ca3b84085b08a1094705d2cbf.blob": "c2a50c4cb51b7f7717e62f3494546bb02163602ca3b84085b08a1094705d2cbf",
+    "inputs/e44b114c1d8a5778d93260b1ddaa484371b2bb58b7ed81070b45b8819ab135c2.blob": "e44b114c1d8a5778d93260b1ddaa484371b2bb58b7ed81070b45b8819ab135c2",
+    "logs/0be53107d40b71396f6a01709c7656865c6ff09ad63e249015767425768cacb0-1.log": "f0926644cc05092b33b32bb34644293a5c8a4175f16b1e90f03f7e1048e9385a",
+    "methods-watch/1795968011219620000.json": "13b9d616e49d49888e1cd2f4a49991653d7cfe342cc172c017ecf6d5ed94cf41",
+    "methods-watch/latest.json": "13b9d616e49d49888e1cd2f4a49991653d7cfe342cc172c017ecf6d5ed94cf41",
+    "model-status.json": "a67cf4cbff597bf431afd56a0b7817fc20586f219e8667a77760d8a21248e14a",
+    "pause-release.json": "748e9adca50536ac057007b449f6553174ea92ba2f1540b825c7184c609bbcef",
+    "results/0be53107d40b71396f6a01709c7656865c6ff09ad63e249015767425768cacb0.json": "0b484d88938ba917e2c74db6a4b9c912efa701f18f1837e4ebba00d211bccc71"
+  },
+  "databases": {
+    "jobs.sqlite3": {
+      "logical_sha256": "483a159c489f22fe92d0697b56e054c4696af266227247dd2d644b5e68089869",
+      "new_clone_file_sha256": "f3e2286aa2b0111daf09171ae02d4027113aa3598bf7be35e5421775f506034f",
+      "new_final_file_sha256": "f3e2286aa2b0111daf09171ae02d4027113aa3598bf7be35e5421775f506034f",
+      "old_file_sha256": "8abb2bce98e08581aea5f77a8b281a35f516184308eca1b084ec0172b2374abc"
+    },
+    "programme.sqlite3": {
+      "logical_sha256": "87296e813c9c2242d118166ef1eab9175f2b58ff83bf6d59b97e06fea844022b",
+      "new_clone_file_sha256": "5d1e44322dcaaabaffcf1a5c5aa971c4754fdcafa9c899a8ffa7b761c48c7320",
+      "new_final_file_sha256": "af202906029727eb6987c574439a4beeb0eab05705a54e85e5c18d213404e0ad",
+      "old_file_sha256": "4a81395dcd7ab21f87e9d99fd7b6467e2445f74a0721368a855c5d136cb32862"
+    }
+  },
+  "discovery_retry": {
+    "logical_sha256_after": "6d56638e09d82e74d1bc1bb5611156c4095c6ac72b42fafc5d010cb8912fd695",
+    "new_due": 0,
+    "next_discovery_before": "1795996800",
+    "purpose": "Retry corrected search after confirming the old pilot had only initial or empty cursors and no recorded pages",
+    "search_due_before": [
+      [
+        "PCR-001:backfill",
+        1795971647.666037
+      ],
+      [
+        "PCR-001:recent",
+        1795971646.575289
+      ],
+      [
+        "PCR-002:backfill",
+        1795971667.348795
+      ],
+      [
+        "PCR-002:recent",
+        1795971611.39416
+      ],
+      [
+        "PCR-003:backfill",
+        1795971661.2074602
+      ],
+      [
+        "PCR-003:recent",
+        1795971619.874725
+      ],
+      [
+        "PCR-004:backfill",
+        1795971655.323775
+      ],
+      [
+        "PCR-004:recent",
+        1795971620.981198
+      ],
+      [
+        "PCR-005:backfill",
+        1795971648.7624562
+      ],
+      [
+        "PCR-005:recent",
+        1795971633.712598
+      ]
+    ]
+  },
+  "jobs": {
+    "assignment_manifest_sha256": {
+      "0779e10182e3e07d39d183ebe08c15e4bc14c709d1cabe374a0bdf86c6f712a4": "1952f01fb32eb2e1e00a53c24910c70b08b72f6e8abb2642089d25b61c32ffb1",
+      "7c2767aba9c7c42548774066080b1f15c0beb613edf7dbdaaaca89347096d7d0": "29774b8b1a047906abdab0780d148e5c9a30e30e17d975ec82277bd7c9b3fde1"
+    },
+    "attempts": 1,
+    "settings_paused": "1",
+    "settings_released": "1",
+    "states": {
+      "queued": 1,
+      "verified": 1
+    }
+  },
+  "model_calls": 0,
+  "new_attempts": 0,
+  "new_config_sha256": "704e299c8e5cea08b00ac6da0987cbe0798b813bd16b1c39755649ec205103fd",
+  "new_paused": true,
+  "new_revision": "a1bc9e75c700ae739d15b514d2781159582767c9",
+  "new_runtime": "$HOME/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac-standing-v2",
+  "new_snapshot_sha256": "8d961c211fee3671cb6ba7dd2a67c5c7e8c1875a6822e68464a72a34cfd1e7e9",
+  "old_config_sha256": "ac277d7fd2f5264c5d6bc1659b08a809ba15a85353cccaaf745e2c5aebb1e917",
+  "old_paused": true,
+  "old_revision": "3e1e2b432508ca58e9fcd42cc28d7cad44a16ef9",
+  "old_runtime": "$HOME/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac-standing-v1",
+  "old_snapshot_sha256": "e83a9742f3cb2ef973fd3c78e52735d26e936373e08016c29bb7b3e823eac3a9",
+  "predecessor_sha256": "6c4e55eb5761e09e5bae36b6a699f1e80d6c3de63406b90318a0e2d2c82872b7",
+  "recorded_utc": "2026-11-29T16:13:03.169930+00:00",
+  "rollback_runtime": "$HOME/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac",
+  "schema_version": 1,
+  "standing_schedule_absent": true
+}

@@ -1,0 +1,19 @@
+{
+  "admissions": 7,
+  "inherited_from_v1": 1,
+  "live_unattended_model_turns": 0,
+  "metadata_qualifications_executed_by_v2": 5,
+  "natural_cycles_completed": 1,
+  "new_bibliographic_leads": 76,
+  "next_scan_due_uk": "2026-11-30T00:00:00+00:00",
+  "prior_PCR005_attempts": 1,
+  "real_fixture_jobs": 0,
+  "real_idle_cycles": 0,
+  "real_scientific_replications_this_task": 0,
+  "retained_real_metadata_qualifications": 6,
+  "scope": "Fixture job counts refer only to the dedicated test_submission_integration case; the remaining software suite includes other synthetic tests. No synthetic result is counted as real metadata or scientific analysis.",
+  "software_subtests": 18,
+  "software_tests": 107,
+  "submission_path_fixture_legacy_setup_jobs": 1,
+  "submission_path_fixture_verified_jobs": 1
+}

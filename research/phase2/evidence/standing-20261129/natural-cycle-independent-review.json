@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent coding reviewer admission",
+  "recorded_utc": "2026-11-29T16:37:57.779410+00:00",
+  "verdict": "one_natural_launchd_cycle_verified",
+  "installed_revision": "a1bc9e75c700ae739d15b514d2781159582767c9",
+  "configuration_sha256": "704e299c8e5cea08b00ac6da0987cbe0798b813bd16b1c39755649ec205103fd",
+  "baseline_to_observation_seconds": 912.06,
+  "observed_utc": "2026-11-29T16:32:05.430870+00:00",
+  "launchd": {
+    "runs_before": 0,
+    "runs_after": 1,
+    "exit_after": 0,
+    "configured_interval_seconds": 900,
+    "cycle_id": 6,
+    "trigger": "launchd",
+    "post_worker_health": true
+  },
+  "evidence_sha256": {
+    "observer:pdac-natural-cycle.json": "60e7b15ca9a1af3309cb9729f944921d05ccea9a9fa7c1f7a8d55103f1a1c3c4",
+    "active-v2/cycles.json": "24e21526a33ca2b40682c886afde51254a2e6c614547fa37270ae20ae14bcbc1",
+    "active-v2/schedule-state.json": "e97bf41e7aacddcfb998d76597be15a1201cef08caa8a5ded7b6f9422d5144e8",
+    "active-v2/attempts.json": "2d0a12373383438a7982325725c559cbe3f853be79d387aa91dc5f7d4959a24c",
+    "active-v2/health-pre.json": "db54c53fd00584f4e22587669f9a173a11334774c22f18d0ce104738e1f26d92",
+    "active-v2/health-post.json": "465457bdf014decf9e299e111ca3f006d7bd642ae5b1a039fccf6921a52931ef",
+    "active-v2/assignment-locks.json": "81f2b1b7dc37ed3b4f81ced81ba9123b6e958e6825a198e42942228ee195f9e0",
+    "active-v2/qualification-results.json": "49edba075fd968345f09c496d14e63e4ce2bf11198b7f69d28122001c11d1851",
+    "active-v2/runtime-status.json": "aef1657897983574523bc52b4c268399304368d07712c4796e38331dc2938b76",
+    "active-v2/predecessor-status.json": "a9047ab82cb495ad7a8fb030c181179cd86600c49226628417f88fcb77cb38e7",
+    "active-v2/source-retrievals.json": "2b1eb983b99028e7e1647209497d5e46d95c00e601c32527f6e8c3e66a1b8323"
+  },
+  "executed_metadata_qualification": {
+    "job_key": "647a3fd879e1f4da460c0e4a97b41a2b2b3fde47f98cae052780ffa0ae489d09",
+    "source_id": "FIGSHARE:32699721.v1",
+    "assignment_manifest_sha256": "f16a4dc6c352497698b4f7fb8741edbc1a378e75f5662a307e6cb50913bcb8f9",
+    "pinned_metadata_sha256": "c2a50c4cb51b7f7717e62f3494546bb02163602ca3b84085b08a1094705d2cbf",
+    "verified_output_sha256": "7459cd55ce7d7836650166736e453ec6c448053d84a2e853ff7299e2980415b6",
+    "classification": "public_source_metadata_qualification",
+    "declared_deposit_license": "cc-by-4.0",
+    "provider_file_id": 65619009,
+    "file_access_rights_and_scientific_suitability": "unresolved",
+    "external_outcomes_opened": 0
+  },
+  "new_queued_assignment": {
+    "job_key": "bc4d56a05561c3b366d228c4591570f7918263083779399592e3fa4ddf9dc533",
+    "source_id": "MED:40848256",
+    "attempts": 0,
+    "classification": "public_source_metadata_qualification"
+  },
+  "programme_counts": {
+    "admissions": 7,
+    "verified_metadata": 6,
+    "queued_metadata": 1,
+    "new_scientific_analyses": 0,
+    "model_calls": 0,
+    "additional_spend_gbp": 0
+  },
+  "original_pcr005": {
+    "state": "verified",
+    "retained_attempts": 1,
+    "output_sha256": "54688aa8f4543acb5e395aa03502d58b6640cd38af1d69ab83cb3b2f9727a57e",
+    "rerun_in_successor": false
+  },
+  "scope": "Read-only audit of the first natural cycle, exported receipts, live assignment/result custody, and independent selection from locked provider metadata. The daily scan was not due. One natural firing was verified. No measurement-file or endpoint analysis was observed.",
+  "export_refresh": {
+    "initial_review_utc": "2026-11-29T16:35:01.077389+00:00",
+    "refreshed_sha256_paths": [
+      "active-v2/runtime-status.json",
+      "active-v2/schedule-state.json"
+    ],
+    "refreshed_schedule_observed_utc": "2026-11-29T16:36:36.958594+00:00",
+    "note": "Rechecked refreshed final schedule and runtime status against the prior natural-cycle record and live read-only ledgers. Remaining bound evidence checksums, job and attempt counts, and cycle counts match the audited state."
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "changed_sources": 0,
+  "coverage": "bounded_metadata_only; per-source failures and partial pagination retained",
+  "finished": 1795968868.671725,
+  "measurement_files_opened": 0,
+  "methods_watch": {
+    "next_due": 1796054411.21927,
+    "status": "not_due"
+  },
+  "new_leads": 76,
+  "next_due": 1795996800,
+  "searches": [
+    {
+      "coverage": "partial_backfill_or_window",
+      "cutoff": "2026-11-29",
+      "hits": 914,
+      "lane": "recent",
+      "new_leads": 8,
+      "seen_unique_members": 10,
+      "sha256": "73c11eb3a3276759bfcb1a5fe48f3caab9c099162d9d2b9e48d5b39ab015426b",
+      "stream": "PCR-002",
+      "window_key": "9c8c46af1844eb507ac29720edba2717b5f18613a8bfccf92e571efe9808ea7e",
+      "window_start": "2026-08-31"
+    },
+    {
+      "coverage": "partial_backfill_or_window",
+      "cutoff": "2026-11-29",
+      "hits": 79,
+      "lane": "recent",
+      "new_leads": 10,
+      "seen_unique_members": 10,
+      "sha256": "b37b6b2be6f65b0b2fb327f99859f824f74b98dd61f94388d7875a6ca95af66d",
+      "stream": "PCR-003",
+      "window_key": "641a4703956877cf53583a40eb6a98c237c1948f3005a267c219b2d80e38119a",
+      "window_start": "2026-08-31"
+    },
+    {
+      "coverage": "partial_backfill_or_window",
+      "cutoff": "2026-11-29",
+      "hits": 558,
+      "lane": "recent",
+      "new_leads": 8,
+      "seen_unique_members": 10,
+      "sha256": "a2bee1d5837e01324b47ab104f530ed2ebf6f513e9539993dba25696cd1c8bba",
+      "stream": "PCR-004",
+      "window_key": "7b06d5d31c528873da2adc8c63cd3df249be76c53d6dd4e1269c5c52c42990c5",
+      "window_start": "2026-08-31"
+    },
+    {
+      "coverage": "bounded_window_exhausted",
+      "cutoff": "2026-11-29",
+      "hits": 0,
+      "lane": "recent",
+      "new_leads": 0,
+      "seen_unique_members": 0,
+      "sha256": "312ff38736f392f5a76468c847ef6bcab1d925c09a86859575be483f61a1604a",
+      "stream": "PCR-005",
+      "window_key": "cd27df2d5a0389f406528b20206460e91f63f48114867dd133a6b305d7f7de8b",
+      "window_start": "2026-08-31"
+    },
+    {
+      "coverage": "partial_backfill_or_window",
+      "cutoff": "2026-11-29",
+      "hits": 245,
+      "lane": "recent",
+      "new_leads": 10,
+      "seen_unique_members": 10,
+      "sha256": "d12f8b1c710e37aa0b2eabc8122555cad129229a14b6dc7bbde5b48a58ec37db",
+      "stream": "PCR-001",
+      "window_key": "b794a792c9f656e1bb8e4676e8323a1c40e79d7a75aeeea9e3ae031c65eab664",
+      "window_start": "2026-08-31"
+    },
+    {
+      "coverage": "partial_backfill_or_window",
+      "cutoff": "2026-08-31",
+      "hits": 4043,
+      "lane": "backfill",
+      "new_leads": 10,
+      "seen_unique_members": 10,
+      "sha256": "274f352b6d87a344b79543dbcc21c4959f5199193f496a3236b6f6bb67cdc985",
+      "stream": "PCR-001",
+      "window_key": "349c7da9f4d75fa0b752e2cd81ebf8941f4c438c4bb9c4ebec88b31dee6fc64f",
+      "window_start": "2010-01-01"
+    },
+    {
+      "coverage": "bounded_window_exhausted",
+      "cutoff": "2026-08-31",
+      "hits": 0,
+      "lane": "backfill",
+      "new_leads": 0,
+      "seen_unique_members": 0,
+      "sha256": "e792e15e1c8601d7695203564ae9bb472ad9aa8e17503bd09f4d9334b93f4b60",
+      "stream": "PCR-005",
+      "window_key": "cc184ffde98c7d7bb9db54ce1d552d05ed8555aee25e910cb833f28a6f633356",
+      "window_start": "2010-01-01"
+    },
+    {
+      "coverage": "partial_backfill_or_window",
+      "cutoff": "2026-08-31",
+      "hits": 8000,
+      "lane": "backfill",
+      "new_leads": 10,
+      "seen_unique_members": 10,
+      "sha256": "5209ba6148846a99bd3628599271a192b1606de8ea0f6a754b1b5c715e2a88ee",
+      "stream": "PCR-004",
+      "window_key": "17949a00f7179908a5769b5ca704ff5d238263e0ddde97879d8fe44cb86f5d95",
+      "window_start": "2010-01-01"
+    },
+    {
+      "coverage": "partial_backfill_or_window",
+      "cutoff": "2026-08-31",
+      "hits": 1145,
+      "lane": "backfill",
+      "new_leads": 10,
+      "seen_unique_members": 10,
+      "sha256": "7ac5c1118e7cc9c140ebefa07c73072fe92c071448f26a504ada7712077e0258",
+      "stream": "PCR-003",
+      "window_key": "da11abea133f50aa798a8dcd84c0f07659c71e9a23f478fe0af664c410ebb4a3",
+      "window_start": "2010-01-01"
+    },
+    {
+      "coverage": "partial_backfill_or_window",
+      "cutoff": "2026-08-31",
+      "hits": 22297,
+      "lane": "backfill",
+      "new_leads": 10,
+      "seen_unique_members": 10,
+      "sha256": "40e359ee73342020a1d92fc230feef093d202ef721775692081fc466ae426ff1",
+      "stream": "PCR-002",
+      "window_key": "07094d1e34fc0e95309e3ef02d8f0b07b8e37e695ab900860127504abce92649",
+      "window_start": "2010-01-01"
+    }
+  ],
+  "sources": [],
+  "started": 1795968805.482178,
+  "status": "partial",
+  "unavailable": {
+    "methods_watch": 0,
+    "searches": 0,
+    "sources": 0
+  }
+}

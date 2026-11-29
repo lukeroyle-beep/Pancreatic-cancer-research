@@ -1,0 +1,252 @@
+[
+  {
+    "classification": "public_source_metadata_qualification",
+    "evidence_decision": {
+      "human_scientific_review_required": true,
+      "linked_file_access": "unresolved",
+      "linked_file_rights": "unresolved",
+      "scientific_suitability": "unresolved",
+      "stream_gate": "blocked_full_130_gene_score"
+    },
+    "job_key": "0be53107d40b71396f6a01709c7656865c6ff09ad63e249015767425768cacb0",
+    "kind": "real",
+    "sha256": "0b484d88938ba917e2c74db6a4b9c912efa701f18f1837e4ebba00d211bccc71",
+    "source_metadata": {
+      "declared_series_access": "public",
+      "declared_series_last_update": "Feb 23 2022",
+      "identifiers": {
+        "accession": "GSE194249",
+        "pubmed_ids": []
+      },
+      "inventory": {
+        "distinct_sample_accessions_listed": 87,
+        "overall_design_declaration": "present",
+        "platform_accessions": [
+          "GPL31265"
+        ],
+        "sample_accession_inventory_sha256": "7fde87e1f49b9f6de3ef7b6f42489ba76dd573e6fc706e2db9ef68522be8eb9e",
+        "supplement_filenames_listed": [
+          "GSE194249_PDPCOs_FPKM.txt.gz"
+        ]
+      },
+      "origin": "NCBI GEO Series",
+      "source_id": "GSE194249"
+    },
+    "verification": {
+      "basis": "same pinned metadata response",
+      "external_outcome_access": "none",
+      "independent_reader": "line partition",
+      "source_origin_technical_check": "provider retrieval receipt bound to locked bytes"
+    },
+    "verified": true
+  },
+  {
+    "classification": "public_source_metadata_qualification",
+    "evidence_decision": {
+      "human_scientific_review_required": true,
+      "linked_file_access": "unresolved",
+      "linked_file_rights": "unresolved",
+      "scientific_suitability": "unresolved",
+      "stream_gate": "blocked_full_130_gene_score"
+    },
+    "job_key": "1f0a5e3be566aa1c07f2d93ed5727f289dd70f6ba3f248bddf45e0308a1eaffd",
+    "kind": "real",
+    "sha256": "66744cecb214c7754591b7894421e1f1ad92cdf9b6c19ba71014a21b6cdffdc3",
+    "source_metadata": {
+      "declared_series_access": "public",
+      "declared_series_last_update": "Feb 23 2022",
+      "identifiers": {
+        "accession": "GSE195623",
+        "pubmed_ids": []
+      },
+      "inventory": {
+        "distinct_sample_accessions_listed": 45,
+        "overall_design_declaration": "present",
+        "platform_accessions": [
+          "GPL24676"
+        ],
+        "sample_accession_inventory_sha256": "0e294bad2f2cb8546f58c11875c45e8eff1a7e55edf895f62be15accee9a1265",
+        "supplement_filenames_listed": [
+          "GSE195623_Exocrine_PDPCO_ATAC_openness.txt.gz",
+          "GSE195623_NEN_PDPCO_ATAC_openness.txt.gz",
+          "GSE195623_PDPCO_drug_screening.txt.gz"
+        ]
+      },
+      "origin": "NCBI GEO Series",
+      "source_id": "GSE195623"
+    },
+    "verification": {
+      "basis": "same pinned metadata response",
+      "external_outcome_access": "none",
+      "independent_reader": "line partition",
+      "source_origin_technical_check": "provider retrieval receipt bound to locked bytes"
+    },
+    "verified": true
+  },
+  {
+    "classification": "public_source_metadata_qualification",
+    "evidence_decision": {
+      "human_scientific_review_required": true,
+      "linked_file_access": "unresolved",
+      "linked_file_rights": "unresolved",
+      "scientific_suitability": "unresolved",
+      "stream_gate": "blocked_independent_measured_cohort"
+    },
+    "job_key": "61437bbe1f5fa7e3d73b35746c103a4f5b55a2044d47389fe2a2b834c4034e6b",
+    "kind": "real",
+    "sha256": "c3cc419aa65ddc2ca5185b3a0d4fc45a00cb132e83d4dec61847d2f3f1fa76a6",
+    "source_metadata": {
+      "article_rights": "license_declared_in_index",
+      "declared_article_license": "cc-by",
+      "declared_open_access": "yes",
+      "identifiers": {
+        "doi": "10.1038/s41586-026-10830-y",
+        "pmcid": "PMC13581617",
+        "pmid": "42557320"
+      },
+      "inventory": {
+        "has_data_index_flag": "yes",
+        "has_pdf_index_flag": "yes",
+        "has_supplement_index_flag": "yes",
+        "in_pmc": "yes",
+        "methods_inventory": "not_provided_by_bibliographic_index"
+      },
+      "origin": "Europe PMC index",
+      "source_id": "MED:42557320"
+    },
+    "verification": {
+      "basis": "same pinned metadata response",
+      "external_outcome_access": "none",
+      "independent_reader": "SQLite JSON",
+      "source_origin_technical_check": "provider retrieval receipt bound to locked bytes"
+    },
+    "verified": true
+  },
+  {
+    "classification": "public_source_metadata_qualification",
+    "evidence_decision": {
+      "human_scientific_review_required": true,
+      "linked_file_access": "unresolved",
+      "linked_file_rights": "unresolved",
+      "scientific_suitability": "unresolved",
+      "stream_gate": "blocked_assay_pairing_rights_and_precision"
+    },
+    "job_key": "647a3fd879e1f4da460c0e4a97b41a2b2b3fde47f98cae052780ffa0ae489d09",
+    "kind": "real",
+    "sha256": "7459cd55ce7d7836650166736e453ec6c448053d84a2e853ff7299e2980415b6",
+    "source_metadata": {
+      "deposit_license": "cc-by-4.0",
+      "identifiers": {
+        "deposit_doi": "10.1158/2159-8290.32699721",
+        "deposit_id": 32699721,
+        "related_article_doi": "10.1158/2159-8290.cd-24-0177"
+      },
+      "inventory": {
+        "files_listed": [
+          {
+            "declared_bytes": 19979,
+            "filename": "cd-24-0177_supplemental_table_1_suppst1.xlsx",
+            "md5_declarations": "provider_fields_agree",
+            "provider_computed_md5": "1e64a9785233ad0bd9ce57b52699a455",
+            "provider_file_id": 65619009,
+            "submitter_md5": "1e64a9785233ad0bd9ce57b52699a455"
+          }
+        ],
+        "methods_inventory": "not_provided_by_deposit_metadata"
+      },
+      "origin": "Figshare versioned deposit",
+      "source_id": "FIGSHARE:32699721.v1",
+      "version": 1
+    },
+    "verification": {
+      "basis": "same pinned metadata response",
+      "external_outcome_access": "none",
+      "independent_reader": "SQLite JSON",
+      "source_origin_technical_check": "provider retrieval receipt bound to locked bytes"
+    },
+    "verified": true
+  },
+  {
+    "classification": "public_source_metadata_qualification",
+    "evidence_decision": {
+      "human_scientific_review_required": true,
+      "linked_file_access": "unresolved",
+      "linked_file_rights": "unresolved",
+      "scientific_suitability": "unresolved",
+      "stream_gate": "blocked_full_130_gene_score"
+    },
+    "job_key": "687f478faf19f985cad404c5388db2c7058b93c2e7af88a30f3405392cd0eada",
+    "kind": "real",
+    "sha256": "919372e44fc83b99b2f82f2156422a70c23432c7beb1840a4e5c862fcee70d34",
+    "source_metadata": {
+      "article_rights": "unresolved",
+      "declared_article_license": "unresolved",
+      "declared_open_access": "no",
+      "identifiers": {
+        "doi": "10.1158/2159-8290.cd-18-0349",
+        "pmcid": "PMC6125219",
+        "pmid": "29853643"
+      },
+      "inventory": {
+        "has_data_index_flag": "yes",
+        "has_pdf_index_flag": "yes",
+        "has_supplement_index_flag": "yes",
+        "in_pmc": "yes",
+        "methods_inventory": "not_provided_by_bibliographic_index"
+      },
+      "origin": "Europe PMC index",
+      "source_id": "MED:29853643"
+    },
+    "verification": {
+      "basis": "same pinned metadata response",
+      "external_outcome_access": "none",
+      "independent_reader": "SQLite JSON",
+      "source_origin_technical_check": "provider retrieval receipt bound to locked bytes"
+    },
+    "verified": true
+  },
+  {
+    "classification": "public_source_metadata_qualification",
+    "evidence_decision": {
+      "human_scientific_review_required": true,
+      "linked_file_access": "unresolved",
+      "linked_file_rights": "unresolved",
+      "scientific_suitability": "unresolved",
+      "stream_gate": "blocked_full_130_gene_score"
+    },
+    "job_key": "85d8c5d26e201dd6c71c5d9838b05d5b1deda29e9214e337d6ec5a1e29d9ba51",
+    "kind": "real",
+    "sha256": "e3ed10266bbe1774bf8cf687d7143cb80905b45296a9ed5bb1d732c64e88fc28",
+    "source_metadata": {
+      "deposit_license": "cc-by-4.0",
+      "identifiers": {
+        "deposit_doi": "10.1158/2159-8290.22533046.v1",
+        "deposit_id": 22533046,
+        "related_article_doi": "10.1158/2159-8290.cd-18-0349"
+      },
+      "inventory": {
+        "files_listed": [
+          {
+            "declared_bytes": 36318,
+            "filename": "21598290cd180349-sup-199398_2_supp_4775181_p95dlk.xlsx",
+            "md5_declarations": "provider_fields_agree",
+            "provider_computed_md5": "d37e5171acde774b1c09705f535c0267",
+            "provider_file_id": 39996292,
+            "submitter_md5": "d37e5171acde774b1c09705f535c0267"
+          }
+        ],
+        "methods_inventory": "not_provided_by_deposit_metadata"
+      },
+      "origin": "Figshare versioned deposit",
+      "source_id": "FIGSHARE:22533046.v1",
+      "version": 1
+    },
+    "verification": {
+      "basis": "same pinned metadata response",
+      "external_outcome_access": "none",
+      "independent_reader": "SQLite JSON",
+      "source_origin_technical_check": "provider retrieval receipt bound to locked bytes"
+    },
+    "verified": true
+  }
+]
