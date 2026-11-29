@@ -1,8 +1,16 @@
 # Operate the PDAC Phase 2 workflow
 
-The implementation is on `research/pdac-phase2-local-workflow`, based on merged
+**Current state, 29 November 2026:** following merged PR #4 and Luke's explicit
+instruction to initiate real research, the existing real runtime was released.
+Its first PCR-005 pilot passed and the user LaunchAgent was registered. A second
+manual dispatch was idle with unchanged output and attempt count. See the
+[real-pilot receipt](real-pilot-2026-11-29.md). PCR-001–004 remain scientifically
+blocked. The installation history below records the earlier paused delivery;
+do not repeat the initial release or installation on the live runtime.
+
+The original implementation was on `research/pdac-phase2-local-workflow`, based on merged
 main `b9831327c716a243c8f1837219733afd59623c44`. PR #3's audited commit is an
-ancestor; no unmerged audit dependency exists. The real queue is installed
+ancestor; no unmerged audit dependency exists. The real queue was installed
 **paused**, with no launchd registration. The user permitted implementation
 below the model-usage reserve on 29 November, not an early real-job launch.
 Do not infer either authorization or model balance from a calendar reset.
