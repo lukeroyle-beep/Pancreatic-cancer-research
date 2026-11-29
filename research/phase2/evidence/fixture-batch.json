@@ -1,0 +1,17 @@
+{
+  "additional_spend_gbp": 0,
+  "attempt": 1,
+  "child_cpu_seconds": 0.603,
+  "configuration_sha256": "5c7ee0fa8137a3f4c6830d659bbe0d83b0a324956c7b2976ff2dfee9dbbac05a",
+  "elapsed_seconds": 2.194,
+  "key": "82b4682af920144ac5557c028f3bc745013d388a165235c4cf5f67790253217d",
+  "minimum_sampled_free_bytes": 43680301056,
+  "mode": "fixture",
+  "model_calls": 0,
+  "peak_sampled_rss_bytes": 121667584,
+  "post_health_passed": true,
+  "pre_health_passed": true,
+  "protocol": "phase2-r1:ef751c8d5953635068cded5058b6f2ea26d3bd2cb8a14f25d4dd148e213c20d4",
+  "runtime_bytes_after": 165585,
+  "runtime_bytes_before": 146997
+}

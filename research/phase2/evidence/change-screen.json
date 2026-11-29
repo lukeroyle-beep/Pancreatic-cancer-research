@@ -1,0 +1,9 @@
+{
+  "files_screened": 39,
+  "credential_pattern_hits": 0,
+  "new_csv_files": [
+    "phase2/fixtures/rna.csv"
+  ],
+  "data_classification": "invented fixture only; aggregate receipts and source identifiers; no raw research input",
+  "manual_scope_review": "no response values, private input, third-party code or credentials introduced"
+}

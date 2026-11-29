@@ -1,0 +1,34 @@
+{
+  "post": {
+    "available_percent": 38,
+    "collector_age_seconds": 49.047,
+    "collector_ok": true,
+    "free_bytes": 43680305152,
+    "ha_ok": true,
+    "ha_sha256": "68c80ec5dbf9987953618a871e9ed53a3857743b2e2c7948a1b78a97cd00cbc0",
+    "healthy": true,
+    "observed_utc": "2026-11-29T13:34:00.267812+00:00",
+    "other_research": [],
+    "pressure": 2,
+    "reasons": [],
+    "rss_bytes": 35979264,
+    "runtime_bytes": 165585,
+    "vm_running": true
+  },
+  "pre": {
+    "available_percent": 39,
+    "collector_age_seconds": 46.843,
+    "collector_ok": true,
+    "free_bytes": 43680468992,
+    "ha_ok": true,
+    "ha_sha256": "68c80ec5dbf9987953618a871e9ed53a3857743b2e2c7948a1b78a97cd00cbc0",
+    "healthy": true,
+    "observed_utc": "2026-11-29T13:33:58.069397+00:00",
+    "other_research": [],
+    "pressure": 2,
+    "reasons": [],
+    "rss_bytes": 35405824,
+    "runtime_bytes": 146997,
+    "vm_running": true
+  }
+}
