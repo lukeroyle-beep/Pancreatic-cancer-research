@@ -1,5 +1,9 @@
 # Operate the PDAC Phase 2 workflow
 
+For the new standing successor see [standing-runbook.md](standing-runbook.md).
+This runbook retains the known-good finite predecessor and historical receipts.
+Do not reinstall or reseed it during successor operation.
+
 **Current state, 29 November 2026:** following merged PR #4 and Luke's explicit
 instruction to initiate real research, the existing real runtime was released.
 Its first PCR-005 pilot passed and the user LaunchAgent was registered. A second

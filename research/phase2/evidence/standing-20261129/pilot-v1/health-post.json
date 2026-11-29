@@ -1,0 +1,16 @@
+{
+  "available_percent": 72,
+  "collector_age_seconds": 34.333,
+  "collector_ok": true,
+  "free_bytes": 47181783040,
+  "ha_ok": true,
+  "ha_sha256": "68c80ec5dbf9987953618a871e9ed53a3857743b2e2c7948a1b78a97cd00cbc0",
+  "healthy": true,
+  "observed_utc": "2026-11-29T16:02:06.083555+00:00",
+  "other_research": [],
+  "pressure": 1,
+  "reasons": [],
+  "rss_bytes": 59277312,
+  "runtime_bytes": 682591,
+  "vm_running": true
+}

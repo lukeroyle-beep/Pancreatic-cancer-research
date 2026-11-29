@@ -14,8 +14,15 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     init = sub.add_parser("init")
     init.add_argument("--mode", choices=("fixture", "real"), default="real")
+    init.add_argument("--predecessor", type=Path, help="New standing runtime; preserve prior ledger without seeding")
     sub.add_parser("status")
     sub.add_parser("dispatch")
+    sub.add_parser("scheduled-cycle")
+    sub.add_parser("discover")
+    submit = sub.add_parser("submit")
+    submit.add_argument("--assignment", required=True, type=Path)
+    sub.add_parser("rollback")
+    sub.add_parser("model-status")
     sub.add_parser("pause")
     sub.add_parser("stop")
     resume = sub.add_parser("resume")
@@ -31,10 +38,15 @@ def main():
         tail = [args.command]
         if args.command == "resume" and args.release_pause:
             tail += ["--release-pause", args.release_pause]
+        if args.command == "submit":
+            tail += ["--assignment", str(args.assignment.resolve())]
         os.execv(config["python"], [config["python"], "-B", str(root / "snapshot/control.py"),
                                    "--root", str(root)] + tail)
     if args.command == "init":
-        result = runner.initialize(root, Path(__file__).resolve().parent, args.mode)
+        result = runner.initialize(root, Path(__file__).resolve().parent, args.mode, args.predecessor)
+    elif json.loads((root / "config.json").read_text()).get("successor"):
+        from pdac import standing
+        result = standing.command(root, args)
     elif args.command == "status": result = runner.status(root)
     elif args.command == "dispatch": result = runner.dispatch(root)
     elif args.command in ("pause", "stop"):
@@ -46,9 +58,11 @@ def main():
     elif args.command == "install-launchd":
         runner.install_launchd(root)
         result = {"status": "launchd_registered"}
-    else:
+    elif args.command == "uninstall":
         runner.uninstall_launchd(root)
         result = {"status": "launchd_removed_runtime_retained"}
+    else:
+        parser.error("this command requires a standing successor runtime")
     print(json.dumps(result, indent=2, sort_keys=True))
 
 

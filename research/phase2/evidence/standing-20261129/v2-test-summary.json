@@ -1,0 +1,16 @@
+{
+  "command": "/Users/lukesmacminim41/Research/environments/phase1/bin/python -B -m pytest phase2/tests -q -p no:cacheprovider --junitxml=/private/tmp/pdac-v2-final-tests.xml",
+  "result": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "125",
+    "time": "40.794",
+    "timestamp": "2026-11-29T16:11:34.354048+00:00",
+    "hostname": "local Mac mini"
+  },
+  "junit_sha256": "4b9aef675bba8de136f029db6d565253c10d6ea2724500c6547cd986f6b4b64e",
+  "tests_are_synthetic": true,
+  "live_model_turns": 0
+}

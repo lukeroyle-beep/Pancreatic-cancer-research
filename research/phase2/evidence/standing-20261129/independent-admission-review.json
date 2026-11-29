@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-11-29T15:58:18.307087+00:00",
+  "review": "independent source qualification, approved scientific scope and replay review",
+  "basis": "working-tree Git blob object IDs captured at review time",
+  "reviewed_blobs": {
+    "phase2/pdac/admission.py": "0fae4b9061669f4c87c0d48f2e7ff2bae92f5959",
+    "phase2/pdac/qualification.py": "d80dbe52d501fb82c84588b2982039454bf152df",
+    "phase2/protocols.json": "946b3d10a8607973d1a55ea5232fb3b1fad5886a",
+    "phase2/pdac/methods_watch.py": "40f01f5d9d889c6cbfb8637415164f996d578d38",
+    "phase2/pdac/jobs.py": "f7e03ffbfbc412035b7b6a603d7ffb6a25bae1ba",
+    "phase2/tests/test_admission.py": "3e6191c81a24de17aa48a6000bb27ca18ff88b05",
+    "phase2/tests/test_methods_watch.py": "fff19d5c7ceda1895a643c7dfdf03ea796605bce"
+  },
+  "finding_disposition": [
+    {
+      "finding": "Real standing PCR-005 admission could fall through when the copied history did not show the already completed control.",
+      "status": "resolved",
+      "evidence": "Exact completed history still rejects replay. A digest-bound but empty predecessor history was separately exercised and rejected before enqueue with completed custody missing."
+    },
+    {
+      "finding": "Generic predecessor-verified scientific work could bypass the duplicate test via orphan manifest recovery.",
+      "status": "resolved",
+      "evidence": "The predecessor checksum and completed scientific-key guard run during shared preparation and immediately before enqueue. Manifest validation, recovery and worker load use those shared paths."
+    },
+    {
+      "finding": "Public source checks could be mistaken for a scientific result.",
+      "status": "scope_preserved",
+      "evidence": "The locked catalogue admits metadata qualification, the worker requires the matching manifest and exact bytes, and separate readers interpret the same input. Provider receipt and independent reading are technical custody checks. Linked material access, rights, suitability, assay or donor validation and any scientific outcome remain unresolved."
+    },
+    {
+      "finding": "The methods watcher can be mistaken for appendix recovery.",
+      "status": "scope_preserved",
+      "evidence": "The watch allows the registered index GET and the methods-only HEAD, refuses redirects and reads no attachment body. Listings and headers establish neither contents nor file rights."
+    }
+  ],
+  "validation": [
+    {
+      "command": "$HOME/Research/environments/phase1/bin/python -B -m pytest -q phase2/tests/test_admission.py phase2/tests/test_methods_watch.py -p no:cacheprovider",
+      "result": "29 passed"
+    },
+    {
+      "command": "Inline Python fixture constructing a real-mode assignment with the exact pinned archive and a digest-bound empty predecessor history, then calling admission.admit_assignment without dispatch",
+      "result": "Rejected before enqueue with completed PCR-005 custody missing"
+    },
+    {
+      "command": "$HOME/Research/environments/phase1/bin/python -B -m pytest -q phase2/tests/test_admission.py phase2/tests/test_methods_watch.py phase2/tests/test_submission_integration.py -p no:cacheprovider",
+      "result": "Earlier managed sandbox run: 28 passed; integration stopped in legacy fixture startup when Snakemake could not create its default host cache. No inference about the submitted job from that run."
+    }
+  ],
+  "limitations": [
+    "Review and fixtures used no live requests or scientific execution.",
+    "The methods watcher has per-I/O timeouts and byte ceilings. The documented total-cycle budget does not itself impose a strict wall-time cutoff on one slowly streaming methods index request.",
+    "Source provenance and dual readers do not independently corroborate the science or authorize held-out access and publication."
+  ]
+}

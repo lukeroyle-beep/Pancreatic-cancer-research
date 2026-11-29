@@ -1,0 +1,61 @@
+{
+  "installed_revision": "a1bc9e75c700ae739d15b514d2781159582767c9",
+  "all_matched": true,
+  "files": [
+    {
+      "path": "research/phase2/evidence/standing-20261129/migrate_successor.py",
+      "reviewed_blob": "179bf146bcdff6c7c99a441b56a26f58ba5d667b",
+      "installed_revision_blob": "179bf146bcdff6c7c99a441b56a26f58ba5d667b",
+      "match": true
+    },
+    {
+      "path": "phase2/tests/test_migration.py",
+      "reviewed_blob": "9b050614c33de40d341cc3b5726c7a2051e52993",
+      "installed_revision_blob": "9b050614c33de40d341cc3b5726c7a2051e52993",
+      "match": true
+    },
+    {
+      "path": "phase2/pdac/discovery.py",
+      "reviewed_blob": "bb8b6b611a5724454af88c24a02c0bfc542d429a",
+      "installed_revision_blob": "bb8b6b611a5724454af88c24a02c0bfc542d429a",
+      "match": true
+    },
+    {
+      "path": "phase2/tests/test_discovery.py",
+      "reviewed_blob": "3d29a1278592c573ea9bfaaddaadcb93bf3b882d",
+      "installed_revision_blob": "3d29a1278592c573ea9bfaaddaadcb93bf3b882d",
+      "match": true
+    },
+    {
+      "path": "phase2/pdac/standing.py",
+      "reviewed_blob": "7337a95b686aa23866d11b54c76e08cc86db6900",
+      "installed_revision_blob": "7337a95b686aa23866d11b54c76e08cc86db6900",
+      "match": true
+    },
+    {
+      "path": "phase2/tests/test_standing.py",
+      "reviewed_blob": "75bbd0257603e9a49d296f505397f97b70da4335",
+      "installed_revision_blob": "75bbd0257603e9a49d296f505397f97b70da4335",
+      "match": true
+    },
+    {
+      "path": "research/phase2/evidence/standing-20261129/pilot-v1/discovery-state.json",
+      "reviewed_blob": "24c9a527f84a5483df76014d0c0e70d775b30294",
+      "installed_revision_blob": "24c9a527f84a5483df76014d0c0e70d775b30294",
+      "match": true
+    },
+    {
+      "path": "research/phase2/evidence/standing-20261129/pilot-v1/runtime-status.json",
+      "reviewed_blob": "9508fd154e8a8671401d3562701407ca2c223c78",
+      "installed_revision_blob": "9508fd154e8a8671401d3562701407ca2c223c78",
+      "match": true
+    },
+    {
+      "path": "research/phase2/evidence/standing-20261129/search-sort-diagnosis.json",
+      "reviewed_blob": "9c15e4b4f824057bd36ac3eb834b0a473cfc914e",
+      "installed_revision_blob": "9c15e4b4f824057bd36ac3eb834b0a473cfc914e",
+      "match": true
+    }
+  ],
+  "phase2_working_tree_equals_installed_revision": true
+}

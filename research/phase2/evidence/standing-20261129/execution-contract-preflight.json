@@ -1,0 +1,145 @@
+{
+  "classification": {
+    "applicable": true,
+    "confidence": "model_semantic",
+    "mode": "execute",
+    "reason": "semantic_intent"
+  },
+  "dependency_status": {
+    "runtime_root": "$HOME/Documents/Codex/Skill-Runtime",
+    "skill_runtime": "available"
+  },
+  "execution_contract": {
+    "acceptance_criteria": [
+      "Source-backed discovery operates daily with semantic dedup and continued low-queue advancement",
+      "Idempotent prospectively locked submit and independent qualification verification work through real worker",
+      "Fixed reviewed scientific path is fixture proven; genuine analysis separately counted and outstanding if no input qualifies",
+      "Fault, masking, duplication, restart, concurrent, budget and stream isolation tests pass",
+      "Real discovery and qualification pilot plus subsequent natural scheduled cycle observed",
+      "Reviewed exact runtime revision installed and old schedule removed with rollback retained",
+      "Research branch and draft PR contain redacted evidence and operator instructions"
+    ],
+    "affected_systems": [
+      "PDAC research branch",
+      "New PDAC runtime",
+      "Owned launchd PDAC service"
+    ],
+    "authoritative_context": {
+      "conflicts": [],
+      "fallback_reason": null,
+      "fallback_used": false,
+      "selected": {
+        "authority": "canonical",
+        "available": true,
+        "source": "Current standing mandate, freshly fetched merged PR6 e9e5f10434d5f4747714f365835e2da4f1817251, live frozen finite worker/ledger and current repository protocols/runbook",
+        "verified": true,
+        "write_back_allowed": false
+      },
+      "status": "selected",
+      "warnings": [],
+      "write_back_allowed": false
+    },
+    "complexity": "material",
+    "complexity_reason": "repository_or_material_signal",
+    "constraints": [
+      "No heldout outcomes, patient measurements in Git, contacts, extra spend, sequence design or wetlab",
+      "Frozen predecessor retained with PCR005 one attempt",
+      "Only reviewed action types; original questions/method changes remain review decisions",
+      "Model gpt-6.2-sol medium standard subscription only; no live turn unless all requested reserve and isolation gates established",
+      "No merge, publication or memory writes"
+    ],
+    "durable_outcomes_to_assess": [
+      "completed milestone",
+      "material project-state change",
+      "architectural decision",
+      "dependency or known limitation",
+      "validated reusable procedure"
+    ],
+    "expected_outputs": [
+      "work_result",
+      "validation_evidence",
+      "completion_report"
+    ],
+    "non_goals": [
+      "Artificial requeue or reset of completed PCR-005",
+      "Unreviewed scientific gate changes",
+      "Claim new research when queue is idle",
+      "Merge or publication"
+    ],
+    "objective": "Implement and operate standing PDAC public discovery, durable qualification/admission, reviewed exact controls, fixture-tested model allowance gate, real pilot and verified natural successor cycle; preserve old runtime and publish draft PR without merge.",
+    "plan_gate": {
+      "required": true,
+      "satisfied": true
+    },
+    "recursion": {
+      "active": true,
+      "depth": 0,
+      "prompt_only_is_future_task": false
+    },
+    "repository": {
+      "agents_instructions": "AGENTS.md",
+      "architecture_files": [],
+      "branch": "research/pdac-standing-discovery-20261129",
+      "dependency_files": [],
+      "dirty": true,
+      "readme": "README.md",
+      "recent_changes": [
+        "a1bc9e7 (HEAD -> research/pdac-standing-discovery-20261129, origin/research/pdac-standing-discovery-20261129) Repair public search sorting and preserve pilot state on versioned migration",
+        "3e1e2b4 Implement standing PDAC discovery and reviewed assignment successor",
+        "e9e5f10 (origin/main, origin/HEAD) Merge pull request #6 from lukeroyle-beep/research/pdac-schedule-verification-20261129",
+        "b39b839 (origin/research/pdac-schedule-verification-20261129, research/pdac-schedule-verification-20261129) Verify natural PDAC scheduling and qualify next PCR-001 inputs",
+        "027e797 Merge pull request #5 from lukeroyle-beep/research/pdac-real-pilot-20261129"
+      ],
+      "remotes": [
+        "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (fetch) [blob:none]",
+        "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (push)"
+      ],
+      "requested": "/private/tmp/pdac-standing-discovery",
+      "resolution_source": "explicit",
+      "root": "/private/tmp/pdac-standing-discovery",
+      "status": "resolved",
+      "status_lines": [
+        "?? research/phase2/evidence/standing-20261129/execution-contract-preflight.json",
+        "?? research/phase2/evidence/standing-20261129/live-pilot-independent-review.json",
+        "?? research/phase2/evidence/standing-20261129/observe_natural_cycle.py",
+        "?? research/phase2/standing-acceptance-2026-11-29.md"
+      ],
+      "test_paths": [
+        "tests"
+      ]
+    },
+    "required_permissions": {
+      "action_class": "external_reversible",
+      "gate_result": {
+        "action_gate_satisfied": true,
+        "allowed": true,
+        "reasons": [
+          "contract-capability-and-task-authority-satisfied"
+        ],
+        "requested_class": "external_reversible",
+        "skill_maximum_class": "external_reversible"
+      }
+    },
+    "resolved_project": {
+      "confidence": "high",
+      "name": "Pancreatic Cancer Research",
+      "source": "explicit",
+      "status": "resolved"
+    },
+    "rollback_considerations": [],
+    "task_mode": "execute",
+    "test_plan": [
+      "Existing phase2 regression suite",
+      "New admission discovery model allowance tests",
+      "Independent code review",
+      "Real public metadata qualification and subsequent scheduled cycle",
+      "Household health and predecessor integrity"
+    ]
+  },
+  "failures": [],
+  "next_stage": "execute",
+  "publication_redaction": "Local home prefix replaced with $HOME; no outcome fields changed.",
+  "ready_for_execution": true,
+  "status": "ready",
+  "warnings": []
+}

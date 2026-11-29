@@ -1,0 +1,343 @@
+{
+  "additional_spend_gbp": 0,
+  "counts": {
+    "admissions": 7,
+    "by_source_state": {
+      "admitted": 1,
+      "investigate": 76,
+      "qualified_metadata": 6,
+      "qualify": 2
+    },
+    "fixture_completions": 0,
+    "interrupted_cycles": 0,
+    "metadata_qualifications_completed": 6,
+    "new_leads": 76,
+    "operational_faults": 10,
+    "scheduled_cycles_completed": 1,
+    "scheduled_cycles_partial_or_deferred": 0,
+    "scientific_analyses_completed": 0,
+    "scientific_blockers": 4,
+    "sources": 85
+  },
+  "decisions": [
+    {
+      "blocker": "reserved_scope",
+      "evidence": "standing-mandate-v1",
+      "key": "911598972cab3b69bd9e512043e4acb987e403f1e06e4afd9c839f515f50ed22",
+      "next_action": "Owner reviews a separate protocol only if proposed; existing 130-gene search continues",
+      "priority": 20,
+      "question": "Change 130-gene method or substitute processing pipeline?",
+      "state": "conditional_not_requested",
+      "stream": "PCR-001"
+    },
+    {
+      "blocker": "reserved_scope",
+      "evidence": "standing-mandate-v1",
+      "key": "69323ca46031b274be5ca017d707ac7ee9281d8521cb21009f84f7a140470bd2",
+      "next_action": "Require exact locked endpoint, independent cohort, assay evaluability and adequate precision before review",
+      "priority": 20,
+      "question": "Approve a new original or held-out test?",
+      "state": "conditional_not_requested",
+      "stream": "PCR-003"
+    },
+    {
+      "blocker": "reserved_scope",
+      "evidence": "standing-mandate-v1",
+      "key": "c2f8358eb0b6a040d6194d8ce2c51ec4a1add0dc2390153a3fe1d20236cbf4dd",
+      "next_action": "Require recovered published expected-response function first; any alternative model is a new decision",
+      "priority": 20,
+      "question": "Change the fixed-anchor method?",
+      "state": "conditional_not_requested",
+      "stream": "PCR-004"
+    }
+  ],
+  "installed_revision": "a1bc9e75c700ae739d15b514d2781159582767c9",
+  "jobs": [
+    {
+      "attempts": 1,
+      "key": "0be53107d40b71396f6a01709c7656865c6ff09ad63e249015767425768cacb0",
+      "output_hash": "0b484d88938ba917e2c74db6a4b9c912efa701f18f1837e4ebba00d211bccc71",
+      "protocol": "source-qualification-v1:e47782a452e3978bbfb935b9ebcd7001cb064f07bed1d25f0979885c596a13ca",
+      "reason": null,
+      "state": "verified",
+      "stream": "PCR-001"
+    },
+    {
+      "attempts": 1,
+      "key": "1f0a5e3be566aa1c07f2d93ed5727f289dd70f6ba3f248bddf45e0308a1eaffd",
+      "output_hash": "66744cecb214c7754591b7894421e1f1ad92cdf9b6c19ba71014a21b6cdffdc3",
+      "protocol": "source-qualification-v1:e47782a452e3978bbfb935b9ebcd7001cb064f07bed1d25f0979885c596a13ca",
+      "reason": null,
+      "state": "verified",
+      "stream": "PCR-001"
+    },
+    {
+      "attempts": 1,
+      "key": "687f478faf19f985cad404c5388db2c7058b93c2e7af88a30f3405392cd0eada",
+      "output_hash": "919372e44fc83b99b2f82f2156422a70c23432c7beb1840a4e5c862fcee70d34",
+      "protocol": "source-qualification-v1:e47782a452e3978bbfb935b9ebcd7001cb064f07bed1d25f0979885c596a13ca",
+      "reason": null,
+      "state": "verified",
+      "stream": "PCR-001"
+    },
+    {
+      "attempts": 1,
+      "key": "85d8c5d26e201dd6c71c5d9838b05d5b1deda29e9214e337d6ec5a1e29d9ba51",
+      "output_hash": "e3ed10266bbe1774bf8cf687d7143cb80905b45296a9ed5bb1d732c64e88fc28",
+      "protocol": "source-qualification-v1:e47782a452e3978bbfb935b9ebcd7001cb064f07bed1d25f0979885c596a13ca",
+      "reason": null,
+      "state": "verified",
+      "stream": "PCR-001"
+    },
+    {
+      "attempts": 1,
+      "key": "61437bbe1f5fa7e3d73b35746c103a4f5b55a2044d47389fe2a2b834c4034e6b",
+      "output_hash": "c3cc419aa65ddc2ca5185b3a0d4fc45a00cb132e83d4dec61847d2f3f1fa76a6",
+      "protocol": "source-qualification-v1:e47782a452e3978bbfb935b9ebcd7001cb064f07bed1d25f0979885c596a13ca",
+      "reason": null,
+      "state": "verified",
+      "stream": "PCR-002"
+    },
+    {
+      "attempts": 0,
+      "key": "bc4d56a05561c3b366d228c4591570f7918263083779399592e3fa4ddf9dc533",
+      "output_hash": null,
+      "protocol": "source-qualification-v1:e47782a452e3978bbfb935b9ebcd7001cb064f07bed1d25f0979885c596a13ca",
+      "reason": null,
+      "state": "queued",
+      "stream": "PCR-002"
+    },
+    {
+      "attempts": 1,
+      "key": "647a3fd879e1f4da460c0e4a97b41a2b2b3fde47f98cae052780ffa0ae489d09",
+      "output_hash": "7459cd55ce7d7836650166736e453ec6c448053d84a2e853ff7299e2980415b6",
+      "protocol": "source-qualification-v1:e47782a452e3978bbfb935b9ebcd7001cb064f07bed1d25f0979885c596a13ca",
+      "reason": null,
+      "state": "verified",
+      "stream": "PCR-003"
+    }
+  ],
+  "last_discovery_attempt": "partial",
+  "last_successful_discovery_uk": "2026-11-29T16:13:25.482178+00:00",
+  "mode": "real",
+  "model": {
+    "checked_at": 1795970097.892834,
+    "effort": "medium",
+    "medium_advertised": null,
+    "model": "gpt-6.2-sol",
+    "model_calls": 0,
+    "model_visible": false,
+    "observed_at": 1795970097,
+    "standard_advertised": null,
+    "state": "paused_unprotected_subscription_reserve",
+    "subscription_observed": true,
+    "telemetry": "weekly_observed",
+    "tier": "standard",
+    "weekly_model_bucket_verified": false,
+    "weekly_windows": [
+      {
+        "remaining_percent": 0,
+        "resets_at": 1796280724
+      }
+    ]
+  },
+  "next_autonomous_action": "At the next 15-minute cycle, verify/execute the next locked eligible job or qualify an unresolved lead; daily metadata discovery reopens changed evidence only",
+  "next_scan_due_uk": "2026-11-30T00:00:00+00:00",
+  "pause_reason": "",
+  "paused": false,
+  "pilot_verified": true,
+  "predecessor": {
+    "config_sha256": "7931a60beab50567b98893c09c45e085938d03d7c6f87b9e0affe2d7e0cbcef6",
+    "import_kind": "read_only_history_no_job_rows",
+    "jobs": [
+      {
+        "action": "scientific_gate",
+        "attempts": 0,
+        "input_sha256": "73de0a801e4e0f9a41bb4bc1ee5dadfe0b74a82832a0dc8dbabe5b5c39764b11",
+        "key": "1e5ab9965370a46cab028beb9ab63cb9e069d160c8bd725f5545074086b358ee",
+        "output_hash": null,
+        "spec_sha256": "1e5ab9965370a46cab028beb9ab63cb9e069d160c8bd725f5545074086b358ee",
+        "state": "blocked",
+        "stream": "PCR-001"
+      },
+      {
+        "action": "scientific_gate",
+        "attempts": 0,
+        "input_sha256": "7c08a4f217e2135bfe338807fa561c82d9311de3ff5ccfe1622d7408c01de303",
+        "key": "2a44c334063c6aec027f1bca0cae9d44d7533f18a7b2956bee750081fbe7e774",
+        "output_hash": null,
+        "spec_sha256": "2a44c334063c6aec027f1bca0cae9d44d7533f18a7b2956bee750081fbe7e774",
+        "state": "blocked",
+        "stream": "PCR-004"
+      },
+      {
+        "action": "scientific_gate",
+        "attempts": 0,
+        "input_sha256": "97a6d24f775cf0f365fc268a4570f1ed32777960dd1238471890d3af71b57ff1",
+        "key": "4c6a1baa93b3a7fbe9532d89479f44737657995b22a026bfe8279a178e6da897",
+        "output_hash": null,
+        "spec_sha256": "4c6a1baa93b3a7fbe9532d89479f44737657995b22a026bfe8279a178e6da897",
+        "state": "blocked",
+        "stream": "PCR-002"
+      },
+      {
+        "action": "scientific_gate",
+        "attempts": 0,
+        "input_sha256": "2eb793ba16620cf865ac85e1a7877756a4af87aedc3110f76dcfd779803adc05",
+        "key": "592a9ec6cb70c70fe1d82fe64e2950c72c9b3cc708146cc6552836018db2d14a",
+        "output_hash": null,
+        "spec_sha256": "592a9ec6cb70c70fe1d82fe64e2950c72c9b3cc708146cc6552836018db2d14a",
+        "state": "blocked",
+        "stream": "PCR-003"
+      },
+      {
+        "action": "rna",
+        "attempts": 1,
+        "input_sha256": "e8d326a068dcebced14ca727869d1323405b37da26020e913b6c4ac0370a14cd",
+        "key": "716aa7442668b976587d2719cf8652de3556f88f06f7daa304c74e9b56cdb346",
+        "output_hash": "54688aa8f4543acb5e395aa03502d58b6640cd38af1d69ab83cb3b2f9727a57e",
+        "spec_sha256": "716aa7442668b976587d2719cf8652de3556f88f06f7daa304c74e9b56cdb346",
+        "state": "verified",
+        "stream": "PCR-005"
+      }
+    ],
+    "root": "$HOME/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac",
+    "source_revision": "6a45a0516929bac3cd594d8681cbbb8546e216d9"
+  },
+  "real_analysis_acceptance": "outstanding_no_new_scientific_input_qualified",
+  "released": true,
+  "schedule_dependency": "logged-in awake Mac; next timer invocation may be delayed by sleep",
+  "schedule_interval_seconds": 900,
+  "source_coverage": [
+    {
+      "coverage": "partial_backfill_or_window",
+      "cutoff": "2026-08-31",
+      "hits": 4043,
+      "lane": "backfill",
+      "last_success": 1795968833.4431229,
+      "stream": "PCR-001",
+      "window_start": "2010-01-01"
+    },
+    {
+      "coverage": "partial_backfill_or_window",
+      "cutoff": "2026-11-29",
+      "hits": 245,
+      "lane": "recent",
+      "last_success": 1795968832.284878,
+      "stream": "PCR-001",
+      "window_start": "2026-08-31"
+    },
+    {
+      "coverage": "partial_backfill_or_window",
+      "cutoff": "2026-08-31",
+      "hits": 22297,
+      "lane": "backfill",
+      "last_success": 1795968867.448273,
+      "stream": "PCR-002",
+      "window_start": "2010-01-01"
+    },
+    {
+      "coverage": "partial_backfill_or_window",
+      "cutoff": "2026-11-29",
+      "hits": 914,
+      "lane": "recent",
+      "last_success": 1795968805.482548,
+      "stream": "PCR-002",
+      "window_start": "2026-08-31"
+    },
+    {
+      "coverage": "partial_backfill_or_window",
+      "cutoff": "2026-08-31",
+      "hits": 1145,
+      "lane": "backfill",
+      "last_success": 1795968859.979844,
+      "stream": "PCR-003",
+      "window_start": "2010-01-01"
+    },
+    {
+      "coverage": "partial_backfill_or_window",
+      "cutoff": "2026-11-29",
+      "hits": 79,
+      "lane": "recent",
+      "last_success": 1795968807.696752,
+      "stream": "PCR-003",
+      "window_start": "2026-08-31"
+    },
+    {
+      "coverage": "partial_backfill_or_window",
+      "cutoff": "2026-08-31",
+      "hits": 8000,
+      "lane": "backfill",
+      "last_success": 1795968852.4806988,
+      "stream": "PCR-004",
+      "window_start": "2010-01-01"
+    },
+    {
+      "coverage": "partial_backfill_or_window",
+      "cutoff": "2026-11-29",
+      "hits": 558,
+      "lane": "recent",
+      "last_success": 1795968820.800886,
+      "stream": "PCR-004",
+      "window_start": "2026-08-31"
+    },
+    {
+      "coverage": "bounded_window_exhausted",
+      "cutoff": "2026-08-31",
+      "hits": 0,
+      "lane": "backfill",
+      "last_success": 1795968844.932273,
+      "stream": "PCR-005",
+      "window_start": "2010-01-01"
+    },
+    {
+      "coverage": "bounded_window_exhausted",
+      "cutoff": "2026-11-29",
+      "hits": 0,
+      "lane": "recent",
+      "last_success": 1795968826.277538,
+      "stream": "PCR-005",
+      "window_start": "2026-08-31"
+    }
+  ],
+  "streams": [
+    {
+      "blocker": "The external matrix covers 123 of 130 genes. Exact scoring normalization, development specimen membership and a numerical published control are unresolved.",
+      "id": "PCR-001",
+      "next_action": "Look for permitted processed expression for all 130 genes in the exact same 38 specimens and recover the original scoring parameters and development target before inspecting outcomes.",
+      "priority": 1,
+      "question": "Can the original 130-gene gemcitabine sensitivity score be reproduced in development and applied to the same 38 Shi specimens?"
+    },
+    {
+      "blocker": "The audited Sanger ceiling is four paired pancreatic donors, only one explicitly ductal. No additional qualifying measured cohort has been verified.",
+      "id": "PCR-002",
+      "next_action": "Require exact donor grouping, PDAC histology, both measured endpoints and screen quality for a new cohort before locking a confirmatory precision objective.",
+      "priority": 3,
+      "question": "Is there an adequate donor-disjoint PDAC organoid cohort with measured baseline CDS1 expression and CDS2 knockout fitness?"
+    },
+    {
+      "blocker": "The original-cohort supplement declares CC BY 4.0. Per-timepoint H95 assay coverage, sensitivity, paired evaluability and adequate precision are unresolved.",
+      "id": "PCR-003",
+      "next_action": "Pin the original-cohort supplement declaration and recover assay and pairing metadata for adagrasib-only acquired-resistance cases, while keeping response values blinded.",
+      "priority": 3,
+      "question": "Can newly detectable KRAS H95D/Q/R during adagrasib monotherapy be assessed in independent, paired KRAS G12C PDAC samples?"
+    },
+    {
+      "blocker": "Supplement filenames are verified. The methods appendix, matched controls, dosages, replicate-level measurements, measurement terms and exact fitted-AUC method remain unqualified.",
+      "id": "PCR-004",
+      "next_action": "Recover the original methods-only appendix and a permitted replicate manifest, then verify the prespecified compound pair and fix the published estimand before opening outcomes.",
+      "priority": 3,
+      "question": "Can the exact published fixed-anchor interaction calculation for an eligible Driehuis organoid pair be reproduced?"
+    },
+    {
+      "blocker": "complete",
+      "id": "PCR-005",
+      "next_action": "Retain the original one-attempt result and watch methods metadata only.",
+      "priority": 3,
+      "question": "Does public methods metadata change the provenance of the completed LockedDesign archive reproduction?"
+    }
+  ],
+  "successor": "standing-v1",
+  "unattended_model_calls": 0,
+  "worker_seconds": 16.234288215637207
+}

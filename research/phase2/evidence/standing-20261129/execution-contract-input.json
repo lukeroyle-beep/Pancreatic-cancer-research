@@ -1,0 +1,70 @@
+{
+  "objective": "Implement and operate standing PDAC public discovery, durable qualification/admission, reviewed exact controls, fixture-tested model allowance gate, real pilot and verified natural successor cycle; preserve old runtime and publish draft PR without merge.",
+  "semantic_intent": "execute",
+  "project": "Pancreatic Cancer Research",
+  "repository": "/private/tmp/pdac-standing-discovery",
+  "context_candidates": [
+    {
+      "source": "Current standing mandate, freshly fetched merged PR6 e9e5f10434d5f4747714f365835e2da4f1817251, live frozen finite worker/ledger and current repository protocols/runbook",
+      "authority": "canonical",
+      "available": true,
+      "verified": true,
+      "write_back_allowed": false
+    }
+  ],
+  "constraints": [
+    "No heldout outcomes, patient measurements in Git, contacts, extra spend, sequence design or wetlab",
+    "Frozen predecessor retained with PCR005 one attempt",
+    "Only reviewed action types; original questions/method changes remain review decisions",
+    "Model gpt-6.2-sol medium standard subscription only; no live turn unless all requested reserve and isolation gates established",
+    "No merge, publication or memory writes"
+  ],
+  "acceptance_criteria": [
+    "Source-backed discovery operates daily with semantic dedup and continued low-queue advancement",
+    "Idempotent prospectively locked submit and independent qualification verification work through real worker",
+    "Fixed reviewed scientific path is fixture proven; genuine analysis separately counted and outstanding if no input qualifies",
+    "Fault, masking, duplication, restart, concurrent, budget and stream isolation tests pass",
+    "Real discovery and qualification pilot plus subsequent natural scheduled cycle observed",
+    "Reviewed exact runtime revision installed and old schedule removed with rollback retained",
+    "Research branch and draft PR contain redacted evidence and operator instructions"
+  ],
+  "expected_outputs": [
+    "Implementation/tests",
+    "Standing mandate",
+    "Versioned active successor",
+    "Real receipts",
+    "Draft PR"
+  ],
+  "non_goals": [
+    "Artificial requeue or reset of completed PCR-005",
+    "Unreviewed scientific gate changes",
+    "Claim new research when queue is idle",
+    "Merge or publication"
+  ],
+  "affected_systems": [
+    "PDAC research branch",
+    "New PDAC runtime",
+    "Owned launchd PDAC service"
+  ],
+  "plan_confirmed": true,
+  "execution_authority": {
+    "task_authorized": true,
+    "action_gate": {
+      "authorized": true,
+      "action_class": "external_reversible",
+      "scope": "PDAC successor implementation, real public discovery/qualification pilot, activation after checks, branch and draft PR",
+      "source": "Luke standing mandate 29 November 2026 in current task"
+    }
+  },
+  "rollback": [
+    "New runtime pause/uninstall; old retained worker resume/install after ownership check"
+  ],
+  "test_plan": [
+    "Existing phase2 regression suite",
+    "New admission discovery model allowance tests",
+    "Independent code review",
+    "Real public metadata qualification and subsequent scheduled cycle",
+    "Household health and predecessor integrity"
+  ],
+  "plan_recording_note": "Explicit plan stated in chat before implementation; user mandate authorizes local implementation real pilot and activation of passing version."
+}

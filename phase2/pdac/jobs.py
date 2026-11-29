@@ -57,6 +57,15 @@ def check_parent(root):
 def perform(root, job, mode):
     action = job["action"]
     key = job["key"]
+    if "scientific_key" in job:
+        from .admission import load_assignment
+        manifest = load_assignment(root, job)
+        if manifest["action"] != action or manifest["mode"] != mode:
+            raise ValueError("assignment action or mode mismatch")
+        if action == "source_qualification_v1":
+            from .qualification import execute_qualification
+            check_parent(root)
+            return execute_qualification(root, manifest)
     if action == "fixture_squares" and mode == "fixture":
         count = job["count"]
         delay = job.get("delay", 0)

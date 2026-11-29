@@ -1,0 +1,14 @@
+{
+  "current_revision_pilot": {
+    "cycle_id": 2,
+    "source_revision": "a1bc9e75c700ae739d15b514d2781159582767c9",
+    "successful_public_searches": 10,
+    "worker_key": "1f0a5e3be566aa1c07f2d93ed5727f289dd70f6ba3f248bddf45e0308a1eaffd"
+  },
+  "installed_revision": "a1bc9e75c700ae739d15b514d2781159582767c9",
+  "interval_seconds": 900,
+  "label": "uk.lukeroyle.pdac.standing.v1",
+  "new_registered": true,
+  "observed_uk": "2026-11-29T16:16:49.690416+00:00",
+  "old_registered": false
+}

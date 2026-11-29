@@ -1,0 +1,387 @@
+[
+  {
+    "analysis_plan": {
+      "classification": "public_source_metadata_qualification",
+      "controls": [
+        "Exactly one submitted source record",
+        "cross-reader agreement",
+        "exact identifier reconciliation",
+        "file digest and byte count"
+      ],
+      "exclusions": [
+        "Supplementary file contents",
+        "held-out outcomes or expression matrices",
+        "clinical and participant records",
+        "author code"
+      ],
+      "independent_verification": "Separate standard-library implementations independently read and select the bounded metadata from the same pinned payload. This checks reading and interpretation, and does not corroborate source origin.",
+      "missingness": "Retain unresolved rights, method or file declarations as unknown. An absent listing does not prove absence of data.",
+      "outcome_access": "Metadata only. Ignore narrative text and never open linked files.",
+      "primary_endpoint": "Confirm the declared Series accession or indexed article identifier and inventory selected source metadata and declarations.",
+      "stop_conditions": [
+        "Unregistered input",
+        "source identity mismatch",
+        "payload outside metadata format",
+        "invalid checksum or byte count",
+        "independent disagreement"
+      ],
+      "uncertainty": "Categorical source-evidence statuses only. No scientific effect estimate, test or resampling."
+    },
+    "assignment_type": "source_qualification",
+    "inputs": [
+      {
+        "access_and_rights": "Public NCBI Series metadata. File availability, file-level rights and scientific suitability require separate review.",
+        "evidence_admissibility": "public_source_metadata_only",
+        "format": "geo_soft",
+        "metadata_sha256": "fde3a428a362b9b65957d8fefc5cc029a0a7830e51859efa2412f4959db5e8be",
+        "provider_retrieval": {
+          "sha256": "b9c38e5396e288daa2762bb2f6aa89a77ce873b249c0582b3396cecf2176299a",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194249&targ=self&form=text&view=brief"
+        },
+        "registered_source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194249&targ=self&form=text&view=brief",
+        "role": "primary",
+        "sha256": "b9c38e5396e288daa2762bb2f6aa89a77ce873b249c0582b3396cecf2176299a",
+        "size_bytes": 6004,
+        "source_id": "GSE194249",
+        "source_version": "exact_payload_digest"
+      }
+    ],
+    "locked_at": "2026-11-29T16:02:03.908415+00:00",
+    "manifest_sha256": "1952f01fb32eb2e1e00a53c24910c70b08b72f6e8abb2642089d25b61c32ffb1",
+    "protocol_sha256": "e47782a452e3978bbfb935b9ebcd7001cb064f07bed1d25f0979885c596a13ca",
+    "protocol_version": "source-qualification-v1",
+    "question_id": "source-qualification-v1:PCR-001:GSE194249",
+    "scientific_key": "0779e10182e3e07d39d183ebe08c15e4bc14c709d1cabe374a0bdf86c6f712a4",
+    "stream": "PCR-001"
+  },
+  {
+    "analysis_plan": {
+      "classification": "public_source_metadata_qualification",
+      "controls": [
+        "Exactly one submitted source record",
+        "cross-reader agreement",
+        "exact identifier reconciliation",
+        "file digest and byte count"
+      ],
+      "exclusions": [
+        "Supplementary file contents",
+        "held-out outcomes or expression matrices",
+        "clinical and participant records",
+        "author code"
+      ],
+      "independent_verification": "Separate standard-library implementations independently read and select the bounded metadata from the same pinned payload. This checks reading and interpretation, and does not corroborate source origin.",
+      "missingness": "Retain unresolved rights, method or file declarations as unknown. An absent listing does not prove absence of data.",
+      "outcome_access": "Metadata only. Ignore narrative text and never open linked files.",
+      "primary_endpoint": "Confirm the declared Series accession or indexed article identifier and inventory selected source metadata and declarations.",
+      "stop_conditions": [
+        "Unregistered input",
+        "source identity mismatch",
+        "payload outside metadata format",
+        "invalid checksum or byte count",
+        "independent disagreement"
+      ],
+      "uncertainty": "Categorical source-evidence statuses only. No scientific effect estimate, test or resampling."
+    },
+    "assignment_type": "source_qualification",
+    "inputs": [
+      {
+        "access_and_rights": "Public article index. An open-access flag or article licence does not establish rights to linked files.",
+        "evidence_admissibility": "public_source_metadata_only",
+        "format": "europepmc_core",
+        "metadata_sha256": "2c818c871635f0b82dc4485f6bae6e949e504851b1fe9517ec853c1d3cf21b75",
+        "provider_retrieval": {
+          "sha256": "863ee35caeb634d09a587ef9d3ead54462cde5100e32b267c5076896f7d6cdb5",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1016%2Fj.celrep.2025.116191&format=json&resultType=core&pageSize=1"
+        },
+        "registered_source_url": "https://www.ebi.ac.uk/EuropePMC/webservices/rest/search?query=EXT_ID%3A40848256%20AND%20SRC%3AMED&resultType=core&format=json",
+        "role": "primary",
+        "sha256": "863ee35caeb634d09a587ef9d3ead54462cde5100e32b267c5076896f7d6cdb5",
+        "size_bytes": 12851,
+        "source_id": "MED:40848256",
+        "source_version": "exact_payload_digest"
+      }
+    ],
+    "locked_at": "2026-11-29T16:31:50.757108+00:00",
+    "manifest_sha256": "036343dc69e9e3e7511964fd16c3c33e30701edb4faf7af30e656653409209af",
+    "protocol_sha256": "e47782a452e3978bbfb935b9ebcd7001cb064f07bed1d25f0979885c596a13ca",
+    "protocol_version": "source-qualification-v1",
+    "question_id": "source-qualification-v1:PCR-002:MED:40848256",
+    "scientific_key": "1842367ff5d04951f7110822e73cc05dae1f5113731c9eace0256169eb67f1c3",
+    "stream": "PCR-002"
+  },
+  {
+    "analysis_plan": {
+      "classification": "public_source_metadata_qualification",
+      "controls": [
+        "Exactly one submitted source record",
+        "cross-reader agreement",
+        "exact identifier reconciliation",
+        "file digest and byte count"
+      ],
+      "exclusions": [
+        "Supplementary file contents",
+        "held-out outcomes or expression matrices",
+        "clinical and participant records",
+        "author code"
+      ],
+      "independent_verification": "Separate standard-library implementations independently read and select the bounded metadata from the same pinned payload. This checks reading and interpretation, and does not corroborate source origin.",
+      "missingness": "Retain unresolved rights, method or file declarations as unknown. An absent listing does not prove absence of data.",
+      "outcome_access": "Metadata only. Ignore narrative text and never open linked files.",
+      "primary_endpoint": "Confirm the declared Series accession or indexed article identifier and inventory selected source metadata and declarations.",
+      "stop_conditions": [
+        "Unregistered input",
+        "source identity mismatch",
+        "payload outside metadata format",
+        "invalid checksum or byte count",
+        "independent disagreement"
+      ],
+      "uncertainty": "Categorical source-evidence statuses only. No scientific effect estimate, test or resampling."
+    },
+    "assignment_type": "source_qualification",
+    "inputs": [
+      {
+        "access_and_rights": "Public article index. An open-access flag or article licence does not establish rights to linked files.",
+        "evidence_admissibility": "public_source_metadata_only",
+        "format": "europepmc_core",
+        "metadata_sha256": "1e21d3a0dfef1377a07d780df0cd09a2181a1cf0aaa7e045399fb9db5a301882",
+        "provider_retrieval": {
+          "sha256": "e44b114c1d8a5778d93260b1ddaa484371b2bb58b7ed81070b45b8819ab135c2",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1038%2Fs41586-026-10830-y&format=json&resultType=core&pageSize=1"
+        },
+        "registered_source_url": "https://www.ebi.ac.uk/EuropePMC/webservices/rest/search?query=EXT_ID%3A42557320%20AND%20SRC%3AMED&resultType=core&format=json",
+        "role": "primary",
+        "sha256": "e44b114c1d8a5778d93260b1ddaa484371b2bb58b7ed81070b45b8819ab135c2",
+        "size_bytes": 35655,
+        "source_id": "MED:42557320",
+        "source_version": "exact_payload_digest"
+      }
+    ],
+    "locked_at": "2026-11-29T16:15:20.513289+00:00",
+    "manifest_sha256": "4736b3f4a0c54465945a4fa226a9f4d5887ccbb93aa2e03f47c4261943f349ea",
+    "protocol_sha256": "e47782a452e3978bbfb935b9ebcd7001cb064f07bed1d25f0979885c596a13ca",
+    "protocol_version": "source-qualification-v1",
+    "question_id": "source-qualification-v1:PCR-002:MED:42557320",
+    "scientific_key": "322079c1dc7b773ab209496339dcc05ee5ee8d93a435d8463ada05082297ef94",
+    "stream": "PCR-002"
+  },
+  {
+    "analysis_plan": {
+      "classification": "public_source_metadata_qualification",
+      "controls": [
+        "Exactly one submitted source record",
+        "cross-reader agreement",
+        "exact identifier reconciliation",
+        "file digest and byte count"
+      ],
+      "exclusions": [
+        "Supplementary file contents",
+        "held-out outcomes or expression matrices",
+        "clinical and participant records",
+        "author code"
+      ],
+      "independent_verification": "Separate standard-library implementations independently read and select the bounded metadata from the same pinned payload. This checks reading and interpretation, and does not corroborate source origin.",
+      "missingness": "Retain unresolved rights, method or file declarations as unknown. An absent listing does not prove absence of data.",
+      "outcome_access": "Metadata only. Ignore narrative text and never open linked files.",
+      "primary_endpoint": "Confirm the declared Series accession or indexed article identifier and inventory selected source metadata and declarations.",
+      "stop_conditions": [
+        "Unregistered input",
+        "source identity mismatch",
+        "payload outside metadata format",
+        "invalid checksum or byte count",
+        "independent disagreement"
+      ],
+      "uncertainty": "Categorical source-evidence statuses only. No scientific effect estimate, test or resampling."
+    },
+    "assignment_type": "source_qualification",
+    "inputs": [
+      {
+        "access_and_rights": "Public NCBI Series metadata. File availability, file-level rights and scientific suitability require separate review.",
+        "evidence_admissibility": "public_source_metadata_only",
+        "format": "geo_soft",
+        "metadata_sha256": "0917169265b1a0521107f661ce4a4c6ca811acf0ac49b5a43a805660e24f0e3e",
+        "provider_retrieval": {
+          "sha256": "78a5594c0b5d91eaf38eef8d744ea69a2961490476a2d0d4dc253ca21b8346be",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE195623&targ=self&form=text&view=brief"
+        },
+        "registered_source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE195623&targ=self&form=text&view=brief",
+        "role": "primary",
+        "sha256": "78a5594c0b5d91eaf38eef8d744ea69a2961490476a2d0d4dc253ca21b8346be",
+        "size_bytes": 5771,
+        "source_id": "GSE195623",
+        "source_version": "exact_payload_digest"
+      }
+    ],
+    "locked_at": "2026-11-29T16:14:28.682205+00:00",
+    "manifest_sha256": "8b4ec694ff8ce686a5dcde4b5942a95b3bd3e6d9cd4dda7c1b458b5cf5015a09",
+    "protocol_sha256": "e47782a452e3978bbfb935b9ebcd7001cb064f07bed1d25f0979885c596a13ca",
+    "protocol_version": "source-qualification-v1",
+    "question_id": "source-qualification-v1:PCR-001:GSE195623",
+    "scientific_key": "610e570c81b26300afaff3dcf2e933ea44dad51a7a0f5d8c6ff7582ec1a4f08d",
+    "stream": "PCR-001"
+  },
+  {
+    "analysis_plan": {
+      "classification": "public_source_metadata_qualification",
+      "controls": [
+        "Exactly one submitted source record",
+        "cross-reader agreement",
+        "exact identifier reconciliation",
+        "file digest and byte count"
+      ],
+      "exclusions": [
+        "Supplementary file contents",
+        "held-out outcomes or expression matrices",
+        "clinical and participant records",
+        "author code"
+      ],
+      "independent_verification": "Separate standard-library implementations independently read and select the bounded metadata from the same pinned payload. This checks reading and interpretation, and does not corroborate source origin.",
+      "missingness": "Retain unresolved rights, method or file declarations as unknown. An absent listing does not prove absence of data.",
+      "outcome_access": "Metadata only. Ignore narrative text and never open linked files.",
+      "primary_endpoint": "Confirm the declared Series accession or indexed article identifier and inventory selected source metadata and declarations.",
+      "stop_conditions": [
+        "Unregistered input",
+        "source identity mismatch",
+        "payload outside metadata format",
+        "invalid checksum or byte count",
+        "independent disagreement"
+      ],
+      "uncertainty": "Categorical source-evidence statuses only. No scientific effect estimate, test or resampling."
+    },
+    "assignment_type": "source_qualification",
+    "inputs": [
+      {
+        "access_and_rights": "Public versioned Figshare deposit metadata only. Retain declared deposit licence and file inventory. File-level rights, access and suitability require separate review.",
+        "evidence_admissibility": "public_source_metadata_only",
+        "format": "figshare_article",
+        "metadata_sha256": "4906f31f5448617624b4e0fde46967a17233a8034cca2abf493369078e2d8a47",
+        "provider_retrieval": {
+          "sha256": "c2a50c4cb51b7f7717e62f3494546bb02163602ca3b84085b08a1094705d2cbf",
+          "url": "https://api.figshare.com/v2/articles/32699721/versions/1"
+        },
+        "registered_source_url": "https://api.figshare.com/v2/articles/32699721/versions/1",
+        "role": "primary",
+        "sha256": "c2a50c4cb51b7f7717e62f3494546bb02163602ca3b84085b08a1094705d2cbf",
+        "size_bytes": 15456,
+        "source_id": "FIGSHARE:32699721.v1",
+        "source_version": 1
+      }
+    ],
+    "locked_at": "2026-11-29T16:02:03.917023+00:00",
+    "manifest_sha256": "29774b8b1a047906abdab0780d148e5c9a30e30e17d975ec82277bd7c9b3fde1",
+    "protocol_sha256": "e47782a452e3978bbfb935b9ebcd7001cb064f07bed1d25f0979885c596a13ca",
+    "protocol_version": "source-qualification-v1",
+    "question_id": "source-qualification-v1:PCR-003:FIGSHARE:32699721.v1",
+    "scientific_key": "7c2767aba9c7c42548774066080b1f15c0beb613edf7dbdaaaca89347096d7d0",
+    "stream": "PCR-003"
+  },
+  {
+    "analysis_plan": {
+      "classification": "public_source_metadata_qualification",
+      "controls": [
+        "Exactly one submitted source record",
+        "cross-reader agreement",
+        "exact identifier reconciliation",
+        "file digest and byte count"
+      ],
+      "exclusions": [
+        "Supplementary file contents",
+        "held-out outcomes or expression matrices",
+        "clinical and participant records",
+        "author code"
+      ],
+      "independent_verification": "Separate standard-library implementations independently read and select the bounded metadata from the same pinned payload. This checks reading and interpretation, and does not corroborate source origin.",
+      "missingness": "Retain unresolved rights, method or file declarations as unknown. An absent listing does not prove absence of data.",
+      "outcome_access": "Metadata only. Ignore narrative text and never open linked files.",
+      "primary_endpoint": "Confirm the declared Series accession or indexed article identifier and inventory selected source metadata and declarations.",
+      "stop_conditions": [
+        "Unregistered input",
+        "source identity mismatch",
+        "payload outside metadata format",
+        "invalid checksum or byte count",
+        "independent disagreement"
+      ],
+      "uncertainty": "Categorical source-evidence statuses only. No scientific effect estimate, test or resampling."
+    },
+    "assignment_type": "source_qualification",
+    "inputs": [
+      {
+        "access_and_rights": "Public article index. An open-access flag or article licence does not establish rights to linked files.",
+        "evidence_admissibility": "public_source_metadata_only",
+        "format": "europepmc_core",
+        "metadata_sha256": "9b16eb1f93241e109da0346876e541a716f7950cfce5f44a75a8710020d5e773",
+        "provider_retrieval": {
+          "sha256": "8b2db6cc9e6c0b559bb47b95414936806a838883b8c062fa5e62de41212dccd9",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A10.1158%2F2159-8290.cd-18-0349&format=json&resultType=core&pageSize=1"
+        },
+        "registered_source_url": "https://www.ebi.ac.uk/EuropePMC/webservices/rest/search?query=EXT_ID%3A29853643%20AND%20SRC%3AMED&resultType=core&format=json",
+        "role": "primary",
+        "sha256": "8b2db6cc9e6c0b559bb47b95414936806a838883b8c062fa5e62de41212dccd9",
+        "size_bytes": 30288,
+        "source_id": "MED:29853643",
+        "source_version": "exact_payload_digest"
+      }
+    ],
+    "locked_at": "2026-11-29T16:15:15.636215+00:00",
+    "manifest_sha256": "358fdb428079c3a209beced9a02f039e4b7dadc6bfb70ad01c58d1d0dbc3f4b5",
+    "protocol_sha256": "e47782a452e3978bbfb935b9ebcd7001cb064f07bed1d25f0979885c596a13ca",
+    "protocol_version": "source-qualification-v1",
+    "question_id": "source-qualification-v1:PCR-001:MED:29853643",
+    "scientific_key": "ab1b8532ea1b38c0d94a7ba5781cebe0b9709a4d3385eed946b73d5d14c9f4a8",
+    "stream": "PCR-001"
+  },
+  {
+    "analysis_plan": {
+      "classification": "public_source_metadata_qualification",
+      "controls": [
+        "Exactly one submitted source record",
+        "cross-reader agreement",
+        "exact identifier reconciliation",
+        "file digest and byte count"
+      ],
+      "exclusions": [
+        "Supplementary file contents",
+        "held-out outcomes or expression matrices",
+        "clinical and participant records",
+        "author code"
+      ],
+      "independent_verification": "Separate standard-library implementations independently read and select the bounded metadata from the same pinned payload. This checks reading and interpretation, and does not corroborate source origin.",
+      "missingness": "Retain unresolved rights, method or file declarations as unknown. An absent listing does not prove absence of data.",
+      "outcome_access": "Metadata only. Ignore narrative text and never open linked files.",
+      "primary_endpoint": "Confirm the declared Series accession or indexed article identifier and inventory selected source metadata and declarations.",
+      "stop_conditions": [
+        "Unregistered input",
+        "source identity mismatch",
+        "payload outside metadata format",
+        "invalid checksum or byte count",
+        "independent disagreement"
+      ],
+      "uncertainty": "Categorical source-evidence statuses only. No scientific effect estimate, test or resampling."
+    },
+    "assignment_type": "source_qualification",
+    "inputs": [
+      {
+        "access_and_rights": "Public versioned Figshare deposit metadata only. Retain declared deposit licence and file inventory. File-level rights, access and suitability require separate review.",
+        "evidence_admissibility": "public_source_metadata_only",
+        "format": "figshare_article",
+        "metadata_sha256": "7527dba0fc82ef478b676b219a1b2ce9127c8ba57602bcb7d7022404c1d2cbaf",
+        "provider_retrieval": {
+          "sha256": "05d404f17e90d53b15e26d8a0f4f2f338ce1efaf2f4714ed3f90e63858e88b87",
+          "url": "https://api.figshare.com/v2/articles/22533046/versions/1"
+        },
+        "registered_source_url": "https://api.figshare.com/v2/articles/22533046/versions/1",
+        "role": "primary",
+        "sha256": "05d404f17e90d53b15e26d8a0f4f2f338ce1efaf2f4714ed3f90e63858e88b87",
+        "size_bytes": 18222,
+        "source_id": "FIGSHARE:22533046.v1",
+        "source_version": 1
+      }
+    ],
+    "locked_at": "2026-11-29T16:15:18.071123+00:00",
+    "manifest_sha256": "20dfe43b9a965e418ec92a4cefe4aa54798509468139830bbda998181118cd82",
+    "protocol_sha256": "e47782a452e3978bbfb935b9ebcd7001cb064f07bed1d25f0979885c596a13ca",
+    "protocol_version": "source-qualification-v1",
+    "question_id": "source-qualification-v1:PCR-001:FIGSHARE:22533046.v1",
+    "scientific_key": "f22b4b1ee10348314169b92cc39d4eb4b450c28da74bba06e1d70a5592dbc3d4",
+    "stream": "PCR-001"
+  }
+]

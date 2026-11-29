@@ -1,0 +1,57 @@
+{
+  "completion": {
+    "acceptance_status": "passed",
+    "blockers": [],
+    "completion_state": "COMPLETE",
+    "failures": [],
+    "rollback_performed": false,
+    "user_action_required": false,
+    "user_actions": [],
+    "work_remaining": [
+      "Real scientific-analysis acceptance is outstanding: no new eligible scientific inputs or exact methods; failed criteria retained per stream",
+      "Model production lane remains paused; unsupported isolation, model/meter verification and protected reserve are not assumed",
+      "Merging and external scientific publication remain owner-only reserved actions, not prerequisites for continuing routine discovery"
+    ],
+    "work_succeeded": [
+      "Standing process active on a1bc9e75c700ae739d15b514d2781159582767c9",
+      "Six metadata qualifications including source-derived Dilly metadata independently verified",
+      "One genuine natural scheduled cycle advanced and verified work",
+      "Draft PR7 remains unmerged"
+    ]
+  },
+  "completion_scope": "Standing implementation and conditional operational acceptance only; real scientific-analysis acceptance remains outstanding.",
+  "execution_envelope": {
+    "architecture_version": "1.0.0",
+    "authority": "canonical",
+    "dependency_status": {
+      "runtime_root": "$HOME/Documents/Codex/Skill-Runtime",
+      "skill_runtime": "available"
+    },
+    "engine": "codex-task-orchestrator-engine",
+    "execution_surface": "codex-local",
+    "fallback_reason": null,
+    "fallback_used": false,
+    "observation_kind": "actual",
+    "orchestrator": {
+      "acceptance_status": "passed",
+      "completion_state": "COMPLETE",
+      "complexity": "material",
+      "plan_mode_used": true,
+      "repository": "/private/tmp/pdac-standing-discovery",
+      "resolved_project": "Pancreatic Cancer Research",
+      "task_mode": "execute",
+      "user_action_required": false
+    },
+    "platform": "macOS",
+    "runtime_version": "1.5.0",
+    "schema_version": "1.0.0",
+    "skill": "codex-task-orchestrator",
+    "skill_version": "1.0.0",
+    "source": "Current standing mandate, freshly fetched merged PR6 e9e5f10434d5f4747714f365835e2da4f1817251, live frozen finite worker/ledger and current repository protocols/runbook",
+    "validation_result": "COMPLETE",
+    "warnings": [],
+    "write_back_allowed": false,
+    "write_back_performed": false
+  },
+  "publication_redaction": "Local home prefix replaced with $HOME; no outcome fields changed."
+}

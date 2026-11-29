@@ -1,0 +1,43 @@
+[
+  {
+    "classification": "public_source_metadata_qualification",
+    "evidence_decision": {
+      "human_scientific_review_required": true,
+      "linked_file_access": "unresolved",
+      "linked_file_rights": "unresolved",
+      "scientific_suitability": "unresolved",
+      "stream_gate": "blocked_full_130_gene_score"
+    },
+    "job_key": "0be53107d40b71396f6a01709c7656865c6ff09ad63e249015767425768cacb0",
+    "kind": "real",
+    "sha256": "0b484d88938ba917e2c74db6a4b9c912efa701f18f1837e4ebba00d211bccc71",
+    "source_metadata": {
+      "declared_series_access": "public",
+      "declared_series_last_update": "Feb 23 2022",
+      "identifiers": {
+        "accession": "GSE194249",
+        "pubmed_ids": []
+      },
+      "inventory": {
+        "distinct_sample_accessions_listed": 87,
+        "overall_design_declaration": "present",
+        "platform_accessions": [
+          "GPL31265"
+        ],
+        "sample_accession_inventory_sha256": "7fde87e1f49b9f6de3ef7b6f42489ba76dd573e6fc706e2db9ef68522be8eb9e",
+        "supplement_filenames_listed": [
+          "GSE194249_PDPCOs_FPKM.txt.gz"
+        ]
+      },
+      "origin": "NCBI GEO Series",
+      "source_id": "GSE194249"
+    },
+    "verification": {
+      "basis": "same pinned metadata response",
+      "external_outcome_access": "none",
+      "independent_reader": "line partition",
+      "source_origin_technical_check": "provider retrieval receipt bound to locked bytes"
+    },
+    "verified": true
+  }
+]

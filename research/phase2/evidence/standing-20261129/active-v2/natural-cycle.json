@@ -1,0 +1,133 @@
+{
+  "after_jobs": {
+    "0be53107d40b71396f6a01709c7656865c6ff09ad63e249015767425768cacb0": {
+      "attempts": 1,
+      "output_hash": "0b484d88938ba917e2c74db6a4b9c912efa701f18f1837e4ebba00d211bccc71",
+      "state": "verified"
+    },
+    "1f0a5e3be566aa1c07f2d93ed5727f289dd70f6ba3f248bddf45e0308a1eaffd": {
+      "attempts": 1,
+      "output_hash": "66744cecb214c7754591b7894421e1f1ad92cdf9b6c19ba71014a21b6cdffdc3",
+      "state": "verified"
+    },
+    "61437bbe1f5fa7e3d73b35746c103a4f5b55a2044d47389fe2a2b834c4034e6b": {
+      "attempts": 1,
+      "output_hash": "c3cc419aa65ddc2ca5185b3a0d4fc45a00cb132e83d4dec61847d2f3f1fa76a6",
+      "state": "verified"
+    },
+    "647a3fd879e1f4da460c0e4a97b41a2b2b3fde47f98cae052780ffa0ae489d09": {
+      "attempts": 1,
+      "output_hash": "7459cd55ce7d7836650166736e453ec6c448053d84a2e853ff7299e2980415b6",
+      "state": "verified"
+    },
+    "687f478faf19f985cad404c5388db2c7058b93c2e7af88a30f3405392cd0eada": {
+      "attempts": 1,
+      "output_hash": "919372e44fc83b99b2f82f2156422a70c23432c7beb1840a4e5c862fcee70d34",
+      "state": "verified"
+    },
+    "85d8c5d26e201dd6c71c5d9838b05d5b1deda29e9214e337d6ec5a1e29d9ba51": {
+      "attempts": 1,
+      "output_hash": "e3ed10266bbe1774bf8cf687d7143cb80905b45296a9ed5bb1d732c64e88fc28",
+      "state": "verified"
+    },
+    "bc4d56a05561c3b366d228c4591570f7918263083779399592e3fa4ddf9dc533": {
+      "attempts": 0,
+      "output_hash": null,
+      "state": "queued"
+    }
+  },
+  "baseline_registration": {
+    "exit_code": 0,
+    "last exit code": "(never exited)",
+    "run interval": "900 seconds",
+    "runs": "0",
+    "state": "not running"
+  },
+  "before_jobs": {
+    "0be53107d40b71396f6a01709c7656865c6ff09ad63e249015767425768cacb0": {
+      "attempts": 1,
+      "output_hash": "0b484d88938ba917e2c74db6a4b9c912efa701f18f1837e4ebba00d211bccc71",
+      "state": "verified"
+    },
+    "1f0a5e3be566aa1c07f2d93ed5727f289dd70f6ba3f248bddf45e0308a1eaffd": {
+      "attempts": 1,
+      "output_hash": "66744cecb214c7754591b7894421e1f1ad92cdf9b6c19ba71014a21b6cdffdc3",
+      "state": "verified"
+    },
+    "61437bbe1f5fa7e3d73b35746c103a4f5b55a2044d47389fe2a2b834c4034e6b": {
+      "attempts": 1,
+      "output_hash": "c3cc419aa65ddc2ca5185b3a0d4fc45a00cb132e83d4dec61847d2f3f1fa76a6",
+      "state": "verified"
+    },
+    "647a3fd879e1f4da460c0e4a97b41a2b2b3fde47f98cae052780ffa0ae489d09": {
+      "attempts": 0,
+      "output_hash": null,
+      "state": "queued"
+    },
+    "687f478faf19f985cad404c5388db2c7058b93c2e7af88a30f3405392cd0eada": {
+      "attempts": 1,
+      "output_hash": "919372e44fc83b99b2f82f2156422a70c23432c7beb1840a4e5c862fcee70d34",
+      "state": "verified"
+    },
+    "85d8c5d26e201dd6c71c5d9838b05d5b1deda29e9214e337d6ec5a1e29d9ba51": {
+      "attempts": 1,
+      "output_hash": "e3ed10266bbe1774bf8cf687d7143cb80905b45296a9ed5bb1d732c64e88fc28",
+      "state": "verified"
+    }
+  },
+  "elapsed_seconds": 912.06,
+  "final_registration": {
+    "exit_code": 0,
+    "last exit code": "0",
+    "run interval": "900 seconds",
+    "runs": "1",
+    "state": "not running"
+  },
+  "method": "Read-only launchctl counters plus independently persisted cycle/job ledgers. No dispatch, submission or kickstart from this observer.",
+  "natural_cycles": [
+    {
+      "additional_spend_gbp": 0,
+      "advancement": {
+        "admissions": [
+          {
+            "enqueued": true,
+            "key": "bc4d56a05561c3b366d228c4591570f7918263083779399592e3fa4ddf9dc533",
+            "scientific_key": "1842367ff5d04951f7110822e73cc05dae1f5113731c9eace0256169eb67f1c3",
+            "source_id": "MED:40848256",
+            "state": "queued"
+          }
+        ],
+        "retrieval_attempts": 0,
+        "status": "advanced"
+      },
+      "cycle_id": 6,
+      "discovery": {
+        "next_due": 1795996800.0,
+        "status": "not_due"
+      },
+      "finished": 1795969916.5512671,
+      "model_calls": 0,
+      "recovered_cycles": [],
+      "recovery": {
+        "blocked_locks": [],
+        "recovered": []
+      },
+      "source_revision": "a1bc9e75c700ae739d15b514d2781159582767c9",
+      "started": 1795969910.72685,
+      "status": "completed",
+      "trigger": "launchd",
+      "worker": {
+        "elapsed_seconds": 5.391,
+        "key": "647a3fd879e1f4da460c0e4a97b41a2b2b3fde47f98cae052780ffa0ae489d09",
+        "post_health": true,
+        "status": "verified"
+      }
+    }
+  ],
+  "observation_started_utc": "2026-11-29T16:16:53.357640+00:00",
+  "observed_utc": "2026-11-29T16:32:05.430870+00:00",
+  "predecessor_registration": {
+    "exit_code": 113
+  },
+  "status": "observed"
+}

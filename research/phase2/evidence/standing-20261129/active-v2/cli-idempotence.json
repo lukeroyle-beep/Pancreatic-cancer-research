@@ -1,0 +1,14 @@
+{
+  "after_admissions": 6,
+  "after_attempts": 5,
+  "before_admissions": 6,
+  "before_attempts": 5,
+  "command": "control submit --assignment submissions/cli-idempotence.json",
+  "question_rephrased": true,
+  "result": {
+    "enqueued": false,
+    "key": "647a3fd879e1f4da460c0e4a97b41a2b2b3fde47f98cae052780ffa0ae489d09",
+    "scientific_key": "7c2767aba9c7c42548774066080b1f15c0beb613edf7dbdaaaca89347096d7d0",
+    "state": "queued"
+  }
+}

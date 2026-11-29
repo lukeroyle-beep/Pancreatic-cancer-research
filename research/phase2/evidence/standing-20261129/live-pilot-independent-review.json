@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent coding reviewer admission",
+  "observed_interval_utc": [
+    "2026-11-29T16:20:10.081443+00:00",
+    "2026-11-29T16:20:10.453196+00:00"
+  ],
+  "verdict": "manual_pilot_and_activation_confirmed_natural_execution_pending",
+  "installed_revision": "a1bc9e75c700ae739d15b514d2781159582767c9",
+  "configuration_sha256": "704e299c8e5cea08b00ac6da0987cbe0798b813bd16b1c39755649ec205103fd",
+  "migration_receipt_sha256": "22f38d784d49d09dbde393733e002e8f670481c807bff1cea43033db4298a8ff",
+  "cutover_receipt_sha256": "b84d0c2f01fa9729e6157d9781c029cbc064a5ac09c1dd25e265d6d2f6d5ee95",
+  "installed_snapshot_inventory_sha256": "8d961c211fee3671cb6ba7dd2a67c5c7e8c1875a6822e68464a72a34cfd1e7e9",
+  "tracked_source_and_support_files_verified": 34,
+  "migration_origin_paused": true,
+  "original_predecessor_paused_and_unregistered": true,
+  "migration_copied_evidence_old_files_verified": 26,
+  "original_archived_pcr005_attempts": 1,
+  "installed_worker": {
+    "verified_metadata_jobs": 5,
+    "queued_metadata_jobs": 1,
+    "recorded_worker_attempts": 5,
+    "original_scientific_analyses": 0,
+    "background_model_calls": 0,
+    "additional_reported_spend_gbp": 0,
+    "qualified_metadata_sources": 5
+  },
+  "qualifications": [
+    {
+      "job_key": "0be53107d40b71396f6a01709c7656865c6ff09ad63e249015767425768cacb0",
+      "state": "verified",
+      "attempts": 1,
+      "stream": "PCR-001",
+      "source_id": "GSE194249",
+      "format": "geo_soft",
+      "assignment_manifest_sha256": "10b30f55a8c6d93dbda4e4cf063e78fd2ce68428a9b8f7b549a5696d60220be7",
+      "metadata_payload_sha256": "b9c38e5396e288daa2762bb2f6aa89a77ce873b249c0582b3396cecf2176299a",
+      "output_sha256": "0b484d88938ba917e2c74db6a4b9c912efa701f18f1837e4ebba00d211bccc71"
+    },
+    {
+      "job_key": "1f0a5e3be566aa1c07f2d93ed5727f289dd70f6ba3f248bddf45e0308a1eaffd",
+      "state": "verified",
+      "attempts": 1,
+      "stream": "PCR-001",
+      "source_id": "GSE195623",
+      "format": "geo_soft",
+      "assignment_manifest_sha256": "feda2406e84b1168b754432583791cdbde33ad6eb0f4c2d75cf66f580b9b0b28",
+      "metadata_payload_sha256": "78a5594c0b5d91eaf38eef8d744ea69a2961490476a2d0d4dc253ca21b8346be",
+      "output_sha256": "66744cecb214c7754591b7894421e1f1ad92cdf9b6c19ba71014a21b6cdffdc3"
+    },
+    {
+      "job_key": "61437bbe1f5fa7e3d73b35746c103a4f5b55a2044d47389fe2a2b834c4034e6b",
+      "state": "verified",
+      "attempts": 1,
+      "stream": "PCR-002",
+      "source_id": "MED:42557320",
+      "format": "europepmc_core",
+      "assignment_manifest_sha256": "1fc5c0dccaf76d6d512ca74449a45fc9b727a0cc91a52d1c4594a4b5e61903d7",
+      "metadata_payload_sha256": "e44b114c1d8a5778d93260b1ddaa484371b2bb58b7ed81070b45b8819ab135c2",
+      "output_sha256": "c3cc419aa65ddc2ca5185b3a0d4fc45a00cb132e83d4dec61847d2f3f1fa76a6"
+    },
+    {
+      "job_key": "647a3fd879e1f4da460c0e4a97b41a2b2b3fde47f98cae052780ffa0ae489d09",
+      "state": "queued",
+      "attempts": 0,
+      "stream": "PCR-003",
+      "source_id": "FIGSHARE:32699721.v1",
+      "format": "figshare_article",
+      "assignment_manifest_sha256": "f16a4dc6c352497698b4f7fb8741edbc1a378e75f5662a307e6cb50913bcb8f9",
+      "metadata_payload_sha256": "c2a50c4cb51b7f7717e62f3494546bb02163602ca3b84085b08a1094705d2cbf",
+      "output_sha256": null
+    },
+    {
+      "job_key": "687f478faf19f985cad404c5388db2c7058b93c2e7af88a30f3405392cd0eada",
+      "state": "verified",
+      "attempts": 1,
+      "stream": "PCR-001",
+      "source_id": "MED:29853643",
+      "format": "europepmc_core",
+      "assignment_manifest_sha256": "6daac63d6c0e6ce0c46ede0a2c2c8f7e16f747a1f8a6a2ab7b146552de52ec65",
+      "metadata_payload_sha256": "8b2db6cc9e6c0b559bb47b95414936806a838883b8c062fa5e62de41212dccd9",
+      "output_sha256": "919372e44fc83b99b2f82f2156422a70c23432c7beb1840a4e5c862fcee70d34"
+    },
+    {
+      "job_key": "85d8c5d26e201dd6c71c5d9838b05d5b1deda29e9214e337d6ec5a1e29d9ba51",
+      "state": "verified",
+      "attempts": 1,
+      "stream": "PCR-001",
+      "source_id": "FIGSHARE:22533046.v1",
+      "format": "figshare_article",
+      "assignment_manifest_sha256": "33b314af70649021073ce38a3dfe58a24f59616bdb698a8ec8324168fb43bc46",
+      "metadata_payload_sha256": "05d404f17e90d53b15e26d8a0f4f2f338ce1efaf2f4714ed3f90e63858e88b87",
+      "output_sha256": "e3ed10266bbe1774bf8cf687d7143cb80905b45296a9ed5bb1d732c64e88fc28"
+    }
+  ],
+  "manual_corrected_discovery": {
+    "cycle_id": 2,
+    "status": "partial",
+    "index_only_queries_verified": 10,
+    "new_bibliographic_leads": 76,
+    "full_index_coverage_established": false
+  },
+  "registered_schedule": {
+    "label": "uk.lukeroyle.pdac.standing.v1",
+    "start_interval_seconds": 900,
+    "run_at_load": false,
+    "launchctl_observation": {
+      "active count": "0",
+      "state": "not running",
+      "runs": "0",
+      "last exit code": "(never exited)",
+      "run interval": "900 seconds",
+      "arguments": [
+        "<v2>/control",
+        "scheduled-cycle"
+      ]
+    },
+    "finished_scheduled_receipt_ids": []
+  },
+  "scope": "Read-only live filesystem, SQLite and launchd audit. Independently checked public metadata identity, inventory and custody. No measurement files, held-out response values, scientific effect estimates or new benchmark computations observed."
+}
