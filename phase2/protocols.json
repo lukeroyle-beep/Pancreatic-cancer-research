@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "protocols": {
+    "source-qualification-v1": {
+      "assignment_type": "source_qualification",
+      "action": "source_qualification_v1",
+      "analysis_plan": {
+        "classification": "public_source_metadata_qualification",
+        "primary_endpoint": "Confirm the declared Series accession or indexed article identifier and inventory selected source metadata and declarations.",
+        "independent_verification": "Separate standard-library implementations independently read and select the bounded metadata from the same pinned payload. This checks reading and interpretation, and does not corroborate source origin.",
+        "exclusions": [
+          "Supplementary file contents",
+          "held-out outcomes or expression matrices",
+          "clinical and participant records",
+          "author code"
+        ],
+        "missingness": "Retain unresolved rights, method or file declarations as unknown. An absent listing does not prove absence of data.",
+        "uncertainty": "Categorical source-evidence statuses only. No scientific effect estimate, test or resampling.",
+        "controls": [
+          "Exactly one submitted source record",
+          "cross-reader agreement",
+          "exact identifier reconciliation",
+          "file digest and byte count"
+        ],
+        "stop_conditions": [
+          "Unregistered input",
+          "source identity mismatch",
+          "payload outside metadata format",
+          "invalid checksum or byte count",
+          "independent disagreement"
+        ],
+        "outcome_access": "Metadata only. Ignore narrative text and never open linked files."
+      },
+      "streams": {
+        "PCR-001": {
+          "priority": 1,
+          "research_relevance": "pharmacotyping_source_provenance",
+          "remaining_scientific_gate": "blocked_full_130_gene_score"
+        },
+        "PCR-002": {
+          "priority": 3,
+          "research_relevance": "measured_dependency_cohort_discovery",
+          "remaining_scientific_gate": "blocked_independent_measured_cohort"
+        },
+        "PCR-003": {
+          "priority": 3,
+          "research_relevance": "published_resistance_cohort_provenance",
+          "remaining_scientific_gate": "blocked_assay_pairing_rights_and_precision"
+        },
+        "PCR-004": {
+          "priority": 3,
+          "research_relevance": "published_combination_source_provenance",
+          "remaining_scientific_gate": "blocked_measurements_and_interaction_model"
+        }
+      },
+      "input_formats": {
+        "geo_soft": {
+          "max_bytes": 50000,
+          "source_url_template": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={source_id}&targ=self&form=text&view=brief",
+          "access_and_rights": "Public NCBI Series metadata. File availability, file-level rights and scientific suitability require separate review.",
+          "source_readiness": "published_series_metadata"
+        },
+        "europepmc_core": {
+          "max_bytes": 250000,
+          "source_url_template": "https://www.ebi.ac.uk/EuropePMC/webservices/rest/search?query={query}&resultType=core&format=json",
+          "access_and_rights": "Public article index. An open-access flag or article licence does not establish rights to linked files.",
+          "source_readiness": "published_article_index_metadata"
+        },
+        "figshare_article": {
+          "max_bytes": 250000,
+          "source_url_template": "https://api.figshare.com/v2/articles/{article}/versions/{version}",
+          "access_and_rights": "Public versioned Figshare deposit metadata only. Retain declared deposit licence and file inventory. File-level rights, access and suitability require separate review.",
+          "source_readiness": "published_versioned_supplement_metadata"
+        }
+      }
+    },
+    "pcr005-archived-v1": {
+      "assignment_type": "published_control_replication",
+      "action": "rna",
+      "protocol_document": {
+        "path": "pcr005-protocol.md",
+        "sha256": "ef751c8d5953635068cded5058b6f2ea26d3bd2cb8a14f25d4dd148e213c20d4"
+      },
+      "analysis_plan": {
+        "classification": "archived_computational_benchmark_control",
+        "primary_endpoint": "Archive binary turner_design. Pair locked2C and rndC by (param_counter, seed) with one row per method and identical structure. Report full-denominator paired cells and the Locked+ minus random success difference in percentage points.",
+        "estimand": "Mean success difference across the published paired target draws, including repeated structures. Report equal-weight-distinct-structure effect separately.",
+        "population": "Fixed synthetic archive grid: 3,920 rows, 1,960 paired draws, 1,884 distinct structures and 49 parameter cells.",
+        "independent_unit": "Distinct structure clusters for the primary interval. Preserve method pairs. Seed and parameter-cell block intervals are separate sensitivities.",
+        "exclusions": [
+          "No performance, target size or outcome exclusions",
+          "No data-driven subgroup tests",
+          "No new sequence design, raw archive redistribution or energy-gap effect"
+        ],
+        "missingness": "No complete-case substitution. Report unresolved, missing, nonfinite or ambiguous records and full-denominator bounds; withhold verified result and point estimates while unresolved.",
+        "controls": [
+          "Both n columns agree with target length",
+          "Decimal turner_ddg sign matches binary endpoint",
+          "Zero and signed zero are failures",
+          "Signed five boundaries are censored",
+          "Published 73% and 45% rates each differ from reproduced rates by strictly less than 0.5 percentage points"
+        ],
+        "uncertainty": {
+          "bootstrap_reps": 2000,
+          "interval": "95% interpolated percentile",
+          "structure_seed": 20261129,
+          "equal_structure_seed": 20261130,
+          "seed_block_seed": 20261131,
+          "parameter_cell_seed": 20261132
+        },
+        "multiplicity": "No subgroup significance family. No sensitivity selected on interval width.",
+        "independent_verification": "Independent CSV readers and SQLite aggregation agree on digest, counts, paired cells, method successes, and draw and equal-weight effects within 1e-10 percentage points. Historical integrity checker additionally verifies counts.",
+        "stop_conditions": [
+          "Hash, counts, metadata, pairing or endpoint failure",
+          "Unresolved missingness",
+          "Independent reader mismatch",
+          "Already-completed archived method and input"
+        ],
+        "outcome_access": "The reviewed fixed public computational benchmark archive only. No new biological, experimental or clinical evidence."
+      },
+      "questions": {
+        "pcr005-lockeddesign-paired-success": {
+          "stream": "PCR-005",
+          "title": "Do archived LockedDesign paired successes reproduce the published rounded rates?",
+          "priority": 2,
+          "priority_inputs": {
+            "source_readiness": "published_pinned_archive",
+            "research_relevance": "computational_benchmark_control",
+            "remaining_scientific_gate": "completed_archived_control_migration"
+          },
+          "identifiers": {
+            "archive_doi": "10.5281/zenodo.20266458",
+            "article_doi": "10.4230/LIPIcs.WABI.2026.12"
+          },
+          "inputs": [
+            {
+              "role": "archive",
+              "source_id": "10.5281/zenodo.20266458",
+              "format": "reviewed_rna_archive",
+              "url": "https://zenodo.org/api/records/20266458/files/Results.csv/content",
+              "access_and_rights": "Published archive declares GPL-3.0-or-later. Local read-only use of fixed public synthetic output; retain terms and publish aggregate receipts only.",
+              "version": "LockedDesign 1.0.0, Results.csv",
+              "sha256": "e8d326a068dcebced14ca727869d1323405b37da26020e913b6c4ac0370a14cd",
+              "size_bytes": 1039675,
+              "fixture": {
+                "path": "fixtures/rna.csv",
+                "sha256": "b933b3af5e469d868c3c72fe62914fbe1383d8758f43596746bd30e0e871d553",
+                "size_bytes": 370
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

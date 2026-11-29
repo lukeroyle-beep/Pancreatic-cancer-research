@@ -1,0 +1,122 @@
+{
+  "streams": [
+    {
+      "id": "PCR-001",
+      "question": "Can the original 130-gene gemcitabine sensitivity score be reproduced in development and applied to the same 38 Shi specimens?",
+      "priority": 1,
+      "blocker": "The external matrix covers 123 of 130 genes. Exact scoring normalization, development specimen membership and a numerical published control are unresolved.",
+      "next_action": "Look for permitted processed expression for all 130 genes in the exact same 38 specimens and recover the original scoring parameters and development target before inspecting outcomes."
+    },
+    {
+      "id": "PCR-002",
+      "question": "Is there an adequate donor-disjoint PDAC organoid cohort with measured baseline CDS1 expression and CDS2 knockout fitness?",
+      "priority": 3,
+      "blocker": "The audited Sanger ceiling is four paired pancreatic donors, only one explicitly ductal. No additional qualifying measured cohort has been verified.",
+      "next_action": "Require exact donor grouping, PDAC histology, both measured endpoints and screen quality for a new cohort before locking a confirmatory precision objective."
+    },
+    {
+      "id": "PCR-003",
+      "question": "Can newly detectable KRAS H95D/Q/R during adagrasib monotherapy be assessed in independent, paired KRAS G12C PDAC samples?",
+      "priority": 3,
+      "blocker": "The original-cohort supplement declares CC BY 4.0. Per-timepoint H95 assay coverage, sensitivity, paired evaluability and adequate precision are unresolved.",
+      "next_action": "Pin the original-cohort supplement declaration and recover assay and pairing metadata for adagrasib-only acquired-resistance cases, while keeping response values blinded."
+    },
+    {
+      "id": "PCR-004",
+      "question": "Can the exact published fixed-anchor interaction calculation for an eligible Driehuis organoid pair be reproduced?",
+      "priority": 3,
+      "blocker": "Supplement filenames are verified. The methods appendix, matched controls, dosages, replicate-level measurements, measurement terms and exact fitted-AUC method remain unqualified.",
+      "next_action": "Recover the original methods-only appendix and a permitted replicate manifest, then verify the prespecified compound pair and fix the published estimand before opening outcomes."
+    },
+    {
+      "id": "PCR-005",
+      "question": "Does public methods metadata change the provenance of the completed LockedDesign archive reproduction?",
+      "priority": 3,
+      "blocker": "complete",
+      "next_action": "Retain the original one-attempt result and watch methods metadata only."
+    }
+  ],
+  "sources": [
+    {
+      "stream": "PCR-001",
+      "kind": "geo",
+      "source_id": "shi-expression",
+      "identifier": "GSE194249",
+      "question": "Does the series now list a separately versioned, complete processed expression matrix?",
+      "priority": 1,
+      "next_action": "Review changed expression file declarations against the exact 38-specimen, 130-gene requirements."
+    },
+    {
+      "stream": "PCR-001",
+      "kind": "geo",
+      "source_id": "shi-related-series",
+      "identifier": "GSE195623",
+      "question": "Does the related series name a permitted independent processed RNA expression package for the same specimens?",
+      "priority": 2,
+      "next_action": "Reconcile any new processed-expression locator with GSE194249. Keep AUC and other response files unopened."
+    },
+    {
+      "stream": "PCR-001",
+      "kind": "europepmc",
+      "source_id": "tiriac-methods",
+      "identifier": "10.1158/2159-8290.cd-18-0349",
+      "question": "Does the indexed Tiriac record point to an amended or newly accessible methods or development-input source?",
+      "priority": 2,
+      "next_action": "Resolve S8 or original scoring code, exact expression input provenance, and a numerical development-only control."
+    },
+    {
+      "stream": "PCR-001",
+      "kind": "figshare",
+      "source_id": "tiriac-s5",
+      "identifier": 22533046,
+      "question": "Does AACR still identify the versioned Tiriac Table S5 signature source and its declared licence?",
+      "priority": 2,
+      "next_action": "Retain the already reviewed v1 identity and assess metadata differences before considering any later version."
+    },
+    {
+      "stream": "PCR-002",
+      "kind": "europepmc",
+      "source_id": "sanger-organoid-dependencies",
+      "identifier": "10.1038/s41586-026-10830-y",
+      "question": "Does the original Sanger paper identify a new separately measured series beyond the four audited paired pancreatic donors?",
+      "priority": 3,
+      "next_action": "Retain the accepted four-donor receipt and require a separate measured, donor-adjudicated cohort before confirmation."
+    },
+    {
+      "stream": "PCR-002",
+      "kind": "europepmc",
+      "source_id": "guo-pdac-dependencies",
+      "identifier": "10.1016/j.celrep.2025.116191",
+      "question": "Does the dependency source link any donor-disjoint paired PDAC organoid measurements for the locked endpoint?",
+      "priority": 3,
+      "next_action": "Preserve the published cell-line findings as prior evidence. Qualify any new PDO cohort by matched measured endpoints and donor provenance."
+    },
+    {
+      "stream": "PCR-003",
+      "kind": "figshare",
+      "source_id": "dilly-original-table-1",
+      "identifier": 32699721,
+      "question": "Can the original-cohort supplement be identified and distinguished from pooled Table 2 by versioned metadata?",
+      "priority": 2,
+      "next_action": "Pin the provider declaration for file 65619009 and seek permitted blinded assay/pairing metadata for the adagrasib subgroup."
+    },
+    {
+      "stream": "PCR-003",
+      "kind": "europepmc",
+      "source_id": "dilly-resistance-methods",
+      "identifier": "10.1158/2159-8290.cd-24-0177",
+      "question": "Is there an amended source with per-timepoint H95 coverage and sensitivity for paired adagrasib-only PDAC samples?",
+      "priority": 3,
+      "next_action": "Verify any assay amendments and rule out cross-study or mixed-inhibitor reuse before assessing precision."
+    },
+    {
+      "stream": "PCR-004",
+      "kind": "europepmc",
+      "source_id": "driehuis-combination-methods",
+      "identifier": "10.1073/pnas.1911273116",
+      "question": "Can the supplement inventory lead to accessible exact methods and permitted replicate-level fixed-anchor data?",
+      "priority": 3,
+      "next_action": "Verify appendix availability, expected response formula, controls, replicate identity and file-level terms independently of article-index flags."
+    }
+  ]
+}

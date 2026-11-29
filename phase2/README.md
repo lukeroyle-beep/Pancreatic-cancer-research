@@ -1,5 +1,11 @@
 # PDAC Phase 2 local workflow
 
+The versioned standing successor is documented in the
+[standing mandate](../research/phase2/standing-mandate.md) and
+[operator runbook](../research/phase2/standing-runbook.md). Its installation and
+real scheduled evidence are reported separately; the following describes the
+preserved finite predecessor.
+
 Current operation, 29 November 2026: Luke released the real-work pause after
 PR #4 merged. The [real PCR-005 pilot](../research/phase2/real-pilot-2026-11-29.md)
 passed; the 900-second user LaunchAgent is registered. The finite queue is now

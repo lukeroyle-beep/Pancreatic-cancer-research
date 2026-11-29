@@ -1,0 +1,18 @@
+{
+  "command": "/Users/lukesmacminim41/Research/environments/phase1/bin/python -B -m pytest phase2/tests -q -p no:cacheprovider --junitxml=/private/tmp/pdac-acceptance-tests.xml",
+  "result": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "118",
+    "time": "38.561",
+    "timestamp": "2026-11-29T15:58:05.877808+00:00",
+    "hostname": "Lukes-Mac-mini.local"
+  },
+  "junit_sha256": "0deb7c79890f5d851d05312365ded7e413a7323023d5586f8a48617d0122b29b",
+  "environment": "Accepted Phase 1 environment; Snakemake cache access required outside managed sandbox",
+  "test_class": "synthetic and fixture tests; not real scientific analyses",
+  "live_model_turns": 0,
+  "seed_policy": "Metadata deterministic; RNA fixture protocol seeds pinned in phase2/protocols.json"
+}

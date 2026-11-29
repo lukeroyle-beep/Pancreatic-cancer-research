@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "review_scope": "Independent, read-only source and fixture review of model telemetry, coordinator custody and CLI routing",
+  "reviewed_at_utc": "2026-11-29T15:58:41.535179+00:00",
+  "reviewed_sources": [
+    {
+      "path": "phase2/pdac/model_guard.py",
+      "git_blob": "9db722bef558f926edbea50cbdbda09b0287fffe",
+      "sha256": "792c8620c32a05895503bd9489df93fab6da375c418ad76788f65e743fc3d247"
+    },
+    {
+      "path": "phase2/pdac/standing.py",
+      "git_blob": "3eec4b51d1eba1c8ace1a4cfb0ced97cadf7a27a",
+      "sha256": "e68d5542d2c3ef1a1192391dc10bb256c4510b8e445ce47d087bf1a3ba7436c8"
+    },
+    {
+      "path": "phase2/control.py",
+      "git_blob": "72e42bf5ff67ca70067c5aef567b4db0b701558a",
+      "sha256": "a676b1576c3bcdcc6419b2744a43f8509bfc474e603c2bce14085018e402e2d4"
+    }
+  ],
+  "fixture_command": "PYTHONDONTWRITEBYTECODE=1 $HOME/Research/environments/phase1/bin/python -m pytest -p no:cacheprovider phase2/tests/test_model_guard.py phase2/tests/test_standing.py -q",
+  "fixture_result": {
+    "tests_passed": 20,
+    "subtests_passed": 18
+  },
+  "checks": [
+    "Non-init commands dispatch through the recorded runtime snapshot. Successor-only actions fail closed on the legacy runtime.",
+    "Coordinator takes successor cycle and predecessor dispatcher locks, verifies exact predecessor snapshot and job custody, and requires health and owned live launchd registration before cutover.",
+    "Cycle recovery does not invent successful receipts. Status excludes qualification outputs whose current hash or verification flag fails.",
+    "Model status permits account, catalog and quota reads and keeps production model turns paused. Fixture transport uses synthetic allowlisted fields and proposal-only output. No read-only fixture receipt confers a quota reservation.",
+    "The manually invoked scheduled entry point is excluded from launchd-trigger classification in the tested case."
+  ],
+  "findings": [
+    {
+      "severity": "limitation",
+      "area": "cycle health evidence",
+      "observation": "A cycle with no executed job has preflight health evidence, with no postflight probe from the worker. Use the recorded preflight and worker status separately."
+    },
+    {
+      "severity": "limitation",
+      "area": "cycle status semantics",
+      "observation": "A terminal completed cycle describes orchestration. If its worker subreceipt is blocked, that cycle provides no qualifying analysis result."
+    },
+    {
+      "severity": "limitation",
+      "area": "natural trigger",
+      "observation": "Fixtures test trigger classification and schedule ownership logic. Natural timer execution requires fresh launchctl and cycle receipt evidence."
+    }
+  ],
+  "scope_limits": {
+    "real_model_calls": 0,
+    "live_service_calls": 0,
+    "measurement_files_opened": 0,
+    "live_telemetry_or_launchd_verified_by_this_review": false
+  },
+  "verdict": "No blocking defect found in the reviewed model guard, coordinator and CLI for a bounded metadata pilot. Live pilot, natural trigger and rollback evidence remain separate."
+}

@@ -39,8 +39,13 @@ def exclusive(path):
             fcntl.flock(stream, fcntl.LOCK_UN)
 
 
-def initialize(root, source, mode):
+def initialize(root, source, mode, predecessor=None):
     root, source = Path(root).resolve(), Path(source).resolve()
+    if predecessor is not None and mode == "real":
+        state = subprocess.run(["git", "status", "--porcelain"], cwd=source,
+                               capture_output=True, text=True, check=True).stdout
+        if state.strip():
+            raise ValueError("real successor requires a clean committed source revision")
     # mkdir is atomic: never adopt or overwrite an existing runtime.
     root.mkdir(parents=True, exist_ok=False)
     snapshot = root / "snapshot"
@@ -59,6 +64,9 @@ def initialize(root, source, mode):
               "source_revision": subprocess.run(["git", "rev-parse", "HEAD"], cwd=source,
                                                   capture_output=True, text=True, check=True).stdout.strip(),
               "threads": THREADS, "created_utc": dt.datetime.now(dt.timezone.utc).isoformat()}
+    if predecessor is not None:
+        config["successor"] = "standing-v1"
+        config["predecessor"] = str(Path(predecessor).resolve())
     atomic(root / "config.json", config)
     atomic(root / "reasoning-handoff.json", {
         "status": "human_scientific_gates_remain", "model_calls": 0,
@@ -71,7 +79,8 @@ def initialize(root, source, mode):
     (root / "control").chmod(0o700)
     db = ledger.connect(root)
     registry = read(snapshot / "workstreams.json")
-    for stream in registry["workstreams"]:
+    # Successor migrations do not reseed any historical job, especially PCR-005.
+    for stream in ([] if predecessor is not None else registry["workstreams"]):
         sid = stream["id"]
         spec = {"stream": sid, "protocol": "phase2-r1:" + digest(snapshot / "pcr005-protocol.md"),
                 "priority": 0 if sid in ("PCR-001", "PCR-005") else 10,
@@ -84,6 +93,9 @@ def initialize(root, source, mode):
     ledger.setting(db, "pause_reason", "usage_pause_until_explicit_release")
     ledger.setting(db, "released", "0")
     db.close()
+    if predecessor is not None:
+        from .standing import initialize_programme
+        initialize_programme(root, Path(predecessor).resolve())
     return status(root)
 
 
@@ -147,7 +159,7 @@ def terminate(child):
             child.wait(timeout=5)
 
 
-def dispatch(root):
+def dispatch(root, extra_fds=()):
     root = Path(root).resolve()
     with exclusive(root / "dispatcher.lock") as lock_fd:
         if lock_fd is None:
@@ -169,7 +181,7 @@ def dispatch(root):
                 return {"status": "idle"}
             # Conservative integration: hold an existing mathematics dispatcher lock.
             # The accepted mathematics runner itself limits its workload to one core.
-            math_root = Path.home() / "Research/runs/a398769"
+            math_root = Path.home() / "Research/runs/a398769" if config["mode"] == "real" else root / "fixture-mathematics"
             if math_root.exists():
                 if not (math_root / "dispatcher.lock").exists():
                     pause(root, "mathematics_coordination_unverified")
@@ -177,8 +189,8 @@ def dispatch(root):
                 with exclusive(math_root / "dispatcher.lock") as math_fd:
                     if math_fd is None:
                         return {"status": "other_research_busy"}
-                    return run_claim(root, config, db, [lock_fd, math_fd])
-            return run_claim(root, config, db, [lock_fd])
+                    return run_claim(root, config, db, [lock_fd, math_fd, *extra_fds])
+            return run_claim(root, config, db, [lock_fd, *extra_fds])
         finally:
             db.close()
 
