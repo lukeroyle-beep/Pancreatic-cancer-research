@@ -4,8 +4,12 @@
 instruction to initiate real research, the existing real runtime was released.
 Its first PCR-005 pilot passed and the user LaunchAgent was registered. A second
 manual dispatch was idle with unchanged output and attempt count. See the
-[real-pilot receipt](real-pilot-2026-11-29.md). PCR-001–004 remain scientifically
-blocked. The installation history below records the earlier paused delivery;
+[real-pilot receipt](real-pilot-2026-11-29.md). After Luke resolved the macOS
+Documents-access prompt, a [natural timer run](schedule-verification-2026-11-29.md)
+was observed to complete successfully at 15:02 UTC. PCR-001–004 remain
+scientifically blocked; no new analysis was performed by that scheduled check.
+The [PCR-001 qualification and next assignment](pcr001-next-assignment.md)
+record the separate interactive research work. The installation history below records the earlier paused delivery;
 do not repeat the initial release or installation on the live runtime.
 
 The original implementation was on `research/pdac-phase2-local-workflow`, based on merged
@@ -63,6 +67,15 @@ Inspect an installed service with:
 launchctl print "gui/$(id -u)/uk.lukeroyle.pdac.phase2"
 ```
 
+A configured interval or registered service is not proof that it is completing
+cycles or analysing data. Check run-count increments and successful exit, then
+inspect the ledger's eligible jobs and attempts. With no eligible jobs, this
+worker returns without starting Snakemake or refreshing household-health probes.
+Do not requeue a completed analysis merely to create activity. The initial
+permission stall was before the research monitor, so the 300-second attempt
+budget did not terminate it. No timer, code or ledger change was necessary after
+the permission issue was resolved.
+
 The uninstall operation checks ownership and verifies unload before removing the
 plist. Failure retains the plist and reports an error. Stop is cooperative at
 the next monitor check, normally seconds; health commands have bounded timeouts.
@@ -90,7 +103,9 @@ pins in another environment and record it; do not mutate Phase 1.
 
 PCR-001/002/003/004 are blocked ledger jobs, not automatic literature agents.
 Each has a next assignment and stop condition in `snapshot/workstreams.json`.
-The real PCR-005 job is queued behind the operational pause. Its only acquisition
+The real PCR-005 job completed on 29 November; its retained result is verified.
+The initial registry describes installation-time gates; use `control status`
+for the live ledger. Its only acquisition
 route is the fixed versioned Zenodo CSV, capped at 1,039,675 bytes and an exact
 SHA-256. Partial downloads are removed; corrupted cached input stops. Original
 archive terms and provenance are retained locally. No raw CSV enters Git.

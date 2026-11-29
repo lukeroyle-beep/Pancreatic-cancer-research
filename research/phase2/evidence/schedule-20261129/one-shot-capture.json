@@ -1,0 +1,16 @@
+{
+  "observed_utc": "2026-11-29T14:56:09.387786+00:00",
+  "command": [
+    "/bin/launchctl",
+    "debug",
+    "gui/501/uk.lukeroyle.pdac.phase2",
+    "--stdout",
+    "/tmp/pdac-schedule-20261129-next.stdout",
+    "--stderr",
+    "/tmp/pdac-schedule-20261129-next.stderr"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "This subcommand requires root privileges: debug\n",
+  "scope": "One-invocation stdout/stderr capture only. No program, argument, environment, interval or trigger change. launchctl clears debugging properties after one run."
+}

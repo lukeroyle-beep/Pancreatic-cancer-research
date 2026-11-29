@@ -1,0 +1,14 @@
+{
+  "launchd_plist_manual": {
+    "path": "/usr/share/man/man5/launchd.plist.5",
+    "sha256": "1c5f5041c1d3492988bfa6f9dc6d969dfd072d20af2703c28d9a8f6ed6aaadcb",
+    "verified_semantics": "StartInterval starts every N seconds; a firing while asleep or already running is missed."
+  },
+  "launchctl_manual": {
+    "path": "/usr/share/man/man1/launchctl.1",
+    "sha256": "cf8752dd8eb8c3370c7d03b333430aa68a665c907c475ea407cb1b6542083ae2",
+    "verified_semantics": "debug stdout/stderr properties apply to next invocation and clear after one invocation; attempted command required root and made no change."
+  },
+  "apple_documentation": "https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html",
+  "observed_date": "2026-11-29"
+}

@@ -1,0 +1,16 @@
+{
+  "source_command": "/usr/bin/log show --last 25m --style compact --predicate 'process == \"launchd\" AND eventMessage CONTAINS \"uk.lukeroyle.pdac.phase2\"'",
+  "scope": "Only PDAC service-inactive messages retained; no unrelated process logs",
+  "events": [
+    {
+      "timestamp_utc": "2026-11-29T14:47:04.607+00:00",
+      "message": "service inactive: uk.lukeroyle.pdac.phase2"
+    },
+    {
+      "timestamp_utc": "2026-11-29T15:02:05.072+00:00",
+      "message": "service inactive: uk.lukeroyle.pdac.phase2"
+    }
+  ],
+  "inactive_event_spacing_seconds": 900.465,
+  "interpretation": "Completed invocations approximately 900 seconds apart, corroborating run-counter observation. Not exact process start timestamps."
+}

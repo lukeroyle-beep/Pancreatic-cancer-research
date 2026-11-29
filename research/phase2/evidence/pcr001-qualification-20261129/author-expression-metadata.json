@@ -1,0 +1,68 @@
+{
+  "source": "https://api.github.com/repos/amssyqy/Pancreatic-cancer-organoids/git/trees/v1.0.0?recursive=1",
+  "observed_date": "2026-11-29",
+  "tag": "v1.0.0",
+  "tree_sha1": "7a49f59b0ab58ff051ce88a211b47dd0d83bfe16",
+  "main_tree_sha1": "7a49f59b0ab58ff051ce88a211b47dd0d83bfe16",
+  "truncated": false,
+  "blob_count": 39,
+  "license_file_present": false,
+  "selected_metadata": [
+    {
+      "path": "README.md",
+      "git_blob_sha1": "324e6f17916a2f4f2ce13ce1fd8f433a351d7851",
+      "bytes": 1658
+    },
+    {
+      "path": "code/Fig3/A-PCA/2000gene-exp-f.txt",
+      "git_blob_sha1": "f0d214365dc4c51be2b1076fe289f22443f36d0a",
+      "bytes": 767094
+    },
+    {
+      "path": "code/Fig3/A-PCA/pca.r",
+      "git_blob_sha1": "361ed11ffde48040d3d0b0ae6697ddfa07bd14ce",
+      "bytes": 1293
+    },
+    {
+      "path": "code/Fig3/B-Heatmap/finalheatmap.r",
+      "git_blob_sha1": "d713fea2054fee680288ec4555996c4c3505047f",
+      "bytes": 1337
+    },
+    {
+      "path": "code/Fig3/B-Heatmap/finalheatmap.txt",
+      "git_blob_sha1": "31ab752aa6077f6bc17ff69a506299a12c226477",
+      "bytes": 529702
+    },
+    {
+      "path": "code/Fig4/D-Heatmap-ATAC-RNA/final-network-max-enh.txt",
+      "git_blob_sha1": "3b29303af2149f34625096695bb0f0c00860ac48",
+      "bytes": 1635251
+    },
+    {
+      "path": "code/Fig4/D-Heatmap-ATAC-RNA/final-network-max-exp.txt",
+      "git_blob_sha1": "53a994174efac14a8289f547c680053cb77fba3e",
+      "bytes": 1607057
+    },
+    {
+      "path": "code/Fig4/D-Heatmap-ATAC-RNA/heatmap.r",
+      "git_blob_sha1": "20c375e96840ddde9f92ae76bd278171f2397801",
+      "bytes": 2432
+    }
+  ],
+  "author_code_read_only": [
+    {
+      "path": "code/Fig3/A-PCA/pca.r",
+      "interpretation": "Loads selected 2000-gene expression input, applies log(x+1) for PCA; not a complete unfiltered expression recovery pipeline."
+    },
+    {
+      "path": "code/Fig3/B-Heatmap/finalheatmap.r",
+      "interpretation": "Uses 40 columns of a figure-specific expression input, scales rows for heatmap; identity and seven-gene completeness not established."
+    },
+    {
+      "path": "code/Fig4/D-Heatmap-ATAC-RNA/heatmap.r",
+      "interpretation": "Reads header-free selected network expression, standardizes rows and caps z-scores to [-2,2] for figures; not a qualified complete matrix."
+    }
+  ],
+  "numeric_inputs_downloaded": false,
+  "author_code_executed": false
+}
