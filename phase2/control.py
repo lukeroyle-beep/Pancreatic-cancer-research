@@ -26,6 +26,10 @@ def main():
     sub.add_parser("commission-stop")
     sub.add_parser("rollback")
     sub.add_parser("model-status")
+    sub.add_parser("review-status")
+    review_import = sub.add_parser("review-import")
+    review_import.add_argument("--packet-id", required=True)
+    review_import.add_argument("--response", required=True, type=Path)
     sub.add_parser("pause")
     sub.add_parser("stop")
     resume = sub.add_parser("resume")
@@ -43,6 +47,8 @@ def main():
             tail += ["--release-pause", args.release_pause]
         if args.command == "commission":
             tail += ["--disposition", str(args.disposition.resolve())]
+        if args.command == "review-import":
+            tail += ["--packet-id", args.packet_id, "--response", str(args.response.absolute())]
         if args.command == "submit":
             tail += ["--assignment", str(args.assignment.resolve())]
         os.execv(config["python"], [config["python"], "-B", str(root / "snapshot/control.py"),

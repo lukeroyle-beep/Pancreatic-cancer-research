@@ -1,0 +1,42 @@
+{
+  "scope": "Independent engineering review of controller, packet custody, transport and integration; not scientific publication approval.",
+  "reviewers": [
+    "review_handoff",
+    "reasoning_transport"
+  ],
+  "findings_addressed": [
+    {
+      "issue": "Optional review faults could starve ordinary discovery",
+      "repair": "Quarantine defective plans and isolate optional review operations",
+      "tests": "corrupt accepted input followed by unrelated metadata advancement"
+    },
+    {
+      "issue": "Changed pinned findings did not trigger review",
+      "repair": "Compare project_finding evidence identities",
+      "tests": "changed_context trigger"
+    },
+    {
+      "issue": "Unattempted expired requests could not be refreshed",
+      "repair": "Rebind only unchanged, unattempted semantic packets with append-only binding history",
+      "tests": "expiry and pause/resume refresh; consumed attempts never retry"
+    },
+    {
+      "issue": "Ambiguous post-enqueue error lost attribution",
+      "repair": "Retain applying state and reconcile same immutable scientific/job identity",
+      "tests": "lost reply including OSError after durable enqueue"
+    },
+    {
+      "issue": "Import file read unbounded and CLI resolved symlinks",
+      "repair": "Bound regular-file read; preserve absolute symlink path through CLI",
+      "tests": "oversized, FIFO, symlink and wrapper forwarding"
+    },
+    {
+      "issue": "Negative evidence could not be cited",
+      "repair": "Include negative events, coverage, failures and exclusions in citation index",
+      "tests": "same-stream accepted; cross-stream rejected"
+    }
+  ],
+  "remaining_operational_limit": "Unattended model dispatch intentionally blocked; no real review or natural-cycle acceptance claimed.",
+  "final_verdict": "No remaining blocking engineering findings in reviewed source scope; no scientific approval or operational activation claim.",
+  "targeted_independent_tests_passed": 10
+}
