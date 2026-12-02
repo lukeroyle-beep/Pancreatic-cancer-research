@@ -50,10 +50,12 @@ output can reach the allowlisted admission path. Configured restrictions and
 observed event rejection are not proof that an unseen provider-side effect was
 impossible.
 
-Reserve every attempt durably before dispatch: at most one per rolling 24 hours,
-three per rolling seven days, one concurrent turn, at most 300 seconds. Failures,
-timeouts and interruptions consume the attempt. No automatic retry of a consumed
-review or replacement-runtime reset is permitted. Record reservations, attempted
+Reserve every attempt durably before dispatch. Routine reviews allow at most one
+reservation per rolling 24 hours and three per rolling seven days. All turns
+retain one-concurrent and 300-second limits. Failures, timeouts and interruptions consume the attempt. No
+automatic retry of a consumed review or replacement-runtime reset is permitted.
+The explicitly authorized commissioning recovery below has a separate finite
+allowance; it does not reset this routine budget. Record reservations, attempted
 dispatches, completed turns and accepted proposals separately. A dispatch whose
 acknowledgement is lost remains an attempted dispatch, not a confirmed success.
 
@@ -75,11 +77,26 @@ commands, URLs, protocol changes or new datasets.
 
 ## Commissioning and activation
 
-The approval covers implementation, independent engineering review, tests, a
-fresh versioned successor, one real review pilot, conditional activation if it
-passes, and observation of a subsequent naturally scheduled cycle. Preserve all
-predecessor receipts, jobs and attempts, and one consumer during cutover. Do not
-reuse a consumed pilot approval or claim that fixture tests prove live operation.
+The original approval covered implementation, independent engineering review,
+tests, a fresh versioned successor, one real review pilot, conditional activation
+and observation of a subsequent naturally scheduled cycle. That first pilot
+failed and remains recorded. Luke subsequently explicitly directed fixing the
+integration through activation and a verified natural cycle, without imposing a
+24-hour wait for commissioning failures. This is the authority for the bounded
+recovery below; it is not scientific approval. Preserve all predecessor receipts,
+jobs and attempts, and one consumer during cutover. Fixture tests do not prove
+live operation.
+
+The 2 December recovery permits at most **three additional commissioning attempt
+reservations**, serialized and retained across all recovery successors. Each is a
+separate operator-directed commissioning action following repair, tests and fresh
+no-turn configuration checks, with at most one reservation per frozen successor; the scheduled worker cannot retry a failed pilot.
+The allowance is bound to the failed commissioning history and this recovery
+authorization. It expires on successful commissioning, and a runtime replacement
+cannot replenish it. Every failure continues to hold automatic reviews. Routine
+24-hour and seven-day limits do not delay these commissioning recovery attempts.
+One-concurrent and 300-second limits, subscription-only operation, no fallback,
+confinement, validation and every scientific gate still apply.
 
 The successor inherits only verified scientific custody and separately releases
 its explicit transfer pause before the review pilot. The review lane starts held.
@@ -97,4 +114,6 @@ preserved PCR-005 custody. A registered timer alone is insufficient.
 
 Release receipts must distinguish implementation, fixture validation, actual
 pilot outcome, activation and natural scheduled operation. An unsuccessful pilot
-leaves automatic reviews held and consumes its one attempt.
+leaves automatic reviews held and consumes its attempt. A recovery attempt needs
+a separately prepared, verified successor preserving that hold and the complete
+attempt history; ordinary resume cannot release the review incident.

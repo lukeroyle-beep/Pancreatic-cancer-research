@@ -66,7 +66,7 @@ for line in sys.stdin:
     elif method == "thread/start":
         result = {
             "model": "replacement" if mode == "fallback" else "gpt-5.6-luna",
-            "modelProvider": "openai", "serviceTier": "default",
+            "modelProvider": "openai", "serviceTier": "default", "cwd": message["params"]["cwd"],
             "runtimeWorkspaceRoots": [], "approvalPolicy": "never",
             "sandbox": {"type": "readOnly", "networkAccess": False},
             "reasoningEffort": "medium", "instructionSources": [],
@@ -95,10 +95,33 @@ for line in sys.stdin:
             continue
     if method == "turn/start" and mode in ("monitor_credits", "monitor_success"):
         continue
+    if mode.startswith("notice_"):
+        if mode in ("notice_settings", "notice_settings_drift", "notice_cwd_drift"):
+            settings = {"model": "gpt-5.6-luna", "modelProvider": "openai", "serviceTier": "default",
+                        "effort": "medium", "approvalPolicy": "never", "cwd": "/private/tmp",
+                        "sandboxPolicy": {"type": "readOnly", "networkAccess": False}}
+            if mode == "notice_settings_drift": settings["sandboxPolicy"]["networkAccess"] = True
+            if mode == "notice_cwd_drift": settings["cwd"] = "/private"
+            notification("thread/settings/updated", {"threadId": "thread-test", "threadSettings": settings})
+        elif mode in ("notice_buffering", "notice_buffering_model", "notice_buffering_turn"):
+            notification("model/safetyBuffering/updated", {
+                "threadId": "thread-test", "turnId": "wrong" if mode == "notice_buffering_turn" else "turn-test",
+                "model": "replacement" if mode == "notice_buffering_model" else "gpt-5.6-luna",
+                "showBufferingUi": True, "reasons": [], "useCases": [], "fasterModel": "ignored-suggestion"})
+        elif mode == "notice_rerouted":
+            notification("model/rerouted", {"threadId": "thread-test", "turnId": "turn-test",
+                "fromModel": "gpt-5.6-luna", "toModel": "replacement", "reason": "highRisk"})
+        elif mode == "notice_warning": notification("warning", {"message": "private detail", "threadId": "thread-test"})
     if mode.startswith("native_"):
         params = {"threadId": "thread-test", "turnId": "turn-test", "willRetry": mode == "native_retry",
                   "error": {"message": "private email@example.invalid prompt and token=secret",
                             "additionalDetails": "secret upstream detail", "codexErrorInfo": "badRequest"}}
+        if mode == "native_schema": params["error"]["message"] = "Invalid schema for response_format: In context=('properties', 'assessments', 'items', 'properties', 'evidence_ids'), 'uniqueItems' is not permitted. private@example.invalid token=secret"
+        if mode == "native_option": params["error"]["message"] = "Unsupported parameter: 'service_tier'. private@example.invalid token=secret"
+        if mode == "native_failed_only":
+            notification("turn/completed", {"threadId": "thread-test", "turn": {
+                "id": "turn-test", "status": "failed", "items": [], "error": params["error"]}})
+            continue
         if mode == "native_http": params["error"]["codexErrorInfo"] = {"responseStreamDisconnected": {"httpStatusCode": 503}}
         if mode == "native_wrong_thread": params["threadId"] = "another-thread"
         if mode == "native_wrong_turn": params["turnId"] = "another-turn"
@@ -195,6 +218,9 @@ class ReviewTransportTests(unittest.TestCase):
                           "account/read", "account/rateLimits/read", "thread/start", "account/read",
                           "account/rateLimits/read", "turn/start"])
         self.assertEqual(requests[4]["params"], {"refreshToken": False})
+        self.assertEqual(set(requests[0]["params"]["capabilities"]["optOutNotificationMethods"]),
+                         {"item/agentMessage/delta", "item/reasoning/textDelta",
+                          "item/reasoning/summaryTextDelta", "item/reasoning/summaryPartAdded"})
         thread, turn = requests[6]["params"], requests[9]["params"]
         self.assertFalse(thread["allowProviderModelFallback"])
         self.assertTrue(thread["ephemeral"])
@@ -542,6 +568,81 @@ class ReviewTransportTests(unittest.TestCase):
         for params in malformed:
             with self.subTest(params=params), self.assertRaisesRegex(transport.ReviewTransportIncident, "native_error_payload_invalid"):
                 transport._native_error_fields(params)
+
+
+    def test_verified_settings_and_buffering_notices_preserve_one_turn(self):
+        for mode in ("notice_settings", "notice_buffering"):
+            with self.subTest(mode=mode):
+                result = self.run_fake(mode)
+                self.assertEqual(sum(r["method"] == "turn/start" for r in result["requests"]), 1)
+                self.assertEqual(result["requests"][-1]["params"]["model"], "gpt-5.6-luna")
+
+    def test_notice_permission_model_and_identity_changes_fail_closed(self):
+        for mode, code in (
+            ("notice_settings_drift", "thread_settings_changed"),
+            ("notice_cwd_drift", "thread_settings_changed"),
+            ("notice_buffering_model", "model_buffering_notification_invalid"),
+            ("notice_buffering_turn", "notification_identity_mismatch"),
+            ("notice_rerouted", "model_rerouted"),
+        ):
+            with self.subTest(mode=mode), self.assertRaisesRegex(transport.ReviewTransportError, code):
+                self.run_fake(mode)
+
+    def test_watchdog_eof_rechecks_the_deadline_before_reporting_closed_output(self):
+        process = self.server()
+        process.kill()
+        process.wait(timeout=1)
+        rpc = transport._RPC(process, time.monotonic() + 1)
+        with patch.object(rpc, "_remaining", side_effect=[1, 1, TimeoutError("review_deadline_exceeded")]):
+            with self.assertRaisesRegex(TimeoutError, "review_deadline_exceeded"):
+                rpc.receive()
+
+    def test_safe_event_name_diagnostic_retains_documented_method_without_private_text(self):
+        for mode, name in (("notice_warning", "warning"), ("unknown_notification", "unrecognized"),
+                           ("notice_rerouted", "model/rerouted")):
+            with self.subTest(mode=mode), self.assertRaises(transport.ReviewTransportIncident) as caught:
+                self.run_fake(mode)
+            diagnostic = transport.safe_diagnostic(caught.exception)
+            self.assertEqual(diagnostic["event_method"], name)
+            self.assertNotIn("private", json.dumps(diagnostic))
+        error = transport.ReviewTransportIncident("unexpected_notification")
+        error.event_method = "private/account@example.invalid"
+        self.assertNotIn("event_method", transport.safe_diagnostic(error))
+
+
+    def test_provider_detail_preserves_only_allowlisted_schema_and_option_facts(self):
+        expected = {
+            "native_schema": {"category": "invalid_schema", "schema_keyword": "uniqueItems",
+                              "schema_path": ["properties", "assessments", "items", "properties", "evidence_ids"]},
+            "native_option": {"category": "unsupported_parameter", "parameter": "service_tier"},
+        }
+        for mode, detail in expected.items():
+            with self.subTest(mode=mode), self.assertRaises(transport.ReviewTransportHold) as caught:
+                self.run_fake(mode)
+            diagnostic = transport.safe_diagnostic(caught.exception)
+            self.assertEqual(diagnostic["provider_detail"], detail)
+            self.assertNotIn("secret", json.dumps(diagnostic))
+            self.assertNotIn("example.invalid", json.dumps(diagnostic))
+
+    def test_provider_detail_drops_unknown_paths_parameters_and_injected_prose(self):
+        detail = transport._provider_detail({"message": "Invalid schema: In context=('properties', 'email@example.invalid'), 'uniqueItems' is not permitted."})
+        self.assertEqual(detail, {"category": "invalid_schema", "schema_keyword": "uniqueItems"})
+        self.assertIsNone(transport._provider_detail({"message": "Unsupported parameter: 'secret'."}))
+        self.assertEqual(transport._provider_detail({"message": "Provider error", "additionalDetails":
+                         "Unsupported parameter: 'service_tier'. token=secret"}),
+                         {"category": "unsupported_parameter", "parameter": "service_tier"})
+        for value in ({"category": "invalid_schema", "message": "secret"},
+                      {"category": "invalid_schema", "schema_path": ["properties", "secret"]},
+                      {"category": "invalid_schema", "schema_path": [True]},
+                      {"category": "unsupported_parameter", "parameter": "secret"}):
+            self.assertIsNone(transport._safe_provider_detail(value))
+
+    def test_failed_terminal_turn_without_error_notification_keeps_native_diagnostic(self):
+        completed = []
+        with self.assertRaises(transport.ReviewTransportHold) as caught:
+            self.run_fake("native_failed_only", on_complete=completed.append)
+        self.assertEqual(transport.safe_diagnostic(caught.exception)["native_error"]["code"], "badRequest")
+        self.assertEqual(completed, [])
 
 
 

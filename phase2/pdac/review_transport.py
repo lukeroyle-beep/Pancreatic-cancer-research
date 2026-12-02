@@ -7,6 +7,7 @@ reserve, quota reset, fallback model, API key, or paid route is used. A changed
 client/configuration needs a new local commissioning receipt. Private protocol
 tests use fake servers and do not count as model execution evidence.
 """
+import ast
 import contextlib
 import datetime as dt
 from hashlib import sha256
@@ -27,7 +28,7 @@ MODEL, EFFORT, TIER, WIRE_TIER = "gpt-5.6-luna", "medium", "standard", "default"
 MAX_TURN_SECONDS = 300
 RECEIPT = "review-transport-commissioning.json"
 CHECK_SECONDS = 15
-PROFILE_VERSION = "review-v2-confinement-1"
+PROFILE_VERSION = "review-v2-confinement-2"
 _KILL_STATE_LOCK = threading.Lock()
 DISABLED_FEATURES = (
     "apps", "plugins", "remote_plugin", "plugin_sharing", "hooks", "memories",
@@ -62,8 +63,23 @@ NOTIFICATIONS = frozenset({
     "turn/completed", "item/started", "item/completed",
     "item/agentMessage/delta", "item/reasoning/textDelta",
     "item/reasoning/summaryTextDelta", "item/reasoning/summaryPartAdded",
-    "remoteControl/status/changed", "error",
+    "remoteControl/status/changed", "error", "thread/settings/updated",
+    "model/safetyBuffering/updated", "model/rerouted",
 })
+# Final items carry the complete response. Suppress only unused text deltas,
+# never tool lifecycles, native errors, model changes or permission notices.
+_UNUSED_DELTAS = (
+    "item/agentMessage/delta", "item/reasoning/textDelta",
+    "item/reasoning/summaryTextDelta", "item/reasoning/summaryPartAdded",
+)
+_DIAGNOSTIC_METHODS = NOTIFICATIONS | {
+    "warning", "configWarning", "deprecationNotice", "skills/changed",
+    "thread/name/updated", "thread/archived", "thread/closed",
+    "thread/environment/connected", "thread/environment/disconnected",
+    "model/verification", "mcpServer/startupStatus/updated", "serverRequest/resolved",
+    "app/list/updated", "turn/plan/updated", "turn/diff/updated",
+    "hook/started", "hook/completed", "unrecognized",
+}
 ITEM_TYPES = frozenset({"userMessage", "agentMessage", "reasoning"})
 
 
@@ -123,7 +139,8 @@ _SAFE_ERROR_CODES = frozenset({
     'unexpected_mcp_capability', 'unexpected_notification',
     'unexpected_response', 'unexpected_server_request',
     'unexpected_tool_or_item', 'unknown_transport_error',
-    'unsupported_mcp_configuration',
+    'unsupported_mcp_configuration', 'thread_settings_changed',
+    'model_buffering_notification_invalid', 'model_rerouted',
 })
 _NATIVE_STRING_CODES = frozenset({
     "contextWindowExceeded", "sessionBudgetExceeded", "usageLimitExceeded",
@@ -135,6 +152,75 @@ _NATIVE_HTTP_CODES = frozenset({
     "responseStreamDisconnected", "responseTooManyFailedAttempts",
 })
 _NATIVE_CODES = _NATIVE_STRING_CODES | _NATIVE_HTTP_CODES | {"unspecified", "activeTurnNotSteerable"}
+
+
+_PROVIDER_CATEGORIES = frozenset({"invalid_schema", "unsupported_parameter", "model_unavailable", "authentication_rejected"})
+_SCHEMA_KEYWORDS = frozenset({
+    "uniqueItems", "minLength", "maxLength", "minItems", "maxItems", "pattern", "const",
+    "additionalProperties", "required", "allOf", "oneOf", "anyOf", "not", "format",
+    "patternProperties", "dependentRequired", "dependentSchemas", "if", "then", "else",
+})
+_SCHEMA_PATH_PARTS = frozenset({
+    "properties", "items", "anyOf", "packet_id", "classification", "synthesis",
+    "assessments", "stream", "disposition", "summary", "evidence_ids", "unknowns",
+    "next_actions", "candidate_id", "rationale", "none_reason", "reserved_decisions",
+    "category", "question",
+})
+_REQUEST_PARAMETERS = frozenset({
+    "model", "service_tier", "reasoning", "reasoning.effort", "effort", "text.format",
+    "response_format", "output_schema", "tools", "tool_choice", "parallel_tool_calls",
+    "max_output_tokens", "stream", "temperature", "top_p",
+})
+
+
+def _safe_provider_detail(value):
+    if (type(value) is not dict or not set(value) <= {"category", "schema_keyword", "schema_path", "parameter"}
+            or type(value.get("category")) is not str or value["category"] not in _PROVIDER_CATEGORIES):
+        return None
+    if "schema_keyword" in value and (type(value["schema_keyword"]) is not str or value["schema_keyword"] not in _SCHEMA_KEYWORDS):
+        return None
+    if "parameter" in value and (type(value["parameter"]) is not str or value["parameter"] not in _REQUEST_PARAMETERS):
+        return None
+    if "schema_path" in value:
+        path = value["schema_path"]
+        if (type(path) is not list or not 1 <= len(path) <= 16
+                or any(not (type(part) is str and part in _SCHEMA_PATH_PARTS
+                            or type(part) is int and 0 <= part <= 100) for part in path)):
+            return None
+    return {key: list(val) if type(val) is list else val for key, val in value.items()}
+
+
+def _provider_detail(native):
+    # Derive a few technical facts; never retain arbitrary provider prose, a
+    # quoted value, account data, credentials, or user/source text.
+    pieces = [native.get(key) for key in ("message", "additionalDetails")]
+    message = "\n".join(value[:8192] for value in pieces if type(value) is str)
+    lower = message.lower()
+    if "invalid schema" in lower or "invalid_json_schema" in lower:
+        result = {"category": "invalid_schema"}
+        keyword = re.search(r"['\"]([A-Za-z]+)['\"]\s+(?:is|are)\s+(?:not permitted|not supported|not allowed|required)", message)
+        if keyword and keyword.group(1) in _SCHEMA_KEYWORDS:
+            result["schema_keyword"] = keyword.group(1)
+        context = re.search(r"context\s*=\s*(\([^)]{0,512}\))", message)
+        if context:
+            try:
+                path = ast.literal_eval(context.group(1))
+            except (ValueError, SyntaxError, RecursionError):
+                path = None
+            if type(path) is tuple:
+                candidate = {**result, "schema_path": list(path)}
+                if _safe_provider_detail(candidate) is not None:
+                    result = candidate
+        return result
+    if "unsupported parameter" in lower or "unsupported value" in lower or "not supported" in lower:
+        match = re.search(r"(?:parameter|value)\s*:?\s*['\"]([a-z_.]+)['\"]", lower)
+        if match and match.group(1) in _REQUEST_PARAMETERS:
+            return {"category": "unsupported_parameter", "parameter": match.group(1)}
+    if "model" in lower and any(x in lower for x in ("does not exist", "model_not_found", "model is not available")):
+        return {"category": "model_unavailable"}
+    if "invalid_api_key" in lower or "incorrect api key" in lower:
+        return {"category": "authentication_rejected"}
+    return None
 
 
 def _safe_native_fields(value):
@@ -172,10 +258,16 @@ def safe_diagnostic(error):
     result = {"code": code, "subtype": subtype,
               "hold_required": isinstance(error, ReviewTransportHold),
               "incident": isinstance(error, ReviewTransportIncident)}
+    method = getattr(error, "event_method", None)
+    if isinstance(error, ReviewTransportError) and type(method) is str and method in _DIAGNOSTIC_METHODS:
+        result["event_method"] = method
     if code == "native_turn_error":
         fields = _safe_native_fields(getattr(error, "native_error", None))
         if fields is not None:
             result["native_error"] = fields
+        detail = _safe_provider_detail(getattr(error, "provider_detail", None))
+        if detail is not None:
+            result["provider_detail"] = detail
     return result
 
 
@@ -222,6 +314,9 @@ def _raise_native_error(params, thread_id, turn_id):
         raise ReviewTransportIncident("notification_identity_mismatch")
     error = ReviewTransportHold("native_turn_error")
     error.native_error = fields
+    detail = _provider_detail(params["error"])
+    if detail is not None:
+        error.provider_detail = detail
     # Both willRetry values terminate the owned process; never continue or wait
     # for an advertised client retry. This remains a consumed failed attempt.
     raise error
@@ -286,7 +381,8 @@ def _settings(cwd, servers):
 
 def _profile_hash():
     return _hash({"version": PROFILE_VERSION, "instructions": INSTRUCTIONS,
-                  "settings": _settings("<temporary>", [])})
+                  "settings": _settings("<temporary>", []),
+                  "opt_out_notifications": list(_UNUSED_DELTAS)})
 
 
 def _binding(root):
@@ -454,6 +550,35 @@ def _check_item(item):
         raise ReviewTransportIncident("unexpected_tool_or_item")
 
 
+def _check_settings_notice(params, *, thread_id=None, cwd=None):
+    settings = params.get("threadSettings")
+    if type(settings) is not dict:
+        raise ReviewTransportIncident("thread_settings_changed")
+    expected = {"model": MODEL, "modelProvider": "openai", "effort": EFFORT,
+                "serviceTier": WIRE_TIER, "approvalPolicy": "never",
+                "sandboxPolicy": {"type": "readOnly", "networkAccess": False}}
+    if any(settings.get(k) != v for k, v in expected.items()):
+        raise ReviewTransportIncident("thread_settings_changed")
+    if type(settings.get("cwd")) is not str or not Path(settings["cwd"]).is_absolute():
+        raise ReviewTransportIncident("thread_settings_changed")
+    if cwd is not None and settings["cwd"] != str(cwd):
+        raise ReviewTransportIncident("thread_settings_changed")
+    if type(params.get("threadId")) is not str or not params["threadId"]:
+        raise ReviewTransportIncident("notification_identity_mismatch")
+    if thread_id is not None and params["threadId"] != thread_id:
+        raise ReviewTransportIncident("notification_identity_mismatch")
+
+
+def _check_buffering_notice(params):
+    if (params.get("model") != MODEL or type(params.get("showBufferingUi")) is not bool
+            or any(type(params.get(k)) is not str or not params[k] for k in ("threadId", "turnId"))
+            or any(type(params.get(k)) is not list or any(type(x) is not str for x in params[k])
+                   for k in ("reasons", "useCases"))
+            or params.get("fasterModel") is not None and type(params["fasterModel"]) is not str):
+        raise ReviewTransportIncident("model_buffering_notification_invalid")
+    # fasterModel is only a UI suggestion. We never act on it or alter the pin.
+
+
 def _check_notification(message):
     if "id" in message:
         # Includes approvals, auth refresh, dynamic tools and user-input requests.
@@ -461,7 +586,17 @@ def _check_notification(message):
         raise ReviewTransportIncident("unexpected_server_request")
     method, params = message.get("method"), message.get("params")
     if method not in NOTIFICATIONS or type(params) is not dict:
-        raise ReviewTransportIncident("unexpected_notification")
+        error = ReviewTransportIncident("unexpected_notification")
+        error.event_method = method if type(method) is str and method in _DIAGNOSTIC_METHODS else "unrecognized"
+        raise error
+    if method == "thread/settings/updated":
+        _check_settings_notice(params)
+    if method == "model/safetyBuffering/updated":
+        _check_buffering_notice(params)
+    if method == "model/rerouted":
+        error = ReviewTransportIncident("model_rerouted")
+        error.event_method = method
+        raise error
     if method == "error":
         _native_error_fields(params)
     if method == "remoteControl/status/changed" and params.get("status") != "disabled":
@@ -492,7 +627,7 @@ class _RPC:
         self.process, self.deadline = process, deadline
         self.sequence, self.total, self.count = 0, 0, 0
         self.buffer, self.events = bytearray(), []
-        self.thread_id, self.turn_id = None, None
+        self.thread_id, self.turn_id, self.cwd = None, None, None
         os.set_blocking(process.stdin.fileno(), False)
         os.set_blocking(process.stdout.fileno(), False)
 
@@ -534,6 +669,8 @@ class _RPC:
                         raise ReviewTransportError("invalid_rpc_message")
                     if "method" in message:
                         _check_notification(message)
+                        if message["method"] == "thread/settings/updated":
+                            _check_settings_notice(message["params"], thread_id=self.thread_id, cwd=self.cwd)
                         if message["method"] == "error":
                             _raise_native_error(message["params"], self.thread_id, self.turn_id)
                     return message
@@ -552,6 +689,9 @@ class _RPC:
                 if self.total > MAX_STREAM_BYTES:
                     raise ReviewTransportError("stream_size_exceeded")
                 if not chunk:
+                    # The watchdog may close stdout while select() is waking.
+                    # Preserve the deadline cause instead of mislabelling EOF.
+                    self._remaining()
                     raise ReviewTransportError("server_output_closed")
                 self.buffer.extend(chunk)
 
@@ -678,12 +818,14 @@ def _configuration(rpc, cwd, servers):
 def _initialize(rpc):
     rpc.request("initialize", {
         "clientInfo": {"name": "pdac_evidence_review", "version": "2.0"},
-        "capabilities": {"experimentalApi": True},
+        "capabilities": {"experimentalApi": True,
+                         "optOutNotificationMethods": list(_UNUSED_DELTAS)},
     })
     rpc.send({"method": "initialized"})
 
 
 def _thread(rpc, cwd):
+    rpc.cwd = str(cwd)
     started = rpc.request("thread/start", {
         "model": MODEL, "modelProvider": "openai", "serviceTier": WIRE_TIER,
         "allowProviderModelFallback": False, "ephemeral": True,
@@ -696,11 +838,15 @@ def _thread(rpc, cwd):
     if (started.get("model") != MODEL or started.get("modelProvider") != "openai"
             or started.get("serviceTier") != WIRE_TIER or started.get("reasoningEffort") != EFFORT
             or started.get("instructionSources") != [] or started.get("runtimeWorkspaceRoots") != []
-            or started.get("approvalPolicy") != "never"
+            or started.get("approvalPolicy") != "never" or started.get("cwd") != str(cwd)
             or started.get("sandbox") != {"type": "readOnly", "networkAccess": False}
             or type(thread) is not dict or thread.get("ephemeral") is not True
             or type(thread.get("id")) is not str or not thread["id"]):
         raise ReviewTransportError("thread_settings_unverified")
+    rpc.thread_id = thread["id"]
+    for event in rpc.events:
+        if event["method"] == "thread/settings/updated":
+            _check_settings_notice(event["params"], thread_id=rpc.thread_id, cwd=rpc.cwd)
     return thread["id"]
 
 
@@ -788,6 +934,9 @@ def _run_protocol(process, packet, schema, *, cwd, timeout=MAX_TURN_SECONDS,
         turn = result.get("turn", {})
         if type(turn) is not dict or type(turn.get("id")) is not str or not turn["id"]:
             raise ReviewTransportError("turn_identity_missing")
+        if turn.get("status") == "failed" and type(turn.get("error")) is dict:
+            _raise_native_error({"threadId": thread_id, "turnId": turn["id"],
+                                 "willRetry": False, "error": turn["error"]}, thread_id, turn["id"])
         if turn.get("status") not in {"inProgress", "completed"} or turn.get("error") is not None:
             raise ReviewTransportError("turn_failed")
         if type(turn.get("items", [])) is not list:
@@ -829,20 +978,23 @@ def _run_protocol(process, packet, schema, *, cwd, timeout=MAX_TURN_SECONDS,
             params, method = message["params"], message["method"]
             if method.startswith("item/") and (params.get("threadId") != thread_id
                                                or params.get("turnId") != turn_id):
-                raise ReviewTransportError("notification_identity_mismatch")
+                raise ReviewTransportIncident("notification_identity_mismatch")
             if method in {"turn/started", "turn/completed"} and (
                     params.get("threadId") != thread_id or params["turn"].get("id") != turn_id):
-                raise ReviewTransportError("notification_identity_mismatch")
+                raise ReviewTransportIncident("notification_identity_mismatch")
             if "threadId" in params and params["threadId"] != thread_id:
-                raise ReviewTransportError("notification_identity_mismatch")
+                raise ReviewTransportIncident("notification_identity_mismatch")
             if "turnId" in params and params["turnId"] != turn_id:
-                raise ReviewTransportError("notification_identity_mismatch")
+                raise ReviewTransportIncident("notification_identity_mismatch")
             if method == "item/completed":
                 remember(params["item"])
             if method == "turn/completed":
                 completed = params["turn"]
                 if completed.get("id") != turn_id or params.get("threadId") != thread_id:
-                    raise ReviewTransportError("notification_identity_mismatch")
+                    raise ReviewTransportIncident("notification_identity_mismatch")
+                if completed.get("status") == "failed" and type(completed.get("error")) is dict:
+                    _raise_native_error({"threadId": thread_id, "turnId": turn_id,
+                                         "willRetry": False, "error": completed["error"]}, thread_id, turn_id)
                 if completed.get("status") != "completed" or completed.get("error") is not None:
                     raise ReviewTransportError("turn_failed")
                 if on_complete:
@@ -871,7 +1023,8 @@ def _client(client):
     # secrets, CODEX_HOME override, proxy or endpoint override reaches the child.
     env = {name: os.environ[name] for name in
            ("HOME", "USER", "LOGNAME", "PATH", "TMPDIR", "LANG") if name in os.environ}
-    with tempfile.TemporaryDirectory(prefix="pdac-review-client-") as cwd:
+    with tempfile.TemporaryDirectory(prefix="pdac-review-client-") as temporary:
+        cwd = Path(temporary).resolve()
         args = [client["executable"], "app-server", "--stdio", "--strict-config"]
         for name, value in _settings(cwd, client["mcp_servers"]).items():
             args.extend(["-c", f"{name}={json.dumps(value)}"])

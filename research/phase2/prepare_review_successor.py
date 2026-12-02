@@ -6,7 +6,7 @@ transfer pause, and copies its ledgers/evidence to a fresh frozen revision. It
 never releases a pause, calls a model, dispatches a job or installs a schedule.
 """
 import argparse
-from contextlib import closing
+from contextlib import closing, nullcontext
 import importlib.util
 import json
 import os
@@ -25,7 +25,67 @@ SPEC = importlib.util.spec_from_file_location("review_upgrade_custody", Path(__f
 legacy = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(legacy)
 # v4 already carries immutable predecessor receipt copies; preserve that tree too.
-legacy.custody.EVIDENCE_DIRS += ("recovery-predecessor",)
+legacy.custody.EVIDENCE_DIRS += ("recovery-predecessor", "review-predecessor", "reviews")
+
+
+def _manifest(root):
+    """Preserve model receipts after real failed turns, without rewriting counts."""
+    result = {}
+    for name in legacy.custody.EVIDENCE_FILES:
+        path = root / name
+        if path.is_symlink() or (path.exists() and not path.is_file()):
+            raise ValueError("unsafe evidence file")
+        if path.is_file(): result[name] = digest(path)
+    model = read(root / "model-status.json")
+    if type(model.get("model_calls")) is not int or model["model_calls"] < 0:
+        raise ValueError("retained model accounting missing")
+    for name in legacy.custody.EVIDENCE_DIRS:
+        folder = root / name
+        if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
+            raise ValueError("unsafe evidence directory")
+        if not folder.is_dir(): continue
+        for path in sorted(folder.rglob("*")):
+            if path.is_symlink() or not (path.is_file() or path.is_dir()):
+                raise ValueError("unsafe evidence tree")
+            if path.is_file() and not (name == "admissions" and path == folder / ".lock"):
+                result[path.relative_to(root).as_posix()] = digest(path)
+    return result
+
+
+legacy.custody.tree_manifest = _manifest
+
+
+def _recovery_plan(old, cfg, authorization):
+    previous = review_upgrade.validate_inheritance(old)
+    if review_upgrade.blocked_reason(old):
+        raise ValueError("previous scientific transfer was not released")
+    if type(authorization) is not str or len(authorization.strip()) < 20:
+        raise ValueError("explicit bounded recovery authorization required")
+    failed = review_upgrade.failed_review(old)
+    if previous["kind"] == review_upgrade.RECOVERY_KIND:
+        authority = previous["recovery_authorization"]
+        if authorization != authority["attestation"]:
+            raise ValueError("recovery authorization cannot reset")
+        with legacy.copied_database(old / "programme.sqlite3") as db:
+            attempt = db.execute("SELECT purpose,authorization_id FROM research_review_attempts WHERE id=?", (failed["attempt_id"],)).fetchone()
+            count = db.execute("SELECT count(*) FROM research_review_attempts WHERE purpose='commissioning_recovery' AND authorization_id=?", (authority["authorization_id"],)).fetchone()[0]
+        if tuple(attempt) != ("commissioning_recovery", authority["authorization_id"]) or count >= review_upgrade.RECOVERY_LIMIT:
+            raise ValueError("bounded recovery authorization exhausted or unbound")
+    else:
+        if cfg["source_revision"] != review_upgrade.FAILED_REVIEW_REVISION:
+            raise ValueError("only exact failed v5 may start recovery")
+        with legacy.copied_database(old / "programme.sqlite3") as db:
+            if db.execute("SELECT count(*) FROM research_review_attempts WHERE kind='production'").fetchone()[0] != 1:
+                raise ValueError("initial failed pilot custody is not singular")
+        authority = {"schema_version": 1, "authorized_by": "Luke", "attestation": authorization,
+                     "failed_runtime_config_sha256": digest(old / "config.json"),
+                     "failed_review_id": failed["review_id"], "failed_attempt_id": failed["attempt_id"],
+                     "maximum_recovery_dispatches": review_upgrade.RECOVERY_LIMIT}
+        authority["authorization_id"] = key_for(authority)
+    return {"kind": review_upgrade.RECOVERY_KIND, "failed_review": failed,
+            "recovery_authorization": authority, "retained_holds": previous["retained_holds"],
+            "scientific_runtime": previous.get("scientific_runtime", previous["old_runtime"]),
+            "scientific_commissioning_sha256": review_upgrade.scientific_hash(previous)}
 
 
 def _jobs(root):
@@ -77,23 +137,29 @@ def _holds(old, cfg):
     return result
 
 
-def inspect(old, new, source, expected):
+def inspect(old, new, source, expected, recovery_authorization=None):
     old, new, source = [Path(p).absolute() for p in (old, new, source)]
     if any(p.resolve() != p for p in (old, new, source)) or new.exists() or old in new.parents or new in old.parents or source in new.parents:
         raise ValueError("fresh separate canonical runtime required")
     legacy.source_identity(source, expected)
     cfg = runner.verify_snapshot(old)
-    if cfg.get("source_revision") != review_upgrade.OLD_REVISION or cfg.get("mode") != "real" or cfg.get("successor") != "standing-v1":
-        raise ValueError("only exact accepted v4 can transfer")
+    recovering = (old / "review-preparation.json").exists()
+    if (cfg.get("mode") != "real" or cfg.get("successor") != "standing-v1"
+            or (not recovering and cfg.get("source_revision") != review_upgrade.OLD_REVISION)
+            or cfg.get("source_revision") == expected):
+        raise ValueError("exact accepted v4 or failed review successor with a new revision required")
     before = _jobs(old)
     if (before["settings"].get("paused") != "0" or before["settings"].get("pause_reason") != ""
             or before["settings"].get("released") != "1" or before["settings"].get("pilot_verified") != "1"):
         raise ValueError("active accepted worker required; never dispose of an existing hold")
     from pdac import commissioning
     if commissioning.blocked_reason(old): raise ValueError("scientific commissioning is not accepted")
-    accepted = read(old / "commissioning.json")
-    if accepted.get("source_revision") != review_upgrade.OLD_REVISION or accepted.get("status") != "accepted_paused":
-        raise ValueError("exact accepted v4 commissioning required")
+    recovery = _recovery_plan(old, cfg, recovery_authorization) if recovering else {}
+    if not recovering:
+        accepted = read(old / "commissioning.json")
+        if accepted.get("source_revision") != review_upgrade.OLD_REVISION or accepted.get("status") != "accepted_paused":
+            raise ValueError("exact accepted v4 commissioning required")
+        if recovery_authorization is not None: raise ValueError("recovery requires a failed review predecessor")
     scientific = {}
     for name in review_upgrade.SCIENTIFIC_FILES:
         scientific[name] = digest(old / "snapshot" / name)
@@ -110,27 +176,29 @@ def inspect(old, new, source, expected):
         if db.execute("SELECT 1 FROM cycles WHERE finished IS NULL").fetchone():
             raise ValueError("unfinished discovery cycle cannot transfer")
         programme_hash = legacy.custody.logical_digest(db)
+    history_names = (("config.json", "predecessor.json", "review-preparation.json", "review-upgrade-release.json", "review-transport-commissioning.json")
+                     if recovering else ("config.json", "predecessor.json", "preparation.json", "commissioning.json", "cutover.json"))
     return {"schema_version": 1, "kind": "review-successor-v1", "status": "plan_only",
             "old_runtime": str(old), "old_revision": cfg["source_revision"],
             "old_config_sha256": digest(old / "config.json"), "old_settings_before": before["settings"],
             "old_jobs": before, "old_programme_sha256": programme_hash,
             "new_runtime": str(new), "new_revision": expected,
-            "original_custody": original, "retained_holds": _holds(old, cfg),
+            "original_custody": original, "retained_holds": recovery.get("retained_holds") if recovering else _holds(old, cfg),
             "scientific_files": scientific, "scientific_protocol_changed": False,
-            "history_files": {name: digest(old / name) for name in ("config.json", "predecessor.json", "preparation.json", "commissioning.json", "cutover.json")},
+            "history_files": {name: digest(review_upgrade._file(old, name)) for name in history_names},
             "preserved_files": legacy.custody.tree_manifest(old),
             "schedule_state": live, "saved_schedule": saved,
-            "new_attempts": 0, "model_calls": 0}
+            "new_attempts": 0, "model_calls": 0, **recovery}
 
 
-def prepare(old, new, source, expected, mutate=False):
+def prepare(old, new, source, expected, mutate=False, recovery_authorization=None):
     old, new, source = [Path(p).absolute() for p in (old, new, source)]
-    inspect(old, new, source, expected)
+    inspect(old, new, source, expected, recovery_authorization)
     if not mutate:
         with legacy.existing_lock(old / "cycle.lock"), legacy.existing_lock(old / "dispatcher.lock"):
-            return inspect(old, new, source, expected)
-    with standing.lifecycle_lock(), legacy.existing_lock(old / "cycle.lock"), legacy.existing_lock(old / "dispatcher.lock"):
-        plan = inspect(old, new, source, expected)
+            return inspect(old, new, source, expected, recovery_authorization)
+    with standing.lifecycle_lock(), legacy.existing_lock(old / "cycle.lock"), legacy.existing_lock(old / "dispatcher.lock"), (legacy.existing_lock(old / "review.lock") if (old / "review-preparation.json").exists() else nullcontext()):
+        plan = inspect(old, new, source, expected, recovery_authorization)
         args = standing.schedule_arguments(old)
         schedule = standing.schedule_path(standing.LABEL)
         if plan["schedule_state"] == "owned":
@@ -181,8 +249,9 @@ def main():
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--expected-revision", required=True)
     parser.add_argument("--prepare", action="store_true")
+    parser.add_argument("--recovery-authorization", help="Exact explicit bounded recovery attestation; retained across descendants")
     args = parser.parse_args()
-    print(json.dumps(prepare(args.old_root, args.new_root, args.source_phase2, args.expected_revision, args.prepare), indent=2, sort_keys=True))
+    print(json.dumps(prepare(args.old_root, args.new_root, args.source_phase2, args.expected_revision, args.prepare, args.recovery_authorization), indent=2, sort_keys=True))
 
 
 if __name__ == "__main__": main()

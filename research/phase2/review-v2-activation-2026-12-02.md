@@ -1,7 +1,8 @@
 # Review policy v2 commissioning, 2 December 2026
 
-Status: **the single live commissioning attempt failed; automatic reviews remain
-held and no schedule is installed**. The installed revision passed **433 tests
+Historical outcome of the first pilot: **the single live commissioning attempt
+failed; automatic reviews remained held and no schedule was installed**.
+The separately authorized recovery is recorded below. The installed revision passed **433 tests
 and 69 subtests** and independent engineering review before the pilot. Those
 results are in [validation.json](evidence/review-v2-20261202/validation.json) and
 [independent-review.json](evidence/review-v2-20261202/independent-review.json).
@@ -127,6 +128,14 @@ and [repair review](evidence/review-v2-20261202/repair-independent-review.json).
 These repairs are source changes only; v5's frozen installation and failed
 attempt were not overwritten. No second model turn was launched. A further pilot
 requires an explicitly authorized, reviewed recovery that retains the consumed
-attempt and hold history. Under the existing daily budget it cannot be eligible
-before **3 December 2026, 19:15:01 UTC**. Activation and natural-cycle acceptance
-remain outstanding; this document does not authorize that recovery.
+attempt and hold history. At that point the original routine budget would have delayed another attempt
+until **3 December 2026, 19:15:01 UTC**. That was an operating-policy restriction,
+not a scientific gate. Luke subsequently explicitly authorized fixing the
+integration through activation and a verified natural cycle without that
+commissioning delay. The bounded recovery amendment in
+[policy v2](review-policy-v2.md) supersedes the delay while preserving this failed
+attempt and its hold history. Recovery implementation and live receipts follow
+separately; this historical record does not claim they have passed.
+
+The separately authorized implementation and live recovery evidence are tracked
+in [the recovery report](review-recovery-2026-12-02.md).

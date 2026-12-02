@@ -27,7 +27,7 @@ def main():
     sub.add_parser("rollback")
     sub.add_parser("model-status")
     sub.add_parser("review-status")
-    for name in ("review-commission", "review-activate", "review-upgrade-release"):
+    for name in ("review-commission", "review-commission-recovery", "review-activate", "review-upgrade-release"):
         action = sub.add_parser(name)
         action.add_argument("--authorization", required=True)
     review_hold = sub.add_parser("review-hold")
@@ -54,7 +54,7 @@ def main():
             tail += ["--disposition", str(args.disposition.resolve())]
         if args.command == "review-import":
             tail += ["--packet-id", args.packet_id, "--response", str(args.response.absolute())]
-        if args.command in ("review-commission", "review-activate", "review-upgrade-release"):
+        if args.command in ("review-commission", "review-commission-recovery", "review-activate", "review-upgrade-release"):
             tail += ["--authorization", args.authorization]
         if args.command == "review-hold":
             tail += ["--reason", args.reason]

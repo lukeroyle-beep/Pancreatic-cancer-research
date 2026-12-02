@@ -38,14 +38,15 @@ def runtime(tmp_path, monkeypatch):
     return root, clock, candidate
 
 
-def fake_transport(monkeypatch, *, actions=True, failure=None):
+def fake_transport(monkeypatch, *, actions=True, failure=None, initial_counts=None):
     calls = []
+    initial_counts = initial_counts or {"reservations": 0, "dispatch_attempts": 0, "completed": 0}
 
     def propose(root, packet, schema, *, timeout, on_dispatch, on_complete, on_checkpoint=None):
         assert timeout == 300
         assert schema == review.wire_schema()
         assert read(root / "config.json")["mode"] == "real"
-        assert review.attempt_counts(root)["reservations"] == len(calls) + 1
+        assert review.attempt_counts(root)["reservations"] == initial_counts["reservations"] + len(calls) + 1
         calls.append(packet["packet_id"])
         if on_checkpoint is not None:
             on_checkpoint()
@@ -55,12 +56,12 @@ def fake_transport(monkeypatch, *, actions=True, failure=None):
                    "model": review.POLICY["model"], "effort": review.POLICY["reasoning_effort"],
                    "tier": "standard", "wire_tier": "default", "account_fingerprint": "a" * 64}
         on_dispatch(receipt)
-        assert review.attempt_counts(root)["dispatch_attempts"] == len(calls)
+        assert review.attempt_counts(root)["dispatch_attempts"] == initial_counts["dispatch_attempts"] + len(calls)
         if failure == "after_dispatch":
             raise TimeoutError("synthetic response loss")
         if failure != "missing_completion":
             on_complete({**receipt, "turn_id": "synthetic-turn", "status": "completed"})
-            assert review.attempt_counts(root)["completed"] == len(calls)
+            assert review.attempt_counts(root)["completed"] == initial_counts["completed"] + len(calls)
         if failure == "invalid_response":
             return b'{"classification":"scientific_approval"}'
         return canonical(response(packet, actions=actions))
@@ -394,22 +395,24 @@ def test_active_hold_persists_across_worker_pause_resume(runtime, monkeypatch):
     expect_counts(root, 1, 1, 1, 1)
 
 
-def test_active_turns_share_pilot_rolling_budget_and_do_not_repeat_unchanged_evidence(runtime, monkeypatch):
+def test_routine_budget_excludes_commissioning_and_does_not_repeat_unchanged_evidence(runtime, monkeypatch):
     root, clock, _ = runtime
     calls = fake_transport(monkeypatch, actions=False)
     review.commission(root, AUTHORIZATION)
     review.activate(root, AUTHORIZATION)
-    for day in (1, 2, 3):
+    for day in (1, 2, 3, 4):
         clock[0] += 86401
         negative_event(root, 800 + day)
         staged = review.stage(root)
         assert staged.get("packet_id")
         result = review.run_pending(root)
-        assert result["status"] == ("reviewed_no_action" if day < 3 else "attempt_budget_exhausted")
+        assert result["status"] == ("reviewed_no_action" if day < 4 else "attempt_budget_exhausted")
         review.run_pending(root)
-        assert len(calls) == min(day + 1, 3)
-    expect_counts(root, 3, 3, 3, 3)
-    assert review.status(root)["model_calls"] == 3
+        assert len(calls) == min(day + 1, 4)
+    expect_counts(root, 4, 4, 4, 4)
+    assert review.status(root)["model_calls"] == 4
+    assert review.purpose_counts(root)["initial_commissioning"]["reservations"] == 1
+    assert review.purpose_counts(root)["routine"]["reservations"] == 3
 
 
 def test_active_model_turn_checks_current_health_before_reserving(runtime, monkeypatch):
