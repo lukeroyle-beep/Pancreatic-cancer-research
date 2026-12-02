@@ -1,0 +1,66 @@
+{
+  "objective": "Correct overrestrictive commissioning coverage gate, preserve v3 failed custody in reviewed v4 successor, restore standing autonomous metadata discovery and verify one natural scheduled cycle.",
+  "semantic_intent": "execute",
+  "project": "Pancreatic Cancer Research",
+  "repository": "/private/tmp/pdac-evidence-milestone-20261202",
+  "context_candidates": [
+    {
+      "source": "Current direct autonomy clarification plus standing-mandate.md and original programme request",
+      "authority": "canonical",
+      "available": true,
+      "verified": true,
+      "write_back_allowed": false,
+      "content_sha256": "4f605854d072339d4fbb8ca44f5bc0fb432a535b4976983bd8ae28df8777bbb0"
+    }
+  ],
+  "constraints": [
+    "Preserve original v3 failed marker, all attempts/cursors and v2/original holds",
+    "Never reinterpret operator, health, cleanup, integrity or ownership failure as provider partial",
+    "One active consumer, existing15-minute schedule/resource/A398769/household checks",
+    "No new scientific numerical action, outcomes, licence decision, unattended model call or spend",
+    "No merge or external publication"
+  ],
+  "acceptance_criteria": [
+    "Partial bounded/provider discovery can qualify with exact selected verified metadata and healthy postflight; protected failures remain blocked",
+    "Versioned preparation preserves both ledgers and all historical failed evidence without resets or reruns",
+    "Independent review and focused/full tests pass before host release",
+    "Current-revision pilot passes existing publication/search/output gates under corrected coverage policy",
+    "Sole natural15-minute launchd cycle verifies new eligible metadata with healthy postflight; no manual substitute",
+    "Final GitHub draft and current actual status distinguish metadata from biology and simulation"
+  ],
+  "expected_outputs": [
+    "Correctedstanding-autonomy implementation and policy",
+    "Reviewedversionedrecovery and sourceboundoperationalreceipts",
+    "UpdateddraftPR10 and actualnextscheduledaction"
+  ],
+  "non_goals": [
+    "Changedscientificmethods",
+    "Repeatedarchivedbenchmark",
+    "Auto-releaseoftruehealth/operatorholds",
+    "Mergeorpublication"
+  ],
+  "affected_systems": [
+    "New frozen v4 runtime only afterreview",
+    "Sameownedstanding launchdservice",
+    "ExistingdraftPR10"
+  ],
+  "plan_confirmed": true,
+  "execution_authority": {
+    "task_authorized": true,
+    "action_gate": {
+      "authorized": true,
+      "action_class": "external_reversible",
+      "scope": "Routine operational repair and reviewed versioned standing-worker recovery on same Mac/service under current user autonomy clarification",
+      "source": "Original explicit standing programme instruction and current direct correction of per-run approval interpretation"
+    }
+  },
+  "rollback": [
+    "On actual protected failure stop only owned successor, retain all failed evidence and ancestor holds; no legacy rollback or retries that overwrite history"
+  ],
+  "test_plan": [
+    "Synthetic partialcoverage and protected-failure tests",
+    "Custody-preserving recovery migration fixtures incl interruptedprep",
+    "Fullphase2suite and independentreview",
+    "Guardedcurrent-revisionmetadata pilot then naturalcycle"
+  ]
+}

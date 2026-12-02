@@ -103,6 +103,45 @@ def test_one_use_success_is_paused_and_preserves_other_holds(prepared, monkeypat
         assert db.execute("SELECT count(*) FROM attempts").fetchone()[0] == 1
 
 
+def test_bounded_partial_coverage_does_not_discard_a_verified_pilot(prepared, monkeypatch):
+    root, old, predecessor, disposition, _ = prepared
+    historical = read(Path(__file__).parents[2] /
+        "research/phase2/evidence/commissioning-20261202/cycle-152.json")
+    prior = (c.settings(old), c.settings(predecessor))
+
+    def partial(*args, **kwargs):
+        verified = successful_cycle(*args, **kwargs)
+        # Retained public coverage receipt only; worker claim/output is synthetic.
+        return dict(historical, source_revision=verified["source_revision"],
+                    worker=verified["worker"])
+
+    monkeypatch.setattr(standing, "_cycle_locked", partial)
+    result = c.commission(root, disposition)
+    assert result["status"] == "accepted_paused"
+    assert result["cycle"]["status"] == "partial"  # Coverage is never relabelled.
+    assert c.settings(root)["paused"] == "1"
+    assert (c.settings(old), c.settings(predecessor)) == prior
+    with closing(c.readonly(root)) as db:
+        assert db.execute("SELECT count(*) FROM attempts").fetchone()[0] == 1
+
+
+@pytest.mark.parametrize("hold", ["operator_pause", "postflight_health",
+                                  "process_group_cleanup_failed", "integrity_failure"])
+def test_pause_after_verified_return_still_blocks_release(prepared, monkeypatch, hold):
+    root, _, _, disposition, _ = prepared
+
+    def late_pause(*args, **kwargs):
+        result = successful_cycle(*args, **kwargs)
+        runner.pause(root, hold)
+        return result
+
+    monkeypatch.setattr(standing, "_cycle_locked", late_pause)
+    assert c.commission(root, disposition)["status"] == "failed_paused"
+    assert c.settings(root)["pause_reason"] == hold
+    with pytest.raises(ValueError, match="commissioning hold"):
+        runner.resume(root)
+
+
 @pytest.mark.parametrize("prep_state", ["valid", "malformed", "symlink"])
 def test_preparation_itself_blocks_ordinary_resume_and_dispatch(prepared, prep_state):
     root, _, _, _, _ = prepared

@@ -1,5 +1,10 @@
 # Standing PDAC research mandate, version 1
 
+The [2 December autonomy clarification](autonomy-recovery-2026-12-02.md) corrects
+the later commissioning gate for ordinary partial discovery. Routine source
+work and operational recovery do not require approval for each run; reserved
+scientific decisions and genuine health/operator holds remain scoped below.
+
 Luke's 29 November 2026 instruction authorizes implementation, the bounded real
 pilot and activation of the exact reviewed successor revision after its checks.
 It supersedes the earlier finite-worker restriction on routine source discovery
