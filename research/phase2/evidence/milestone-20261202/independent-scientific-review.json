@@ -48,6 +48,12 @@
       "id": "PCR005-weighted-bound-and-attainment",
       "limitation": "Uses local weighted lemmas plus explicit published pair-uniqueness bridge; numerical value is frozen-model exactness, not experimental energy precision.",
       "verdict": "supported"
+    },
+    {
+      "evidence": "All six complete source bodies cover expression, variants, copy number, ploidy or mutation spectra; MTAP lines353-360 import IC50/IC50_2/AUC from a local workbook; signature lines89-90 define mutation-signature reference retrieval. No implementation or retrieval route for the combination CSV found. Blob bytes rebuild the exact commit content tree.",
+      "id": "PCR004-pinned-code-followup",
+      "limitation": "Source reading, not code execution or rights approval. External endpoints and referenced data remained unopened; unpublished/other/later code can reopen the route.",
+      "verdict": "bounded_exclusion_supported"
     }
   ],
   "methods": [
@@ -56,28 +62,33 @@
     "Read primary next-lead Extended Data Fig8 caption and article license; inspect ZIP directory only",
     "Read current GDSC glossary p2 through PDFKit, preserving observed/expected wording discrepancy",
     "Read journal Definitions2-3, p15 sequence convention, Theorem10 and 2026 locked Definition1/Theorems3,5; visually inspect 2025 pp5,15",
-    "Compare RNA sequence, admissibility, count definitions, saturation/crossing lemmas and Final.lean; independently follow prose algebra"
+    "Compare RNA sequence, admissibility, count definitions, saturation/crossing lemmas and Final.lean; independently follow prose algebra",
+    "Read all six pinned R bodies as text, including all load/URL/query/fit paths; no execution or referenced-data access. Independently recomputed Git blob IDs, SHA256, byte counts and reconstructed six-entry Git tree."
   ],
   "new_lean_build": false,
   "new_scientific_computation": false,
   "primary_file_checks": {
     "next_lead_zip_inventory_exact_match": true,
     "pcr004_hashes_and_sizes_verified": 10,
+    "pcr004_pinned_R_blobs_verified": 6,
     "pcr005_hashes_and_sizes_verified": 3,
+    "reconstructed_git_tree_sha": "03a9265c90b45b073e87b894f73c7cf855bcca2c",
+    "reconstructed_tree_matches_containing_commit": true,
     "zip_numerical_members_opened": false
   },
   "production_change": false,
   "review_changes": [
     {
       "issue": "A recursive filename tree alone does not rule out embedded combination code inside R files.",
-      "resolution": "Author narrowed report to six R filenames and missing CSV, explicitly retaining uninspected R-body limitation.",
+      "resolution": "Initially narrowed filename-only claim. Follow-up now reads all six pinned bodies; independent full-text review and reconstructed Git tree support the bounded code/input-route exclusion. Historical inventory inference remains recorded as resolved.",
       "status": "resolved"
     }
   ],
+  "review_refreshed_utc": "2026-12-02T08:45:37.913781+00:00",
   "reviewed_files_sha256": {
-    "research/phase2/evidence/milestone-20261202/pcr004-sources.json": "198d991a95ab528dea3f8b1ae8f86389f570532db657e25e6b8c8672936982eb",
+    "research/phase2/evidence/milestone-20261202/pcr004-sources.json": "c9a27c01a2d81a5640310a4c795ae29378dee00e945dbb1f2cb1591fa13428db",
     "research/phase2/evidence/milestone-20261202/pcr005-primary-sources.json": "2f2345fd6d106cb19f82bfcc9b5fe60ee1a6d73381160f2759fe5acfbf7b739d",
-    "research/phase2/pcr004-feasibility-2026-12-02.md": "fa2ee7ec3a429af438051eb19fe18148448277eabd9a606cfb5b1d934c816205",
+    "research/phase2/pcr004-feasibility-2026-12-02.md": "83861a6b43bbe2a63a4180f3054e1703c3b2c2eb7d29fcae8f97c7917e13d4b3",
     "research/phase2/pcr005-implications-2026-12-02.md": "49eaa6f487d1f604dec949d924b2d47eb2eee45bfba07f373a62e88ceddbe645"
   },
   "reviewed_utc": "2026-12-02T08:37:11.074213+00:00",
