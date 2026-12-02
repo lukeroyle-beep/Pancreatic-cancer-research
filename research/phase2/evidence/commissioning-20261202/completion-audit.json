@@ -1,0 +1,56 @@
+{
+  "completion": {
+    "acceptance_status": "not_passed",
+    "blockers": [
+      "One-use commissioning ended failed_paused after partial discovery; consumed authority prohibits retry, replacement or activation."
+    ],
+    "completion_state": "BLOCKED",
+    "failures": [],
+    "rollback_performed": false,
+    "user_action_required": false,
+    "user_actions": [],
+    "work_remaining": [
+      "Offline recovery-package preparation is permitted; any new live attempt requires a separate complete reviewed owner decision",
+      "Activation and natural-cycle acceptance are unperformed"
+    ],
+    "work_succeeded": [
+      "Prepared exact successor while preserving predecessor custody",
+      "Verified one prospective metadata qualification",
+      "Applied approved guarded stop; no active schedule",
+      "Reviewed new source without changing PCR-001 eligibility"
+    ]
+  },
+  "execution_envelope": {
+    "architecture_version": "1.0.0",
+    "authority": "canonical",
+    "dependency_status": {
+      "runtime_root": "/Users/lukesmacminim41/Documents/Codex/Skill-Runtime",
+      "skill_runtime": "available"
+    },
+    "engine": "codex-task-orchestrator-engine",
+    "execution_surface": "Codex local interactive",
+    "fallback_reason": null,
+    "fallback_used": false,
+    "observation_kind": "actual",
+    "orchestrator": {
+      "acceptance_status": "not_passed",
+      "completion_state": "BLOCKED",
+      "complexity": "material",
+      "plan_mode_used": true,
+      "repository": "/private/tmp/pdac-evidence-milestone-20261202",
+      "resolved_project": "Pancreatic Cancer Research",
+      "task_mode": "execute",
+      "user_action_required": false
+    },
+    "platform": "macOS",
+    "runtime_version": "1.5.0",
+    "schema_version": "1.0.0",
+    "skill": "codex-task-orchestrator",
+    "skill_version": "1.0.0",
+    "source": "User Approved following exact PR9 staged commissioning package at571c897; standing runbook and current read-only custody",
+    "validation_result": "BLOCKED",
+    "warnings": [],
+    "write_back_allowed": false,
+    "write_back_performed": false
+  }
+}

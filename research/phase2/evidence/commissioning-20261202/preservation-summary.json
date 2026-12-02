@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "all_preexisting_database_bytes_unchanged": true,
+    "new_sidecars_only_empty_wal": true,
+    "v2_config_unchanged": true,
+    "v2_jobs_and_attempts_unchanged": true,
+    "original_unchanged": true,
+    "v2_sources_intact": true,
+    "v3_sources_intact": true,
+    "v3_paused": true,
+    "quiescent": true,
+    "model_paused_zero_calls": true
+  },
+  "observed_utc": "2026-12-02T10:28:04.992992+00:00",
+  "new_empty_sidecars": {
+    "jobs.sqlite3-wal_pdac-standing-v2": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "programme.sqlite3-wal_pdac-standing-v2": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "interpretation": "Existing database bytes and logical custody are preserved. Physical file inventory gained two zero-byte v2 WAL sidecars during lifecycle reads; not an identical total file inventory. No sidecars were deleted.",
+  "new_jobs": {
+    "queued": 1,
+    "verified": 103
+  },
+  "new_attempt_count": 103,
+  "stop": {
+    "quiescent": true,
+    "schedule_absent": true,
+    "status": "commissioning_stopped_paused"
+  }
+}

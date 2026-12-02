@@ -1,0 +1,316 @@
+{
+  "execution_contract": {
+    "acceptance_criteria": [
+      "Fresh source/ownership/environment/household/custody checks pass",
+      "Preparation preserves both ledgers and all original holds without new attempts",
+      "One guarded current-revision metadata pilot independently verified and ends paused",
+      "Conditional activation passes current-revision gates with one schedule",
+      "First naturally scheduled cycle independently accepted without manual job or dispatch",
+      "Original archive and v2/original custody intact; no model calls or spend",
+      "Draft PR9 contains operational receipt and remains unmerged"
+    ],
+    "affected_systems": [
+      "Versioned PDACv3 runtime",
+      "Exactly owned standing schedule",
+      "Existing draft PR9 evidence"
+    ],
+    "authoritative_context": {
+      "conflicts": [],
+      "fallback_reason": null,
+      "fallback_used": false,
+      "selected": {
+        "authority": "canonical",
+        "available": true,
+        "content_sha256": "dc6a126b36ce78adba5325208bd465abd0e9c0c46810856d0e5f32c775b55731",
+        "source": "User Approved following exact PR9 staged commissioning package at571c897; standing runbook and current read-only custody",
+        "verified": true,
+        "write_back_allowed": false
+      },
+      "status": "selected",
+      "warnings": [],
+      "write_back_allowed": false
+    },
+    "complexity": "material",
+    "complexity_reason": "repository_or_material_signal",
+    "constraints": [
+      "One approved versioned preparation and one guarded commissioning attempt; no retry or new-runtime substitution after failure",
+      "Keep v2 and original pauses/results/attempts intact",
+      "No new numerical science or model turn; zero additional spend; reserve untouched by unattended model",
+      "One consumer and existing host/resource/A398769 checks",
+      "No merge or external scientific publication"
+    ],
+    "durable_outcomes_to_assess": [
+      "completed milestone",
+      "material project-state change",
+      "architectural decision",
+      "dependency or known limitation",
+      "validated reusable procedure"
+    ],
+    "expected_outputs": [
+      "work_result",
+      "validation_evidence",
+      "completion_report"
+    ],
+    "non_goals": [
+      "Changed science or licences",
+      "Repeated archived benchmark",
+      "Unapproved release retries",
+      "Merge or publication"
+    ],
+    "objective": "Execute approved one-use PDAC v3 preparation, commissioning, conditional activation and natural-cycle acceptance; preserve predecessor custody and update draft PR9.",
+    "plan_gate": {
+      "required": true,
+      "satisfied": true
+    },
+    "recursion": {
+      "active": true,
+      "depth": 0,
+      "prompt_only_is_future_task": false
+    },
+    "repository": {
+      "agents_instructions": "AGENTS.md",
+      "architecture_files": [],
+      "branch": "research/pdac-evidence-milestone-20261202",
+      "dependency_files": [],
+      "dirty": false,
+      "readme": "README.md",
+      "recent_changes": [
+        "571c897 (HEAD -> research/pdac-evidence-milestone-20261202, origin/research/pdac-evidence-milestone-20261202) Record final paused host custody and scientific milestone handoff",
+        "82e595e Guard paused worker migration and one-use commissioning with verified custody",
+        "0126d72 Checkpoint complete source exclusions and independent scientific reviews",
+        "c0b1176 Resolve RNA literature implications and advance PDAC source feasibility",
+        "b7a2a58 (origin/main, origin/HEAD) Merge pull request #8 from lukeroyle-beep/research/import-bioinformatics-20261202"
+      ],
+      "remotes": [
+        "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (fetch) [blob:none]",
+        "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (push)"
+      ],
+      "requested": "/private/tmp/pdac-evidence-milestone-20261202",
+      "resolution_source": "explicit",
+      "root": "/private/tmp/pdac-evidence-milestone-20261202",
+      "status": "resolved",
+      "status_lines": [],
+      "test_paths": [
+        "tests"
+      ]
+    },
+    "required_permissions": {
+      "action_class": "external_reversible",
+      "gate_result": {
+        "action_gate_satisfied": true,
+        "allowed": true,
+        "reasons": [
+          "contract-capability-and-task-authority-satisfied"
+        ],
+        "requested_class": "external_reversible",
+        "skill_maximum_class": "external_reversible"
+      }
+    },
+    "resolved_project": {
+      "confidence": "high",
+      "name": "Pancreatic Cancer Research",
+      "source": "explicit",
+      "status": "resolved"
+    },
+    "rollback_considerations": [],
+    "task_mode": "execute",
+    "test_plan": [
+      "Verify already-tested exact source hashes; no unchanged suite rerun",
+      "Live one-use pilot and independent output/custody verification",
+      "Observe genuine natural launchd cycle, no manual substitute"
+    ]
+  },
+  "preflight": {
+    "classification": {
+      "applicable": true,
+      "confidence": "model_semantic",
+      "mode": "execute",
+      "reason": "semantic_intent"
+    },
+    "dependency_status": {
+      "runtime_root": "/Users/lukesmacminim41/Documents/Codex/Skill-Runtime",
+      "skill_runtime": "available"
+    },
+    "execution_contract": {
+      "acceptance_criteria": [
+        "Fresh source/ownership/environment/household/custody checks pass",
+        "Preparation preserves both ledgers and all original holds without new attempts",
+        "One guarded current-revision metadata pilot independently verified and ends paused",
+        "Conditional activation passes current-revision gates with one schedule",
+        "First naturally scheduled cycle independently accepted without manual job or dispatch",
+        "Original archive and v2/original custody intact; no model calls or spend",
+        "Draft PR9 contains operational receipt and remains unmerged"
+      ],
+      "affected_systems": [
+        "Versioned PDACv3 runtime",
+        "Exactly owned standing schedule",
+        "Existing draft PR9 evidence"
+      ],
+      "authoritative_context": {
+        "conflicts": [],
+        "fallback_reason": null,
+        "fallback_used": false,
+        "selected": {
+          "authority": "canonical",
+          "available": true,
+          "content_sha256": "dc6a126b36ce78adba5325208bd465abd0e9c0c46810856d0e5f32c775b55731",
+          "source": "User Approved following exact PR9 staged commissioning package at571c897; standing runbook and current read-only custody",
+          "verified": true,
+          "write_back_allowed": false
+        },
+        "status": "selected",
+        "warnings": [],
+        "write_back_allowed": false
+      },
+      "complexity": "material",
+      "complexity_reason": "repository_or_material_signal",
+      "constraints": [
+        "One approved versioned preparation and one guarded commissioning attempt; no retry or new-runtime substitution after failure",
+        "Keep v2 and original pauses/results/attempts intact",
+        "No new numerical science or model turn; zero additional spend; reserve untouched by unattended model",
+        "One consumer and existing host/resource/A398769 checks",
+        "No merge or external scientific publication"
+      ],
+      "durable_outcomes_to_assess": [
+        "completed milestone",
+        "material project-state change",
+        "architectural decision",
+        "dependency or known limitation",
+        "validated reusable procedure"
+      ],
+      "expected_outputs": [
+        "work_result",
+        "validation_evidence",
+        "completion_report"
+      ],
+      "non_goals": [
+        "Changed science or licences",
+        "Repeated archived benchmark",
+        "Unapproved release retries",
+        "Merge or publication"
+      ],
+      "objective": "Execute approved one-use PDAC v3 preparation, commissioning, conditional activation and natural-cycle acceptance; preserve predecessor custody and update draft PR9.",
+      "plan_gate": {
+        "required": true,
+        "satisfied": true
+      },
+      "recursion": {
+        "active": true,
+        "depth": 0,
+        "prompt_only_is_future_task": false
+      },
+      "repository": {
+        "agents_instructions": "AGENTS.md",
+        "architecture_files": [],
+        "branch": "research/pdac-evidence-milestone-20261202",
+        "dependency_files": [],
+        "dirty": false,
+        "readme": "README.md",
+        "recent_changes": [
+          "571c897 (HEAD -> research/pdac-evidence-milestone-20261202, origin/research/pdac-evidence-milestone-20261202) Record final paused host custody and scientific milestone handoff",
+          "82e595e Guard paused worker migration and one-use commissioning with verified custody",
+          "0126d72 Checkpoint complete source exclusions and independent scientific reviews",
+          "c0b1176 Resolve RNA literature implications and advance PDAC source feasibility",
+          "b7a2a58 (origin/main, origin/HEAD) Merge pull request #8 from lukeroyle-beep/research/import-bioinformatics-20261202"
+        ],
+        "remotes": [
+          "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (fetch) [blob:none]",
+          "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (push)"
+        ],
+        "requested": "/private/tmp/pdac-evidence-milestone-20261202",
+        "resolution_source": "explicit",
+        "root": "/private/tmp/pdac-evidence-milestone-20261202",
+        "status": "resolved",
+        "status_lines": [],
+        "test_paths": [
+          "tests"
+        ]
+      },
+      "required_permissions": {
+        "action_class": "external_reversible",
+        "gate_result": {
+          "action_gate_satisfied": true,
+          "allowed": true,
+          "reasons": [
+            "contract-capability-and-task-authority-satisfied"
+          ],
+          "requested_class": "external_reversible",
+          "skill_maximum_class": "external_reversible"
+        }
+      },
+      "resolved_project": {
+        "confidence": "high",
+        "name": "Pancreatic Cancer Research",
+        "source": "explicit",
+        "status": "resolved"
+      },
+      "rollback_considerations": [],
+      "task_mode": "execute",
+      "test_plan": [
+        "Verify already-tested exact source hashes; no unchanged suite rerun",
+        "Live one-use pilot and independent output/custody verification",
+        "Observe genuine natural launchd cycle, no manual substitute"
+      ]
+    },
+    "failures": [],
+    "next_stage": "execute",
+    "ready_for_execution": true,
+    "status": "ready",
+    "warnings": []
+  },
+  "platform": "macOS",
+  "execution_surface": "Codex local interactive",
+  "observation_kind": "actual",
+  "implementation_performed": true,
+  "plan_mode_used": true,
+  "acceptance_results": [
+    {
+      "status": "passed",
+      "criterion": "Fresh preflight and prepared custody independently verified"
+    },
+    {
+      "status": "failed",
+      "criterion": "Commissioning cycle complete and accepted"
+    },
+    {
+      "status": "not_performed",
+      "criterion": "Conditional activation and natural scheduled cycle"
+    },
+    {
+      "status": "passed",
+      "criterion": "Failure stop and prior custody independently verified"
+    }
+  ],
+  "test_results": [
+    {
+      "status": "passed",
+      "evidence": "Exact approved source; retained 162 tests plus 18 subtests, no unchanged rerun"
+    }
+  ],
+  "validation_results": [
+    {
+      "status": "passed",
+      "criterion": "One metadata output independently verified"
+    },
+    {
+      "status": "failed",
+      "criterion": "Live cycle 152 partial"
+    }
+  ],
+  "blockers": [
+    "One-use commissioning ended failed_paused after partial discovery; consumed authority prohibits retry, replacement or activation."
+  ],
+  "user_actions": [],
+  "rollback_performed": false,
+  "work_succeeded": [
+    "Prepared exact successor while preserving predecessor custody",
+    "Verified one prospective metadata qualification",
+    "Applied approved guarded stop; no active schedule",
+    "Reviewed new source without changing PCR-001 eligibility"
+  ],
+  "work_remaining": [
+    "Offline recovery-package preparation is permitted; any new live attempt requires a separate complete reviewed owner decision",
+    "Activation and natural-cycle acceptance are unperformed"
+  ],
+  "contract_reconciliation": "PR9 merged by owner during commissioning, confirmed by connector and fetch. The agent did not merge. Post-commission evidence will be submitted as a consolidated draft follow-up on the same research branch; original contract retained unchanged."
+}

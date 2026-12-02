@@ -1,0 +1,12 @@
+{
+  "observed_via": "GitHub connector get_pr_info after commissioning stop",
+  "pr": "https://github.com/lukeroyle-beep/Pancreatic-cancer-research/pull/9",
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-12-02T10:18:45Z",
+  "head_sha": "571c8975be95801bdab2b27b7d1e8f82a7ce2bea",
+  "merge_commit_sha": "17227360f5004094ee63f7834b2f2e04346cea7d",
+  "local_fetch_verified": true,
+  "main_tree_equals_approved_head": true,
+  "agent_merge_performed": false
+}

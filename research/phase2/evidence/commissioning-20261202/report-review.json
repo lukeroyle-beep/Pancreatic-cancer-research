@@ -1,0 +1,92 @@
+{
+  "approved_and_merged_tree": {
+    "approved_revision": "571c8975be95801bdab2b27b7d1e8f82a7ce2bea",
+    "executable_diff_from_approved_empty": true,
+    "owner_merge_revision": "17227360f5004094ee63f7834b2f2e04346cea7d",
+    "tree_sha": "5ed6b50847fd8d84271f262311466d73f5a1d56a",
+    "trees_equal": true
+  },
+  "findings": [
+    {
+      "detail": "Report binds user approval and frozen runtime to571c897; owner merge17227360 has identical tree; evidence followup does not install a new source.",
+      "id": "approval_source",
+      "verdict": "supported"
+    },
+    {
+      "detail": "One partialcycle152 and one verified metadata attempt are distinguished. No activation, natural-cycle acceptance, retry, replacement or ordinary resume is claimed; consumed authority remains explicit.",
+      "id": "terminal_scope",
+      "verdict": "supported"
+    },
+    {
+      "detail": "Four search and three source TimeoutError plus recorded HTTP200challenge classification are accurately scoped. Raw challenge body is unavailable; remote/network cause and historical household subcheck remain unresolved.",
+      "id": "causality",
+      "verdict": "appropriately_limited"
+    },
+    {
+      "detail": "Input12592bytes/hash, selected spec/job, output, manifest/protocol/provider/prospective lock and2.198-second rounded attempt agree with retained independent review; this is metadata only.",
+      "id": "result_identity",
+      "verdict": "supported"
+    },
+    {
+      "detail": "103verified/1queued/103attemptsv3,102/1/102v2,originalRNAoneattempt and distinct holds match receipts. Two new empty v2WAL sidecars are explicit; no total-inventory identity claim. Both schedules/plists absent and no active/unfinished work at observed stop.",
+      "id": "custody",
+      "verdict": "supported_with_explicit_caveat"
+    },
+    {
+      "detail": "Different Moffitt25+25 score/cohort is not substituted for original130genes/same38. Current GEO availability, underlying file rights and scientific suitability remain unresolved. This report review did not independently fetch article text; primary web-reader limitation retained.",
+      "id": "source_followup",
+      "verdict": "consistent_with_bound_primary_review"
+    },
+    {
+      "detail": "Initial canonical-object/file-byte verification mistakes and job-key/output-hash labeling error remain alongside corrected artifacts; no runtime alteration or changed scientific conclusion is inferred.",
+      "id": "negative_checks",
+      "verdict": "retained_and_corrected"
+    },
+    {
+      "detail": "Offline retained-evidence/source review can continue; no unattended action scheduled. A separate complete recovery decision is required for any new live attempt; merge/publication remain owner decisions.",
+      "id": "next_action",
+      "verdict": "scope_preserved"
+    },
+    {
+      "detail": "Root10:40:47physical DB/WAL/marker and explicit schedule absence check extends earlier observations without claiming fresh household health. Positive and corrupt-output negative verifier controls bind the reviewed verifier. Evidence README correctly distinguishes receipts, raw metadata custody and audit-only helpers.",
+      "id": "later_handoff_and_verifier_controls",
+      "verdict": "consistent"
+    }
+  ],
+  "manifest_observed_sha256": "24197021de17f262353c9d0b1c2db8f63cb24cf8eb166f47ff2a152e6bd67f92",
+  "manifest_scope_note": "Manifest verified at review invocation; root subsequently adds this review and final documentation, so the manifest itself is excluded from current-file bindings to avoid a circular hash. Direct artifact hashes below remain bound.",
+  "new_scientific_computation": false,
+  "offline_verifier": {
+    "checks": 60,
+    "count_scope": "Actual successful invocation after handoff-state receipt; final manifest may add further review/documentation records without changing executable verifier.",
+    "failures": [],
+    "method": "Executed read-only JSON/SHA cross-receipt verifier; no runtime access or repeated qualification."
+  },
+  "reviewed_files_sha256": {
+    "research/phase2/commissioning-outcome-2026-12-02.md": "6d420568acd28aa709ab5f5be1455a7009916538c2d27d0ad1536ef83f00183b",
+    "research/phase2/evidence/commissioning-20261202/README.md": "aa1f5b5a7e08153e54705d5816aca26dcdc2d3ca425c0f0b7550dc8764fe1762",
+    "research/phase2/evidence/commissioning-20261202/commission-output.json": "2d3b829c6e19e44f3a60dc36d02bc249b9a3c17083e68442e35054f7560fd100",
+    "research/phase2/evidence/commissioning-20261202/commission-stop.json": "5363691da270b152e8f9257f0de2f3d932c0cc96ce49f31ba470b400e6377fca",
+    "research/phase2/evidence/commissioning-20261202/commissioning-final.json": "3e8140fad53d314032d6578e74e7c5610613e33cb274fd63dc69cfc26111f4f5",
+    "research/phase2/evidence/commissioning-20261202/cycle-152.json": "1f8bbef1500a1d778f8fcecc10ef30aa7775768766812d82b283ddb5cfc2213b",
+    "research/phase2/evidence/commissioning-20261202/github-owner-merge.json": "bed756a997b34768c3d24173f039810ba1f13053e491adf65ba5ba436ce9ea2e",
+    "research/phase2/evidence/commissioning-20261202/handoff-state-check.json": "99d264462581d33f190d86ffe6e85299e8452a42ad92c7a7ac48eeefa733988c",
+    "research/phase2/evidence/commissioning-20261202/new-lead-primary-check.json": "5af34e1072e5295b458e244ed687fcc43a7e0ce0a9004babf9aaa39c868b45af",
+    "research/phase2/evidence/commissioning-20261202/new-lead-review.json": "3041f6aaea037cb071107ad00d17951196abe41ea70f0281497780747182b021",
+    "research/phase2/evidence/commissioning-20261202/owner-approval.json": "3cdcf1e66237e68e54aaa13548a9f619a3845f2c644b972d2922a588ba8a8ffc",
+    "research/phase2/evidence/commissioning-20261202/owner-disposition.json": "0f7f745b2a610c50ccf7b7d51f61c0117e2df37dfbd657c4799cc19f65d7073d",
+    "research/phase2/evidence/commissioning-20261202/preparation-file.json": "b8b68a3526ab4c8f0f21640a66e7b0ac13ce5ae8ca82c4cbfda8c29bcb78d41c",
+    "research/phase2/evidence/commissioning-20261202/preservation-summary.json": "2c77ebc15ec927428a3e18f6f9fd6c13f0f3b4052a7445ed2a68c82f0a5c31d8",
+    "research/phase2/evidence/commissioning-20261202/terminal-independent-review.json": "6cc8612c1495147eb4eca34a6f6d7a838e12f21df69ecec0580294b3cf0fee2f",
+    "research/phase2/evidence/commissioning-20261202/verifier-controls.json": "1cdce828ff859949d4e2dbe8da025665fa63880cade5b41c53907fcec57b4b1b",
+    "research/phase2/evidence/commissioning-20261202/verifier-development-note.json": "3d0e69c5f5a765be3ed6b0bbbfc5158288e234823696cfb51c50da48bbb70995",
+    "research/phase2/evidence/commissioning-20261202/verify_receipts.py": "fa662a9c4bd1be045d9778ff9c86853fb0ad840c6a02194f6343a1329e072ce7"
+  },
+  "reviewed_utc": "2026-12-02T10:42:09.941477+00:00",
+  "reviewer": "worker-audit agent; independent of operational report author",
+  "reviewer_network_calls": 0,
+  "reviewer_runtime_mutations": 0,
+  "schema_version": 1,
+  "scope": "Evidence-only commissioning outcome/report integration. No network, worker/control/scheduler calls or SQLite connections in this review. Earlier independent live custody/metadata review is retained and copied byte-for-byte.",
+  "verdict": "PASS_NO_BLOCKING_FINDINGS"
+}

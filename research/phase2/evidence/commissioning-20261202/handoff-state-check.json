@@ -1,0 +1,32 @@
+{
+  "observed_utc": "2026-12-02T10:40:47.207097+00:00",
+  "method": "Physical DB/WAL and terminal-marker comparison to independently reviewed final receipts; launchctl read-only status; no SQLite connection, worker action, health request or mutation",
+  "checks": {
+    "jobs.sqlite3-wal_pdac": true,
+    "jobs.sqlite3-wal_pdac-standing-v2": true,
+    "jobs.sqlite3_pdac": true,
+    "jobs.sqlite3_pdac-standing-v2": true,
+    "programme.sqlite3-wal_pdac-standing-v2": true,
+    "programme.sqlite3_pdac-standing-v2": true,
+    "jobs.sqlite3-wal_pdac-standing-v3": true,
+    "jobs.sqlite3_pdac-standing-v3": true,
+    "programme.sqlite3_pdac-standing-v3": true,
+    "terminal_marker_unchanged": true,
+    "uk.lukeroyle.pdac.phase2": true,
+    "uk.lukeroyle.pdac.standing.v1": true
+  },
+  "schedules": {
+    "uk.lukeroyle.pdac.phase2": {
+      "returncode": 113,
+      "explicit_service_absence": true,
+      "plist_absent": true
+    },
+    "uk.lukeroyle.pdac.standing.v1": {
+      "returncode": 113,
+      "explicit_service_absence": true,
+      "plist_absent": true
+    }
+  },
+  "passed": true,
+  "limitations": "Earlier household observation remains at10:28; no repeated probe. Database equality preserves earlier job/attempt/settings observations."
+}

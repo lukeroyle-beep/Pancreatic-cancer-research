@@ -1,0 +1,13 @@
+{
+  "scope": "Offline evidence verifier control, no worker dispatch or numerical science",
+  "positive_receipts_passed": true,
+  "corrupted_output_detected": true,
+  "negative_failures": [
+    "selected-result.json",
+    "output identity",
+    "result verified",
+    "source-review output correction"
+  ],
+  "fixture": "Isolated temporary copy changed selected-result verified flag; manifest and independent reviewed output digest unchanged",
+  "verifier_sha256": "fa662a9c4bd1be045d9778ff9c86853fb0ad840c6a02194f6343a1329e072ce7"
+}

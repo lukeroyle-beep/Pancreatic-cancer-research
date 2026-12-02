@@ -1,0 +1,85 @@
+{
+  "approval_sha256": "3cdcf1e66237e68e54aaa13548a9f619a3845f2c644b972d2922a588ba8a8ffc",
+  "approved_revision": "571c8975be95801bdab2b27b7d1e8f82a7ce2bea",
+  "commissioning_marker_absent": true,
+  "config_sha256": {
+    "pdac": "7931a60beab50567b98893c09c45e085938d03d7c6f87b9e0affe2d7e0cbcef6",
+    "pdac-standing-v2": "704e299c8e5cea08b00ac6da0987cbe0798b813bd16b1c39755649ec205103fd",
+    "pdac-standing-v3": "00dd91999eb3e3070aaf7feb704064c4828e232a9d8d189da18de967f83834dd"
+  },
+  "copied_ledger_logical_sha256": {
+    "pdac-standing-v2/jobs.sqlite3": "db977cc2c4784ddb490f83b84ca9d18a2df52e4a238524844440dbc6ebd98a26",
+    "pdac-standing-v2/programme.sqlite3": "c99c89ea065cb0178ec940a20cd8389a371084ea3ace6937c18616dba9907ab4",
+    "pdac-standing-v3/jobs.sqlite3": "db977cc2c4784ddb490f83b84ca9d18a2df52e4a238524844440dbc6ebd98a26",
+    "pdac-standing-v3/programme.sqlite3": "c99c89ea065cb0178ec940a20cd8389a371084ea3ace6937c18616dba9907ab4",
+    "pdac/jobs.sqlite3": "a59512eefce219d1efbf0d5064b9510ac71e5a86ff7934b5661f27472f0806c5"
+  },
+  "evidence_files_identical_to_preparation": {
+    "pdac-standing-v2": 810,
+    "pdac-standing-v3": 810
+  },
+  "ledger_summaries": {
+    "pdac": {
+      "attempts": 1,
+      "settings": {
+        "pause_reason": "operator_pause",
+        "paused": "1",
+        "pilot_verified": "1",
+        "released": "1"
+      },
+      "states": {
+        "blocked": 4,
+        "verified": 1
+      }
+    },
+    "pdac-standing-v2": {
+      "attempts": 102,
+      "settings": {
+        "pause_reason": "postflight_health",
+        "paused": "1",
+        "pilot_verified": "0",
+        "released": "1"
+      },
+      "states": {
+        "queued": 1,
+        "verified": 102
+      }
+    },
+    "pdac-standing-v3": {
+      "attempts": 102,
+      "settings": {
+        "pause_reason": "postflight_health",
+        "paused": "1",
+        "pilot_verified": "0",
+        "released": "1"
+      },
+      "states": {
+        "queued": 1,
+        "verified": 102
+      }
+    }
+  },
+  "limitations": [
+    "Fresh health/A398769 execution gates remain enforced by the root operator and frozen commissioning path. This custody review does not perform or authorize a second attempt."
+  ],
+  "model_lane_paused_zero_calls": true,
+  "new_scientific_jobs": 0,
+  "new_snapshot_matches_approved_source": true,
+  "observed_utc": "2026-12-02T10:20:05.417785+00:00",
+  "preparation_sha256": "b8b68a3526ab4c8f0f21640a66e7b0ac13ce5ae8ca82c4cbfda8c29bcb78d41c",
+  "production_db_wal_hashes_stable_during_review": true,
+  "reviewer": "independent worker-audit agent; no production operations",
+  "reviewer_production_mutations": 0,
+  "schedules": {
+    "uk.lukeroyle.pdac.phase2": "explicitly_absent",
+    "uk.lukeroyle.pdac.standing.v1": "explicitly_absent"
+  },
+  "schema_version": 1,
+  "scope": "Prepared paused successor custody before first commissioning attempt; no execution or activation claim",
+  "source_files_verified": {
+    "pdac": 19,
+    "pdac-standing-v2": 34,
+    "pdac-standing-v3": 39
+  },
+  "verdict": "PASS"
+}

@@ -1,0 +1,140 @@
+{
+  "activation_eligible": false,
+  "attempt_counts": {
+    "pdac": 1,
+    "pdac-standing-v2": 102,
+    "pdac-standing-v3": 103
+  },
+  "commissioning_status": "failed_paused",
+  "cutover_receipt_absent": true,
+  "cycle_id": 152,
+  "cycle_status": "partial",
+  "failure_evidence": {
+    "cause_scope": "Frozen paths recorded TimeoutError and detector challenge; no network or remote-service root cause established. Methods-watch receipt retains digest, not raw body; detector classification cannot be independently reparsed here.",
+    "methods_watch_reason": "provider_browser_challenge",
+    "methods_watch_status_code": 200,
+    "search_timeout_count": 4,
+    "source_faults": [
+      [
+        "search:PCR-002:recent",
+        "TimeoutError"
+      ],
+      [
+        "search:PCR-004:backfill",
+        "TimeoutError"
+      ],
+      [
+        "search:PCR-002:backfill",
+        "TimeoutError"
+      ],
+      [
+        "search:PCR-001:backfill",
+        "TimeoutError"
+      ]
+    ],
+    "source_timeout_count": 3
+  },
+  "files_sha256": {
+    "/Users/lukesmacminim41/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac-standing-v3/admissions/c48a93ae83c5c2bfe5178f4efd98e226176d9b1a2534ba59fb886edb950fcf8d.json": "81633b872c7ef8878f0904323f8bcf53d9e5e8b744075f5a0db74597919bae9e",
+    "/Users/lukesmacminim41/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac-standing-v3/commissioning.json": "3e8140fad53d314032d6578e74e7c5610613e33cb274fd63dc69cfc26111f4f5",
+    "/Users/lukesmacminim41/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac-standing-v3/cycles/152.json": "1f8bbef1500a1d778f8fcecc10ef30aa7775768766812d82b283ddb5cfc2213b",
+    "/Users/lukesmacminim41/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac-standing-v3/preparation.json": "b8b68a3526ab4c8f0f21640a66e7b0ac13ce5ae8ca82c4cbfda8c29bcb78d41c",
+    "/Users/lukesmacminim41/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac-standing-v3/results/e794d9d9c554996fe9a8b254ae28d71b72c79f57ab677aff69cf1570f600b26e.json": "ef59af1443df7ae12fe269df9f56118bc5c5783bd32d7b85ad5b8662ff3ac348",
+    "/private/tmp/pdac-live-release-20261202/commission-stop.json": "5363691da270b152e8f9257f0de2f3d932c0cc96ce49f31ba470b400e6377fca",
+    "/private/tmp/pdac-live-release-20261202/preparation-independent-review.json": "792f7a45239b119315dcddad1d88b9a63f00597fd344a65f44b2c0ee3686fa47"
+  },
+  "model_lane_paused_zero_calls": true,
+  "natural_cycle_performed": false,
+  "new_metadata_result": {
+    "attempt": {
+      "elapsed": 2.1978118419647217,
+      "ended": 1796207057.12045,
+      "job_key": "e794d9d9c554996fe9a8b254ae28d71b72c79f57ab677aff69cf1570f600b26e",
+      "outcome": "verified",
+      "started": 1796207054.9226382
+    },
+    "biological_result": false,
+    "file_rights": "unresolved",
+    "input_bytes": 12592,
+    "input_sha256": "7cdc4431d41b61a2e88ca55b9f9ce975defd2e5919c75b2e73255b0c5b03b08b",
+    "job_key": "e794d9d9c554996fe9a8b254ae28d71b72c79f57ab677aff69cf1570f600b26e",
+    "manifest_sha256": "c7da6c605d9111613d8bba7dbb23f365b9d2afd49993c23404d4b692eeb10ed5",
+    "output_sha256": "ef59af1443df7ae12fe269df9f56118bc5c5783bd32d7b85ad5b8662ff3ac348",
+    "primary_python_and_independent_sqlite_readers_match": true,
+    "prospective_lock_precedes_selection_and_attempt": true,
+    "protocol_sha256": "e47782a452e3978bbfb935b9ebcd7001cb064f07bed1d25f0979885c596a13ca",
+    "provider_receipt_matches": true,
+    "scientific_suitability": "unresolved",
+    "selected_spec_sha256": "e794d9d9c554996fe9a8b254ae28d71b72c79f57ab677aff69cf1570f600b26e",
+    "source_id": "MED:42632864",
+    "stream": "PCR-001",
+    "verification_method": "Read-only calls of the two frozen metadata readers on retained bytes; no job wrapper/dispatch or network; compare exact source_metadata and semantic hash"
+  },
+  "new_runtime_states": {
+    "queued": 1,
+    "verified": 103
+  },
+  "new_source_files_verified": 39,
+  "observed_utc": "2026-12-02T10:29:14.200695+00:00",
+  "old_evidence_files_verified": 810,
+  "old_source_files_verified": 34,
+  "original_source_files_verified": 19,
+  "pause_settings": {
+    "pdac": {
+      "pause_reason": "operator_pause",
+      "paused": "1",
+      "pilot_verified": "1",
+      "released": "1"
+    },
+    "pdac-standing-v2": {
+      "pause_reason": "postflight_health",
+      "paused": "1",
+      "pilot_verified": "0",
+      "released": "1"
+    },
+    "pdac-standing-v3": {
+      "pause_reason": "commissioning_failed",
+      "paused": "1",
+      "pilot_verified": "1",
+      "released": "1"
+    }
+  },
+  "postflight_healthy": true,
+  "postflight_sha256": "19d0487cbdb02cad114cc9420957069ed80c20841c5dfea02599c6aea42f0eea",
+  "preservation_addendum": {
+    "all_preexisting_database_and_wal_hashes_unchanged": true,
+    "changed_preexisting_files": {},
+    "evidence_sha256": {
+      "after-v2.json": "a9312a75943dba82ffa0639a8c2b56afdceda377ab43cf45b739c31ecfa5f754",
+      "before-worker.json": "ca71e485f4308fde35a54963185af808f115b05c4020e2426914a0404bad8b6c"
+    },
+    "method": "Independent comparison of before-worker.json and after-v2.json database hash maps, plus stat/SHA256 of the two currently present sidecars; no live SQLite connection or mutation.",
+    "new_empty_sidecars": {
+      "jobs.sqlite3-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "programme.sqlite3-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "observed_utc": "2026-12-02T10:31:21.763361+00:00",
+    "prior_review_observed_utc": "2026-12-02T10:29:14.200695+00:00",
+    "qualification": "Main database bytes and logical/job/attempt/output custody remain unchanged. Total DB/WAL file inventory is not byte-for-byte identical: two previously absent zero-byte v2 WAL sidecars now exist. The earlier stable-during-review assertion concerns its own observation interval, not pre-preparation inventory equality.",
+    "removed_preexisting_files": []
+  },
+  "production_db_wal_hashes_stable_during_review": true,
+  "retry_authorized": false,
+  "reviewer": "independent worker-audit agent",
+  "reviewer_live_source_requests": 0,
+  "reviewer_production_mutations": 0,
+  "schedules": {
+    "uk.lukeroyle.pdac.phase2": "explicitly_absent",
+    "uk.lukeroyle.pdac.standing.v1": "explicitly_absent"
+  },
+  "schema_version": 1,
+  "single_stop_quiescent": true,
+  "v2_original_custody_preserved": true,
+  "verdict": "NONACCEPTED_PILOT_SAFELY_STOPPED"
+}

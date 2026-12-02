@@ -1,0 +1,18 @@
+{
+  "observed_utc": "2026-12-02T10:37:02.669938+00:00",
+  "reviewer": "root, independent of source-review agent",
+  "url": "https://www.nature.com/articles/s41416-026-03577-w",
+  "methods_locator": "Materials and methods > Subtype scores; primary PDF page 2",
+  "method": "Exact DOI publisher search, then exact article path plus Subtype scores and 25; excluded unrelated hits. No outcome file or code opened.",
+  "confirmed": {
+    "score": "Moffitt 25 basal-like plus 25 classical genes; total basal z score minus total classical z score",
+    "cohort": "Primary Clinical samples section states 24 Tsukuba surgical cases; Abstract Methods states spatial analysis of 12 tumours",
+    "availability": "Primary Data availability names GSE283850; Code availability names KumanoKoichiro/PDAC-PCO"
+  },
+  "conclusion": "Inspected method is not the original 130-gene GEM score and does not establish same-38 eligibility. No change to PCR-001 gate.",
+  "limitations": [
+    "No article-byte hash; primary web-reader evidence only.",
+    "Current GEO public access not independently established.",
+    "No exhaustive supplementary or repository-code review."
+  ]
+}

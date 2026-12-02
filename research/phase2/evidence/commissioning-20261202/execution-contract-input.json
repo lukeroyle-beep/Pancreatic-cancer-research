@@ -1,0 +1,71 @@
+{
+  "objective": "Execute approved one-use PDAC v3 preparation, commissioning, conditional activation and natural-cycle acceptance; preserve predecessor custody and update draft PR9.",
+  "semantic_intent": "execute",
+  "project": "Pancreatic Cancer Research",
+  "repository": "/private/tmp/pdac-evidence-milestone-20261202",
+  "context_candidates": [
+    {
+      "source": "User Approved following exact PR9 staged commissioning package at571c897; standing runbook and current read-only custody",
+      "authority": "canonical",
+      "available": true,
+      "verified": true,
+      "write_back_allowed": false,
+      "content_sha256": "dc6a126b36ce78adba5325208bd465abd0e9c0c46810856d0e5f32c775b55731"
+    }
+  ],
+  "constraints": [
+    "One approved versioned preparation and one guarded commissioning attempt; no retry or new-runtime substitution after failure",
+    "Keep v2 and original pauses/results/attempts intact",
+    "No new numerical science or model turn; zero additional spend; reserve untouched by unattended model",
+    "One consumer and existing host/resource/A398769 checks",
+    "No merge or external scientific publication"
+  ],
+  "acceptance_criteria": [
+    "Fresh source/ownership/environment/household/custody checks pass",
+    "Preparation preserves both ledgers and all original holds without new attempts",
+    "One guarded current-revision metadata pilot independently verified and ends paused",
+    "Conditional activation passes current-revision gates with one schedule",
+    "First naturally scheduled cycle independently accepted without manual job or dispatch",
+    "Original archive and v2/original custody intact; no model calls or spend",
+    "Draft PR9 contains operational receipt and remains unmerged"
+  ],
+  "expected_outputs": [
+    "Scientific milestone and evidence manifests",
+    "Minimal worker repair and fixture tests",
+    "One draft PR and consolidated decision package"
+  ],
+  "non_goals": [
+    "Changed science or licences",
+    "Repeated archived benchmark",
+    "Unapproved release retries",
+    "Merge or publication"
+  ],
+  "affected_systems": [
+    "Versioned PDACv3 runtime",
+    "Exactly owned standing schedule",
+    "Existing draft PR9 evidence"
+  ],
+  "plan_confirmed": true,
+  "execution_authority": {
+    "task_authorized": true,
+    "action_gate": {
+      "authorized": true,
+      "action_class": "external_reversible",
+      "scope": "Approved exact PR9 staged release to pdac-standing-v3 and owned uk.lukeroyle.pdac.standing.v1; subsequent evidence-only PR9 update",
+      "source": "Explicit user Approved in direct response to linked staged package; production lifecycle governed by that package and runbook"
+    }
+  },
+  "rollback": [
+    "On failure use reviewed commission-stop only; preserve holds/evidence; never legacy rollback or retry"
+  ],
+  "test_plan": [
+    "Verify already-tested exact source hashes; no unchanged suite rerun",
+    "Live one-use pilot and independent output/custody verification",
+    "Observe genuine natural launchd cycle, no manual substitute"
+  ],
+  "context_binding": {
+    "reviewed_package_sha256": "dc6a126b36ce78adba5325208bd465abd0e9c0c46810856d0e5f32c775b55731",
+    "owner_approval_record_sha256": "3cdcf1e66237e68e54aaa13548a9f619a3845f2c644b972d2922a588ba8a8ffc",
+    "correction": "Initial contract carried the prior milestone context digest while correctly naming current explicit approval. This corrects only that documentary binding; original input/output retained. Authorization and executed scope are unchanged."
+  }
+}
