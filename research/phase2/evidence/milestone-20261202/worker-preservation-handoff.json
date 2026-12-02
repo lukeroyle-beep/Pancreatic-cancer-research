@@ -1,0 +1,60 @@
+{
+  "additional_spend_gbp": 0,
+  "comparison_to_initial": {
+    "config_sha256": true,
+    "cycles": true,
+    "database_sha256": true,
+    "environment": true,
+    "limits": true,
+    "live": true,
+    "model-status.json": true,
+    "predecessor": true,
+    "programme_settings": true,
+    "snapshot_checks": true,
+    "source_counts": true,
+    "source_revision": true
+  },
+  "files_sha256": {
+    "worker-handoff-status.json": "c403ba440564d9a096dbbb4434e1fbc43c974f47aee681e3dbde869add8de5f3",
+    "worker-readonly-preparation-plan.json": "7816ddb9fa807e600c98ed7c01db6cc1a82f5a18051067404ef65c65d246fdb5",
+    "worker-readonly-status.json": "d78bf31fe0bc312d55fa77bb875405e2c031c0cffc4c47152471020561d2133d"
+  },
+  "healthy_spot_check": true,
+  "hold_released": false,
+  "initial_schedule_runs": 253,
+  "metadata_outputs_verified": 102,
+  "method": "Compared final read-only capture to initial capture; exact production DB/WAL/config hashes, frozen-source checks and ledger/protocol/job/attempt/output identity unchanged. Read-only plan checked separately at clean reviewed code checkpoint.",
+  "new_runtime_created": false,
+  "new_scientific_jobs": 0,
+  "observed_utc": "2026-12-02T09:21:31.575252+00:00",
+  "original_operator_pause": {
+    "pause_reason": "operator_pause",
+    "paused": "1",
+    "pilot_verified": "1",
+    "released": "1"
+  },
+  "original_rna_output_sha256": "54688aa8f4543acb5e395aa03502d58b6640cd38af1d69ab83cb3b2f9727a57e",
+  "original_rna_verified_attempts": 1,
+  "planned_runtime_absent": true,
+  "production_mutations": 0,
+  "read_only_plan_revision": "82e595eb867fc235df46da88c2b1e9e35d7fb82a",
+  "read_only_plan_status": "plan_only",
+  "schedule": {
+    "active_count": 0,
+    "expected_action": true,
+    "expected_control": true,
+    "interval_seconds": 900,
+    "last_exit_code": 0,
+    "returncode": 0,
+    "runs": 257
+  },
+  "schema_version": 1,
+  "snapshot_files_verified": 34,
+  "v2_health_pause": {
+    "pause_reason": "postflight_health",
+    "paused": "1",
+    "pilot_verified": "0",
+    "released": "1"
+  },
+  "worker_model_calls": 0
+}

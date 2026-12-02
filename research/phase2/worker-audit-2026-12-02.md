@@ -152,3 +152,31 @@ guard makes the later hold disposition concrete. The
 [release package](worker-release-decision-2026-12-02.md) specifies one owner decision
 covering a bounded diagnostic pilot and conditional activation. Isolated repairs
 were already authorised; no production mutation or hold release took place.
+
+
+## Handoff observation
+
+The default live **read-only plan**, at clean code checkpoint
+`82e595eb867fc235df46da88c2b1e9e35d7fb82a`, passed without `--prepare`:
+v2 is the exactly owned consumer, its health hold/custody match, and the proposed
+v3 path is absent. The [plan receipt](evidence/milestone-20261202/worker-readonly-preparation-plan.json)
+is readiness evidence only; no successor was created or run.
+
+At **09:21:31 UK on 2 December 2026**, the
+[handoff capture](evidence/milestone-20261202/worker-handoff-status.json) and
+[preservation comparison](evidence/milestone-20261202/worker-preservation-handoff.json)
+confirmed unchanged production DB/WAL/config hashes, all 34 frozen source files,
+102 verified metadata outputs, the same queued zero-attempt identity, all 102
+standing attempts and the original one-attempt RNA archive. The durable health,
+original operator and model pauses remain unchanged. Launch count is **257**
+(initially 253), last exit zero, interval 900 seconds and no active invocation;
+programme cycle count remains 151. The additional timer invocations observed the
+pause. The fresh household/resource probe passed, without releasing that hold.
+
+The final complete isolated suite passed **162 tests plus 18 subtests**; JUnit
+reports 180 tests including subtests and serializes 162 testcase elements.
+The earlier cleanup suite remains historical 116 tests plus 18 subtests
+(134 reported tests, 116 serialized testcase elements). No production execution,
+new numerical scientific result, unattended model turn or additional spend
+occurred. Next timer observation is conditional on the logged-in awake Mac;
+useful dispatch still requires the explicit staged diagnostic disposition.

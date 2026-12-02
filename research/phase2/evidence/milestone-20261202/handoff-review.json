@@ -1,6 +1,20 @@
 {
   "additional_spend_gbp": 0,
   "authorship_disclosure": "Reviewer authored worker repair, preparation helper and release-package edits; RNA agent independently audited preparation, root reviewed repair/full suite. Reviewer independently reviewed commissioning and PCR004/PCR005 primary evidence as linked.",
+  "completed_handoff_observations": {
+    "actual_state_utc": "2026-12-02T09:21:31.575252+00:00",
+    "durable_health_hold": "postflight_health",
+    "fresh_health_spot_check": true,
+    "original_rna_attempts": 1,
+    "production_custody_unchanged_since_initial": true,
+    "programme_cycles": 151,
+    "queued_metadata": 1,
+    "read_only_plan": "Passed at clean executable checkpoint82e595eb867fc235df46da88c2b1e9e35d7fb82a; no --prepare; no new runtime. Later handoff edits are reports only.",
+    "schedule_runs": 257,
+    "spot_check_releases_hold": false,
+    "standing_attempts": 102,
+    "verified_metadata": 102
+  },
   "decision": "Substantive scientific milestone and concrete isolated release package are reviewable. No engineering prerequisite is represented as a missing permission. Production remains paused; explicit staged owner disposition is still required.",
   "final_test_verification": {
     "errors": 0,
@@ -21,9 +35,7 @@
     "Exact commands include read-only plan, explicit preparation, one-use commissioning, conditional activation, natural-cycle observation and commission-stop; legacy cursor reset and rollback-resume are excluded. No queued-job order is guaranteed."
   ],
   "model_turns": 0,
-  "pending_observations": [
-    "Clean-source read-only live preparation plan and fresh installed-state capture; neither permits production mutation."
-  ],
+  "pending_observations": [],
   "pending_owner_decisions": [
     "Explicit disposition of unresolved health hold for the one staged diagnostic release; merge/publication remain owner responsibilities."
   ],
@@ -39,14 +51,19 @@
     "research/phase2/evidence/milestone-20261202/pcr005-independent-review.json": "cc6dce9b6714844898fce14b0b0960dece73dc500b797292ddbc9ccfc36bc771",
     "research/phase2/evidence/milestone-20261202/v2-preparation-audit-output.json": "b4d4cdf32098044ac08855d842fa8a7db2089c86492abf6d9e370cef39de800c",
     "research/phase2/evidence/milestone-20261202/worker-final-status.json": "ee542cefaf0bb5ef2a973f1c81c37d17118e9d5b9ea113ee4418f37a4db263d2",
+    "research/phase2/evidence/milestone-20261202/worker-handoff-status.json": "c403ba440564d9a096dbbb4434e1fbc43c974f47aee681e3dbde869add8de5f3",
     "research/phase2/evidence/milestone-20261202/worker-preservation-final.json": "14408677823e3400966407967e182641d9e3ae98959e8bb71109020a78f6894c",
+    "research/phase2/evidence/milestone-20261202/worker-preservation-handoff.json": "ba37617653e82eb9ab31436aef3d676e0c7bd91b9276577c283883091ffcd0a5",
+    "research/phase2/evidence/milestone-20261202/worker-readonly-preparation-plan.json": "7816ddb9fa807e600c98ed7c01db6cc1a82f5a18051067404ef65c65d246fdb5",
+    "research/phase2/evidence/milestone-20261202/worker-test-summary.json": "f3cd12e1972e2dcf47b54b2e772eea27e41369437ed830616f7ce6bb99813b4d",
     "research/phase2/milestone-2026-12-02.md": "97bc8cbddf84b46a0af9865b48a2e56fd48eab5a01c6418764384ea9427af9e2",
-    "research/phase2/worker-audit-2026-12-02.md": "8c30a824f9fae6d6fe177a936c1e8a84c6cc41e93c11c61ebebe5ab5728bd90d",
+    "research/phase2/worker-audit-2026-12-02.md": "13693034d76c0eefab70e19bb036d6acf1b2143241e8e3487fca1ff41581f4ff",
     "research/phase2/worker-release-decision-2026-12-02.md": "dc6a126b36ce78adba5325208bd465abd0e9c0c46810856d0e5f32c775b55731"
   },
-  "reviewed_utc": "2026-12-02T09:19:39.152004+00:00",
+  "reviewed_utc": "2026-12-02T09:22:39.470961+00:00",
   "reviewer": "worker-audit agent",
   "schema_version": 1,
   "scientific_jobs": 0,
-  "scope": "Milestone/release integration and independent commissioning review; no production release."
+  "scope": "Milestone/release integration and independent commissioning review; no production release.",
+  "terminology_check": "Confirmed final-suite162serialized/180reported and historical116serialized/134reported JUnit labels; pytest counts162+18 and116+18 unchanged."
 }

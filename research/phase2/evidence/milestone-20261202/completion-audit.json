@@ -1,0 +1,64 @@
+{
+  "completion": {
+    "acceptance_status": "passed",
+    "blockers": [],
+    "completion_state": "REQUIRES_LUKE",
+    "failures": [],
+    "rollback_performed": false,
+    "user_action_required": true,
+    "user_actions": [
+      {
+        "decision": "Approve the single staged diagnostic commissioning and conditional activation package, or retain the current hold",
+        "evidence": "research/phase2/worker-release-decision-2026-12-02.md",
+        "reason": "Explicit disposition is needed for the preserved durable health hold whose historical subcheck is unknown; this is not permission for already completed isolated repairs."
+      }
+    ],
+    "work_remaining": [
+      "No new biological result; scoring, donor-disjoint measured evidence, paired assay evaluability and combination-method/input/rights provenance remain gated",
+      "No production migration, commissioning or activation; one explicit staged owner decision pending",
+      "Source-only qualification remains authorised; timer observes pause every900seconds while logged in and awake",
+      "User retains merge and external scientific publication"
+    ],
+    "work_succeeded": [
+      "RNA exact-sequence prior-art implication resolved; weighted bound and attainment separately derived",
+      "Driehuis calculation/input gap bounded by complete pinned source-body review; alternative archive schema qualified without outcomes",
+      "PCR001–003 source provenance and exclusions advanced",
+      "Cleanup/diagnostic repair and custody/commissioning/stop paths fixture-tested and cross-reviewed",
+      "Snapshot, Lean receipt, original one-attempt archive and installed holds retained",
+      "Consolidated draft PR9 published"
+    ]
+  },
+  "execution_envelope": {
+    "architecture_version": "1.0.0",
+    "authority": "canonical",
+    "dependency_status": {
+      "runtime_root": "/Users/lukesmacminim41/Documents/Codex/Skill-Runtime",
+      "skill_runtime": "available"
+    },
+    "engine": "codex-task-orchestrator-engine",
+    "execution_surface": "codex-local",
+    "fallback_reason": null,
+    "fallback_used": false,
+    "observation_kind": "actual",
+    "orchestrator": {
+      "acceptance_status": "passed",
+      "completion_state": "REQUIRES_LUKE",
+      "complexity": "material",
+      "plan_mode_used": true,
+      "repository": "/private/tmp/pdac-evidence-milestone-20261202",
+      "resolved_project": "Pancreatic Cancer Research",
+      "task_mode": "execute",
+      "user_action_required": true
+    },
+    "platform": "macOS",
+    "runtime_version": "1.5.0",
+    "schema_version": "1.0.0",
+    "skill": "codex-task-orchestrator",
+    "skill_version": "1.0.0",
+    "source": "Current user task, fetched main b7a2a58, AGENTS and standing mandate/runbook",
+    "validation_result": "REQUIRES_LUKE",
+    "warnings": [],
+    "write_back_allowed": false,
+    "write_back_performed": false
+  }
+}
