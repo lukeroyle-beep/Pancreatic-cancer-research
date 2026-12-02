@@ -68,9 +68,10 @@ def initialize_programme(root, predecessor):
     config["predecessor_sha256"] = digest(root / "predecessor.json")
     atomic(root / "config.json", config)
     discovery.seed(root)
-    atomic(root / "model-status.json", {"state": model_guard.PRODUCTION_STATE, "model": model_guard.MODEL,
-                                         "effort": "medium", "tier": "standard", "model_calls": 0,
-                                         "telemetry": "not_yet_observed"})
+    initial_model = review.model_status(root) if (root / "snapshot/review-policy.json").is_file() else {
+        "state": model_guard.PRODUCTION_STATE, "model": model_guard.MODEL,
+        "effort": "medium", "tier": "standard", "model_calls": 0, "telemetry": "not_yet_observed"}
+    atomic(root / "model-status.json", initial_model)
 
 
 def check_predecessor(root):
@@ -187,6 +188,7 @@ def _cycle_locked(root, fd, trigger="manual", force_discovery=False):
         receipt = {"cycle_id": identifier, "trigger": trigger, "started": time.time(),
                    "source_revision": config["source_revision"], "model_calls": 0,
                    "additional_spend_gbp": 0, "recovered_cycles": recovered_cycles}
+        review_calls_before = review.attempt_counts(root)["dispatch_attempts"]
         try:
             receipt["recovery"] = admission.recover_admissions(root)
             receipt["review_admission"] = review_step(root, review.apply_pending)
@@ -197,7 +199,9 @@ def _cycle_locked(root, fd, trigger="manual", force_discovery=False):
             receipt["research_review"] = review_step(root, review.stage)
             receipt["review_reasoning"] = review_step(root, review.run_pending)
             previous = read(root / "model-status.json")
-            if time.time() - previous.get("checked_at", previous.get("observed_at", 0)) >= discovery.DAY:
+            if review.policy(root) is not None:
+                atomic(root / "model-status.json", review.model_status(root))
+            elif time.time() - previous.get("checked_at", previous.get("observed_at", 0)) >= discovery.DAY:
                 model = model_guard.refresh(root)
                 model["checked_at"] = time.time()
                 atomic(root / "model-status.json", model)
@@ -217,6 +221,8 @@ def _cycle_locked(root, fd, trigger="manual", force_discovery=False):
             with db: db.execute("INSERT INTO faults(observed,component,reason) VALUES(?,?,?)", (time.time(), "cycle", type(error).__name__))
             db.close()
         receipt["finished"] = time.time()
+        receipt["model_calls"] = review.attempt_counts(root)["dispatch_attempts"] - review_calls_before
+        receipt["model_call_semantics"] = "durable attempted turn dispatches, including ambiguous and failed requests"
         atomic(root / "cycles" / (str(identifier) + ".json"), receipt)
         db = discovery.connect(root)
         with db: db.execute("UPDATE cycles SET finished=?,receipt=? WHERE id=?", (receipt["finished"], json.dumps(receipt), identifier))
@@ -250,7 +256,7 @@ def status(root):
         installed_revision=read(root / "config.json")["source_revision"],
         successor="standing-v1", last_successful_discovery_uk=uk_time(last), next_scan_due_uk=uk_time(due),
         schedule_interval_seconds=INTERVAL, schedule_dependency="logged-in awake Mac; next timer invocation may be delayed by sleep",
-        model=read(root / "model-status.json"),
+        model=review.model_status(root) if review.policy(root) is not None else read(root / "model-status.json"),
         research_review=review_step(root, review.status),
         last_discovery_attempt=(read(root / "discovery/latest.json").get("status")
                                 if (root / "discovery/latest.json").is_file() else None),
@@ -333,6 +339,39 @@ def predecessor_paused(old):
     return None
 
 
+def schedule_arguments(root, config=None):
+    """Exact frozen launcher identity; old runtimes retain their legacy wrapper."""
+    root = Path(root)
+    cfg = read(root / "config.json") if config is None else config
+    protocol = cfg.get("launch_protocol")
+    if protocol is None:
+        return [str(root / "control"), "scheduled-cycle"]
+    if protocol != "python-entry-v1" or not Path(cfg["python"]).is_absolute():
+        raise ValueError("unrecognised standing launch protocol")
+    return [cfg["python"], "-B", str(root / "snapshot/control.py"), "--root", str(root), "scheduled-cycle"]
+
+
+def schedule_definition(root, config=None):
+    """Keep launchd's pre-exec paths outside Documents; research data stay put.
+
+    The authorised Python process reads the protected snapshot and data itself.
+    This does not grant permission or establish that macOS will allow execution.
+    """
+    root = Path(root)
+    cfg = read(root / "config.json") if config is None else config
+    args = schedule_arguments(root, cfg)
+    direct = cfg.get("launch_protocol") == "python-entry-v1"
+    folder = Path.home().resolve() / "Library/Logs/PDAC" / key_for(str(root))[:16] if direct else root / "logs"
+    if direct and folder.resolve() != folder:
+        raise ValueError("standing log location traverses a symlink")
+    return {"Label": LABEL, "ProgramArguments": args,
+            "WorkingDirectory": str(folder if direct else root),
+            "StartInterval": INTERVAL, "RunAtLoad": False, "ProcessType": "Background",
+            "Nice": 10, "EnvironmentVariables": THREADS,
+            "StandardOutPath": str(folder / "schedule-latest.json"),
+            "StandardErrorPath": str(folder / "schedule-errors.log")}
+
+
 def bootstrap(path):
     subprocess.run(["launchctl", "bootstrap", f"gui/{os.getuid()}", str(path)],
                    check=True, capture_output=True, timeout=15)
@@ -358,7 +397,7 @@ def install(root):
     cfg = runner.verify_snapshot(root, require_execution=True)
     old = Path(cfg["predecessor"])
     old_args = [str(old / "control"), "dispatch"]
-    args = [str(root / "control"), "scheduled-cycle"]
+    args = schedule_arguments(root)
     with lifecycle_lock(), runner.exclusive(root / "cycle.lock") as cycle_fd:
         if cycle_fd is None:
             raise ValueError("wait for active successor cycle before cutover")
@@ -370,7 +409,11 @@ def install(root):
             if (state["mode"] != "real" or state["paused"] or not state["released"] or not state["pilot_verified"]
                     or not state["counts"]["metadata_qualifications_completed"] or not state["last_successful_discovery_uk"]):
                 raise ValueError("verified real discovery and qualification pilot required")
-            pilot = activation_evidence(root, cfg["source_revision"])
+            if (root / "review-preparation.json").exists():
+                from . import review_upgrade
+                pilot = review_upgrade.activation_evidence(root)
+            else:
+                pilot = activation_evidence(root, cfg["source_revision"])
             if not any(job["key"] == pilot["worker_key"] and job["state"] == "verified" for job in state["jobs"]):
                 raise ValueError("current revision pilot no longer verified")
             if (predecessor_paused(old) is not True or launch_state(runner.LABEL, old_args) != "absent"
@@ -382,11 +425,8 @@ def install(root):
             if not health.probe(root)["healthy"]:
                 raise ValueError("host health gate")
             path = schedule_path(LABEL)
-            plist = {"Label": LABEL, "ProgramArguments": args, "WorkingDirectory": str(root),
-                     "StartInterval": INTERVAL, "RunAtLoad": False, "ProcessType": "Background",
-                     "Nice": 10, "EnvironmentVariables": THREADS,
-                     "StandardOutPath": str(root / "logs/schedule-latest.json"),
-                     "StandardErrorPath": str(root / "logs/schedule-errors.log")}
+            plist = schedule_definition(root, cfg)
+            Path(plist["StandardOutPath"]).parent.mkdir(parents=True, exist_ok=True)
             saved = load_schedule(path, LABEL, args)
             live = launch_state(LABEL, args)
             if live in ("unknown", "foreign") or (live == "owned" and saved is None):
@@ -407,12 +447,13 @@ def install(root):
             atomic(root / "cutover.json", {"installed_revision": state["installed_revision"],
                                            "observed_uk": uk_time(time.time()), "old_registered": False,
                                            "new_registered": True, "label": LABEL, "interval_seconds": INTERVAL,
-                                           "current_revision_pilot": pilot})
+                                           "activation_basis": pilot,
+                                           "current_revision_pilot": pilot if "kind" not in pilot else None})
 
 
 def uninstall_owned(root):
     path = schedule_path(LABEL)
-    args = [str(root / "control"), "scheduled-cycle"]
+    args = schedule_arguments(root)
     saved = load_schedule(path, LABEL, args)
     live = launch_state(LABEL, args)
     if live in ("foreign", "unknown") or (live == "owned" and saved is None):
@@ -436,7 +477,7 @@ def rollback(root):
     config = runner.verify_snapshot(root, require_execution=True)
     old = Path(config["predecessor"])
     old_args = [str(old / "control"), "dispatch"]
-    new_args = [str(root / "control"), "scheduled-cycle"]
+    new_args = schedule_arguments(root)
     old_plist = schedule_path(runner.LABEL)
     with lifecycle_lock():
         uninstall_owned(root)
@@ -471,6 +512,12 @@ def command(root, args):
     name = args.command
     if name == "status": return status(root)
     if name == "review-status": return review.status(root)
+    if name == "review-commission": return review.commission(root, args.authorization)
+    if name == "review-activate": return review.activate(root, args.authorization)
+    if name == "review-hold": return review.hold(root, args.reason)
+    if name == "review-upgrade-release":
+        from .review_upgrade import release_upgrade
+        return release_upgrade(root, args.authorization)
     if name == "review-import":
         with runner.exclusive(root / "cycle.lock") as lock:
             if lock is None: return {"status": "busy"}
@@ -496,6 +543,7 @@ def command(root, args):
         uninstall(root); return {"status": "unregistered_runtime_retained"}
     if name == "rollback": return rollback(root)
     if name == "model-status":
-        report = model_guard.refresh(root); report["checked_at"] = time.time()
+        report = review.model_status(root) if review.policy(root) is not None else model_guard.refresh(root)
+        report["checked_at"] = time.time()
         atomic(root / "model-status.json", report); return report
     raise ValueError("unregistered successor command")

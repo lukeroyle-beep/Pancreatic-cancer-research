@@ -1,0 +1,79 @@
+{
+  "activated": false,
+  "attempt": {
+    "completed": null,
+    "deadline": 1796239201.01086,
+    "dispatch_started": 1796238911.060351,
+    "id": 1,
+    "kind": "production",
+    "outcome": "ReviewTransportIncident",
+    "review_id": "02bfbb023a1999efe1ef8418c387456135d0d4e79648dcab0b927dd2e028fc3d",
+    "started": 1796238901.01086
+  },
+  "confirmed_implementation_defects": [
+    "Safe transport diagnostic code was not persisted by the controller",
+    "A documented native error notification was classified as an unexpected event"
+  ],
+  "control": {
+    "config_sha256": "d72bdce125de832048e57fe13070b3aab61f1722d46431eef6c66312392f211d",
+    "pilot_id": "02bfbb023a1999efe1ef8418c387456135d0d4e79648dcab0b927dd2e028fc3d",
+    "reason": "transport_incident:ReviewTransportIncident",
+    "state": "held",
+    "updated": 1796238911.865652
+  },
+  "evidence_packet_sha256": "02bfbb023a1999efe1ef8418c387456135d0d4e79648dcab0b927dd2e028fc3d",
+  "exact_native_failure_cause": "unproved",
+  "native_failure_code_retained": false,
+  "natural_scheduled_cycle_observed": false,
+  "packet_counts": {
+    "acquired_candidate_inventory": 7,
+    "candidates": {
+      "eligible": 7,
+      "omitted": 0,
+      "selected": 7
+    },
+    "coverage": {
+      "eligible": 10,
+      "omitted": 0,
+      "selected": 10
+    },
+    "failures": {
+      "eligible": 62,
+      "omitted": 22,
+      "selected": 40
+    },
+    "integrity_exclusions": {
+      "eligible": 0,
+      "omitted": 0,
+      "selected": 0
+    },
+    "negative_events": {
+      "eligible": 75,
+      "omitted": 35,
+      "selected": 40
+    },
+    "verified_metadata": {
+      "eligible": 104,
+      "omitted": 64,
+      "selected": 40
+    },
+    "verified_metadata_inventory": 104
+  },
+  "pilot_result": {
+    "activation": "held",
+    "attempts_reserved": 1,
+    "model_calls": 1,
+    "reason": "ReviewTransportIncident",
+    "scientific_approval": false,
+    "status": "rejected"
+  },
+  "policy_sha256": "e942e612e3b5982dadbf5fdb86901e86a0666caf510eed5a9276beab2d4b24ae",
+  "provider_schema_rejection": "plausible but unconfirmed; no original error payload was retained",
+  "retry_attempted": false,
+  "runtime_name": "pdac-standing-v5",
+  "schema_version": 1,
+  "scientific_approval": false,
+  "source_revision": "a6aafbafd30d4559780b4611af3b19495f873c14",
+  "source_sha256": "a83e3736595fa05b5febbf9587823cffc940221359ff0288528447ea165e3d9b",
+  "transport_commissioning_sha256": "5e1e6feb187e6168296d5ecf6580e69f2418b2a5f990a445ba959ecec1a7e369"
+}

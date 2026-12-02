@@ -85,13 +85,16 @@ def recovery_custody(root, prep):
         if (Path(relative).is_absolute() or ".." in Path(relative).parts
                 or path.is_symlink() or path.resolve() != path or digest(path) != expected):
             raise ValueError("retained v2 evidence changed")
-    if standing.launch_state(standing.LABEL, [str(v2 / "control"), "scheduled-cycle"]) != "absent":
+    if standing.launch_state(standing.LABEL, standing.schedule_arguments(v2)) != "absent":
         raise ValueError("retained v2 schedule must remain absent")
     return "commissioning_failed"
 
 
 def blocked_reason(root):
     root = Path(root).resolve()
+    if (root / "review-preparation.json").exists() or (root / "review-preparation.json").is_symlink():
+        from . import review_upgrade
+        return review_upgrade.blocked_reason(root)
     path = root / RECEIPT
     if _ACTIVE.get() == str(root):
         return None
@@ -160,7 +163,7 @@ def metadata_claim_only(root, db):
 def schedules_absent(root, old, predecessor):
     from . import runner, standing
     for label, args in (
-        (standing.LABEL, [str(root / "control"), "scheduled-cycle"]),
+        (standing.LABEL, standing.schedule_arguments(root)),
         (runner.LABEL, [str(predecessor / "control"), "dispatch"]),
     ):
         path = standing.schedule_path(label)
@@ -169,7 +172,7 @@ def schedules_absent(root, old, predecessor):
             raise ValueError("commissioning requires all owned schedules absent")
     # The shared standing label also rules out old v2 registration. Check its
     # exact command explicitly so an ambiguous ownership result cannot pass.
-    if standing.launch_state(standing.LABEL, [str(old / "control"), "scheduled-cycle"]) != "absent":
+    if standing.launch_state(standing.LABEL, standing.schedule_arguments(old)) != "absent":
         raise ValueError("old standing schedule is not confirmed absent")
 
 
@@ -349,7 +352,7 @@ def stop(root):
             or receipt.get("disposition_sha256") != key_for(receipt.get("disposition"))):
         raise ValueError("exact commissioning identity required")
     old, predecessor = Path(prep["old_runtime"]), Path(prep["predecessor_root"])
-    args = [str(root / "control"), "scheduled-cycle"]
+    args = standing.schedule_arguments(root)
     with standing.lifecycle_lock():
         if read(root / RECEIPT) != receipt:
             raise ValueError("commissioning receipt changed during lifecycle acquisition")

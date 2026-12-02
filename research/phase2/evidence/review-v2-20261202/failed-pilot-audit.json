@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-12-02T19:20:18.365964+00:00",
+  "scope": "Read-only failed-pilot custody audit; no model retry, scientific execution, health probe, or runtime mutation.",
+  "outcome": "failed_consumed_pilot_review_held",
+  "runtimes": {
+    "pdac-standing-v4": {
+      "source_revision": "a2cccdd2c0c4c04b493a807fe486e858d25801b6",
+      "config_sha256": "8a05390fb1c376c214e0389e5c03886a5ad0833d049f4650b3b6a928293efb90",
+      "settings": {
+        "paused": "1",
+        "pause_reason": "review_successor_transfer",
+        "released": "1",
+        "pilot_verified": "1"
+      },
+      "job_states": {
+        "queued": 1,
+        "verified": 104
+      },
+      "attempts": 104,
+      "unfinished_attempts": 0,
+      "frozen_snapshot": {
+        "files": 42,
+        "mismatches": []
+      },
+      "cycles": 153,
+      "scientific_blockers": [
+        {
+          "id": "PCR-001",
+          "blocker": "The external matrix covers 123 of 130 genes. Exact scoring normalization, development specimen membership and a numerical published control are unresolved."
+        },
+        {
+          "id": "PCR-002",
+          "blocker": "The audited Sanger ceiling is four paired pancreatic donors, only one explicitly ductal. No additional qualifying measured cohort has been verified."
+        },
+        {
+          "id": "PCR-003",
+          "blocker": "The original-cohort supplement declares CC BY 4.0. Per-timepoint H95 assay coverage, sensitivity, paired evaluability and adequate precision are unresolved."
+        },
+        {
+          "id": "PCR-004",
+          "blocker": "Supplement filenames are verified. The methods appendix, matched controls, dosages, replicate-level measurements, measurement terms and exact fitted-AUC method remain unqualified."
+        },
+        {
+          "id": "PCR-005",
+          "blocker": "complete"
+        }
+      ]
+    },
+    "pdac-standing-v5": {
+      "source_revision": "a6aafbafd30d4559780b4611af3b19495f873c14",
+      "config_sha256": "d72bdce125de832048e57fe13070b3aab61f1722d46431eef6c66312392f211d",
+      "settings": {
+        "paused": "0",
+        "pause_reason": "",
+        "released": "1",
+        "pilot_verified": "1"
+      },
+      "job_states": {
+        "queued": 1,
+        "verified": 104
+      },
+      "attempts": 104,
+      "unfinished_attempts": 0,
+      "frozen_snapshot": {
+        "files": 53,
+        "mismatches": []
+      },
+      "cycles": 153,
+      "scientific_blockers": [
+        {
+          "id": "PCR-001",
+          "blocker": "The external matrix covers 123 of 130 genes. Exact scoring normalization, development specimen membership and a numerical published control are unresolved."
+        },
+        {
+          "id": "PCR-002",
+          "blocker": "The audited Sanger ceiling is four paired pancreatic donors, only one explicitly ductal. No additional qualifying measured cohort has been verified."
+        },
+        {
+          "id": "PCR-003",
+          "blocker": "The original-cohort supplement declares CC BY 4.0. Per-timepoint H95 assay coverage, sensitivity, paired evaluability and adequate precision are unresolved."
+        },
+        {
+          "id": "PCR-004",
+          "blocker": "Supplement filenames are verified. The methods appendix, matched controls, dosages, replicate-level measurements, measurement terms and exact fitted-AUC method remain unqualified."
+        },
+        {
+          "id": "PCR-005",
+          "blocker": "complete"
+        }
+      ]
+    }
+  },
+  "unchanged_transferred_rows": {
+    "jobs": true,
+    "attempts": true
+  },
+  "review_control": {
+    "state": "held",
+    "reason": "transport_incident:ReviewTransportIncident",
+    "updated": 1796238911.865652
+  },
+  "review_attempts": [
+    {
+      "id": 1,
+      "started": 1796238901.01086,
+      "deadline": 1796239201.01086,
+      "outcome": "ReviewTransportIncident",
+      "kind": "production",
+      "dispatch_started": 1796238911.060351,
+      "completed": null
+    }
+  ],
+  "review_counts": {
+    "reserved": 1,
+    "dispatch": 1,
+    "completed": 0,
+    "accepted": 0
+  },
+  "proposals": [
+    {
+      "status": "rejected",
+      "reason": "ReviewTransportIncident",
+      "origin": null,
+      "has_response": 0,
+      "has_selected_job": 0
+    }
+  ],
+  "retained_v4_databases_match": {
+    "jobs.sqlite3": true,
+    "programme.sqlite3": true
+  },
+  "scientific_files_match": {
+    "pdac/admission.py": true,
+    "pdac/jobs.py": true,
+    "pdac/qualification.py": true,
+    "pdac/rna.py": true,
+    "protocols.json": true
+  },
+  "preserved_evidence_mismatches": [],
+  "historical_holds": [
+    {
+      "runtime": "pdac-standing-v3",
+      "paused": "1",
+      "reason": "commissioning_failed",
+      "settings_unchanged": true,
+      "config_hash_matches": true,
+      "jobs_hash_matches": true
+    },
+    {
+      "runtime": "pdac-standing-v2",
+      "paused": "1",
+      "reason": "postflight_health",
+      "settings_unchanged": true,
+      "config_hash_matches": true,
+      "jobs_hash_matches": true
+    },
+    {
+      "runtime": "pdac",
+      "paused": "1",
+      "reason": "operator_pause",
+      "settings_unchanged": true,
+      "config_hash_matches": true,
+      "jobs_hash_matches": true
+    }
+  ],
+  "pcr005": [
+    {
+      "key": "716aa7442668b976587d2719cf8652de3556f88f06f7daa304c74e9b56cdb346",
+      "state": "verified",
+      "attempts": 1,
+      "output_hash": "54688aa8f4543acb5e395aa03502d58b6640cd38af1d69ab83cb3b2f9727a57e",
+      "output_hash_verified": true
+    }
+  ],
+  "scheduler_observation": {
+    "source": "Read-only launchctl print and plist existence checks during this audit; services were absent with exit113.",
+    "standing_service": "absent",
+    "finite_service": "absent",
+    "standing_plist_exists": false,
+    "finite_plist_exists": false,
+    "matching_worker_or_review_client_processes": 0,
+    "process_inventory": "Read-only elevated ps inspection during this audit; no matching v4/v5 runtime or pdac-review-client process."
+  },
+  "frozen_source_hashes": {
+    "pdac/review.py": "29cc89e604dc8bb2e84ebd42b48b1761fe574bc29990f3233c5840386701fe66",
+    "pdac/review_transport.py": "a83e3736595fa05b5febbf9587823cffc940221359ff0288528447ea165e3d9b",
+    "review-policy.json": "e942e612e3b5982dadbf5fdb86901e86a0666caf510eed5a9276beab2d4b24ae"
+  },
+  "checkout_head": "a6aafbafd30d4559780b4611af3b19495f873c14",
+  "accepted_scope": [
+    "Implementation and retained test validation are separate from this live audit.",
+    "One live production attempt was reserved and dispatched, then rejected and durably held.",
+    "Retained scientific custody and unchanged worker jobs/attempts were independently verified."
+  ],
+  "unmet_acceptance": [
+    "Accepted research review",
+    "Automatic next-target admission",
+    "Review activation",
+    "Natural scheduled successor cycle"
+  ],
+  "diagnostic_limit": "Only ReviewTransportIncident class was retained. The exact native event and incident code are unproved; no particular tool action or prevented side effect is asserted.",
+  "worker_pause_distinction": "v5 general worker pause flag remains0 after transfer release. Review lane is held and no timer is installed. v4 remains transfer-paused."
+}

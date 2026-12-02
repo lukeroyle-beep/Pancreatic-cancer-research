@@ -27,6 +27,11 @@ def main():
     sub.add_parser("rollback")
     sub.add_parser("model-status")
     sub.add_parser("review-status")
+    for name in ("review-commission", "review-activate", "review-upgrade-release"):
+        action = sub.add_parser(name)
+        action.add_argument("--authorization", required=True)
+    review_hold = sub.add_parser("review-hold")
+    review_hold.add_argument("--reason", required=True)
     review_import = sub.add_parser("review-import")
     review_import.add_argument("--packet-id", required=True)
     review_import.add_argument("--response", required=True, type=Path)
@@ -49,6 +54,10 @@ def main():
             tail += ["--disposition", str(args.disposition.resolve())]
         if args.command == "review-import":
             tail += ["--packet-id", args.packet_id, "--response", str(args.response.absolute())]
+        if args.command in ("review-commission", "review-activate", "review-upgrade-release"):
+            tail += ["--authorization", args.authorization]
+        if args.command == "review-hold":
+            tail += ["--reason", args.reason]
         if args.command == "submit":
             tail += ["--assignment", str(args.assignment.resolve())]
         os.execv(config["python"], [config["python"], "-B", str(root / "snapshot/control.py"),

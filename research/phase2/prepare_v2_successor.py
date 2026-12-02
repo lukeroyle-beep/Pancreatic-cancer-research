@@ -234,7 +234,7 @@ def recovery_custody(old, cfg):
             raise ValueError("original v2 health hold unavailable")
         if custody.tree_manifest(retained) != previous["evidence_sha256"]:
             raise ValueError("retained v2 evidence changed")
-        if standing.launch_state(standing.LABEL, [str(retained / "control"), "scheduled-cycle"]) != "absent":
+        if standing.launch_state(standing.LABEL, standing.schedule_arguments(retained)) != "absent":
             raise ValueError("retained v2 consumer is not absent")
     source_files = {name: digest(old / name) for name in
                     ("config.json", "predecessor.json", "preparation.json", "commissioning.json", "cycles/152.json")}
@@ -266,7 +266,7 @@ def inspect(old, new, source, expected, recovery=False):
     for name in ("cycle.lock", "dispatcher.lock"):
         if (old / name).is_symlink() or not (old / name).is_file():
             raise ValueError("old successor lock files unavailable")
-    args = [str(old / "control"), "scheduled-cycle"]
+    args = standing.schedule_arguments(old)
     saved = standing.load_schedule(standing.schedule_path(standing.LABEL), standing.LABEL, args)
     live = standing.launch_state(standing.LABEL, args)
     if live not in ("owned", "absent") or (live == "owned" and saved is None):
@@ -311,7 +311,7 @@ def prepare(old, new, source, expected, mutate=False, recovery=False):
     old, new, source = old.resolve(), new.resolve(), source.resolve()
     with standing.lifecycle_lock(), existing_lock(old / "cycle.lock"), existing_lock(old / "dispatcher.lock"):
         plan = inspect(old, new, source, expected, recovery)
-        args = [str(old / "control"), "scheduled-cycle"]
+        args = standing.schedule_arguments(old)
         path = standing.schedule_path(standing.LABEL)
         # Quiesce directly: uninstall_owned would overwrite the health pause.
         if plan["schedule_state"] == "owned":
@@ -370,7 +370,7 @@ def prepare(old, new, source, expected, mutate=False, recovery=False):
                 raise ValueError("evidence changed during preparation")
             if recovery and recovery_custody(old, read(old / "config.json")) != quiet["recovery"]:
                 raise ValueError("recovery predecessor changed during preparation")
-            if any(standing.launch_state(standing.LABEL, a) != "absent" for a in (args, [str(new / "control"), "scheduled-cycle"])):
+            if any(standing.launch_state(standing.LABEL, a) != "absent" for a in (args, standing.schedule_arguments(new))):
                 raise ValueError("a consumer appeared during preparation")
             receipt = dict(quiet, status="prepared_paused", new_config_sha256=digest(new / "config.json"),
                            both_schedules_absent=True, recorded_utc=datetime.now(timezone.utc).isoformat(),
