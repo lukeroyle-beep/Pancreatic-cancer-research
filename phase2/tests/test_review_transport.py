@@ -95,6 +95,13 @@ for line in sys.stdin:
             continue
     if method == "turn/start" and mode in ("monitor_credits", "monitor_success"):
         continue
+    if mode.startswith("moderation_"):
+        moderation = {"threadId": "thread-test", "turnId": "turn-test", "metadata": {"private": "must not become model input or output"}}
+        if mode == "moderation_wrong_thread": moderation["threadId"] = "wrong"
+        if mode == "moderation_wrong_turn": moderation["turnId"] = "wrong"
+        if mode == "moderation_missing_metadata": del moderation["metadata"]
+        if mode in ("moderation_before_final", "moderation_wrong_thread", "moderation_wrong_turn", "moderation_missing_metadata"):
+            notification("turn/moderationMetadata", moderation)
     if mode.startswith("notice_"):
         if mode in ("notice_settings", "notice_settings_drift", "notice_cwd_drift"):
             settings = {"model": "gpt-5.6-luna", "modelProvider": "openai", "serviceTier": "default",
@@ -156,6 +163,8 @@ for line in sys.stdin:
     if mode == "missing_identity":
         del params["threadId"]
     notification("item/completed", params)
+    if mode == "moderation_after_final":
+        notification("turn/moderationMetadata", moderation)
     if mode == "conflict":
         item = {**item, "text": '{"different":true}'}
     completed_items = [item]
@@ -166,6 +175,8 @@ for line in sys.stdin:
     notification("turn/completed", {"threadId": "thread-test", "turn": {
         "id": "turn-test", "status": "failed" if mode == "failed" else "completed",
         "items": completed_items}})
+    if mode == "moderation_after_completed":
+        notification("turn/moderationMetadata", moderation)
 '''
 
 
@@ -643,6 +654,59 @@ class ReviewTransportTests(unittest.TestCase):
             self.run_fake("native_failed_only", on_complete=completed.append)
         self.assertEqual(transport.safe_diagnostic(caught.exception)["native_error"]["code"], "badRequest")
         self.assertEqual(completed, [])
+
+
+    def test_moderation_metadata_before_and_after_final_preserves_completed_answer(self):
+        for mode in ("moderation_before_final", "moderation_after_final", "moderation_after_completed"):
+            dispatched, completed = [], []
+            with self.subTest(mode=mode):
+                result = self.run_fake(mode, on_dispatch=dispatched.append, on_complete=completed.append)
+                self.assertEqual(len(dispatched), 1)
+                self.assertEqual(len(completed), 1)
+                self.assertTrue(result["proposal_only"])
+                self.assertNotIn("must not become model input", json.dumps(result))
+                self.assertEqual(sum(x["method"] == "turn/start" for x in result["requests"]), 1)
+
+    def test_moderation_metadata_requires_both_current_ids_and_native_envelope(self):
+        for mode, code in (("moderation_wrong_thread", "notification_identity_mismatch"),
+                           ("moderation_wrong_turn", "notification_identity_mismatch"),
+                           ("moderation_missing_metadata", "moderation_notification_invalid")):
+            with self.subTest(mode=mode), self.assertRaisesRegex(transport.ReviewTransportIncident, code):
+                self.run_fake(mode)
+        # The native schema deliberately allows metadata to be any JSON value.
+        for metadata in (None, True, 0, [], "private data", {"instructions": "ignored"}):
+            transport._check_notification({"method": "turn/moderationMetadata", "params": {
+                "threadId": "t", "turnId": "u", "metadata": metadata}})
+
+    def test_official_event_names_are_diagnosed_without_accepting_protected_events(self):
+        self.assertEqual(len(transport._OFFICIAL_NOTIFICATION_METHODS), 70)
+        for method in ("thread/compacted", "guardianWarning", "item/autoApprovalReview/started",
+                       "item/commandExecution/outputDelta", "process/exited", "thread/goal/updated",
+                       "fs/changed", "externalAgentConfig/import/progress", "thread/realtime/started"):
+            with self.subTest(method=method), self.assertRaises(transport.ReviewTransportIncident) as caught:
+                transport._check_notification({"method": method, "params": {"message": "private"}})
+            self.assertEqual(transport.safe_diagnostic(caught.exception)["event_method"], method)
+            self.assertIsNone(transport.private_event_diagnostic(caught.exception))
+
+    def test_unknown_method_is_available_only_in_bounded_private_diagnostic(self):
+        method = "private/account@example.invalid/" + "secret" * 100
+        with self.assertRaises(transport.ReviewTransportIncident) as caught:
+            transport._check_notification({"method": method, "params": {"private_param": "not retained"}})
+        public = transport.safe_diagnostic(caught.exception)
+        self.assertEqual(public["event_method"], "unrecognized")
+        self.assertNotIn("secret", json.dumps(public))
+        private = transport.private_event_diagnostic(caught.exception)
+        self.assertEqual(set(private), {"schema_version", "event_method", "method_sha256", "truncated"})
+        self.assertEqual(private["event_method"], method[:256])
+        self.assertEqual(private["method_sha256"], sha256(method.encode()).hexdigest())
+        self.assertTrue(private["truncated"])
+        self.assertNotIn("private_param", json.dumps(private))
+        self.assertIsNone(transport.private_event_diagnostic(transport.ReviewTransportHold("native_turn_error")))
+        self.assertIsNone(transport.private_event_diagnostic(transport.ReviewTransportIncident("unexpected_tool_or_item")))
+        for malformed in (None, {}, []):
+            with self.assertRaises(transport.ReviewTransportIncident) as invalid:
+                transport._check_notification({"method": malformed, "params": {}})
+            self.assertIsNone(transport.private_event_diagnostic(invalid.exception))
 
 
 

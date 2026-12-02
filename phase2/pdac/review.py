@@ -3,9 +3,11 @@
 Production turns require a separately commissioned, frozen subscription-only
 transport. Review authority never changes scientific eligibility or methods.
 """
-from contextlib import closing
+from contextlib import closing, ExitStack
+from hashlib import sha256
 import json
 import math
+import os
 from pathlib import Path
 import re
 import sqlite3
@@ -181,6 +183,45 @@ def _recovery_binding(root, authorization, db, *, starting=False):
         if json.loads(row[0])["content"].get("runtime_revision") == config["source_revision"]:
             raise ValueError("commissioning recovery already consumed for this frozen revision")
     return authority
+
+
+def _retain_private_failure(root, identifier, error):
+    """Best-effort private event identity; never replace the primary failure.
+
+    Directory descriptors prevent symlink traversal. Exclusive creation keeps
+    prior forensic bytes intact, including a partial file from an interrupted
+    write. Only retention metadata can escape this helper.
+    """
+    try:
+        private = review_transport.private_event_diagnostic(error)
+        if private is None: return {}
+        if (type(private) is not dict or set(private) != {"schema_version", "event_method", "method_sha256", "truncated"}
+                or type(private["schema_version"]) is not int or private["schema_version"] != 1
+                or type(private["event_method"]) is not str or len(private["event_method"]) > 256
+                or type(private["method_sha256"]) is not str or not re.fullmatch(r"[a-f0-9]{64}", private["method_sha256"])
+                or type(private["truncated"]) is not bool
+                or type(identifier) is not str or not re.fullmatch(r"[a-f0-9]{64}", identifier)):
+            return {"private_diagnostic_retained": False}
+        raw = canonical(private) + b"\n"
+        directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+        with ExitStack() as stack:
+            directory = os.open(root, directory_flags)
+            stack.callback(os.close, directory)
+            for component in ("reviews", identifier):
+                directory = os.open(component, directory_flags, dir_fd=directory)
+                stack.callback(os.close, directory)
+            fd = os.open("transport-private.json", os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                         0o600, dir_fd=directory)
+            with os.fdopen(fd, "wb") as stream:
+                os.fchmod(stream.fileno(), 0o600)
+                stream.write(raw)
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.fsync(directory)
+        return {"private_diagnostic_retained": True, "private_diagnostic_sha256": sha256(raw).hexdigest()}
+    except Exception:
+        # Diagnostics are subordinate to the already persisted rejection/hold.
+        return {"private_diagnostic_retained": False}
 
 
 def activation_status(root):
@@ -807,7 +848,8 @@ def run_pending(root, *, now=None, _pilot=False, _recovery=False):
                     hold(root, "transport_incident:" + diagnostic["code"])
                 attempted = db.execute("SELECT dispatch_started IS NOT NULL FROM research_review_attempts WHERE review_id=?", (identifier,)).fetchone()[0]
                 return {"status": "rejected", "reason": type(error).__name__, "attempts_reserved": 1,
-                        "model_calls": int(attempted), "diagnostic": diagnostic}
+                        "model_calls": int(attempted), "diagnostic": diagnostic,
+                        **_retain_private_failure(root, identifier, error)}
             with db: db.execute("UPDATE research_review_attempts SET outcome='accepted' WHERE review_id=?", (identifier,))
             return {**result, "model_calls": 1, "attempts_reserved": 1}
 

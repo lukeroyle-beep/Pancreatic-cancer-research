@@ -28,7 +28,7 @@ MODEL, EFFORT, TIER, WIRE_TIER = "gpt-5.6-luna", "medium", "standard", "default"
 MAX_TURN_SECONDS = 300
 RECEIPT = "review-transport-commissioning.json"
 CHECK_SECONDS = 15
-PROFILE_VERSION = "review-v2-confinement-2"
+PROFILE_VERSION = "review-v2-confinement-3"
 _KILL_STATE_LOCK = threading.Lock()
 DISABLED_FEATURES = (
     "apps", "plugins", "remote_plugin", "plugin_sharing", "hooks", "memories",
@@ -64,7 +64,7 @@ NOTIFICATIONS = frozenset({
     "item/agentMessage/delta", "item/reasoning/textDelta",
     "item/reasoning/summaryTextDelta", "item/reasoning/summaryPartAdded",
     "remoteControl/status/changed", "error", "thread/settings/updated",
-    "model/safetyBuffering/updated", "model/rerouted",
+    "model/safetyBuffering/updated", "model/rerouted", "turn/moderationMetadata",
 })
 # Final items carry the complete response. Suppress only unused text deltas,
 # never tool lifecycles, native errors, model changes or permission notices.
@@ -72,14 +72,83 @@ _UNUSED_DELTAS = (
     "item/agentMessage/delta", "item/reasoning/textDelta",
     "item/reasoning/summaryTextDelta", "item/reasoning/summaryPartAdded",
 )
-_DIAGNOSTIC_METHODS = NOTIFICATIONS | {
-    "warning", "configWarning", "deprecationNotice", "skills/changed",
-    "thread/name/updated", "thread/archived", "thread/closed",
-    "thread/environment/connected", "thread/environment/disconnected",
-    "model/verification", "mcpServer/startupStatus/updated", "serverRequest/resolved",
-    "app/list/updated", "turn/plan/updated", "turn/diff/updated",
-    "hook/started", "hook/completed", "unrecognized",
-}
+# Complete generated codex-cli 0.146.0 ServerNotification method inventory.
+# Schema SHA256: 89608a4d65d713a85940f8eefb9bf2e87a94cbf2abac3ed069fad7cb6f078872.
+# Naming a rejected event for diagnostics never authorizes accepting it.
+_OFFICIAL_NOTIFICATION_METHODS = frozenset({
+    'account/login/completed',
+    'account/rateLimits/updated',
+    'account/updated',
+    'app/list/updated',
+    'command/exec/outputDelta',
+    'configWarning',
+    'deprecationNotice',
+    'error',
+    'externalAgentConfig/import/completed',
+    'externalAgentConfig/import/progress',
+    'fs/changed',
+    'fuzzyFileSearch/sessionCompleted',
+    'fuzzyFileSearch/sessionUpdated',
+    'guardianWarning',
+    'hook/completed',
+    'hook/started',
+    'item/agentMessage/delta',
+    'item/autoApprovalReview/completed',
+    'item/autoApprovalReview/started',
+    'item/commandExecution/outputDelta',
+    'item/commandExecution/terminalInteraction',
+    'item/completed',
+    'item/fileChange/outputDelta',
+    'item/fileChange/patchUpdated',
+    'item/mcpToolCall/progress',
+    'item/plan/delta',
+    'item/reasoning/summaryPartAdded',
+    'item/reasoning/summaryTextDelta',
+    'item/reasoning/textDelta',
+    'item/started',
+    'mcpServer/oauthLogin/completed',
+    'mcpServer/startupStatus/updated',
+    'model/rerouted',
+    'model/safetyBuffering/updated',
+    'model/verification',
+    'process/exited',
+    'process/outputDelta',
+    'remoteControl/status/changed',
+    'serverRequest/resolved',
+    'skills/changed',
+    'thread/archived',
+    'thread/closed',
+    'thread/compacted',
+    'thread/deleted',
+    'thread/environment/connected',
+    'thread/environment/disconnected',
+    'thread/goal/cleared',
+    'thread/goal/updated',
+    'thread/name/updated',
+    'thread/realtime/closed',
+    'thread/realtime/error',
+    'thread/realtime/itemAdded',
+    'thread/realtime/outputAudio/delta',
+    'thread/realtime/sdp',
+    'thread/realtime/started',
+    'thread/realtime/transcript/delta',
+    'thread/realtime/transcript/done',
+    'thread/settings/updated',
+    'thread/started',
+    'thread/status/changed',
+    'thread/tokenUsage/updated',
+    'thread/unarchived',
+    'turn/completed',
+    'turn/diff/updated',
+    'turn/moderationMetadata',
+    'turn/plan/updated',
+    'turn/started',
+    'warning',
+    'windows/worldWritableWarning',
+    'windowsSandbox/setupCompleted',
+})
+_DIAGNOSTIC_METHODS = _OFFICIAL_NOTIFICATION_METHODS | {"unrecognized"}
+
 ITEM_TYPES = frozenset({"userMessage", "agentMessage", "reasoning"})
 
 
@@ -141,6 +210,7 @@ _SAFE_ERROR_CODES = frozenset({
     'unexpected_tool_or_item', 'unknown_transport_error',
     'unsupported_mcp_configuration', 'thread_settings_changed',
     'model_buffering_notification_invalid', 'model_rerouted',
+    'moderation_notification_invalid',
 })
 _NATIVE_STRING_CODES = frozenset({
     "contextWindowExceeded", "sessionBudgetExceeded", "usageLimitExceeded",
@@ -269,6 +339,25 @@ def safe_diagnostic(error):
         if detail is not None:
             result["provider_detail"] = detail
     return result
+
+
+def private_event_diagnostic(error):
+    """Owner-private evidence for an unknown method; never a public diagnostic.
+
+    The controller writes this separately with private permissions. No event
+    parameters, provider prose, evidence payloads or tool output are included.
+    A malformed method itself may contain private text, so callers must not
+    print or return this object in the public/result diagnostic path.
+    """
+    if (not isinstance(error, ReviewTransportIncident) or error.args != ("unexpected_notification",)):
+        return None
+    method = getattr(error, "unrecognized_event_method", None)
+    if type(method) is not str or method in _OFFICIAL_NOTIFICATION_METHODS:
+        return None
+    safe_unicode = method.encode("utf-8", "backslashreplace").decode("utf-8")
+    return {"schema_version": 1, "event_method": safe_unicode[:256],
+            "method_sha256": sha256(method.encode("utf-8", "surrogatepass")).hexdigest(),
+            "truncated": len(safe_unicode) > 256}
 
 
 def _native_error_fields(params):
@@ -579,20 +668,33 @@ def _check_buffering_notice(params):
     # fasterModel is only a UI suggestion. We never act on it or alter the pin.
 
 
+def _check_moderation_notice(params):
+    # This is passive, arbitrary JSON moderation metadata, not a tool, approval,
+    # model selection or final response. Drop its content. The ordinary event
+    # loop still binds both IDs and waits for the native terminal turn outcome.
+    if (set(params) != {"threadId", "turnId", "metadata"}
+            or any(type(params.get(k)) is not str or not params[k] for k in ("threadId", "turnId"))):
+        raise ReviewTransportIncident("moderation_notification_invalid")
+
+
 def _check_notification(message):
     if "id" in message:
         # Includes approvals, auth refresh, dynamic tools and user-input requests.
         # Never answer a server-initiated request or authorize a tool.
         raise ReviewTransportIncident("unexpected_server_request")
     method, params = message.get("method"), message.get("params")
-    if method not in NOTIFICATIONS or type(params) is not dict:
+    if type(method) is not str or method not in NOTIFICATIONS or type(params) is not dict:
         error = ReviewTransportIncident("unexpected_notification")
         error.event_method = method if type(method) is str and method in _DIAGNOSTIC_METHODS else "unrecognized"
+        if type(method) is str and method not in _OFFICIAL_NOTIFICATION_METHODS:
+            error.unrecognized_event_method = method
         raise error
     if method == "thread/settings/updated":
         _check_settings_notice(params)
     if method == "model/safetyBuffering/updated":
         _check_buffering_notice(params)
+    if method == "turn/moderationMetadata":
+        _check_moderation_notice(params)
     if method == "model/rerouted":
         error = ReviewTransportIncident("model_rerouted")
         error.event_method = method

@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-12-02T19:57:24.085422+00:00",
+  "runtime": "pdac-standing-v6",
+  "source_revision": "d49125da6a40fed9dfee3be02cfec0d870f34d7e",
+  "scope": "Read-only failed-v6 commissioning custody audit; no further model turn or scientific execution.",
+  "terminal_status": "held_rejected",
+  "config_sha256": "0d662f17fcae6888233ad237039adfbe70d02841a63bb7a6e19938553cf75dde",
+  "frozen_snapshot_mismatches": [],
+  "frozen_source_hashes": {
+    "pdac/review.py": "ad2836979184b281ed52dbd22c1ef7abdede5c9a25150d2f076293ad7f8a5264",
+    "pdac/review_transport.py": "4c3b5e24a2804c583e247d223b7f0edec5c389f2f5a372341625eb0d6559d001",
+    "review-policy.json": "1a1cd74e452f47e21e2cf5336f21eb6fb662486e262a2565b1455d401a5e51c3"
+  },
+  "control": {
+    "state": "held",
+    "pilot_id": "a5d989d090cdec1ca5cdc262ac5e7cf286b2041ae6ec9bcc3afaec987ae4d7dd",
+    "reason": "transport_incident:unexpected_notification",
+    "updated": 1796241341.715494,
+    "updated_utc": "2026-12-02T19:55:41.715494+00:00"
+  },
+  "attempts": [
+    {
+      "id": 1,
+      "review_id": "02bfbb023a1999efe1ef8418c387456135d0d4e79648dcab0b927dd2e028fc3d",
+      "started": 1796238901.01086,
+      "deadline": 1796239201.01086,
+      "outcome": "ReviewTransportIncident",
+      "kind": "production",
+      "dispatch_started": 1796238911.060351,
+      "completed": null,
+      "purpose": null,
+      "authorization_id": null,
+      "failure_diagnostic": null,
+      "started_utc": "2026-12-02T19:15:01.010860+00:00",
+      "deadline_utc": "2026-12-02T19:20:01.010860+00:00",
+      "dispatch_started_utc": "2026-12-02T19:15:11.060351+00:00",
+      "completed_utc": null
+    },
+    {
+      "id": 2,
+      "review_id": "a5d989d090cdec1ca5cdc262ac5e7cf286b2041ae6ec9bcc3afaec987ae4d7dd",
+      "started": 1796241277.398884,
+      "deadline": 1796241577.398884,
+      "outcome": "ReviewTransportIncident",
+      "kind": "production",
+      "dispatch_started": 1796241287.915898,
+      "completed": null,
+      "purpose": "commissioning_recovery",
+      "authorization_id": "de4467c67bd12f6eecea1ddcc9cbe901b0dce9a772d3cec307f50d7914b643fb",
+      "failure_diagnostic": {
+        "code": "unexpected_notification",
+        "event_method": "unrecognized",
+        "hold_required": true,
+        "incident": true,
+        "subtype": "ReviewTransportIncident"
+      },
+      "started_utc": "2026-12-02T19:54:37.398884+00:00",
+      "deadline_utc": "2026-12-02T19:59:37.398884+00:00",
+      "dispatch_started_utc": "2026-12-02T19:54:47.915898+00:00",
+      "completed_utc": null
+    }
+  ],
+  "counts": {
+    "reservations": 2,
+    "dispatch_attempts": 2,
+    "completed": 0,
+    "accepted": 0,
+    "recovery_reservations": 1
+  },
+  "latest_review": {
+    "status": "rejected",
+    "reason": "ReviewTransportIncident",
+    "origin": null,
+    "has_response": 0,
+    "has_selected_job": 0
+  },
+  "scientific_blockers": [
+    {
+      "id": "PCR-001",
+      "blocker": "The external matrix covers 123 of 130 genes. Exact scoring normalization, development specimen membership and a numerical published control are unresolved."
+    },
+    {
+      "id": "PCR-002",
+      "blocker": "The audited Sanger ceiling is four paired pancreatic donors, only one explicitly ductal. No additional qualifying measured cohort has been verified."
+    },
+    {
+      "id": "PCR-003",
+      "blocker": "The original-cohort supplement declares CC BY 4.0. Per-timepoint H95 assay coverage, sensitivity, paired evaluability and adequate precision are unresolved."
+    },
+    {
+      "id": "PCR-004",
+      "blocker": "Supplement filenames are verified. The methods appendix, matched controls, dosages, replicate-level measurements, measurement terms and exact fitted-AUC method remain unqualified."
+    },
+    {
+      "id": "PCR-005",
+      "blocker": "complete"
+    }
+  ],
+  "cycles": 153,
+  "v5_review_history_preserved": {
+    "research_review_attempts": true,
+    "research_reviews": true,
+    "research_review_bindings": true,
+    "research_review_control_history": true
+  },
+  "v5_worker_rows_preserved": {
+    "jobs": true,
+    "attempts": true
+  },
+  "job_states": {
+    "queued": 1,
+    "verified": 104
+  },
+  "worker_attempts": 104,
+  "worker_settings": {
+    "paused": "0",
+    "pause_reason": "",
+    "released": "1",
+    "pilot_verified": "1",
+    "review_pause_generation": "1"
+  },
+  "scientific_files": {
+    "pdac/admission.py": {
+      "sha256": "1320b23539b31f7f22bd1b877c4338af04ea71545a6a9c163d4a04f260edfe98",
+      "v5_matches": true,
+      "v6_matches": true
+    },
+    "pdac/jobs.py": {
+      "sha256": "ed24b03a9f4fd6ca58ae4da22a4cedc6b7f24e02c2826617ef21ffbbf3ca2326",
+      "v5_matches": true,
+      "v6_matches": true
+    },
+    "pdac/qualification.py": {
+      "sha256": "149a68e699c180e42e7473bacd9b256f58875c29d7cc206e40ca9e8d406c2ab6",
+      "v5_matches": true,
+      "v6_matches": true
+    },
+    "pdac/rna.py": {
+      "sha256": "cc4d43d41a717c4a460bfa58af3fb8710a80253312668e457f157f41e1709fa2",
+      "v5_matches": true,
+      "v6_matches": true
+    },
+    "protocols.json": {
+      "sha256": "f91f59a85539dbdf37caed8c7ffdd0edae14e47e225e24ece1c1a0a8789a5379",
+      "v5_matches": true,
+      "v6_matches": true
+    }
+  },
+  "pcr005": [
+    {
+      "key": "716aa7442668b976587d2719cf8652de3556f88f06f7daa304c74e9b56cdb346",
+      "state": "verified",
+      "attempts": 1,
+      "output_hash": "54688aa8f4543acb5e395aa03502d58b6640cd38af1d69ab83cb3b2f9727a57e",
+      "output_hash_verified": true
+    }
+  ],
+  "dispatch_to_hold_seconds": 53.79959583282471,
+  "conclusion": "Recovery attempt was dispatched and rejected with unexpected_notification/unrecognized, without recorded completion, accepted proposal, selected admission or new worker execution. Scientific activation cannot be approved from this result.",
+  "limits": "The exact native method remains unidentified. No specific tool action, provider completion, or successful scientific review is claimed. General worker remains released; review lane is held. This audit does not authorize another model turn.",
+  "source_private_audit_sha256": "d4a0d8f3a642eb73ab7daf5520176c6ed0e19dbeb5cd7e76f6307d7c45efdf60"
+}
