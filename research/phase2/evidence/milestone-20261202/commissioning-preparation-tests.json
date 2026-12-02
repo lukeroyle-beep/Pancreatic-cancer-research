@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "scope": "Isolated commissioning and v2 preparation fixtures; no production execution",
+  "observed_utc": "2026-12-02T09:14:44.969708+00:00",
+  "source_sha256": {
+    "research/phase2/prepare_v2_successor.py": "3e270b92208e555f13ba2046e18a0a0479ea913dfd6b417b63860d9782797309",
+    "phase2/tests/test_v2_preparation.py": "d884246002f648e7b2eca1075667632d4e0f34406c8713f5a943611e91e32064",
+    "research/phase2/evidence/standing-20261129/migrate_successor.py": "3281132bbbe60440f620ebc8364d39e245e628382ae468dbac2a8883e8d09f5b",
+    "phase2/pdac/commissioning.py": "b91e8b304e3961515eb58655d4ef94e4bebebc21f3530cc8231ae342e9cf303b",
+    "phase2/pdac/runner.py": "f48d2ade9a66193a487d1897eee1b06fe8e876590690477c00097ac6e96ce380",
+    "phase2/pdac/standing.py": "e7f337690dd33301530c14c4c3aacc80aa0158f0331622b15107f2384c4f82d2",
+    "phase2/pdac/ledger.py": "3209d32c1d83069acd35d1d988eba2a2f42f24d10b274599d1942349d033a255",
+    "phase2/control.py": "f1ba2f5f2df1383f41bd2a160face50429ee03ba06d8cbdcce7af0e1a2af30de",
+    "phase2/tests/test_commissioning.py": "7ff46551dddbad99b189ecfe2feec51027ed259d47cebaed95b0840fc82b6caa"
+  },
+  "state_identifier": "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1",
+  "command": "/Users/lukesmacminim41/Research/environments/phase1/bin/python -B -m pytest phase2/tests/test_commissioning.py phase2/tests/test_v2_preparation.py phase2/tests/test_standing.py -q -p no:cacheprovider --junitxml=/private/tmp/pdac-commissioning-preparation-review.xml",
+  "pytest_tests": 55,
+  "subtests": 5,
+  "junit_serialized_cases": 55,
+  "migration_fixture_cases": 19,
+  "failures": 0,
+  "errors": 0,
+  "junit_sha256": "d3e092b6d8234ee6d88c0a365858ea0e79e332a026e77c67a935fde50cb6092b",
+  "junit_local_path": "/private/tmp/pdac-commissioning-preparation-review.xml",
+  "production_operations": 0,
+  "scientific_jobs": 0,
+  "model_turns": 0,
+  "additional_spend_gbp": 0,
+  "limitations": [
+    "Frozen execution, launchd and environment checks are mocked in fixture commissioning/preparation; no live release or acceptance is implied.",
+    "Original cleanup tests and 116+18 suite remain bound separately to checkpoint c0b1176; this receipt does not replace them."
+  ],
+  "elapsed_seconds": 2.53
+}

@@ -8,7 +8,7 @@ args=parser.parse_args()
 R=args.runtime.resolve()
 def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def ro(p):
- d=sqlite3.connect(copied[p].as_uri()+'?mode=ro'); d.row_factory=sqlite3.Row; d.execute('PRAGMA query_only=ON'); d.execute('BEGIN'); return d
+ d=sqlite3.connect(copied[p].as_uri()+'?mode=ro', uri=True); d.row_factory=sqlite3.Row; d.execute('PRAGMA query_only=ON'); d.execute('BEGIN'); return d
 def jobs(r):
  with ro(r/'jobs.sqlite3') as d:
   rows=[dict(x) for x in d.execute('select key,stream,state,attempts,protocol,spec,output_hash,reason from jobs')]

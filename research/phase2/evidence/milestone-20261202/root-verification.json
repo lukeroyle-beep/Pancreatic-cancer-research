@@ -20,5 +20,7 @@
   "limitations": [
     "Identity checks are not theorem or biological replication",
     "Commissioning helpers are separately tested and reviewed; this record does not certify production release"
-  ]
+  ],
+  "verifier_revision": "0126d72744be90b2f40136d891cee1ab6f152b3f",
+  "version_note": "The recorded159 checks used the verifier preserved at this checkpoint. Later commissioning code has a separate final test receipt; current verifier reads initial worker source from c0b1176."
 }

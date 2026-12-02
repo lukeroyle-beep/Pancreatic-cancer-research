@@ -1,0 +1,479 @@
+{
+  "schema_version": "1.0.0",
+  "audited_at": "2026-12-02T09:14:44.969708+00:00",
+  "audit_target": {
+    "target_id": "pdac-v2-preparation-offline-20261202",
+    "type": "isolated_release_preparation",
+    "description": "Review v2 migration preparation artifact only, not live release. Independent of preparation author; auditor authored commissioning hold dependency, cross-reviewed separately by worker agent.",
+    "self_audit": true
+  },
+  "audit_scope": {
+    "included": [
+      "Versioned v2 preparation helper, preservation fixtures and preparation admission hold dependency"
+    ],
+    "excluded": [
+      "Production migration, health-pause disposition, commissioning execution, activation, natural-cycle acceptance, science outcomes and publication"
+    ]
+  },
+  "requirements_sources": [
+    {
+      "source_id": "user",
+      "source_type": "conversation",
+      "description": "User requires pause/custody/attempt preservation and no worker bypass; parent requests isolated preparation review only.",
+      "authority": "conversation_context",
+      "precedence": 0
+    },
+    {
+      "source_id": "runbook",
+      "source_type": "repository",
+      "description": "research/phase2/standing-runbook.md and standing-mandate.md existing lifecycle and scientific boundaries.",
+      "authority": "canonical",
+      "precedence": 1
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "R1",
+      "description": "Default planning reads copied DB/WAL evidence and does not quiesce or create a runtime; new source requires a clean exact commit.",
+      "mandatory": true,
+      "category": "operational",
+      "source_ids": [
+        "user",
+        "runbook"
+      ],
+      "implementation_required": true,
+      "implementation_refs": [
+        "I-R1"
+      ],
+      "evidence_refs": [
+        "E-R1"
+      ],
+      "verification_refs": [
+        "V-R1"
+      ]
+    },
+    {
+      "requirement_id": "R2",
+      "description": "Only exact-owned v2 schedule may be quiesced; foreign/unknown ownership and original predecessor scheduling fail closed.",
+      "mandatory": true,
+      "category": "operational",
+      "source_ids": [
+        "user",
+        "runbook"
+      ],
+      "implementation_required": true,
+      "implementation_refs": [
+        "I-R2"
+      ],
+      "evidence_refs": [
+        "E-R2"
+      ],
+      "verification_refs": [
+        "V-R2"
+      ]
+    },
+    {
+      "requirement_id": "R3",
+      "description": "Retain the health/operator/model pauses, 102 verified plus one queued metadata fixture, original one-attempt archive, job specs/manifests/results/attempts and input identity.",
+      "mandatory": true,
+      "category": "operational",
+      "source_ids": [
+        "user",
+        "runbook"
+      ],
+      "implementation_required": true,
+      "implementation_refs": [
+        "I-R3"
+      ],
+      "evidence_refs": [
+        "E-R3"
+      ],
+      "verification_refs": [
+        "V-R3"
+      ]
+    },
+    {
+      "requirement_id": "R4",
+      "description": "Preserve successful search cursors/pages and due times through logical-equal SQLite backup; never invoke v1 reset_discovery.",
+      "mandatory": true,
+      "category": "operational",
+      "source_ids": [
+        "user",
+        "runbook"
+      ],
+      "implementation_required": true,
+      "implementation_refs": [
+        "I-R4"
+      ],
+      "evidence_refs": [
+        "E-R4"
+      ],
+      "verification_refs": [
+        "V-R4"
+      ]
+    },
+    {
+      "requirement_id": "R5",
+      "description": "Serialize old cycle/dispatcher and original dispatcher custody with a fresh isolated target; no nested predecessor initializer lock.",
+      "mandatory": true,
+      "category": "operational",
+      "source_ids": [
+        "user",
+        "runbook"
+      ],
+      "implementation_required": true,
+      "implementation_refs": [
+        "I-R5"
+      ],
+      "evidence_refs": [
+        "E-R5"
+      ],
+      "verification_refs": [
+        "V-R5"
+      ]
+    },
+    {
+      "requirement_id": "R6",
+      "description": "Partial clone retains effective admission hold even with inherited released=1; existing target cannot be adopted or automatically retried.",
+      "mandatory": true,
+      "category": "operational",
+      "source_ids": [
+        "user",
+        "runbook"
+      ],
+      "implementation_required": true,
+      "implementation_refs": [
+        "I-R6"
+      ],
+      "evidence_refs": [
+        "E-R6"
+      ],
+      "verification_refs": [
+        "V-R6"
+      ]
+    },
+    {
+      "requirement_id": "R7",
+      "description": "Preparation never resumes, dispatches, registers or rolls back a consumer; no production action is performed in this milestone.",
+      "mandatory": true,
+      "category": "operational",
+      "source_ids": [
+        "user",
+        "runbook"
+      ],
+      "implementation_required": true,
+      "implementation_refs": [
+        "I-R7"
+      ],
+      "evidence_refs": [
+        "E-R7"
+      ],
+      "verification_refs": [
+        "V-R7"
+      ]
+    }
+  ],
+  "implementation_items": [
+    {
+      "implementation_id": "I-R1",
+      "description": "Reviewed v2 preparation helper and focused fixtures; durable-hold dependency is in commissioning.py.",
+      "state": "complete",
+      "requirement_ids": [
+        "R1"
+      ],
+      "artifact_identifiers": [
+        "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1"
+      ]
+    },
+    {
+      "implementation_id": "I-R2",
+      "description": "Reviewed v2 preparation helper and focused fixtures; durable-hold dependency is in commissioning.py.",
+      "state": "complete",
+      "requirement_ids": [
+        "R2"
+      ],
+      "artifact_identifiers": [
+        "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1"
+      ]
+    },
+    {
+      "implementation_id": "I-R3",
+      "description": "Reviewed v2 preparation helper and focused fixtures; durable-hold dependency is in commissioning.py.",
+      "state": "complete",
+      "requirement_ids": [
+        "R3"
+      ],
+      "artifact_identifiers": [
+        "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1"
+      ]
+    },
+    {
+      "implementation_id": "I-R4",
+      "description": "Reviewed v2 preparation helper and focused fixtures; durable-hold dependency is in commissioning.py.",
+      "state": "complete",
+      "requirement_ids": [
+        "R4"
+      ],
+      "artifact_identifiers": [
+        "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1"
+      ]
+    },
+    {
+      "implementation_id": "I-R5",
+      "description": "Reviewed v2 preparation helper and focused fixtures; durable-hold dependency is in commissioning.py.",
+      "state": "complete",
+      "requirement_ids": [
+        "R5"
+      ],
+      "artifact_identifiers": [
+        "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1"
+      ]
+    },
+    {
+      "implementation_id": "I-R6",
+      "description": "Reviewed v2 preparation helper and focused fixtures; durable-hold dependency is in commissioning.py.",
+      "state": "complete",
+      "requirement_ids": [
+        "R6"
+      ],
+      "artifact_identifiers": [
+        "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1"
+      ]
+    },
+    {
+      "implementation_id": "I-R7",
+      "description": "Reviewed v2 preparation helper and focused fixtures; durable-hold dependency is in commissioning.py.",
+      "state": "complete",
+      "requirement_ids": [
+        "R7"
+      ],
+      "artifact_identifiers": [
+        "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E-R1",
+      "kind": "code_review_and_executed_fixture",
+      "provenance": "directly_observed",
+      "summary": "Default planning reads copied DB/WAL evidence and does not quiesce or create a runtime; new source requires a clean exact commit. Independently read preparation code and reran all 19 preparation fixtures; source and output hashes retained.",
+      "source": "commissioning-preparation-tests.json",
+      "observed_at": "2026-12-02T09:14:44.969708+00:00",
+      "state_identifier": "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1",
+      "supports_requirement_ids": [
+        "R1"
+      ]
+    },
+    {
+      "evidence_id": "E-R2",
+      "kind": "code_review_and_executed_fixture",
+      "provenance": "directly_observed",
+      "summary": "Only exact-owned v2 schedule may be quiesced; foreign/unknown ownership and original predecessor scheduling fail closed. Independently read preparation code and reran all 19 preparation fixtures; source and output hashes retained.",
+      "source": "commissioning-preparation-tests.json",
+      "observed_at": "2026-12-02T09:14:44.969708+00:00",
+      "state_identifier": "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1",
+      "supports_requirement_ids": [
+        "R2"
+      ]
+    },
+    {
+      "evidence_id": "E-R3",
+      "kind": "code_review_and_executed_fixture",
+      "provenance": "directly_observed",
+      "summary": "Retain the health/operator/model pauses, 102 verified plus one queued metadata fixture, original one-attempt archive, job specs/manifests/results/attempts and input identity. Independently read preparation code and reran all 19 preparation fixtures; source and output hashes retained.",
+      "source": "commissioning-preparation-tests.json",
+      "observed_at": "2026-12-02T09:14:44.969708+00:00",
+      "state_identifier": "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1",
+      "supports_requirement_ids": [
+        "R3"
+      ]
+    },
+    {
+      "evidence_id": "E-R4",
+      "kind": "code_review_and_executed_fixture",
+      "provenance": "directly_observed",
+      "summary": "Preserve successful search cursors/pages and due times through logical-equal SQLite backup; never invoke v1 reset_discovery. Independently read preparation code and reran all 19 preparation fixtures; source and output hashes retained.",
+      "source": "commissioning-preparation-tests.json",
+      "observed_at": "2026-12-02T09:14:44.969708+00:00",
+      "state_identifier": "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1",
+      "supports_requirement_ids": [
+        "R4"
+      ]
+    },
+    {
+      "evidence_id": "E-R5",
+      "kind": "code_review_and_executed_fixture",
+      "provenance": "directly_observed",
+      "summary": "Serialize old cycle/dispatcher and original dispatcher custody with a fresh isolated target; no nested predecessor initializer lock. Independently read preparation code and reran all 19 preparation fixtures; source and output hashes retained.",
+      "source": "commissioning-preparation-tests.json",
+      "observed_at": "2026-12-02T09:14:44.969708+00:00",
+      "state_identifier": "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1",
+      "supports_requirement_ids": [
+        "R5"
+      ]
+    },
+    {
+      "evidence_id": "E-R6",
+      "kind": "code_review_and_executed_fixture",
+      "provenance": "directly_observed",
+      "summary": "Partial clone retains effective admission hold even with inherited released=1; existing target cannot be adopted or automatically retried. Independently read preparation code and reran all 19 preparation fixtures; source and output hashes retained.",
+      "source": "commissioning-preparation-tests.json",
+      "observed_at": "2026-12-02T09:14:44.969708+00:00",
+      "state_identifier": "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1",
+      "supports_requirement_ids": [
+        "R6"
+      ]
+    },
+    {
+      "evidence_id": "E-R7",
+      "kind": "code_review_and_executed_fixture",
+      "provenance": "directly_observed",
+      "summary": "Preparation never resumes, dispatches, registers or rolls back a consumer; no production action is performed in this milestone. Independently read preparation code and reran all 19 preparation fixtures; source and output hashes retained.",
+      "source": "commissioning-preparation-tests.json",
+      "observed_at": "2026-12-02T09:14:44.969708+00:00",
+      "state_identifier": "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1",
+      "supports_requirement_ids": [
+        "R7"
+      ]
+    }
+  ],
+  "verifications": [
+    {
+      "verification_id": "V-R1",
+      "method": "Static contract reconciliation plus actual execution of disposable synthetic fixtures",
+      "status": "PASS",
+      "observation_kind": "actual",
+      "requirement_ids": [
+        "R1"
+      ],
+      "evidence_ids": [
+        "E-R1"
+      ],
+      "state_identifier": "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1",
+      "performed_at": "2026-12-02T09:14:44.969708+00:00",
+      "summary": "Offline software contract verified; production operations explicitly excluded."
+    },
+    {
+      "verification_id": "V-R2",
+      "method": "Static contract reconciliation plus actual execution of disposable synthetic fixtures",
+      "status": "PASS",
+      "observation_kind": "actual",
+      "requirement_ids": [
+        "R2"
+      ],
+      "evidence_ids": [
+        "E-R2"
+      ],
+      "state_identifier": "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1",
+      "performed_at": "2026-12-02T09:14:44.969708+00:00",
+      "summary": "Offline software contract verified; production operations explicitly excluded."
+    },
+    {
+      "verification_id": "V-R3",
+      "method": "Static contract reconciliation plus actual execution of disposable synthetic fixtures",
+      "status": "PASS",
+      "observation_kind": "actual",
+      "requirement_ids": [
+        "R3"
+      ],
+      "evidence_ids": [
+        "E-R3"
+      ],
+      "state_identifier": "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1",
+      "performed_at": "2026-12-02T09:14:44.969708+00:00",
+      "summary": "Offline software contract verified; production operations explicitly excluded."
+    },
+    {
+      "verification_id": "V-R4",
+      "method": "Static contract reconciliation plus actual execution of disposable synthetic fixtures",
+      "status": "PASS",
+      "observation_kind": "actual",
+      "requirement_ids": [
+        "R4"
+      ],
+      "evidence_ids": [
+        "E-R4"
+      ],
+      "state_identifier": "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1",
+      "performed_at": "2026-12-02T09:14:44.969708+00:00",
+      "summary": "Offline software contract verified; production operations explicitly excluded."
+    },
+    {
+      "verification_id": "V-R5",
+      "method": "Static contract reconciliation plus actual execution of disposable synthetic fixtures",
+      "status": "PASS",
+      "observation_kind": "actual",
+      "requirement_ids": [
+        "R5"
+      ],
+      "evidence_ids": [
+        "E-R5"
+      ],
+      "state_identifier": "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1",
+      "performed_at": "2026-12-02T09:14:44.969708+00:00",
+      "summary": "Offline software contract verified; production operations explicitly excluded."
+    },
+    {
+      "verification_id": "V-R6",
+      "method": "Static contract reconciliation plus actual execution of disposable synthetic fixtures",
+      "status": "PASS",
+      "observation_kind": "actual",
+      "requirement_ids": [
+        "R6"
+      ],
+      "evidence_ids": [
+        "E-R6"
+      ],
+      "state_identifier": "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1",
+      "performed_at": "2026-12-02T09:14:44.969708+00:00",
+      "summary": "Offline software contract verified; production operations explicitly excluded."
+    },
+    {
+      "verification_id": "V-R7",
+      "method": "Static contract reconciliation plus actual execution of disposable synthetic fixtures",
+      "status": "PASS",
+      "observation_kind": "actual",
+      "requirement_ids": [
+        "R7"
+      ],
+      "evidence_ids": [
+        "E-R7"
+      ],
+      "state_identifier": "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1",
+      "performed_at": "2026-12-02T09:14:44.969708+00:00",
+      "summary": "Offline software contract verified; production operations explicitly excluded."
+    }
+  ],
+  "final_state": {
+    "identifier": "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1",
+    "observed_at": "2026-12-02T09:14:44.969708+00:00",
+    "directly_observed": true,
+    "working_tree_fingerprint": "3664dd3cfc8b24009679be565ed61f598cec3693eb1d291cb9a26def8b00b6d1"
+  },
+  "delivery_state": {
+    "required": false,
+    "status": "NOT APPLICABLE",
+    "summary": "Root owns branch publication and consolidated draft PR.",
+    "evidence_ids": []
+  },
+  "deployment_state": {
+    "required": false,
+    "status": "NOT APPLICABLE",
+    "summary": "Production execution is explicitly excluded and remains gated.",
+    "evidence_ids": []
+  },
+  "residual_work": [],
+  "findings": [],
+  "policy": {
+    "allow_conditional_acceptance": false,
+    "conditional_completion_allowed": false
+  },
+  "warnings": [
+    "Partial self-audit disclosure: auditor authored commissioning.py dependency but not preparation helper; independent worker review of commissioning is separately required.",
+    "No fixture proves live host ownership, real metadata execution, durable hold release or natural scheduled activity."
+  ],
+  "observation_kind": "actual",
+  "platform": "macOS",
+  "execution_surface": "isolated temporary worktree"
+}

@@ -69,7 +69,7 @@
   "new_scientific_computation": false,
   "primary_file_checks": {
     "next_lead_zip_inventory_exact_match": true,
-    "pcr004_hashes_and_sizes_verified": 10,
+    "pcr004_hashes_and_sizes_verified": 11,
     "pcr004_pinned_R_blobs_verified": 6,
     "pcr005_hashes_and_sizes_verified": 3,
     "reconstructed_git_tree_sha": "03a9265c90b45b073e87b894f73c7cf855bcca2c",
@@ -84,7 +84,7 @@
       "status": "resolved"
     }
   ],
-  "review_refreshed_utc": "2026-12-02T08:45:37.913781+00:00",
+  "review_refreshed_utc": "2026-12-02T09:11:35.669505+00:00",
   "reviewed_files_sha256": {
     "research/phase2/evidence/milestone-20261202/pcr004-sources.json": "c9a27c01a2d81a5640310a4c795ae29378dee00e945dbb1f2cb1591fa13428db",
     "research/phase2/evidence/milestone-20261202/pcr005-primary-sources.json": "2f2345fd6d106cb19f82bfcc9b5fe60ee1a6d73381160f2759fe5acfbf7b739d",

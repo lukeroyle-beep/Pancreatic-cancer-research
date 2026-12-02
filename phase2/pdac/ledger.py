@@ -41,7 +41,7 @@ def setting(db, name, value=None):
     return row[0] if row else None
 
 
-def claim(db):
+def claim(db, expected_key=None):
     db.execute("BEGIN IMMEDIATE")
     try:
         if setting(db, "paused") != "0":
@@ -51,6 +51,8 @@ def claim(db):
         if row is None:
             db.commit()
             return None
+        if expected_key is not None and row["key"] != expected_key:
+            raise ValueError("prospectively selected job changed before claim")
         db.execute("UPDATE jobs SET state='running', attempts=attempts+1, updated=? WHERE key=?", (time.time(), row["key"]))
         db.execute("INSERT INTO attempts(job_key,started) VALUES(?,?)", (row["key"], time.time()))
         db.commit()

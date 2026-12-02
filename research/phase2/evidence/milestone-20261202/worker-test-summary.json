@@ -30,13 +30,16 @@
   },
   "environment": "existing phase1 Python 3.13.15; all six numerical thread settings 1",
   "full_suite": {
+    "counting_note": "pytest reports116 tests and18 passing subtests. JUnit testsuite tests attribute is134; there are116 testcase elements.",
     "errors": 0,
     "failures": 0,
+    "junit_reported_tests_including_subtests": 134,
+    "junit_serialized_testcases": 116,
     "log_sha256": "752b560f62b87b112a9a0241f6df8765616975ae0ad27f5bc1d6433d80359e0a",
     "seconds": 53.306,
     "skipped": 0,
     "subtests_passed": 18,
-    "tests": 134,
+    "tests": 116,
     "xml_sha256": "8b99d43935ad61b9f14a5f9748537a21f77d8efb8bf448c17dc63b74a3e61e00"
   },
   "kind": "isolated software fixtures only",

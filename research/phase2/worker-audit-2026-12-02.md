@@ -104,7 +104,51 @@ Resumption requires a reviewed, clean, versioned corrected installation and the
 [standing runbook](standing-runbook.md) ownership/custody, environment, health,
 pilot and release checks, with operator and model pauses retained as applicable.
 A healthy spot check alone cannot release v2. The first useful production action
-after a valid release is the existing queued metadata qualification via the
-existing submission/dispatch path, followed by overdue deterministic discovery;
-never a manually launched duplicate scientific job. Production release and any
+after a valid release is one eligible metadata qualification through the existing
+queue with current-revision public discovery. Preparation preserves the existing
+queued identity and zero attempts; priority/key selection does not guarantee it
+runs first. Never launch a duplicate scientific job manually. Production release and any
 new numerical method remain outside this isolated correction.
+
+## Final read-only observation
+
+At **08:39:18 UK time**, the [final capture](evidence/milestone-20261202/worker-final-status.json)
+again showed 102 verified metadata jobs, one queued, unchanged attempts and
+`postflight_health`. Launch count advanced from 253 to **254**, last exit zero,
+with no active invocation and no new programme cycle beyond 151. The timer
+continued to respect the pause. The current health spot check passed.
+[Before/after preservation](evidence/milestone-20261202/worker-preservation-final.json)
+confirms identical production DB/WAL hashes, configuration, installed source,
+job rows, attempts, predecessor operator pause and model status.
+
+Review added explicit `uri=True` to copied-ledger SQLite connections. Both
+captures used disposable database copies and `PRAGMA query_only`; no production
+database was opened through SQLite by the audit script. The initial capture remains retained.
+The test summary now distinguishes 116 pytest tests plus 18 subtests from
+JUnit's reported count of134 (116 serialized testcase elements plus18 subtests). No new executable worker change or
+scientific run was made during this final check.
+
+
+## Isolated release preparation
+
+Review found that the historical v1 migration resets discovery and is pinned to
+a different predecessor; legacy uninstall overwrites the hold reason and rollback
+resumes the original consumer. The new
+[`prepare_v2_successor.py`](prepare_v2_successor.py) is a bounded, default-read-only
+v2 custody path. It retains exact paused settings, both full ledgers, noninitial
+search cursors/due times, manifest/input/output/attempt custody, raw submissions
+and the original operator-held one-attempt RNA archive. It acquires existing
+consumer exclusions, rejects unknown ownership/source changes, atomically refuses
+an existing target, and leaves a durable incomplete marker before inherited
+release state can enter a partial clone. It never executes or schedules work.
+
+Nineteen disposable preparation fixtures passed, including 102 verified synthetic
+metadata identities plus one unattempted queued identity, source/specification
+rejection, concurrent consumers, failed bootout, copy/second-backup failures and
+no-overwrite retry. The second-backup fixture explicitly verifies the inherited
+`released=1` ledger cannot use generic resume after failure. These fixtures do not
+use production databases or launchd. A separate reviewed one-use commissioning
+guard makes the later hold disposition concrete. The
+[release package](worker-release-decision-2026-12-02.md) specifies one owner decision
+covering a bounded diagnostic pilot and conditional activation. Isolated repairs
+were already authorised; no production mutation or hold release took place.

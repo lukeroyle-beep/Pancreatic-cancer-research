@@ -125,6 +125,10 @@ def status(root):
               "worker_seconds": db.execute("SELECT COALESCE(SUM(elapsed),0) FROM attempts").fetchone()[0],
               "additional_spend_gbp": 0, "unattended_model_calls": 0}
     db.close()
+    from .commissioning import blocked_reason
+    hold = blocked_reason(root)
+    if hold:
+        result.update(paused=True, pause_reason=hold)
     return result
 
 
@@ -136,6 +140,9 @@ def pause(root, reason="operator_pause"):
 
 
 def resume(root, release=None):
+    from .commissioning import blocked_reason
+    if blocked_reason(root):
+        raise ValueError("commissioning hold requires separate review; ordinary resume is blocked")
     config = verify_snapshot(root, require_execution=True)
     db = ledger.connect(root)
     if config["mode"] == "real" and ledger.setting(db, "released") != "1":
@@ -189,6 +196,9 @@ def dispatch(root, extra_fds=()):
         if lock_fd is None:
             return {"status": "busy"}
         config = verify_snapshot(root, require_execution=True)
+        from .commissioning import blocked_reason
+        if blocked_reason(root):
+            return {"status": "paused", "reason": blocked_reason(root)}
         db = ledger.connect(root)
         try:
             if ledger.setting(db, "paused") != "0":
@@ -220,12 +230,14 @@ def dispatch(root, extra_fds=()):
 
 
 def run_claim(root, config, db, inherited_fds):
+    from .commissioning import metadata_claim_only
+    expected_key = metadata_claim_only(root, db)
     pre = health.probe(root)
     atomic(root / "health/latest-pre.json", pre)
     if not pre["healthy"]:
         pause(root, "preflight_health")
         return {"status": "deferred", "reasons": pre["reasons"]}
-    row = ledger.claim(db)
+    row = ledger.claim(db, expected_key=expected_key)
     if row is None:
         return {"status": "idle"}
     key = row["key"]

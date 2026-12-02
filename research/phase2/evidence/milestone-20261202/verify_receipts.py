@@ -1,11 +1,15 @@
 """Verify retained source and review identities; performs no scientific analysis.
 
 Run with the existing Phase 1 Python from the repository root. No network,
-installed-worker access, outcome parsing, subprocess execution or random step.
+installed-worker access, outcome parsing or random step. Git reads the retained
+initial worker checkpoint because later commissioning changes have separate tests.
 """
 import hashlib
 import json
 from pathlib import Path
+import subprocess
+
+INITIAL_WORKER_CHECKPOINT = "c0b117647901535db0cf900f51c79f8d405e1c53"
 
 
 def digest(path):
@@ -23,7 +27,10 @@ def verify(root):
     evidence = root / "research/phase2/evidence/milestone-20261202"
     tests = json.loads((evidence / "worker-test-summary.json").read_text())
     for name, expected in tests["source_sha256"].items():
-        checks.append((name, digest(root / name) == expected))
+        content = subprocess.check_output(
+            ["git", "show", INITIAL_WORKER_CHECKPOINT + ":" + name], cwd=root)
+        checks.append((INITIAL_WORKER_CHECKPOINT + ":" + name,
+                       hashlib.sha256(content).hexdigest() == expected))
     for name in ("biological-independent-review.json",
                  "pcr004-prism-independent-review.json"):
         review = json.loads((evidence / name).read_text())
@@ -35,6 +42,12 @@ def verify(root):
     review = json.loads((evidence / "independent-scientific-review.json").read_text())
     for name, expected in review["reviewed_files_sha256"].items():
         checks.append((name, digest(root / name) == expected))
+    for receipt, field in (("commissioning-preparation-tests.json", "source_sha256"),
+                           ("commissioning-independent-review.json", "reviewed_files_sha256"),
+                           ("final-suite.json", "source_sha256")):
+        record = json.loads((evidence / receipt).read_text())
+        for name, expected in record[field].items():
+            checks.append((name, digest(root / name) == expected))
     return {"imported_files": len(manifest["files"]),
             "checks": len(checks), "failures": [p for p, ok in checks if not ok],
             "interpretation": "Identity checks only; not a repeated proof or biological analysis"}
