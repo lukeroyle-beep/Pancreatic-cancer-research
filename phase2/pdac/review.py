@@ -65,7 +65,8 @@ def connect(root):
     if "bound_at" not in columns:
         with db: db.execute("ALTER TABLE research_reviews ADD COLUMN bound_at REAL")
     columns = {r["name"] for r in db.execute("PRAGMA table_info(research_review_attempts)")}
-    for name, kind in (("dispatch_started", "REAL"), ("completed", "REAL"), ("transport_receipt", "TEXT")):
+    for name, kind in (("dispatch_started", "REAL"), ("completed", "REAL"), ("transport_receipt", "TEXT"),
+                       ("failure_diagnostic", "TEXT")):
         if name not in columns:
             with db: db.execute(f"ALTER TABLE research_review_attempts ADD COLUMN {name} {kind}")
     return db
@@ -293,6 +294,40 @@ def output_schema():
     })
 
 
+def wire_schema():
+    """Use the provider's core schema subset; local validation keeps every gate.
+
+    Provider schema acceptance is not implied by a local JSON Schema validator.
+    Bounds, citation uniqueness and scientific identity remain enforced by
+    validate_response even when they are only guidance in the wire schema.
+    """
+    keep = {"type", "properties", "required", "additionalProperties", "items", "enum", "anyOf"}
+
+    def convert(node):
+        result = {}
+        for key, value in node.items():
+            if key == "properties":
+                result[key] = {name: convert(child) for name, child in value.items()}
+            elif key == "items": result[key] = convert(value)
+            elif key == "anyOf": result[key] = [convert(child) for child in value]
+            elif key in keep: result[key] = value
+            elif key == "const": result["enum"] = [value]
+        constraints = {key: value for key, value in node.items() if key not in keep and key != "const"}
+        if constraints:
+            result["description"] = "Application validation also requires: " + json.dumps(constraints, sort_keys=True)
+        return result
+
+    schema = convert(output_schema())
+    schema["description"] = (
+        "Metadata-informed planning proposal, not scientific approval. Assess all five streams "
+        "PCR-001 through PCR-005 exactly once, using unique same-stream evidence identifiers. "
+        "Rank at most three existing candidates and record at most five reserved decisions. "
+        "Every text field must be nonempty, single-line and at most 1600 characters. "
+        "Retain uncertainties. Only PCR-005 may be complete_existing_scope."
+    )
+    return schema
+
+
 def _exact(value, fields):
     if type(value) is not dict or set(value) != set(fields):
         raise ValueError("unexpected review fields")
@@ -413,6 +448,7 @@ def stage(root, *, now=None):
         folder = root / "reviews" / packet["packet_id"]
         atomic(folder / "evidence.json", packet)
         atomic(folder / "output-schema.json", output_schema())
+        atomic(folder / "wire-schema.json", wire_schema())
         return {"status": state, "packet_id": packet["packet_id"], "trigger": reason, "model_calls": 0, "capability_gate": gate}
 
 
@@ -639,7 +675,7 @@ def run_pending(root, *, now=None, _pilot=False):
                     raise ValueError("host health changed during review")
 
             try:
-                raw = review_transport.propose(root, packet, output_schema(), timeout=300,
+                raw = review_transport.propose(root, packet, wire_schema(), timeout=300,
                                                on_dispatch=dispatched, on_complete=completed,
                                                on_checkpoint=checkpoint)
                 record = db.execute("SELECT dispatch_started,completed FROM research_review_attempts WHERE review_id=?", (identifier,)).fetchone()
@@ -649,14 +685,15 @@ def run_pending(root, *, now=None, _pilot=False):
                     raise ValueError("review held during turn")
                 result = _accept(root, db, identifier, raw, "production_model", time.time())
             except (ValueError, OSError, TypeError, UnicodeError, TimeoutError) as error:
+                diagnostic = review_transport.safe_diagnostic(error)
                 with db:
-                    db.execute("UPDATE research_review_attempts SET outcome=? WHERE review_id=?", (type(error).__name__, identifier))
+                    db.execute("UPDATE research_review_attempts SET outcome=?,failure_diagnostic=? WHERE review_id=?", (type(error).__name__, canonical(diagnostic).decode(), identifier))
                     db.execute("UPDATE research_reviews SET status='rejected',reason=? WHERE id=?", (type(error).__name__, identifier))
                 if getattr(error, "incident", False) or getattr(error, "hold_required", False):
-                    hold(root, "transport_incident:" + type(error).__name__)
+                    hold(root, "transport_incident:" + diagnostic["code"])
                 attempted = db.execute("SELECT dispatch_started IS NOT NULL FROM research_review_attempts WHERE review_id=?", (identifier,)).fetchone()[0]
                 return {"status": "rejected", "reason": type(error).__name__, "attempts_reserved": 1,
-                        "model_calls": int(attempted)}
+                        "model_calls": int(attempted), "diagnostic": diagnostic}
             with db: db.execute("UPDATE research_review_attempts SET outcome='accepted' WHERE review_id=?", (identifier,))
             return {**result, "model_calls": 1, "attempts_reserved": 1}
 

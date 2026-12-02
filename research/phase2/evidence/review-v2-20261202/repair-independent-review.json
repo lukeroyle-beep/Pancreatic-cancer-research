@@ -1,0 +1,22 @@
+{
+  "live_acceptance": "not_established; consumed failed pilot remains held",
+  "reviewer": "authority_context",
+  "schema_version": 1,
+  "scientific_approval": false,
+  "scope": [
+    "bounded diagnostic persistence and private-text redaction",
+    "native error identity and immediate stop on retry hints",
+    "wire schema compatibility subset with unchanged local scientific validation",
+    "accurate negative-results reporting"
+  ],
+  "source_inputs_sha256": {
+    "phase2/pdac/review.py": "3aff9842c962e46925e7a427425f8065be6993b76b2e307511e4711b17011689",
+    "phase2/pdac/review_transport.py": "c087317b485fb6407419d46018ff0168663791cb9b83b8196bbce5b552b0cc1f"
+  },
+  "status": "no_open_engineering_blocker",
+  "tests": {
+    "activation": 55,
+    "transport": 24,
+    "transport_subtests": 66
+  }
+}

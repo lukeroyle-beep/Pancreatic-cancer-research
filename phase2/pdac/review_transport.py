@@ -62,7 +62,7 @@ NOTIFICATIONS = frozenset({
     "turn/completed", "item/started", "item/completed",
     "item/agentMessage/delta", "item/reasoning/textDelta",
     "item/reasoning/summaryTextDelta", "item/reasoning/summaryPartAdded",
-    "remoteControl/status/changed",
+    "remoteControl/status/changed", "error",
 })
 ITEM_TYPES = frozenset({"userMessage", "agentMessage", "reasoning"})
 
@@ -78,13 +78,153 @@ class ReviewTransportBlocked(ReviewTransportError):
 
 
 class ReviewTransportHold(ReviewTransportError):
-    """Billing/account uncertainty requires an explicit durable review hold."""
+    """An account or native-turn failure requires a durable review hold."""
     hold_required = True
 
 
 class ReviewTransportIncident(ReviewTransportHold):
-    """Unexpected tool capability: the controller must durably hold review."""
+    """Unexpected capability or protocol identity: durably hold review."""
     incident = True
+
+
+# Persist only reviewed codes, never provider prose, prompts or account data.
+_SAFE_ERROR_CODES = frozenset({
+    'available_credits_or_unknown', 'billing_evidence_invalid',
+    'billing_evidence_missing', 'billing_or_account_unavailable',
+    'binding_file_invalid', 'blocked_capabilities',
+    'client_changed_during_inspection', 'client_configuration_unreadable',
+    'client_unavailable', 'commissioning_binding_changed',
+    'commissioning_changed_during_turn', 'commissioning_inspection_invalid',
+    'commissioning_model_changed', 'commissioning_receipt_invalid',
+    'commissioning_receipt_missing', 'configuration_unverified',
+    'conflicting_final_message', 'credit_status_unavailable',
+    'custom_provider_disallowed', 'duplicate_json_key',
+    'event_limit_exceeded', 'exact_model_unavailable',
+    'final_json_not_object', 'final_message_missing_or_ambiguous',
+    'invalid_agent_message', 'invalid_deadline',
+    'invalid_json', 'invalid_observation_date',
+    'invalid_request_json', 'invalid_request_object',
+    'invalid_rpc_message', 'invalid_turn_notification',
+    'mcp_configuration_unverified', 'mcp_inventory_unverified',
+    'model_catalog_incomplete', 'model_catalog_invalid',
+    'native_error_identity_unverified', 'native_error_payload_invalid',
+    'native_turn_error', 'nonfinite_json',
+    'notification_identity_mismatch', 'output_size_exceeded',
+    'process_group_cleanup_failed', 'real_runtime_required',
+    'remote_control_enabled', 'request_size_exceeded',
+    'review_deadline_exceeded', 'review_policy_mismatch',
+    'rpc_request_failed', 'rpc_request_timeout',
+    'server_input_closed', 'server_output_closed',
+    'snapshot_binding_changed', 'snapshot_binding_missing',
+    'stream_size_exceeded', 'subscription_account_changed',
+    'subscription_unverified', 'thread_settings_unverified',
+    'transport_snapshot_mismatch', 'turn_failed',
+    'turn_identity_missing', 'unapproved_model',
+    'unexpected_mcp_capability', 'unexpected_notification',
+    'unexpected_response', 'unexpected_server_request',
+    'unexpected_tool_or_item', 'unknown_transport_error',
+    'unsupported_mcp_configuration',
+})
+_NATIVE_STRING_CODES = frozenset({
+    "contextWindowExceeded", "sessionBudgetExceeded", "usageLimitExceeded",
+    "serverOverloaded", "cyberPolicy", "internalServerError", "unauthorized",
+    "badRequest", "threadRollbackFailed", "sandboxError", "other",
+})
+_NATIVE_HTTP_CODES = frozenset({
+    "httpConnectionFailed", "responseStreamConnectionFailed",
+    "responseStreamDisconnected", "responseTooManyFailedAttempts",
+})
+_NATIVE_CODES = _NATIVE_STRING_CODES | _NATIVE_HTTP_CODES | {"unspecified", "activeTurnNotSteerable"}
+
+
+def _safe_native_fields(value):
+    if (type(value) is not dict or set(value) != {"code", "http_status", "will_retry"}
+            or type(value.get("code")) is not str or value["code"] not in _NATIVE_CODES
+            or type(value.get("will_retry")) is not bool):
+        return None
+    status = value.get("http_status")
+    if status is not None and (type(status) is not int or not 100 <= status <= 599):
+        return None
+    if status is not None and value["code"] not in _NATIVE_HTTP_CODES:
+        return None
+    return {"code": value["code"], "http_status": status, "will_retry": value["will_retry"]}
+
+
+def safe_diagnostic(error):
+    """Small JSON-safe allowlist for durable failure receipts; no raw text."""
+    for cls in (ReviewTransportIncident, ReviewTransportHold, ReviewTransportBlocked,
+                ReviewTransportError, TimeoutError, UnicodeError, OSError, TypeError, ValueError):
+        if isinstance(error, cls):
+            subtype = cls.__name__
+            break
+    else:
+        subtype = "Exception"
+    if isinstance(error, ReviewTransportError):
+        candidate = error.args[0] if len(error.args) == 1 else None
+        code = candidate if type(candidate) is str and candidate in _SAFE_ERROR_CODES else "unknown_transport_error"
+    elif isinstance(error, TimeoutError):
+        candidate = error.args[0] if len(error.args) == 1 else None
+        code = candidate if type(candidate) is str and candidate in {"review_deadline_exceeded", "rpc_request_timeout"} else "timeout"
+    else:
+        code = {"UnicodeError": "invalid_encoding",
+                "OSError": "io_error", "TypeError": "invalid_type",
+                "ValueError": "validation_failed"}.get(subtype, "unexpected_exception")
+    result = {"code": code, "subtype": subtype,
+              "hold_required": isinstance(error, ReviewTransportHold),
+              "incident": isinstance(error, ReviewTransportIncident)}
+    if code == "native_turn_error":
+        fields = _safe_native_fields(getattr(error, "native_error", None))
+        if fields is not None:
+            result["native_error"] = fields
+    return result
+
+
+def _native_error_fields(params):
+    # Installed ErrorNotification / TurnError / CodexErrorInfo schemas. Message
+    # and additionalDetails are checked for type and then intentionally dropped.
+    if (type(params) is not dict or set(params) != {"threadId", "turnId", "willRetry", "error"}
+            or type(params.get("willRetry")) is not bool
+            or any(type(params.get(k)) is not str or not 1 <= len(params[k]) <= 256
+                   for k in ("threadId", "turnId"))):
+        raise ReviewTransportIncident("native_error_payload_invalid")
+    native = params.get("error")
+    if (type(native) is not dict or not set(native) <= {"message", "additionalDetails", "codexErrorInfo"}
+            or type(native.get("message")) is not str
+            or native.get("additionalDetails") is not None and type(native["additionalDetails"]) is not str):
+        raise ReviewTransportIncident("native_error_payload_invalid")
+    info, code, status = native.get("codexErrorInfo"), "unspecified", None
+    if info is not None:
+        if type(info) is str and info in _NATIVE_STRING_CODES:
+            code = info
+        elif type(info) is dict and len(info) == 1:
+            code = next(iter(info))
+            detail = info[code]
+            if code in _NATIVE_HTTP_CODES and type(detail) is dict and set(detail) <= {"httpStatusCode"}:
+                status = detail.get("httpStatusCode")
+            elif (code == "activeTurnNotSteerable" and type(detail) is dict
+                  and set(detail) == {"turnKind"} and detail["turnKind"] in ("review", "compact")):
+                pass
+            else:
+                raise ReviewTransportIncident("native_error_payload_invalid")
+        else:
+            raise ReviewTransportIncident("native_error_payload_invalid")
+    fields = _safe_native_fields({"code": code, "http_status": status, "will_retry": params["willRetry"]})
+    if fields is None:
+        raise ReviewTransportIncident("native_error_payload_invalid")
+    return fields
+
+
+def _raise_native_error(params, thread_id, turn_id):
+    fields = _native_error_fields(params)
+    if not thread_id or not turn_id:
+        raise ReviewTransportIncident("native_error_identity_unverified")
+    if params["threadId"] != thread_id or params["turnId"] != turn_id:
+        raise ReviewTransportIncident("notification_identity_mismatch")
+    error = ReviewTransportHold("native_turn_error")
+    error.native_error = fields
+    # Both willRetry values terminate the owned process; never continue or wait
+    # for an advertised client retry. This remains a consumed failed attempt.
+    raise error
 
 
 def _hash(value):
@@ -322,6 +462,8 @@ def _check_notification(message):
     method, params = message.get("method"), message.get("params")
     if method not in NOTIFICATIONS or type(params) is not dict:
         raise ReviewTransportIncident("unexpected_notification")
+    if method == "error":
+        _native_error_fields(params)
     if method == "remoteControl/status/changed" and params.get("status") != "disabled":
         raise ReviewTransportIncident("remote_control_enabled")
     if method == "account/updated" and params.get("authMode") != "chatgpt":
@@ -350,6 +492,7 @@ class _RPC:
         self.process, self.deadline = process, deadline
         self.sequence, self.total, self.count = 0, 0, 0
         self.buffer, self.events = bytearray(), []
+        self.thread_id, self.turn_id = None, None
         os.set_blocking(process.stdin.fileno(), False)
         os.set_blocking(process.stdout.fileno(), False)
 
@@ -391,6 +534,8 @@ class _RPC:
                         raise ReviewTransportError("invalid_rpc_message")
                     if "method" in message:
                         _check_notification(message)
+                        if message["method"] == "error":
+                            _raise_native_error(message["params"], self.thread_id, self.turn_id)
                     return message
                 wait = self._remaining()
                 if check_at is not None:
@@ -624,6 +769,7 @@ def _run_protocol(process, packet, schema, *, cwd, timeout=MAX_TURN_SECONDS,
         _catalog(rpc)
         account = _live_checks(rpc, fingerprint)
         thread_id = _thread(rpc, cwd)
+        rpc.thread_id = thread_id
         # Recheck immediately at the dispatch boundary, after thread readback.
         _live_checks(rpc, account)
         if on_checkpoint:
@@ -652,6 +798,7 @@ def _run_protocol(process, packet, schema, *, cwd, timeout=MAX_TURN_SECONDS,
         else:
             rpc.events.append({"method": "turn/completed", "params": {"threadId": thread_id, "turn": turn}})
         turn_id, items = turn["id"], {}
+        rpc.turn_id = turn_id
 
         def remember(item):
             _check_item(item)

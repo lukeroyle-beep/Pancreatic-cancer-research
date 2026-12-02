@@ -1,10 +1,11 @@
 # Review policy v2 commissioning, 2 December 2026
 
-Status: implementation validated: **433 tests and 69 subtests passed**, with no
-open independent engineering review blocker. The source checksums and resolved
-negative tests are in [validation.json](evidence/review-v2-20261202/validation.json)
-and [independent-review.json](evidence/review-v2-20261202/independent-review.json).
-No production review turn or natural scheduled successor cycle is claimed yet.
+Status: **the single live commissioning attempt failed; automatic reviews remain
+held and no schedule is installed**. The installed revision passed **433 tests
+and 69 subtests** and independent engineering review before the pilot. Those
+results are in [validation.json](evidence/review-v2-20261202/validation.json) and
+[independent-review.json](evidence/review-v2-20261202/independent-review.json).
+They did not establish live provider compatibility.
 
 ## Authority and scope
 
@@ -74,5 +75,58 @@ startup limitation.
 
 ## Live outcome
 
-Pending the actual pilot and naturally scheduled observation. This section will
-be updated from retained receipts, including negative results and any blocker.
+Frozen revision `a6aafbafd30d4559780b4611af3b19495f873c14` was installed as v5.
+The final no-turn inspection passed: exact approved model, medium reasoning,
+ordinary `default` wire tier, verified effective confinement and thread settings,
+matching subscription identity, zero available credits and dated reload-off
+evidence. The old owned timer was removed; only the transfer pause was released.
+
+The real pilot reserved its single attempt at **19:15:01 UTC**, dispatched at
+**19:15:11 UTC**, and entered a durable review hold about 0.8 seconds later with
+`ReviewTransportIncident`. Counts are **one reservation, one attempted dispatch,
+zero recorded completions and zero accepted proposals**. There is no accepted
+response, selected admission or new metadata execution. The original native
+cause cannot be determined from retained evidence because the controller saved
+only the exception class. A recorded dispatch is not proof of a completed model
+turn or of a specific tool action.
+
+[The failed-pilot receipt](evidence/review-v2-20261202/failed-pilot.json) binds the
+packet, source and policy hashes. Its evidence subset contains 40 of 104 verified
+metadata records and all seven acquired eligible candidates, with exact omission
+counts for older metadata, negative findings and failures.
+
+[Independent read-only audit](evidence/review-v2-20261202/failed-pilot-audit.json)
+confirmed both runtimes still have 104 verified jobs, one queued job and 104
+worker attempts, with identical job/attempt rows. Frozen snapshots, original
+PCR-005's single verified attempt, scientific protocols and all historical holds
+remain intact. Neither the standing nor original finite timer or plist is
+present, and no matching worker/review process remains. The v5 general worker
+pause flag remains clear following the transfer release; the review lane is held
+and there is no timer. No automatic activation or naturally scheduled cycle was
+attempted or verified after the failed pilot.
+
+## Offline diagnostic repair after the failed pilot
+
+The source branch now preserves bounded diagnostic codes and explicitly handles
+the client's documented native `error` event as a held failure. The original
+adapter incorrectly treated that event as unexpected; offline replay reproduces
+this classification defect. It does not prove that the lost pilot event was an
+`error` event. Native message bodies and arbitrary exception strings are not
+retained. Retry hints cause an immediate stop rather than a retry.
+
+A separate conservative provider schema uses the documented core structured
+output forms. The full local validator still enforces every bound, citation
+uniqueness, exact identity and scientific gate. Provider rejection of the old
+schema is a plausible explanation, **not a confirmed cause or a proven fix**.
+See the [official supported-schema reference](https://developers.openai.com/api/docs/guides/structured-outputs#supported-schemas).
+
+The repaired source passed **443 tests and 84 subtests** and independent
+engineering review; see [repair validation](evidence/review-v2-20261202/repair-validation.json)
+and [repair review](evidence/review-v2-20261202/repair-independent-review.json).
+
+These repairs are source changes only; v5's frozen installation and failed
+attempt were not overwritten. No second model turn was launched. A further pilot
+requires an explicitly authorized, reviewed recovery that retains the consumed
+attempt and hold history. Under the existing daily budget it cannot be eligible
+before **3 December 2026, 19:15:01 UTC**. Activation and natural-cycle acceptance
+remain outstanding; this document does not authorize that recovery.

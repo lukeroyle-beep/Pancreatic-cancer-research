@@ -565,3 +565,32 @@ def test_review_selected_fixture_metadata_executes_through_real_worker(tmp_path,
     assert runner.status(prior) == original_receipt
     assert review.status(root)["fixture_attempts"] == 1
     assert review.status(root)["model_calls"] == 0
+
+
+def test_wire_schema_uses_core_provider_subset_and_retains_exact_classification():
+    schema = review.wire_schema()
+    allowed = {"type", "properties", "required", "additionalProperties", "items", "enum", "anyOf", "description"}
+    def check(node):
+        assert set(node) <= allowed
+        if "properties" in node:
+            assert node["additionalProperties"] is False
+            assert set(node["required"]) == set(node["properties"])
+            for child in node["properties"].values(): check(child)
+        if "items" in node: check(node["items"])
+        for child in node.get("anyOf", []): check(child)
+    check(schema)
+    assert schema["properties"]["classification"]["enum"] == ["research_planning_proposal"]
+    assert schema["properties"]["assessments"]["items"]["properties"]["stream"]["enum"] == list(review.STREAMS)
+
+
+@pytest.mark.parametrize("change", ["duplicate_citation", "missing_stream", "long_text", "bad_packet_identity"])
+def test_wire_schema_simplification_does_not_relax_local_validation(tmp_path, change):
+    root, _, _ = setup(tmp_path)
+    packet, proposal = staged(root)
+    assert read(root / "reviews" / packet["packet_id"] / "wire-schema.json") == review.wire_schema()
+    if change == "duplicate_citation":
+        proposal["assessments"][0]["evidence_ids"] *= 2
+    elif change == "missing_stream": proposal["assessments"].pop()
+    elif change == "long_text": proposal["synthesis"] = "x" * 1601
+    else: proposal["packet_id"] = "not-the-pinned-packet"
+    with pytest.raises(ValueError): review.validate_response(canonical(proposal), packet)

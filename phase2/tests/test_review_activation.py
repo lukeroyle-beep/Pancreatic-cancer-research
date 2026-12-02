@@ -43,7 +43,7 @@ def fake_transport(monkeypatch, *, actions=True, failure=None):
 
     def propose(root, packet, schema, *, timeout, on_dispatch, on_complete, on_checkpoint=None):
         assert timeout == 300
-        assert schema == review.output_schema()
+        assert schema == review.wire_schema()
         assert read(root / "config.json")["mode"] == "real"
         assert review.attempt_counts(root)["reservations"] == len(calls) + 1
         calls.append(packet["packet_id"])
@@ -449,6 +449,41 @@ def test_billing_uncertainty_during_active_turn_holds_the_lane_and_keeps_attempt
     assert review.status(root)["model_calls"] == 2
     review.run_pending(root)
     assert len(calls) == 2
+
+
+def test_native_failure_retains_allowlisted_diagnostic_without_raw_provider_text(runtime, monkeypatch):
+    root, _, _ = runtime
+    calls = fake_transport(monkeypatch)
+    valid_transport = review_transport.propose
+    private_text = "PRIVATE_NATIVE_MESSAGE_TOKEN_TEST_SENTINEL"
+
+    def native_failure(*args, on_dispatch, **kwargs):
+        def dispatch_then_fail(receipt):
+            on_dispatch(receipt)
+            error = review_transport.ReviewTransportHold("native_turn_error")
+            error.native_error = {"code": "badRequest", "http_status": None, "will_retry": False}
+            error.private_message = private_text
+            error.additionalDetails = private_text
+            raise error
+        return valid_transport(*args, on_dispatch=dispatch_then_fail, **kwargs)
+
+    monkeypatch.setattr(review_transport, "propose", native_failure)
+    result = review.commission(root, AUTHORIZATION)
+    expected = {"code": "native_turn_error", "subtype": "ReviewTransportHold",
+                "hold_required": True, "incident": False,
+                "native_error": {"code": "badRequest", "http_status": None, "will_retry": False}}
+    assert result["status"] == "rejected"
+    assert result["diagnostic"] == expected
+    attempt, = table(root, "research_review_attempts")
+    assert json.loads(attempt["failure_diagnostic"]) == expected
+    assert private_text not in json.dumps(attempt)
+    assert private_text not in canonical(result).decode()
+    control = review.activation_status(root)
+    assert control["state"] == "held"
+    assert control["reason"] == "transport_incident:native_turn_error"
+    expect_counts(root, 1, 1, 0, 0)
+    assert review.commission(root, AUTHORIZATION)["status"] == "pilot_already_consumed"
+    assert len(calls) == 1
 
 
 def test_scheduled_cycle_applies_pilot_plan_and_qualifies_metadata_without_second_turn(runtime, monkeypatch, tmp_path):

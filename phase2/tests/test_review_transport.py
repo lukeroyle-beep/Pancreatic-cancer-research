@@ -85,11 +85,27 @@ for line in sys.stdin:
     if mode == "rpc_error" and method == "thread/start":
         send({"id": message["id"], "error": {"message": "test failure"}})
         continue
+    if method == "turn/start" and mode == "native_unacknowledged":
+        notification("error", {"threadId": "thread-test", "turnId": "turn-test", "willRetry": True,
+                     "error": {"message": "secret upstream detail", "codexErrorInfo": "badRequest"}})
+        continue
     send({"id": message["id"], "result": result})
     if method != "turn/start":
         if not (mode == "monitor_success" and method == "account/rateLimits/read" and credit_reads >= 3):
             continue
     if method == "turn/start" and mode in ("monitor_credits", "monitor_success"):
+        continue
+    if mode.startswith("native_"):
+        params = {"threadId": "thread-test", "turnId": "turn-test", "willRetry": mode == "native_retry",
+                  "error": {"message": "private email@example.invalid prompt and token=secret",
+                            "additionalDetails": "secret upstream detail", "codexErrorInfo": "badRequest"}}
+        if mode == "native_http": params["error"]["codexErrorInfo"] = {"responseStreamDisconnected": {"httpStatusCode": 503}}
+        if mode == "native_wrong_thread": params["threadId"] = "another-thread"
+        if mode == "native_wrong_turn": params["turnId"] = "another-turn"
+        if mode == "native_malformed": params["willRetry"] = "false"
+        if mode == "native_unknown_code": params["error"]["codexErrorInfo"] = "secret unknown code"
+        if mode == "native_extra": params["secret"] = "must not persist"
+        notification("error", params)
         continue
     if mode == "timeout":
         time.sleep(10)
@@ -458,6 +474,74 @@ class ReviewTransportTests(unittest.TestCase):
             with self.assertRaisesRegex(transport.ReviewTransportIncident, "process_group_cleanup_failed"):
                 transport._terminate(process, True)
             self.assertEqual(killpg.call_count, 1)
+
+
+    def test_native_error_is_a_consumed_hold_with_safe_provider_fields(self):
+        for mode, expected in (
+            ("native_bad_request", {"code": "badRequest", "http_status": None, "will_retry": False}),
+            ("native_retry", {"code": "badRequest", "http_status": None, "will_retry": True}),
+            ("native_http", {"code": "responseStreamDisconnected", "http_status": 503, "will_retry": False}),
+        ):
+            dispatched, completed = [], []
+            with self.subTest(mode=mode), self.assertRaises(transport.ReviewTransportHold) as caught:
+                self.run_fake(mode, on_dispatch=dispatched.append, on_complete=completed.append)
+            self.assertNotIsInstance(caught.exception, transport.ReviewTransportIncident)
+            self.assertEqual(str(caught.exception), "native_turn_error")
+            self.assertEqual(transport.safe_diagnostic(caught.exception), {
+                "code": "native_turn_error", "subtype": "ReviewTransportHold",
+                "hold_required": True, "incident": False, "native_error": expected})
+            self.assertEqual(len(dispatched), 1)
+            self.assertEqual(completed, [])
+
+    def test_native_error_malformed_unknown_and_unbound_identities_remain_incidents(self):
+        for mode, code in (
+            ("native_wrong_thread", "notification_identity_mismatch"),
+            ("native_wrong_turn", "notification_identity_mismatch"),
+            ("native_unacknowledged", "native_error_identity_unverified"),
+            ("native_malformed", "native_error_payload_invalid"),
+            ("native_unknown_code", "native_error_payload_invalid"),
+            ("native_extra", "native_error_payload_invalid"),
+        ):
+            with self.subTest(mode=mode), self.assertRaises(transport.ReviewTransportIncident) as caught:
+                self.run_fake(mode)
+            diagnostic = transport.safe_diagnostic(caught.exception)
+            self.assertEqual(diagnostic["code"], code)
+            self.assertTrue(diagnostic["hold_required"])
+            self.assertTrue(diagnostic["incident"])
+            self.assertNotIn("native_error", diagnostic)
+            self.assertNotIn("secret", json.dumps(diagnostic))
+
+    def test_safe_diagnostic_never_copies_arbitrary_exception_or_native_payload_text(self):
+        secret = "private account email@example.invalid token=secret"
+        for error in (ValueError(secret), OSError(secret), TimeoutError(secret),
+                      transport.ReviewTransportError(secret), RuntimeError(secret)):
+            diagnostic = transport.safe_diagnostic(error)
+            encoded = json.dumps(diagnostic)
+            self.assertNotIn("private", encoded)
+            self.assertNotIn("example.invalid", encoded)
+            self.assertNotIn("secret", encoded)
+            self.assertLess(len(encoded), 256)
+        error = transport.ReviewTransportHold("native_turn_error")
+        for native in ({"code": secret, "http_status": None, "will_retry": False},
+                       {"code": "badRequest", "http_status": None, "will_retry": False, "message": secret},
+                       {"code": "httpConnectionFailed", "http_status": True, "will_retry": False},
+                       {"code": "httpConnectionFailed", "http_status": 900, "will_retry": False}):
+            error.native_error = native
+            self.assertNotIn("native_error", transport.safe_diagnostic(error))
+
+    def test_native_error_schema_rejects_malformed_fields_without_copying_details(self):
+        valid = {"threadId": "t", "turnId": "u", "willRetry": False,
+                 "error": {"message": "secret", "codexErrorInfo": "badRequest"}}
+        malformed = [
+            {**valid, "threadId": None}, {**valid, "turnId": ""},
+            {**valid, "error": {"message": []}},
+            {**valid, "error": {"message": "secret", "additionalDetails": {"secret": True}}},
+            {**valid, "error": {"message": "secret", "codexErrorInfo": {"httpConnectionFailed": {"httpStatusCode": True}}}},
+            {**valid, "error": {"message": "secret", "codexErrorInfo": {"httpConnectionFailed": {"httpStatusCode": 500, "secret": True}}}},
+        ]
+        for params in malformed:
+            with self.subTest(params=params), self.assertRaisesRegex(transport.ReviewTransportIncident, "native_error_payload_invalid"):
+                transport._native_error_fields(params)
 
 
 
