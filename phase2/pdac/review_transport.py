@@ -1,22 +1,48 @@
-"""Single-turn app-server protocol, intentionally unavailable in production.
+"""Commissioned, one-turn subscription review transport under review policy v2.
 
-The installed client exposes structured turns, but no verified shared-reserve,
-zero-credit-spend or complete tool-isolation contract. ``propose`` therefore
-refuses every production request before creating a process. Enabling it requires
-a reviewed capability implementation, not a configuration flag or attestation.
-Private protocol tests use a local fake server; they are not model executions.
+Confinement is a tested client configuration and fail-closed protocol, not a
+provider guarantee. Dated billing evidence binds the commissioning account;
+fresh no-credit checks guard dispatch and the active turn. No subscription
+reserve, quota reset, fallback model, API key, or paid route is used. A changed
+client/configuration needs a new local commissioning receipt. Private protocol
+tests use fake servers and do not count as model execution evidence.
 """
+import contextlib
+import datetime as dt
+from hashlib import sha256
 import json
 import math
 import os
 from pathlib import Path
+import re
 import selectors
-import shutil
+import signal
 import subprocess
 import tempfile
 import time
+import threading
+import tomllib
 
-from .model_guard import MODEL, EFFORT, TIER, MAX_TURN_SECONDS
+MODEL, EFFORT, TIER, WIRE_TIER = "gpt-5.6-luna", "medium", "standard", "default"
+MAX_TURN_SECONDS = 300
+RECEIPT = "review-transport-commissioning.json"
+CHECK_SECONDS = 15
+PROFILE_VERSION = "review-v2-confinement-1"
+_KILL_STATE_LOCK = threading.Lock()
+DISABLED_FEATURES = (
+    "apps", "plugins", "remote_plugin", "plugin_sharing", "hooks", "memories",
+    "multi_agent", "multi_agent_v2", "goals", "shell_tool", "shell_snapshot",
+    "unified_exec", "code_mode", "code_mode_host", "code_mode_only",
+    "code_mode_buffered_exec", "browser_use", "browser_use_external",
+    "browser_use_full_cdp_access", "computer_use", "image_generation",
+    "in_app_browser", "in_app_updates", "chronicle", "skill_search",
+    "skill_mcp_dependency_install", "workspace_dependencies", "tool_suggest",
+    "tool_call_mcp_elicitation", "auth_elicitation", "enable_mcp_apps",
+    "request_permissions_tool", "default_mode_request_user_input",
+    "standalone_web_search", "deferred_executor", "executor_capability_discovery",
+    "realtime_conversation", "external_agent_memory_import",
+)
+
 
 MAX_PACKET_BYTES = 256 * 1024
 MAX_SCHEMA_BYTES = 64 * 1024
@@ -36,6 +62,7 @@ NOTIFICATIONS = frozenset({
     "turn/completed", "item/started", "item/completed",
     "item/agentMessage/delta", "item/reasoning/textDelta",
     "item/reasoning/summaryTextDelta", "item/reasoning/summaryPartAdded",
+    "remoteControl/status/changed",
 })
 ITEM_TYPES = frozenset({"userMessage", "agentMessage", "reasoning"})
 
@@ -50,16 +77,194 @@ class ReviewTransportBlocked(ReviewTransportError):
         super().__init__("blocked_capabilities")
 
 
-def production_admission():
-    """No user input or environment value can assert missing provider guarantees."""
+class ReviewTransportHold(ReviewTransportError):
+    """Billing/account uncertainty requires an explicit durable review hold."""
+    hold_required = True
+
+
+class ReviewTransportIncident(ReviewTransportHold):
+    """Unexpected tool capability: the controller must durably hold review."""
+    incident = True
+
+
+def _hash(value):
+    return sha256(_encode(value, MAX_STREAM_BYTES)).hexdigest()
+
+
+def _file_hash(path):
+    path = Path(path)
+    if path.is_symlink() or not path.is_file():
+        raise ReviewTransportError("binding_file_invalid")
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def _date(value):
+    try:
+        parsed = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            raise ValueError()
+        return parsed.timestamp()
+    except (ValueError, TypeError, AttributeError, OverflowError) as error:
+        raise ReviewTransportError("invalid_observation_date") from error
+
+
+def _now():
+    return dt.datetime.now(dt.timezone.utc).isoformat()
+
+
+def _local_client():
+    executable = Path.home() / ".local/bin/codex"
+    if not executable.is_file():
+        raise ReviewTransportError("client_unavailable")
+    executable = Path(executable).resolve()
+    config_path = Path.home() / ".codex/config.toml"
+    try:
+        raw = config_path.read_bytes()
+        config = tomllib.loads(raw.decode("utf-8"))
+    except (OSError, ValueError, UnicodeError) as error:
+        raise ReviewTransportError("client_configuration_unreadable") from error
+    servers = config.get("mcp_servers", {})
+    if type(servers) is not dict or any(not re.fullmatch(r"[A-Za-z0-9_-]+", k) for k in servers):
+        raise ReviewTransportError("unsupported_mcp_configuration")
+    return {"executable": str(executable), "binary_sha256": _file_hash(executable),
+            "user_config_sha256": sha256(raw).hexdigest(), "mcp_servers": sorted(servers)}
+
+
+def _settings(cwd, servers):
     return {
-        "status": "blocked_capabilities",
-        "reasons": ["shared_subscription_reserve_unprotected",
-                    "zero_additional_spend_unverified",
-                    "complete_tool_isolation_unverified",
-                    "exact_model_meter_mapping_unverified"],
-        "model": MODEL, "effort": EFFORT, "tier": TIER,
+        "forced_login_method": "chatgpt", "model_provider": "openai",
+        "model": MODEL, "model_reasoning_effort": EFFORT, "service_tier": WIRE_TIER,
+        "approval_policy": "never", "sandbox_mode": "read-only",
+        "sqlite_home": str(cwd), "log_dir": str(cwd), "web_search": "disabled",
+        "project_doc_max_bytes": 0, "apps._default.enabled": False,
+        "analytics.enabled": False, "otel.exporter": "none",
+        "otel.trace_exporter": "none", "otel.metrics_exporter": "none",
+        **{f"features.{name}": False for name in DISABLED_FEATURES},
+        **{f"mcp_servers.{name}.enabled": False for name in servers},
     }
+
+
+def _profile_hash():
+    return _hash({"version": PROFILE_VERSION, "instructions": INSTRUCTIONS,
+                  "settings": _settings("<temporary>", [])})
+
+
+def _binding(root):
+    root = Path(root).resolve()
+    raw = (root / "config.json").read_bytes()
+    config = _json(raw)
+    if type(config) is not dict or config.get("mode") != "real":
+        raise ReviewTransportError("real_runtime_required")
+    files = config.get("snapshot_sha256")
+    if type(files) is not dict or not files:
+        raise ReviewTransportError("snapshot_binding_missing")
+    for name in ("review-policy.json", "pdac/review_transport.py"):
+        if files.get(name) != _file_hash(root / "snapshot" / name):
+            raise ReviewTransportError("snapshot_binding_changed")
+    if files["pdac/review_transport.py"] != _file_hash(Path(__file__)):
+        raise ReviewTransportError("transport_snapshot_mismatch")
+    policy = _json((root / "snapshot/review-policy.json").read_bytes())
+    if type(policy) is not dict:
+        raise ReviewTransportError("review_policy_mismatch")
+    if any(policy.get(k) != v for k, v in {
+        "policy_version": "review-v2", "model": MODEL, "reasoning_effort": EFFORT,
+        "service_tier": TIER, "wire_service_tier": WIRE_TIER,
+        "allow_credit_use": False, "subscription_reserve": None,
+    }.items()):
+        raise ReviewTransportError("review_policy_mismatch")
+    return {"root": str(root), "config_sha256": sha256(raw).hexdigest(),
+            "snapshot_sha256": _hash(files), "client": _local_client(),
+            "profile_sha256": _profile_hash()}
+
+
+def _billing_valid(evidence, fingerprint):
+    if type(evidence) is not dict:
+        raise ReviewTransportError("billing_evidence_missing")
+    expected = {k: v for k, v in evidence.items() if k != "sha256"}
+    if (evidence.get("auto_reload_enabled") is not False
+            or evidence.get("available_credits") is not False
+            or evidence.get("account_fingerprint") != fingerprint
+            or evidence.get("source_url") != "https://chatgpt.com/settings/usage?tab=overview"
+            or type(evidence.get("observation")) is not str or not evidence["observation"].strip()
+            or len(evidence["observation"]) > 2000
+            or not 0 <= _date(evidence.get("observed_at")) <= time.time()
+            or evidence.get("sha256") != _hash(expected)):
+        raise ReviewTransportError("billing_evidence_invalid")
+
+
+def build_commissioning(root, inspection, billing_evidence):
+    """Build, but do not persist, a receipt from actual no-turn inspection.
+
+    The operator must verify that the dated billing UI observation belongs to
+    the inspection's account fingerprint. The API has no auto-reload readback.
+    """
+    binding = _binding(root)
+    if (type(inspection) is not dict or inspection.get("status") != "ready"
+            or inspection.get("client") != binding["client"]
+            or inspection.get("profile_sha256") != binding["profile_sha256"]
+            or not 0 <= time.time() - _date(inspection.get("observed_at")) <= 60
+            or not re.fullmatch(r"[a-f0-9]{64}", inspection.get("account_fingerprint", ""))
+            or inspection.get("model") != MODEL or inspection.get("effort") != EFFORT
+            or inspection.get("wire_tier") != WIRE_TIER
+            or inspection.get("configuration_verified") is not True
+            or inspection.get("thread_settings_verified") is not True
+            or inspection.get("no_available_credits") is not True):
+        raise ReviewTransportError("commissioning_inspection_invalid")
+    billing = dict(billing_evidence)
+    if "observed_at" not in billing and "observed_utc" in billing:
+        billing = {"observed_at": billing.get("observed_utc"),
+                   "source_url": billing.get("source_url"),
+                   "observation": billing.get("evidence_text"),
+                   "auto_reload_enabled": False if billing.get("automatic_reload") == "off" else None,
+                   "available_credits": False if billing.get("credits_balance") == "0" else None,
+                   "account_fingerprint": billing.get("account_email_sha256"),
+                   "identity_verified_at": billing.get("identity_verified_utc")}
+    billing.pop("sha256", None)
+    billing["sha256"] = _hash(billing)
+    _billing_valid(billing, inspection["account_fingerprint"])
+    return {"schema_version": 2, "state": "ready", "policy_version": "review-v2",
+            **binding, "model": MODEL, "effort": EFFORT, "tier": TIER,
+            "wire_tier": WIRE_TIER, "account_fingerprint": inspection["account_fingerprint"],
+            "inspection": inspection, "billing_evidence": billing, "created_at": _now()}
+
+
+def production_admission(root=None):
+    """Local admission only. Fresh account/credit checks occur in propose()."""
+    result = {"status": "blocked_capabilities", "reasons": [], "model": MODEL,
+              "effort": EFFORT, "tier": TIER, "wire_tier": WIRE_TIER}
+    try:
+        if root is None:
+            raise ReviewTransportError("commissioning_receipt_missing")
+        root = Path(root).resolve()
+        path = root / RECEIPT
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_SCHEMA_BYTES:
+            raise ReviewTransportError("commissioning_receipt_missing")
+        receipt = _json(path.read_bytes())
+        if (type(receipt) is not dict or receipt.get("schema_version") != 2
+                or receipt.get("state") != "ready" or receipt.get("policy_version") != "review-v2"):
+            raise ReviewTransportError("commissioning_receipt_invalid")
+        binding = _binding(root)
+        if any(receipt.get(k) != v for k, v in binding.items()):
+            raise ReviewTransportError("commissioning_binding_changed")
+        if any(receipt.get(k) != v for k, v in {
+                "model": MODEL, "effort": EFFORT, "tier": TIER, "wire_tier": WIRE_TIER}.items()):
+            raise ReviewTransportError("commissioning_model_changed")
+        inspection = receipt.get("inspection", {})
+        if (type(inspection) is not dict or inspection.get("status") != "ready"
+                or inspection.get("configuration_verified") is not True
+                or inspection.get("thread_settings_verified") is not True
+                or inspection.get("no_available_credits") is not True
+                or inspection.get("client") != binding["client"]
+                or inspection.get("profile_sha256") != binding["profile_sha256"]
+                or inspection.get("account_fingerprint") != receipt.get("account_fingerprint")):
+            raise ReviewTransportError("commissioning_inspection_invalid")
+        _billing_valid(receipt.get("billing_evidence"), receipt.get("account_fingerprint"))
+        result.update(status="ready", account_fingerprint=receipt["account_fingerprint"],
+                      client=binding["client"], receipt_sha256=_file_hash(path))
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        result["reasons"] = [str(error) if isinstance(error, ReviewTransportError)
+                             else "commissioning_receipt_invalid"]
+    return result
 
 
 def _json(raw):
@@ -106,25 +311,36 @@ def _timeout(value):
 
 def _check_item(item):
     if type(item) is not dict or item.get("type") not in ITEM_TYPES:
-        raise ReviewTransportError("unexpected_tool_or_item")
+        raise ReviewTransportIncident("unexpected_tool_or_item")
 
 
 def _check_notification(message):
     if "id" in message:
         # Includes approvals, auth refresh, dynamic tools and user-input requests.
         # Never answer a server-initiated request or authorize a tool.
-        raise ReviewTransportError("unexpected_server_request")
+        raise ReviewTransportIncident("unexpected_server_request")
     method, params = message.get("method"), message.get("params")
     if method not in NOTIFICATIONS or type(params) is not dict:
-        raise ReviewTransportError("unexpected_notification")
+        raise ReviewTransportIncident("unexpected_notification")
+    if method == "remoteControl/status/changed" and params.get("status") != "disabled":
+        raise ReviewTransportIncident("remote_control_enabled")
+    if method == "account/updated" and params.get("authMode") != "chatgpt":
+        raise ReviewTransportHold("subscription_account_changed")
+    if method == "account/rateLimits/updated":
+        _no_credits({"rateLimits": params.get("rateLimits")})
     if method in {"item/started", "item/completed"}:
         _check_item(params.get("item"))
     if method in {"turn/started", "turn/completed"}:
         turn = params.get("turn")
         if type(turn) is not dict or type(turn.get("items", [])) is not list:
             raise ReviewTransportError("invalid_turn_notification")
-        for item in turn.get("items", []):
-            _check_item(item)
+        if method == "turn/started":
+            for item in turn.get("items", []):
+                _check_item(item)
+
+
+class _PollDue(Exception):
+    pass
 
 
 class _RPC:
@@ -158,7 +374,7 @@ class _RPC:
                     raise ReviewTransportError("server_input_closed")
                 raw = raw[n:]
 
-    def receive(self):
+    def receive(self, check_at=None):
         with selectors.DefaultSelector() as selector:
             selector.register(self.process.stdout, selectors.EVENT_READ)
             while True:
@@ -176,7 +392,12 @@ class _RPC:
                     if "method" in message:
                         _check_notification(message)
                     return message
-                if not selector.select(self._remaining()):
+                wait = self._remaining()
+                if check_at is not None:
+                    wait = min(wait, max(0, check_at - time.monotonic()))
+                if not selector.select(wait):
+                    if check_at is not None and time.monotonic() >= check_at:
+                        raise _PollDue()
                     raise TimeoutError("review_deadline_exceeded")
                 try:
                     chunk = os.read(self.process.stdout.fileno(), 8192)
@@ -192,8 +413,14 @@ class _RPC:
     def request(self, method, params):
         self.sequence += 1
         self.send({"id": self.sequence, "method": method, "params": params})
+        request_deadline = time.monotonic() + CHECK_SECONDS
         while True:
-            message = self.receive()
+            if time.monotonic() >= request_deadline:
+                raise TimeoutError("rpc_request_timeout")
+            try:
+                message = self.receive(check_at=request_deadline)
+            except _PollDue as error:
+                raise TimeoutError("rpc_request_timeout") from error
             if "method" in message:
                 self.events.append(message)
                 continue
@@ -203,43 +430,211 @@ class _RPC:
             return message["result"]
 
 
-def _run_protocol(process, packet, schema, *, cwd, timeout=MAX_TURN_SECONDS):
-    """Own and terminate a supplied process. Private fake-server test seam.
+def _account_fingerprint(result):
+    account = result.get("account")
+    if (type(account) is not dict or account.get("type") != "chatgpt"
+            or type(account.get("email")) is not str or not account["email"].strip()
+            or type(account.get("planType")) is not str):
+        raise ReviewTransportHold("subscription_unverified")
+    return sha256(account["email"].strip().lower().encode("utf-8")).hexdigest()
 
-    This function neither creates a process nor provides an admission mechanism.
-    The final bytes still require the controller's scientific/schema validation.
-    """
+
+def _no_credits(result):
+    # Usage windows and percentages are deliberately ignored. There is no reserve.
+    snapshots = []
+    if type(result) is not dict:
+        raise ReviewTransportHold("credit_status_unavailable")
+    if type(result.get("rateLimits")) is dict:
+        snapshots.append(result["rateLimits"])
+    by_id = result.get("rateLimitsByLimitId")
+    if type(by_id) is dict:
+        snapshots.extend(by_id.values())
+    if not snapshots:
+        raise ReviewTransportHold("credit_status_unavailable")
+    for snapshot in snapshots:
+        credits = snapshot.get("credits") if type(snapshot) is dict else None
+        if (type(credits) is not dict or credits.get("hasCredits") is not False
+                or credits.get("unlimited") is not False):
+            raise ReviewTransportHold("available_credits_or_unknown")
+        balance = credits.get("balance")
+        if balance is not None:
+            try:
+                from decimal import Decimal, InvalidOperation
+                parsed = Decimal(balance) if type(balance) is str else None
+                if parsed is None or not parsed.is_finite() or parsed != 0:
+                    raise ReviewTransportHold("available_credits_or_unknown")
+            except InvalidOperation as error:
+                raise ReviewTransportHold("available_credits_or_unknown") from error
+    return True
+
+
+def _live_checks(rpc, fingerprint=None):
+    # Every invocation obtains new app-server observations; no prior usage cache
+    # is an admission signal and no limit/reset manipulation is attempted.
+    try:
+        account = _account_fingerprint(rpc.request("account/read", {"refreshToken": False}))
+        if fingerprint is not None and account != fingerprint:
+            raise ReviewTransportHold("subscription_account_changed")
+        _no_credits(rpc.request("account/rateLimits/read", {}))
+        return account
+    except ReviewTransportIncident:
+        raise
+    except (TimeoutError, OSError, ReviewTransportError) as error:
+        if isinstance(error, ReviewTransportHold):
+            raise
+        raise ReviewTransportHold("billing_or_account_unavailable") from error
+
+
+def _catalog(rpc):
+    models, cursor = [], None
+    for _ in range(10):
+        page = rpc.request("model/list", {"includeHidden": False, "limit": 100, "cursor": cursor})
+        if type(page.get("data")) is not list:
+            raise ReviewTransportError("model_catalog_invalid")
+        models.extend(page["data"])
+        cursor = page.get("nextCursor")
+        if cursor is None:
+            break
+    else:
+        raise ReviewTransportError("model_catalog_incomplete")
+    matches = [m for m in models if type(m) is dict and m.get("id") == MODEL and m.get("model") == MODEL]
+    if (len(matches) != 1 or matches[0].get("hidden") is not False
+            or not any(type(x) is dict and x.get("reasoningEffort") == EFFORT
+                       for x in matches[0].get("supportedReasoningEfforts", []))):
+        raise ReviewTransportError("exact_model_unavailable")
+
+
+def _configuration(rpc, cwd, servers):
+    config = rpc.request("config/read", {"includeLayers": False, "cwd": str(cwd)}).get("config")
+    if type(config) is not dict:
+        raise ReviewTransportError("configuration_unverified")
+    for key, expected in _settings(cwd, servers).items():
+        value = config
+        for part in key.split("."):
+            value = value.get(part) if type(value) is dict else None
+        if value != expected or (type(expected) is bool and type(value) is not bool):
+            raise ReviewTransportError("configuration_unverified")
+    if config.get("model_providers", {}).get("openai") is not None:
+        raise ReviewTransportError("custom_provider_disallowed")
+    configured = config.get("mcp_servers", {})
+    if (type(configured) is not dict or set(configured) != set(servers)
+            or any(type(x) is not dict or x.get("enabled") is not False for x in configured.values())):
+        raise ReviewTransportError("mcp_configuration_unverified")
+    status = rpc.request("mcpServerStatus/list", {"detail": "toolsAndAuthOnly", "limit": 100})
+    if type(status.get("data")) is not list or status.get("nextCursor") is not None:
+        raise ReviewTransportError("mcp_inventory_unverified")
+    for server in status["data"]:
+        if (type(server) is not dict or server.get("name") not in servers
+                or server.get("tools") not in ({}, []) or server.get("resources") not in (None, [])
+                or server.get("resourceTemplates") not in (None, [])):
+            raise ReviewTransportIncident("unexpected_mcp_capability")
+
+
+def _initialize(rpc):
+    rpc.request("initialize", {
+        "clientInfo": {"name": "pdac_evidence_review", "version": "2.0"},
+        "capabilities": {"experimentalApi": True},
+    })
+    rpc.send({"method": "initialized"})
+
+
+def _thread(rpc, cwd):
+    started = rpc.request("thread/start", {
+        "model": MODEL, "modelProvider": "openai", "serviceTier": WIRE_TIER,
+        "allowProviderModelFallback": False, "ephemeral": True,
+        "environments": [], "dynamicTools": [], "cwd": str(cwd),
+        "sandbox": "read-only", "approvalPolicy": "never",
+        "baseInstructions": INSTRUCTIONS, "developerInstructions": INSTRUCTIONS,
+        "config": {"model_reasoning_effort": EFFORT},
+    })
+    thread = started.get("thread", {})
+    if (started.get("model") != MODEL or started.get("modelProvider") != "openai"
+            or started.get("serviceTier") != WIRE_TIER or started.get("reasoningEffort") != EFFORT
+            or started.get("instructionSources") != [] or started.get("runtimeWorkspaceRoots") != []
+            or started.get("approvalPolicy") != "never"
+            or started.get("sandbox") != {"type": "readOnly", "networkAccess": False}
+            or type(thread) is not dict or thread.get("ephemeral") is not True
+            or type(thread.get("id")) is not str or not thread["id"]):
+        raise ReviewTransportError("thread_settings_unverified")
+    return thread["id"]
+
+
+def _kill(process, group):
+    # The deadline watchdog, protocol finally and outer context own the same
+    # Popen. Serialize their kill requests: on macOS a second killpg while the
+    # first SIGKILL is taking effect can report EPERM before poll() sees exit.
+    with _KILL_STATE_LOCK:
+        state = getattr(process, "_pdac_review_termination", None)
+        if state is None:
+            state = {"lock": threading.Lock(), "group_issued": False,
+                     "leader_issued": False, "group_denied": False}
+            process._pdac_review_termination = state
+    with state["lock"]:
+        if state["group_denied"]:
+            raise ReviewTransportIncident("process_group_cleanup_failed")
+        if state["group_issued"]:
+            return
+        if group:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                state["group_issued"] = True
+            except PermissionError:
+                # A live-group denial remains an incident, including when a
+                # fallback leader kill makes a later cleanup observe its exit.
+                if process.poll() is None:
+                    state["group_denied"] = True
+                    process.kill()
+                    raise ReviewTransportIncident("process_group_cleanup_failed")
+            else:
+                state["group_issued"] = True
+        elif not state["leader_issued"] and process.poll() is None:
+            process.kill()
+            state["leader_issued"] = True
+
+
+def _terminate(process, group):
+    try:
+        _kill(process, group)
+        process.wait(timeout=1)
+    finally:
+        for stream in (process.stdin, process.stdout):
+            if stream is not None:
+                stream.close()
+
+
+def _run_protocol(process, packet, schema, *, cwd, timeout=MAX_TURN_SECONDS,
+                  fingerprint=None, servers=(), on_dispatch=None, on_complete=None,
+                  on_checkpoint=None):
+    """Own one supplied process; private fake-server test seam, no retries."""
+    group = os.getpgid(process.pid) == process.pid
+    watchdog = None
     try:
         deadline = time.monotonic() + _timeout(timeout)
+        # This independent wall-clock kill remains effective even if a caller's
+        # durable journal/health callback stalls the protocol thread.
+        watchdog = threading.Timer(timeout, _kill, args=(process, group))
+        watchdog.daemon = True
+        watchdog.start()
         packet_raw = _encode(packet, MAX_PACKET_BYTES)
         _encode(schema, MAX_SCHEMA_BYTES)
         rpc = _RPC(process, deadline)
-        rpc.request("initialize", {
-            "clientInfo": {"name": "pdac_evidence_review", "version": "1.0"},
-            "capabilities": {"experimentalApi": True},
-        })
-        rpc.send({"method": "initialized"})
-        account = rpc.request("account/read", {"refreshToken": False}).get("account")
-        if type(account) is not dict or account.get("type") != "chatgpt":
-            raise ReviewTransportError("subscription_unverified")
-        started = rpc.request("thread/start", {
-            "model": MODEL, "modelProvider": "openai", "serviceTier": TIER,
-            "allowProviderModelFallback": False, "ephemeral": True,
-            "environments": [], "dynamicTools": [], "cwd": str(cwd),
-            "sandbox": "read-only", "approvalPolicy": "never",
-            "baseInstructions": INSTRUCTIONS, "developerInstructions": INSTRUCTIONS,
-            "config": {"model_reasoning_effort": EFFORT},
-        })
-        thread = started.get("thread", {})
-        if (started.get("model") != MODEL or started.get("modelProvider") != "openai"
-                or started.get("serviceTier") != TIER or started.get("reasoningEffort") != EFFORT
-                or started.get("instructionSources") != [] or type(thread) is not dict
-                or thread.get("ephemeral") is not True or type(thread.get("id")) is not str):
-            raise ReviewTransportError("thread_settings_unverified")
-        thread_id = thread["id"]
+        _initialize(rpc)
+        _configuration(rpc, cwd, servers)
+        _catalog(rpc)
+        account = _live_checks(rpc, fingerprint)
+        thread_id = _thread(rpc, cwd)
+        # Recheck immediately at the dispatch boundary, after thread readback.
+        _live_checks(rpc, account)
+        if on_checkpoint:
+            on_checkpoint()
+        turn_request_id = rpc.sequence + 1
+        if on_dispatch:
+            on_dispatch({"thread_id": thread_id, "turn_request_id": turn_request_id, "model": MODEL, "effort": EFFORT,
+                         "tier": TIER, "wire_tier": WIRE_TIER, "account_fingerprint": account})
         result = rpc.request("turn/start", {
             "threadId": thread_id, "model": MODEL, "effort": EFFORT,
-            "serviceTier": TIER, "environments": [], "additionalContext": {},
+            "serviceTier": WIRE_TIER, "environments": [], "additionalContext": {},
             "approvalPolicy": "never", "sandboxPolicy": {"type": "readOnly", "networkAccess": False},
             "input": [{"type": "text", "text": packet_raw.decode("utf-8")}],
             "outputSchema": schema,
@@ -251,8 +646,11 @@ def _run_protocol(process, packet, schema, *, cwd, timeout=MAX_TURN_SECONDS):
             raise ReviewTransportError("turn_failed")
         if type(turn.get("items", [])) is not list:
             raise ReviewTransportError("invalid_turn_notification")
-        for item in turn.get("items", []):
-            _check_item(item)
+        if turn.get("status") != "completed":
+            for item in turn.get("items", []):
+                _check_item(item)
+        else:
+            rpc.events.append({"method": "turn/completed", "params": {"threadId": thread_id, "turn": turn}})
         turn_id, items = turn["id"], {}
 
         def remember(item):
@@ -268,8 +666,17 @@ def _run_protocol(process, packet, schema, *, cwd, timeout=MAX_TURN_SECONDS):
                 raise ReviewTransportError("conflicting_final_message")
             items[key] = item
 
+        next_check = time.monotonic() + CHECK_SECONDS
         while True:
-            message = rpc.events.pop(0) if rpc.events else rpc.receive()
+            if time.monotonic() >= next_check:
+                if on_checkpoint:
+                    on_checkpoint()
+                _live_checks(rpc, account)
+                next_check = time.monotonic() + CHECK_SECONDS
+            try:
+                message = rpc.events.pop(0) if rpc.events else rpc.receive(check_at=next_check)
+            except _PollDue:
+                continue
             if "method" not in message:
                 raise ReviewTransportError("unexpected_response")
             params, method = message["params"], message["method"]
@@ -291,6 +698,11 @@ def _run_protocol(process, packet, schema, *, cwd, timeout=MAX_TURN_SECONDS):
                     raise ReviewTransportError("notification_identity_mismatch")
                 if completed.get("status") != "completed" or completed.get("error") is not None:
                     raise ReviewTransportError("turn_failed")
+                if on_complete:
+                    on_complete({"thread_id": thread_id, "turn_id": turn_id,
+                                 "turn_request_id": turn_request_id, "status": "completed",
+                                 "model": MODEL, "effort": EFFORT, "tier": TIER,
+                                 "wire_tier": WIRE_TIER, "account_fingerprint": account})
                 for item in completed.get("items", []):
                     remember(item)
                 final = [x for x in items.values() if x.get("phase") in (None, "final_answer")]
@@ -301,46 +713,75 @@ def _run_protocol(process, packet, schema, *, cwd, timeout=MAX_TURN_SECONDS):
                     raise ReviewTransportError("final_json_not_object")
                 return raw
     finally:
-        # No auto-retry, new thread or continuation follows any terminal path.
-        try:
-            if process.poll() is None:
-                process.kill()
-            process.wait(timeout=1)
-        finally:
-            for stream in (process.stdin, process.stdout):
-                if stream is not None:
-                    stream.close()
+        if watchdog is not None:
+            watchdog.cancel()
+        _terminate(process, group)
 
 
-def propose(packet, schema, *, timeout=MAX_TURN_SECONDS):
-    """Refuse before process creation until a reviewed capability route exists."""
-    admission = production_admission()
-    if admission["status"] != "ready":
-        raise ReviewTransportBlocked(admission)
-    # Intentionally unreachable in this revision. This is the actual subprocess
-    # adapter, not a fake response provider or a configuration-enabled back door.
-    _timeout(timeout)
-    _encode(packet, MAX_PACKET_BYTES)
-    _encode(schema, MAX_SCHEMA_BYTES)
-    executable = shutil.which("codex")
-    if executable is None:
-        raise ReviewTransportError("client_unavailable")
+@contextlib.contextmanager
+def _client(client):
+    # Only the managed ChatGPT credential path is inherited. No API/provider
+    # secrets, CODEX_HOME override, proxy or endpoint override reaches the child.
     env = {name: os.environ[name] for name in
            ("HOME", "USER", "LOGNAME", "PATH", "TMPDIR", "LANG") if name in os.environ}
     with tempfile.TemporaryDirectory(prefix="pdac-review-client-") as cwd:
-        config = {
-            "forced_login_method": "chatgpt", "model_provider": "openai",
-            "sqlite_home": cwd, "log_dir": cwd, "web_search": "disabled",
-            "analytics.enabled": False, "otel.exporter": "none",
-            "otel.trace_exporter": "none", "otel.metrics_exporter": "none",
-            **{f"features.{name}": False for name in
-               ("apps", "plugins", "remote_plugin", "hooks", "memories",
-                "multi_agent", "goals", "shell_tool", "unified_exec", "code_mode")},
-        }
-        args = [executable, "app-server", "--stdio", "--strict-config"]
-        for name, value in config.items():
+        args = [client["executable"], "app-server", "--stdio", "--strict-config"]
+        for name, value in _settings(cwd, client["mcp_servers"]).items():
             args.extend(["-c", f"{name}={json.dumps(value)}"])
         process = subprocess.Popen(args, cwd=cwd, env=env, stdin=subprocess.PIPE,
                                    stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                                    start_new_session=True)
-        return _run_protocol(process, packet, schema, cwd=Path(cwd), timeout=timeout)
+        try:
+            yield process, Path(cwd)
+        finally:
+            # _run_protocol normally already reaped it; also covers setup errors.
+            _terminate(process, True)
+
+
+def inspect_configuration(model=MODEL, *, timeout=60):
+    """Read actual configuration/account and create an ephemeral zero-turn thread."""
+    if model != MODEL:
+        raise ReviewTransportError("unapproved_model")
+    client = _local_client()
+    with _client(client) as (process, cwd):
+        rpc = _RPC(process, time.monotonic() + _timeout(timeout))
+        _initialize(rpc)
+        _configuration(rpc, cwd, client["mcp_servers"])
+        _catalog(rpc)
+        account = _live_checks(rpc)
+        _thread(rpc, cwd)
+        # Drain queued native messages by a final read-only configuration request.
+        _configuration(rpc, cwd, client["mcp_servers"])
+        _live_checks(rpc, account)
+        if client != _local_client():
+            raise ReviewTransportError("client_changed_during_inspection")
+        return {"status": "ready", "observed_at": _now(), "client": client,
+                "profile_sha256": _profile_hash(), "account_fingerprint": account,
+                "model": MODEL, "effort": EFFORT, "tier": TIER, "wire_tier": WIRE_TIER,
+                "configuration_verified": True, "thread_settings_verified": True,
+                "no_available_credits": True, "model_turns": 0}
+
+
+def propose(root, packet, schema, *, timeout=MAX_TURN_SECONDS,
+            on_dispatch=None, on_complete=None, on_checkpoint=None):
+    """Make one bounded proposal only after receipt and fresh live checks pass."""
+    admission = production_admission(root)
+    if admission["status"] != "ready":
+        raise ReviewTransportBlocked(admission)
+    _timeout(timeout)
+    _encode(packet, MAX_PACKET_BYTES)
+    _encode(schema, MAX_SCHEMA_BYTES)
+
+    def checkpoint():
+        current = production_admission(root)
+        if current != admission:
+            raise ReviewTransportError("commissioning_changed_during_turn")
+        if on_checkpoint:
+            on_checkpoint()
+
+    with _client(admission["client"]) as (process, cwd):
+        return _run_protocol(process, packet, schema, cwd=cwd, timeout=timeout,
+                             fingerprint=admission["account_fingerprint"],
+                             servers=admission["client"]["mcp_servers"],
+                             on_dispatch=on_dispatch, on_complete=on_complete,
+                             on_checkpoint=checkpoint)

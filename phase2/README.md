@@ -49,4 +49,4 @@ versioned runtime; preserve prior evidence.
 
 ## Evidence-driven review stage
 
-The [review-stage design and operator guide](../research/phase2/automated-review-stage.md) describes bounded evidence packets, cited planning proposals, permitted metadata admission and explicit capability gates. The new source is not installed automatically; production reasoning remains blocked until its existing guarantees are verified.
+The [review-stage design](../research/phase2/automated-review-stage.md) describes bounded evidence packets, cited planning proposals and permitted metadata admission. [Approved policy v2](../research/phase2/review-policy-v2.md) removes the subscription reserve and permits separately commissioned subscription-only reviews with no credit use. A fresh installation remains held until its exact transport checks and single real pilot pass. `review-commission --authorization TEXT` consumes the pilot; `review-activate --authorization TEXT` activates only its successful unchanged proposal; `review-hold --reason TEXT` durably holds the review lane. Scientific approval remains separate.

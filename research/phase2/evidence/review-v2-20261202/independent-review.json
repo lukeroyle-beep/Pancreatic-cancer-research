@@ -1,0 +1,48 @@
+{
+  "classification": "independent_engineering_review",
+  "live_pilot_review": "pending",
+  "resolved_findings": [
+    "Concurrent holds dominate initial pilot, completion and activation transitions",
+    "Fresh health before and during dispatch",
+    "Pilot response and transport identity revalidated after activation",
+    "Billing uncertainty and account changes hold review durably",
+    "Completed native turns counted before output validation",
+    "Scheduler PATH resolves only the pinned absolute client",
+    "Timeout watchdog serialized with cleanup",
+    "Historical receipts and recovery custody retained"
+  ],
+  "reviewers": [
+    "authority_context",
+    "review_handoff"
+  ],
+  "schema_version": 1,
+  "scientific_approval": false,
+  "scope": [
+    "review lifecycle and immutable pilot custody",
+    "scientific gate preservation and versioned successor",
+    "subscription-only transport and confinement",
+    "one consumer and natural-cycle acceptance requirements"
+  ],
+  "source_inputs_sha256": {
+    "phase2/pdac/__init__.py": "55d1159d7ad0a3cfa2f875fd2a230cac3fabf703fe64cf6e601d62bc1cdb3f61",
+    "phase2/pdac/admission.py": "1320b23539b31f7f22bd1b877c4338af04ea71545a6a9c163d4a04f260edfe98",
+    "phase2/pdac/commissioning.py": "2dbfe90ccd13fd7b14acc7b75be251f809b6df0fdf3223f88f10e267ac3ede53",
+    "phase2/pdac/commissioning_coverage.py": "bbd8bb777f3f0f1f08484764dd85039ac0cd88ba2107ff38ab10cc087ec1db29",
+    "phase2/pdac/common.py": "9be38559d3890d1a1d84cd1695c3dda2f60a7d8e8dd3109484ed2666a7159ae4",
+    "phase2/pdac/discovery.py": "45b03ef6428bd7f672172be243962516261ea2fb9fbaf452b42c08965126ffa2",
+    "phase2/pdac/health.py": "5766de945b75326bb748716cfdcf262b0646136464a960f782c659ed6e3d7ca2",
+    "phase2/pdac/jobs.py": "ed24b03a9f4fd6ca58ae4da22a4cedc6b7f24e02c2826617ef21ffbbf3ca2326",
+    "phase2/pdac/ledger.py": "3209d32c1d83069acd35d1d988eba2a2f42f24d10b274599d1942349d033a255",
+    "phase2/pdac/methods_watch.py": "7940adceb979ecc7c37befd6199eb1e2755c404e9620163d7d1323f4719fbc4c",
+    "phase2/pdac/model_guard.py": "792c8620c32a05895503bd9489df93fab6da375c418ad76788f65e743fc3d247",
+    "phase2/pdac/qualification.py": "149a68e699c180e42e7473bacd9b256f58875c29d7cc206e40ca9e8d406c2ab6",
+    "phase2/pdac/review.py": "29cc89e604dc8bb2e84ebd42b48b1761fe574bc29990f3233c5840386701fe66",
+    "phase2/pdac/review_packet.py": "0d08d26863e9df2c043a3eb7fc28354eea1befab022a80384b98f9ec7bf1f705",
+    "phase2/pdac/review_transport.py": "a83e3736595fa05b5febbf9587823cffc940221359ff0288528447ea165e3d9b",
+    "phase2/pdac/review_upgrade.py": "86f30d76865b74081fd304c8caa521a0e7477add286c3c12898f602da7f8e1b2",
+    "phase2/pdac/rna.py": "cc4d43d41a717c4a460bfa58af3fb8710a80253312668e457f157f41e1709fa2",
+    "phase2/pdac/runner.py": "479d948b91b239401b77c52ba577df99857ce37969a3aa61e056b8310652f884",
+    "phase2/pdac/standing.py": "3ac82b3e75f5f4d006c13766803b82fed67e471930a01a22560a0b2a28630589"
+  },
+  "status": "no_open_blocker"
+}

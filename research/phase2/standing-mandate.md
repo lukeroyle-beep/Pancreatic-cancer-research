@@ -1,5 +1,11 @@
 # Standing PDAC research mandate, version 1
 
+The [approved review policy v2](review-policy-v2.md) supersedes the historical
+reasoning-lane section below: no subscription reserve, pinned `gpt-5.6-luna`,
+subscription-only no-credit operation and separately commissioned automatic
+metadata planning. All scientific gates below remain unchanged. The current
+activation receipt, not this policy document, establishes live operation.
+
 The [2 December autonomy clarification](autonomy-recovery-2026-12-02.md) corrects
 the later commissioning gate for ordinary partial discovery. Routine source
 work and operational recovery do not require approval for each run; reserved

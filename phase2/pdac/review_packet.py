@@ -17,7 +17,7 @@ import time
 from . import admission, qualification
 from .common import canonical, key_for
 
-POLICY_VERSION = "review-v1"
+POLICY_VERSION = "review-v2"
 STREAMS = tuple(f"PCR-{i:03}" for i in range(1, 6))
 MAX_PACKET_BYTES = 250_000
 MAX_ITEMS = 40

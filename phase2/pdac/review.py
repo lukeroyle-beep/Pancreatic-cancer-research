@@ -1,13 +1,13 @@
 """Evidence-driven research planning. Model prose never changes scientific authority.
 
-The production transport is intentionally gated. Packet generation, validation,
-interactive import and existing metadata admission are real code paths; simulated
-turns can run only in an explicitly fixture runtime.
+Production turns require a separately commissioned, frozen subscription-only
+transport. Review authority never changes scientific eligibility or methods.
 """
 from contextlib import closing
 import json
 import math
 from pathlib import Path
+import re
 import sqlite3
 import time
 
@@ -19,11 +19,14 @@ STREAMS = tuple(f"PCR-{n:03}" for n in range(1, 6))
 DISPOSITIONS = ("hold", "continue_metadata", "reserved_decision", "complete_existing_scope")
 CATEGORIES = ("new_method", "new_test", "held_out_access", "numerical_analysis", "controlled_access", "contact", "spend", "publication")
 POLICY = {
-    "schema_version": 1, "policy_version": "review-v1", "minimum_interval_seconds": 86400,
+    "schema_version": 2, "policy_version": "review-v2", "minimum_interval_seconds": 86400,
     "weekly_interval_seconds": 604800, "new_metadata_threshold": 10,
     "maximum_attempts_per_day": 1, "maximum_attempts_per_week": 3,
     "maximum_turn_seconds": 300, "maximum_packet_age_seconds": 86400,
-    "maximum_response_bytes": 24000, "production_reasoning": "blocked_pending_verified_capabilities",
+    "maximum_response_bytes": 24000, "production_reasoning": "commissioned_subscription_only",
+    "subscription_reserve": None, "allow_credit_use": False,
+    "model": "gpt-5.6-luna", "reasoning_effort": "medium", "service_tier": "standard",
+    "wire_service_tier": "default",
     "scope": "metadata-informed research planning; no scientific gate is opened by a review",
 }
 
@@ -51,10 +54,20 @@ def connect(root):
         id INTEGER PRIMARY KEY, review_id TEXT UNIQUE NOT NULL,
         started REAL NOT NULL, deadline REAL NOT NULL, outcome TEXT NOT NULL,
         kind TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS research_review_control (
+        singleton INTEGER PRIMARY KEY CHECK(singleton=1), state TEXT NOT NULL,
+        config_sha256 TEXT NOT NULL, authorization TEXT NOT NULL,
+        pilot_id TEXT, reason TEXT, updated REAL NOT NULL);
+      CREATE TABLE IF NOT EXISTS research_review_control_history (
+        id INTEGER PRIMARY KEY, observed REAL NOT NULL, receipt TEXT NOT NULL);
     """)
     columns = {r["name"] for r in db.execute("PRAGMA table_info(research_reviews)")}
     if "bound_at" not in columns:
         with db: db.execute("ALTER TABLE research_reviews ADD COLUMN bound_at REAL")
+    columns = {r["name"] for r in db.execute("PRAGMA table_info(research_review_attempts)")}
+    for name, kind in (("dispatch_started", "REAL"), ("completed", "REAL"), ("transport_receipt", "TEXT")):
+        if name not in columns:
+            with db: db.execute(f"ALTER TABLE research_review_attempts ADD COLUMN {name} {kind}")
     return db
 
 
@@ -66,6 +79,165 @@ def guard(root):
     return {"paused": settings.get("paused") != "0", "released": settings.get("released") == "1",
             "pause_generation": settings.get("review_pause_generation", "0"),
             "hold": blocked_reason(root), "config_sha256": digest(root / "config.json")}
+
+
+def attempt_counts(root):
+    """Read durable reservations and dispatch boundaries, including failed turns."""
+    zero = {"reservations": 0, "dispatch_attempts": 0, "completed": 0, "accepted": 0}
+    path = Path(root) / "programme.sqlite3"
+    if not path.exists(): return zero
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='research_review_attempts'").fetchone():
+            return zero
+        columns = {r[1] for r in db.execute("PRAGMA table_info(research_review_attempts)")}
+        zero["reservations"] = db.execute("SELECT count(*) FROM research_review_attempts WHERE kind='production'").fetchone()[0]
+        zero["accepted"] = db.execute("SELECT count(*) FROM research_review_attempts WHERE kind='production' AND outcome='accepted'").fetchone()[0]
+        if "dispatch_started" in columns:
+            zero["dispatch_attempts"], zero["completed"] = db.execute(
+                "SELECT count(dispatch_started),count(completed) FROM research_review_attempts WHERE kind='production'").fetchone()
+    return zero
+
+
+def activation_status(root):
+    """Local control state is separate from scientific commissioning authority."""
+    root = Path(root).resolve()
+    default = {"state": "awaiting_commissioning", "pilot_id": None}
+    path = root / "programme.sqlite3"
+    if not path.exists(): return default
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='research_review_control'").fetchone(): return default
+        row = db.execute("SELECT * FROM research_review_control WHERE singleton=1").fetchone()
+        if row is None: return default
+        result = dict(row)
+        if result["config_sha256"] != digest(root / "config.json"):
+            return {**result, "state": "held", "reason": "review_configuration_changed"}
+        if result["state"] in {"pilot_passed", "active"}:
+            pilot = db.execute("SELECT r.status,r.response,r.origin,a.outcome,a.dispatch_started,a.completed,a.transport_receipt FROM research_reviews r JOIN research_review_attempts a ON a.review_id=r.id WHERE r.id=? AND a.kind='production'", (result["pilot_id"],)).fetchone()
+            if (pilot is None or pilot["origin"] != "production_model" or pilot["outcome"] != "accepted"
+                    or pilot["dispatch_started"] is None or pilot["completed"] is None or pilot["response"] is None
+                    or pilot["status"] not in {"accepted_metadata_plan", "reviewed_no_action", "applying", "applied", "superseded"}):
+                return {**result, "state": "held", "reason": "pilot_receipt_invalid"}
+            try:
+                _, packet = _row(db, result["pilot_id"])
+                validate_response(pilot["response"].encode(), packet)
+                transport = json.loads(pilot["transport_receipt"])
+                start, finish = transport["dispatch"], transport["completion"]
+                for key, expected in (("model", POLICY["model"]), ("effort", POLICY["reasoning_effort"]),
+                                      ("tier", POLICY["service_tier"]), ("wire_tier", POLICY["wire_service_tier"])):
+                    if start[key] != expected or finish[key] != expected: raise ValueError("pilot transport configuration mismatch")
+                if (type(start["thread_id"]) is not str or not start["thread_id"]
+                        or start["thread_id"] != finish["thread_id"]
+                        or type(start["turn_request_id"]) is not int
+                        or type(finish["turn_request_id"]) is not int
+                        or start["turn_request_id"] != finish["turn_request_id"]
+                        or type(finish["turn_id"]) is not str or not finish["turn_id"]
+                        or type(start.get("account_fingerprint")) is not str
+                        or not re.fullmatch(r"[a-f0-9]{64}", start["account_fingerprint"])
+                        or start["account_fingerprint"] != finish.get("account_fingerprint")
+                        or finish["status"] != "completed"
+                        or pilot["completed"] < pilot["dispatch_started"]):
+                    raise ValueError("pilot transport identity mismatch")
+            except (ValueError, TypeError, KeyError, UnicodeError, RecursionError):
+                return {**result, "state": "held", "reason": "pilot_receipt_invalid"}
+        return result
+
+
+def _control(root, db, state, authorization, *, pilot_id=None, reason=None, expected_state=None):
+    receipt = {"state": state, "config_sha256": digest(root / "config.json"),
+               "authorization": authorization, "pilot_id": pilot_id, "reason": reason, "updated": time.time()}
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        if expected_state is not None:
+            current = db.execute("SELECT state FROM research_review_control WHERE singleton=1").fetchone()
+            actual = current["state"] if current else "awaiting_commissioning"
+            if actual != expected_state:
+                raise ValueError("review control changed concurrently")
+        db.execute("INSERT INTO research_review_control VALUES(1,?,?,?,?,?,?) ON CONFLICT(singleton) DO UPDATE SET state=excluded.state,config_sha256=excluded.config_sha256,authorization=excluded.authorization,pilot_id=excluded.pilot_id,reason=excluded.reason,updated=excluded.updated",
+                   tuple(receipt[k] for k in ("state", "config_sha256", "authorization", "pilot_id", "reason", "updated")))
+        db.execute("INSERT INTO research_review_control_history(observed,receipt) VALUES(?,?)", (receipt["updated"], canonical(receipt).decode()))
+    return receipt
+
+
+def hold(root, reason):
+    """Review incidents remain held across ordinary worker pause/resume."""
+    root = Path(root).resolve()
+    previous = activation_status(root)
+    with closing(connect(root)) as db:
+        return _control(root, db, "held", previous.get("authorization", "incident"),
+                        pilot_id=previous.get("pilot_id"), reason=reason)
+
+
+def _authorization(value):
+    if type(value) is not str or not 10 <= len(value.strip()) <= 2000:
+        raise ValueError("explicit bounded review authorization required")
+
+
+def commission(root, authorization):
+    """One real proposal pilot; no job, schedule, scientific release or retry."""
+    from . import health
+    root = Path(root).resolve()
+    _authorization(authorization)
+    if policy(root) is None or read(root / "config.json")["mode"] != "real":
+        raise ValueError("real installed review runtime required")
+    runner.verify_snapshot(root, require_execution=True)
+    with runner.exclusive(root / "cycle.lock") as lock:
+        if lock is None: return {"status": "busy"}
+        current = guard(root)
+        if current["paused"] or current["hold"] or not current["released"]:
+            return {"status": "paused"}
+        if activation_status(root)["state"] != "awaiting_commissioning" or attempt_counts(root)["reservations"]:
+            return {"status": "pilot_already_consumed"}
+        gate = review_transport.production_admission(root)
+        if gate["status"] != "ready": return {"status": "blocked_capabilities", "capability_gate": gate}
+        if not health.probe(root)["healthy"]: return {"status": "operationally_deferred"}
+        with closing(ledger.connect(root)) as jobs:
+            if jobs.execute("SELECT count(*) FROM jobs WHERE state IN ('queued','running')").fetchone()[0] >= 2:
+                return {"status": "queue_sufficient"}
+        staged = stage(root)
+        identifier = staged.get("packet_id")
+        if identifier is None: return staged
+        with closing(connect(root)) as db:
+            _control(root, db, "pilot_running", authorization, pilot_id=identifier, expected_state="awaiting_commissioning")
+        try:
+            result = run_pending(root, _pilot=True)
+        except BaseException:
+            hold(root, "pilot_interrupted")
+            raise
+        with closing(connect(root)) as db:
+            if activation_status(root)["state"] == "held":
+                pass  # A concurrent operator or incident hold dominates success.
+            elif result["status"] in {"accepted_metadata_plan", "reviewed_no_action"}:
+                _control(root, db, "pilot_passed", authorization, pilot_id=identifier, expected_state="pilot_running")
+            else:
+                _control(root, db, "held", authorization, pilot_id=identifier, reason="pilot_not_accepted:" + result["status"], expected_state="pilot_running")
+        return {**result, "activation": activation_status(root)["state"], "scientific_approval": False}
+
+
+def activate(root, authorization):
+    """Activate only the successful unchanged pilot; never refresh a stale plan."""
+    from . import health
+    root = Path(root).resolve()
+    _authorization(authorization)
+    runner.verify_snapshot(root, require_execution=True)
+    with runner.exclusive(root / "cycle.lock") as cycle_lock, runner.exclusive(root / "review.lock") as lock:
+        if cycle_lock is None or lock is None: return {"status": "busy"}
+        control = activation_status(root)
+        if control["state"] == "active": return {"status": "active", "duplicate": True}
+        if control["state"] != "pilot_passed": raise ValueError("successful review pilot required")
+        if review_transport.production_admission(root)["status"] != "ready": raise ValueError("review transport not commissioned")
+        if not health.probe(root)["healthy"]: raise ValueError("host health deferred")
+        with closing(connect(root)) as db:
+            row, packet = _row(db, control["pilot_id"])
+            current = guard(root)
+            bound = row["bound_at"] if row["bound_at"] is not None else row["created"]
+            if (current["paused"] or current["hold"] or not current["released"]
+                    or current != json.loads(row["guard"]) or time.time() - bound > POLICY["maximum_packet_age_seconds"]
+                    or time.time() < bound or review_packet.build_packet(root)["packet_id"] != row["id"]):
+                raise ValueError("pilot evidence or guard changed before activation")
+            validate_response(row["response"].encode(), packet)
+            result = _control(root, db, "active", authorization, pilot_id=row["id"], expected_state="pilot_passed")
+        return {"status": "active", "pilot_id": result["pilot_id"], "scientific_approval": False}
 
 
 def ids(packet, kind):
@@ -232,9 +404,8 @@ def stage(root, *, now=None):
                 return {"status": "unchanged", "packet_id": packet["packet_id"]}
             reason = trigger(packet, old, now)
             if reason is None: return {"status": "not_due"}
-            gate = review_transport.production_admission()
-            # This release cannot dispatch real model turns. Never infer permission
-            # from a mutable JSON file, better telemetry, or an interactive import.
+            gate = review_transport.production_admission(root)
+            # Staging alone grants no production or scientific authority.
             state = "blocked_capabilities"
             db.execute("INSERT INTO research_reviews(id,packet,created,status,reason,guard,bound_at) VALUES(?,?,?,?,?,?,?)",
                        (packet["packet_id"], canonical(packet).decode(), now, state, reason, canonical(current_guard).decode(), now))
@@ -333,6 +504,9 @@ def _apply_pending(root, *, now=None):
             row = db.execute("SELECT * FROM research_reviews WHERE status IN ('accepted_metadata_plan','applying') ORDER BY created,id LIMIT 1").fetchone()
             if row is None: return {"status": "no_plan"}
             identifier = row["id"]
+            control_state = activation_status(root)["state"]
+            if control_state == "held" or (row["origin"] == "production_model" and control_state != "active"):
+                return {"status": "review_lane_held"}
             row, packet = _row(db, identifier)
             current_guard = guard(root)
             if current_guard["paused"] or current_guard["hold"] or not current_guard["released"]:
@@ -368,7 +542,7 @@ def _apply_pending(root, *, now=None):
 
 def status(root):
     root = Path(root).resolve()
-    gate = review_transport.production_admission()
+    gate = review_transport.production_admission(root)
     if policy(root) is None: return {"status": "not_installed", "capability_gate": gate}
     with closing(sqlite3.connect((root / "programme.sqlite3").as_uri()+"?mode=ro", uri=True)) as db:
         db.row_factory = sqlite3.Row
@@ -385,56 +559,104 @@ def status(root):
         attempts = db.execute("SELECT count(*) FROM research_review_attempts WHERE kind='fixture'").fetchone()[0]
         production = db.execute("SELECT count(*) FROM research_review_attempts WHERE kind='production'").fetchone()[0]
     return {"status": rows[0]["status"] if rows else "awaiting_evidence", "recent": rows, "counts": counts,
-            "latest_synthesis": synthesis, "fixture_attempts": attempts, "production_attempts_reserved": production, "model_calls": 0, "capability_gate": gate,
+            "latest_synthesis": synthesis, "fixture_attempts": attempts, "production_attempts_reserved": production,
+            "model_calls": attempt_counts(root)["dispatch_attempts"], "attempt_counts": attempt_counts(root),
+            "activation": activation_status(root), "capability_gate": gate,
             "scope": POLICY["scope"]}
 
 
-def run_pending(root, *, now=None):
-    """Production entry point. The current capability gate refuses before reservation.
+def model_status(root):
+    control = activation_status(root)
+    gate = review_transport.production_admission(root)
+    counts = attempt_counts(root)
+    return {"state": "active" if control["state"] == "active" and gate["status"] == "ready" else "paused",
+            "activation": control["state"], "reason": control.get("reason") or gate["status"],
+            "model": POLICY["model"], "effort": POLICY["reasoning_effort"], "tier": POLICY["service_tier"],
+            "subscription_reserve": None, "model_calls": counts["dispatch_attempts"],
+            "attempt_counts": counts, "checked_at": time.time(), "scientific_approval": False}
 
-    The reservation/transport path is retained for a later reviewed capability
-    implementation; neither runtime configuration nor telemetry can enable it.
-    """
+
+def run_pending(root, *, now=None, _pilot=False):
+    """Reserve before dispatch; only the commissioned lane or one pilot can run."""
     root = Path(root).resolve()
     if policy(root) is None: return {"status": "not_installed"}
-    gate = review_transport.production_admission()
+    gate = review_transport.production_admission(root)
     if gate["status"] != "ready":
         return {"status": "blocked_capabilities", "model_calls": 0, "capability_gate": gate}
     if read(root / "config.json")["mode"] != "real":
         raise ValueError("real review transport cannot run in a fixture")
     runner.verify_snapshot(root, require_execution=True)
+    control = activation_status(root)
+    if control["state"] != ("pilot_running" if _pilot else "active"):
+        return {"status": "review_lane_held", "activation": control["state"], "model_calls": 0}
+    from . import health
+    if not health.probe(root)["healthy"]:
+        return {"status": "operationally_deferred", "model_calls": 0}
     now = time.time() if now is None else now
     with runner.exclusive(root / "review.lock") as lock:
         if lock is None: return {"status": "busy", "model_calls": 0}
         with closing(connect(root)) as db:
             db.execute("BEGIN IMMEDIATE")
+            # Reconcile abandoned reservations even when no new evidence is due.
+            db.execute("UPDATE research_reviews SET status='interrupted' WHERE id IN (SELECT review_id FROM research_review_attempts WHERE outcome='reserved' AND deadline<=?)", (now,))
+            db.execute("UPDATE research_review_attempts SET outcome='interrupted' WHERE outcome='reserved' AND deadline<=?", (now,))
             row = db.execute("SELECT * FROM research_reviews WHERE status='blocked_capabilities' ORDER BY created DESC LIMIT 1").fetchone()
             if row is None:
-                db.rollback(); return {"status": "no_pending_review", "model_calls": 0}
+                db.commit(); return {"status": "no_pending_review", "model_calls": 0}
             identifier = row["id"]
+            if _pilot and identifier != control.get("pilot_id"):
+                db.rollback(); return {"status": "pilot_identity_changed", "model_calls": 0}
             _, packet = _row(db, identifier)
             current = guard(root)
             bound = row["bound_at"] if row["bound_at"] is not None else row["created"]
             if current != json.loads(row["guard"]) or current["paused"] or current["hold"] or not current["released"] or now-bound > POLICY["maximum_packet_age_seconds"] or now < bound or review_packet.build_packet(root, now=now)["packet_id"] != identifier:
                 db.execute("UPDATE research_reviews SET status='superseded' WHERE id=?", (identifier,)); db.commit()
                 return {"status": "superseded", "model_calls": 0}
-            # Expired reserved attempts are consumed and never retried automatically.
-            db.execute("UPDATE research_reviews SET status='interrupted' WHERE id IN (SELECT review_id FROM research_review_attempts WHERE outcome='reserved' AND deadline<=?)", (now,))
-            db.execute("UPDATE research_review_attempts SET outcome='interrupted' WHERE outcome='reserved' AND deadline<=?", (now,))
             daily = db.execute("SELECT count(*) FROM research_review_attempts WHERE started>?", (now-86400,)).fetchone()[0]
             weekly = db.execute("SELECT count(*) FROM research_review_attempts WHERE started>?", (now-604800,)).fetchone()[0]
             if daily >= 1 or weekly >= 3 or db.execute("SELECT 1 FROM research_review_attempts WHERE outcome='reserved'").fetchone() or db.execute("SELECT 1 FROM research_review_attempts WHERE review_id=?", (identifier,)).fetchone():
                 db.commit(); return {"status": "attempt_budget_exhausted", "model_calls": 0}
             db.execute("INSERT INTO research_review_attempts(review_id,started,deadline,outcome,kind) VALUES(?,?,?,'reserved','production')", (identifier, now, now+300))
             db.execute("UPDATE research_reviews SET status='attempt_reserved' WHERE id=?", (identifier,)); db.commit()
+            def dispatched(receipt):
+                checkpoint()
+                with db:
+                    db.execute("UPDATE research_review_attempts SET dispatch_started=?,transport_receipt=? WHERE review_id=? AND dispatch_started IS NULL", (time.time(), canonical({"dispatch": receipt}).decode(), identifier))
+
+            def completed(receipt):
+                prior = db.execute("SELECT transport_receipt,dispatch_started FROM research_review_attempts WHERE review_id=?", (identifier,)).fetchone()
+                if prior["dispatch_started"] is None: raise ValueError("completion without dispatch boundary")
+                saved = json.loads(prior["transport_receipt"])
+                saved["completion"] = receipt
+                with db:
+                    db.execute("UPDATE research_review_attempts SET completed=?,transport_receipt=? WHERE review_id=? AND completed IS NULL", (time.time(), canonical(saved).decode(), identifier))
+
+            def checkpoint():
+                if activation_status(root)["state"] != ("pilot_running" if _pilot else "active") or guard(root) != current:
+                    raise ValueError("review admission guard changed during turn")
+                if not health.probe(root)["healthy"]:
+                    hold(root, "host_health_during_review")
+                    raise ValueError("host health changed during review")
+
             try:
-                raw = review_transport.propose(packet, output_schema(), timeout=300)
+                raw = review_transport.propose(root, packet, output_schema(), timeout=300,
+                                               on_dispatch=dispatched, on_complete=completed,
+                                               on_checkpoint=checkpoint)
+                record = db.execute("SELECT dispatch_started,completed FROM research_review_attempts WHERE review_id=?", (identifier,)).fetchone()
+                if record["dispatch_started"] is None or record["completed"] is None:
+                    raise ValueError("transport completion receipt absent")
+                if activation_status(root)["state"] != ("pilot_running" if _pilot else "active"):
+                    raise ValueError("review held during turn")
                 result = _accept(root, db, identifier, raw, "production_model", time.time())
             except (ValueError, OSError, TypeError, UnicodeError, TimeoutError) as error:
                 with db:
                     db.execute("UPDATE research_review_attempts SET outcome=? WHERE review_id=?", (type(error).__name__, identifier))
                     db.execute("UPDATE research_reviews SET status='rejected',reason=? WHERE id=?", (type(error).__name__, identifier))
-                return {"status": "rejected", "reason": type(error).__name__, "attempts_reserved": 1}
+                if getattr(error, "incident", False) or getattr(error, "hold_required", False):
+                    hold(root, "transport_incident:" + type(error).__name__)
+                attempted = db.execute("SELECT dispatch_started IS NOT NULL FROM research_review_attempts WHERE review_id=?", (identifier,)).fetchone()[0]
+                return {"status": "rejected", "reason": type(error).__name__, "attempts_reserved": 1,
+                        "model_calls": int(attempted)}
             with db: db.execute("UPDATE research_review_attempts SET outcome='accepted' WHERE review_id=?", (identifier,))
             return {**result, "model_calls": 1, "attempts_reserved": 1}
 

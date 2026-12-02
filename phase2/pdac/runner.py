@@ -66,6 +66,7 @@ def initialize(root, source, mode, predecessor=None):
               "threads": THREADS, "created_utc": dt.datetime.now(dt.timezone.utc).isoformat()}
     if predecessor is not None:
         config["successor"] = "standing-v1"
+        config["launch_protocol"] = "python-entry-v1"
         config["predecessor"] = str(Path(predecessor).resolve())
     atomic(root / "config.json", config)
     atomic(root / "reasoning-handoff.json", {
@@ -125,6 +126,10 @@ def status(root):
               "worker_seconds": db.execute("SELECT COALESCE(SUM(elapsed),0) FROM attempts").fetchone()[0],
               "additional_spend_gbp": 0, "unattended_model_calls": 0}
     db.close()
+    from .review import attempt_counts
+    counts = attempt_counts(root)
+    result["unattended_model_calls"] = counts["dispatch_attempts"]
+    result["review_attempt_counts"] = counts
     from .commissioning import blocked_reason
     hold = blocked_reason(root)
     if hold:

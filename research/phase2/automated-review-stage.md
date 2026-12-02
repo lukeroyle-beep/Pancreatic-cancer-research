@@ -1,5 +1,11 @@
 # Automated research review stage, version 1
 
+This describes the PR #13 implementation and its original blocked release.
+[Policy v2](review-policy-v2.md) now authorizes a commissioned production path
+without a subscription reserve. The evidence, action and scientific boundaries
+below remain; its unconditional transport block and historical activation status
+are superseded by the new policy and separately recorded commissioning outcome.
+
 The worker can now prepare a bounded review when evidence changes, accept a cited
 research-planning proposal, preserve its synthesis and unresolved decisions, and
 submit one selected existing metadata assignment through the normal admission
