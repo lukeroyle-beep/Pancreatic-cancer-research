@@ -70,7 +70,7 @@ retries, stable custody, checksum failures, paused/interrupted commissioning,
 GMT/BST, newer snapshots and failed/stale-refresh preservation. Fixtures are
 synthetic and temporary; no scientific model is run. No random seed is used.
 Validation environment: Python 3.14.4 on macOS; verify the actual interpreter
-version for each future run. The private Site also has 22 Node tests for its
+version for each future run. The private Site also has 23 Node tests for its
 schema, consecutive gate arithmetic, API persistence, concurrency and failures.
 
 Rollback removes only this reporting layer or restores the prior Site version.
