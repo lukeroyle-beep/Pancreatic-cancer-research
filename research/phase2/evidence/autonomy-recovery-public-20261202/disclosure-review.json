@@ -1,0 +1,64 @@
+{
+  "checks": {
+    "aggregate_counts_match_retained_host": true,
+    "all_19_original_receipt_digest_bindings_match": true,
+    "hashed_successful_search_count_matches_cycle": true,
+    "independent_report_hash_matches": true,
+    "natural_nonacceptance_retained": true,
+    "partial_coverage_retained": true,
+    "pilot_summary_matches_independent_receipt": true,
+    "private_data_pattern_scan_clear": true,
+    "public_directory_contains_only_reviewed_categories": true,
+    "public_source_identity_matches_independent_primary_check": true,
+    "startup_original_digest_matches": true
+  },
+  "files_sha256": {
+    "research/phase2/autonomy-outcome-2026-12-02.md": "b5df7e6cc3df064c5c1a73e2fb0475326c0bd5e70edada671647d015ce8536fa",
+    "research/phase2/evidence/autonomy-recovery-public-20261202/README.md": "994f1a211cb4ef4cc7a4715499dde2d816629dd6bc1b4228468b4db149c0de8d",
+    "research/phase2/evidence/autonomy-recovery-public-20261202/local-evidence-digests.json": "4a667ead23e060e0764a9e574cbfe1f141db1ee19166bd002e3bacaac3df4a35",
+    "research/phase2/evidence/autonomy-recovery-public-20261202/report-review.json": "b49c96a09521b420f357ad7fbc7b94897c1ff52e78127eb6dec3be63db3ef293",
+    "research/phase2/evidence/autonomy-recovery-public-20261202/source-review.json": "35c6debf423ddc7ed7cc219a0506837d2bd67b5c8d548c8c36c3434ebc0a340f",
+    "research/phase2/evidence/autonomy-recovery-public-20261202/startup-failure.json": "59f06ec845e0201f8c7baaad02261c9cfa1dec694176d343edbe6b8d363400eb",
+    "research/phase2/evidence/autonomy-recovery-public-20261202/summary.json": "5c4c3a143983158745acf859dcfa6480e4c17ceab0cae3618a3c828ebe57fec2",
+    "research/phase2/evidence/autonomy-recovery-public-20261202/verify_public.py": "3e31dec1c2359dbe87faf9a820c79fb56fdc54ebd1eaa214335f0b4d031710b1"
+  },
+  "generated_file_review": {
+    "files": [
+      "public-manifest.json",
+      "verification.json",
+      "controls.json"
+    ],
+    "hash_binding": "Excluded from this review hash map to avoid recursive bindings; regeneration is limited to the same reviewed schemas and allowlisted file identities.",
+    "inspection": "Reviewed field types and current contents: relative basenames and hashes; check counts, booleans, scope strings and controlled mutation labels. No private payload fields observed."
+  },
+  "omitted_categories": [
+    "Raw host and household telemetry values",
+    "Absolute paths and local account identity",
+    "Internal endpoints and detailed network requests",
+    "Device, process, thread and boot identifiers",
+    "Whole runtime configuration, ledgers, job inventories and raw diagnostic logs",
+    "Raw source payloads and measurement or masked-response data",
+    "Model subscription, quota and reset telemetry"
+  ],
+  "retained_categories": [
+    "Research-source and installed-revision identities",
+    "Selected qualification input/output/admission hashes and one-attempt result",
+    "Aggregate research counts and preserved hold names",
+    "Test totals and bounded independent review conclusions",
+    "Public DOI and publisher evidence with eligibility exclusion",
+    "Minimal generic Documents privacy failure and historical observation times",
+    "Descriptive local receipt basenames, byte sizes and SHA256 digests"
+  ],
+  "reviewed_utc": "2026-12-02T12:02:38.136927+00:00",
+  "reviewer_role": "independent worker-audit reviewer",
+  "schema": "pdac-public-disclosure-review-v1",
+  "scope": [
+    "Read every listed public file and checked targeted private-data patterns; no such values found in this exact payload.",
+    "Checked derived pilot, aggregate counts, failure and public source identity against retained local receipts; no host, worker, scheduler or external-source action was performed.",
+    "Public default verifier checks published consistency. Optional local mode checks retained originals only when explicitly supplied; it does not execute research or prove unobserved recurrence.",
+    "Derived files are labelled as derivatives. Their hashes and local original-receipt digests do not make underlying private observations publicly reproducible.",
+    "Generic safeguard names and timestamped operational state are task-relevant; detailed household or host data are absent.",
+    "This review covers the eight hash-bound semantic files and specified generated schemas; it is not authority to publish other files, merge research or make scientific publication."
+  ],
+  "verdict": "PASS_FOR_EXACT_LISTED_PUBLIC_PAYLOAD"
+}

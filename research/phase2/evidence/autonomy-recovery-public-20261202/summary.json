@@ -1,0 +1,64 @@
+{
+  "schema": "pdac-autonomy-public-summary-v1",
+  "observed_utc": "2026-12-02T11:52:46.750606+00:00",
+  "installed_revision": "a2cccdd2c0c4c04b493a807fe486e858d25801b6",
+  "engineering": {
+    "source_checkpoint": "c5865662630323c5ff4207491577d54396535c05",
+    "tests_passed": 267,
+    "subtests_passed": 18,
+    "tested_source_hashes_stable": true,
+    "independent_code_review": "PASS"
+  },
+  "pilot": {
+    "cycle_id": 153,
+    "cycle_sha256": "d11b1e6631a25c232349eff39ed4fd61545676c46418744d735b421d9178ac98",
+    "source_revision": "a2cccdd2c0c4c04b493a807fe486e858d25801b6",
+    "trigger": "commissioning",
+    "job_key": "49cda077316a386c5c2b690f55076729acaaba979ab817b23d0b6ad4e90d68a1",
+    "job_attempts": 1,
+    "input_sha256": "abef67835a7a9c94901a9a379ca8e4a55913f9b869a6599eaba70c22f51be809",
+    "output_sha256": "50f47432b9e0a8df62acfab9e79604fce00d8f2fd6ca215a69ac77aeb1091f6c",
+    "manifest_sha256": "a538e59af07fc5e18d87c9bb340ccf4ec06043f9c010ff70be705f3e2286fbc3",
+    "prospective_manifest_precedes_attempt": true,
+    "biological_result": false,
+    "verdict": "METADATA_RESULT_INDEPENDENTLY_VERIFIED"
+  },
+  "pilot_outcome": {
+    "coverage": "partial",
+    "successful_public_searches": 3,
+    "postflight_healthy": true,
+    "new_attempts": 1,
+    "source_id": "MED:42654112"
+  },
+  "current": {
+    "metadata_verified": 104,
+    "metadata_queued": 1,
+    "metadata_attempts": 104,
+    "latest_persisted_cycle": 153,
+    "ledger_paused": false,
+    "timer_registered": true,
+    "timer_interval_seconds": 900,
+    "timer_run_at_load": false,
+    "natural_timer_attempts": 1,
+    "natural_worker_attempts": 0,
+    "natural_cycle_accepted": false,
+    "launch_exit_code": 78,
+    "execution": "blocked_before_python",
+    "model_lane": "paused",
+    "model_calls": 0,
+    "additional_spend_gbp": 0
+  },
+  "custody": {
+    "imported_files_unchanged": 142,
+    "source_import_revision": "512777e4b72a412e80af1dc1f6ea40bb820e3522",
+    "v3_evidence_files_verified": 825,
+    "v2_evidence_files_verified": 810,
+    "original_rna_archive_attempts": 1,
+    "v2_hold": "postflight_health",
+    "v3_hold": "commissioning_failed",
+    "original_hold": "operator_pause",
+    "predecessor_ledgers_and_cursors_preserved": true,
+    "v3_failed_marker_sha256": "3e8140fad53d314032d6578e74e7c5610613e33cb274fd63dc69cfc26111f4f5"
+  },
+  "scope": "Aggregate research-operation evidence only. No biological replication, new numerical result or natural execution success is claimed."
+}

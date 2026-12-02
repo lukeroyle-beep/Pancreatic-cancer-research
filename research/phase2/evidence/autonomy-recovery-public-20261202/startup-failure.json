@@ -1,0 +1,24 @@
+{
+  "observed_natural_attempt_uk": "2026-12-02T11:46:30+00:00",
+  "diagnosis": "macOS Documents-folder privacy denied configured stdout access before Python started",
+  "decisive_event_utc": "2026-12-02T11:46:30.105599+00:00",
+  "privacy_service": "kTCCServiceSystemPolicyDocumentsFolder",
+  "process": "xpcproxy",
+  "denied_resource": "<runtime>/logs/schedule-latest.json",
+  "operation": "file-read-data",
+  "spawn_error": "Operation not permitted",
+  "exit_code": 78,
+  "new_cycle_created": false,
+  "raw_evidence_sha256": "f81ca9cca9ae2c83aece8d7d0f4710cca8b7c68b3b8a2bf50e0e9d3a4c9e0c57",
+  "redaction": "Username, absolute filesystem paths, PID, device information and unrelated log fields omitted; no raw log uploaded",
+  "privacy_entry_identified": false,
+  "ui_inspection": "Blocked because Mac was locked; unlock requested",
+  "next_timer_attempt_uk": "2026-12-02T12:01:30+00:00 approximate; then every900seconds while logged in and awake",
+  "successful_execution_condition": "Legitimate OS access, unchanged worker guards and natural timer run",
+  "no_per_run_research_approval_required": true,
+  "no_privacy_setting_changed": true,
+  "primary_apple_guidance": [
+    "https://support.apple.com/en-gb/guide/mac-help/mchl1ffddf58/26/mac/26",
+    "https://developer.apple.com/forums/thread/678819"
+  ]
+}

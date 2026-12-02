@@ -1,0 +1,81 @@
+{
+  "scope": "Original receipts retained locally; this file discloses only descriptive basenames, sizes and SHA256 values",
+  "files": {
+    "independent-code-review.json": {
+      "bytes": 8845,
+      "sha256": "a1d82bb660abb9baccdcb513df46b7a47271b2a2ce656683f4a5b871d1c6ebb9"
+    },
+    "full-suite.json": {
+      "bytes": 4356,
+      "sha256": "1c361c76ac3497e2c8e4aeac2d628ecf1d7838024f27106ce6f6bd9a9b5e5424"
+    },
+    "full-suite.log": {
+      "bytes": 353,
+      "sha256": "c6e44f1957cb0339e3901c570967051d5faa39bae52b5f48c30c016f1f6d5431"
+    },
+    "preparation-file.json": {
+      "bytes": 237996,
+      "sha256": "e9bab754fdc62277ca88adef84db70f46984018c0bc7df5d8bbfb2224bf9a12b"
+    },
+    "preparation-independent-review.json": {
+      "bytes": 4876,
+      "sha256": "ca4480fdcf45433af84469bc36954bec63e0d1b25e5b33d9a5024c3d7820daf9"
+    },
+    "pilot-independent-metadata-review.json": {
+      "bytes": 3107,
+      "sha256": "57726fb02fe02d262dec2f8b931ec8982f7319e01b6652315a5a6ceb453e5dc9"
+    },
+    "pilot-result.json": {
+      "bytes": 1101,
+      "sha256": "50f47432b9e0a8df62acfab9e79604fce00d8f2fd6ca215a69ac77aeb1091f6c"
+    },
+    "pilot-cycle.json": {
+      "bytes": 5825,
+      "sha256": "d11b1e6631a25c232349eff39ed4fd61545676c46418744d735b421d9178ac98"
+    },
+    "pilot-admission.json": {
+      "bytes": 2840,
+      "sha256": "7809660409604b9c6a965b70a92b75eee81b356c43dd3bc5c5607c0980627654"
+    },
+    "activation.json": {
+      "bytes": 981,
+      "sha256": "a94fb41d84877522943657c30dff2843590728ba94f5c6af0be580ebc5763e9c"
+    },
+    "activation-independent-review.json": {
+      "bytes": 5590,
+      "sha256": "f327ec3f44a8555095600b93630481ff47e15b9292a53163627fe74488ce08af"
+    },
+    "natural-acceptance-review.json": {
+      "bytes": 8857,
+      "sha256": "34769aea6fbf086864a2b0de3394d0e23c2f2d73d2b534be0d6575088c01bef5"
+    },
+    "launchd-unified-log.json": {
+      "bytes": 4370,
+      "sha256": "f81ca9cca9ae2c83aece8d7d0f4710cca8b7c68b3b8a2bf50e0e9d3a4c9e0c57"
+    },
+    "launchd-privacy-independent-review.json": {
+      "bytes": 8041,
+      "sha256": "be8c677580f882e244212f24804fe760b33a4e676f79ef01862d5e8d51198805"
+    },
+    "final-host.json": {
+      "bytes": 72346,
+      "sha256": "1a8a65fce3d05c09a4e653b1edc6841136dec8fba926e7a41e60577a312d0d40"
+    },
+    "pilot-source-followup.json": {
+      "bytes": 5360,
+      "sha256": "9c5273289e149103ffdd18d85391ae01b621a08aebb2278e6af41d9476907638"
+    },
+    "pilot-source-primary-check.json": {
+      "bytes": 778,
+      "sha256": "08552b96cab3b70d9b3c1c04aabca8621135a64ae815a8626b6e588c675ea1b1"
+    },
+    "privacy-ui-blocker.json": {
+      "bytes": 502,
+      "sha256": "708970f674c2f6a5fc5116e3084c28937a700c0d749d0bf4b5d7b23a7d6c6cf7"
+    },
+    "completion-result.json": {
+      "bytes": 2120,
+      "sha256": "a2cf4539e053891dbbec23974605291c6599b53ef31c74a5afb96f692b75e503"
+    }
+  }
+}

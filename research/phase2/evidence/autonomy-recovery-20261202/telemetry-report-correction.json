@@ -1,0 +1,30 @@
+{
+  "scope": "Correction of earlier narrative telemetry claim; original evidence and failed-attempt report retained unchanged",
+  "prior_report": "research/phase2/commissioning-outcome-2026-12-02.md",
+  "incorrect_statement": "Its usage telemetry remains unavailable",
+  "decisive_evidence": "research/phase2/evidence/commissioning-20261202/after-v3.json",
+  "evidence_sha256": "3303770a31f52e77c5485ea0e49f368f0b2f161fe047e72332f1604186cabfbc",
+  "field": "model-status.json.value",
+  "retained_value": {
+    "checked_at": 1796207065.815418,
+    "effort": "medium",
+    "medium_advertised": null,
+    "model": "gpt-6.2-sol",
+    "model_calls": 0,
+    "model_visible": false,
+    "observed_at": 1796207065,
+    "standard_advertised": null,
+    "state": "paused_unprotected_subscription_reserve",
+    "subscription_observed": true,
+    "telemetry": "weekly_observed",
+    "tier": "standard",
+    "weekly_model_bucket_verified": false,
+    "weekly_windows": [
+      {
+        "remaining_percent": 67,
+        "resets_at": 1796793360
+      }
+    ]
+  },
+  "interpretation": "Weekly subscription telemetry was observed at the pilot, but the model/bucket and shared reserve protection remained unverified. The unattended model lane stayed paused with zero calls; telemetry is not authorization or guaranteed headroom."
+}

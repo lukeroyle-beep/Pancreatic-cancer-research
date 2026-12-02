@@ -1,0 +1,39 @@
+{
+  "schema": "pdac-public-report-review-v1",
+  "reviewed_utc": "2026-12-02T12:01:07.284747+00:00",
+  "reviewer_role": "independent source and acceptance reviewer",
+  "report": "research/phase2/autonomy-outcome-2026-12-02.md",
+  "report_sha256": "b5df7e6cc3df064c5c1a73e2fb0475326c0bd5e70edada671647d015ce8536fa",
+  "installed_revision": "a2cccdd2c0c4c04b493a807fe486e858d25801b6",
+  "verdict": "BLOCKED",
+  "completion_allowed": false,
+  "claimed_natural_cycle_accepted": false,
+  "factual_report_review": "PASS for the stated time-bound operational claims; autonomous-execution acceptance remains blocked.",
+  "factual_claims_checked": [
+    "Standing authority removes repeated routine-run approval while retaining scientific, spending, merge and publication gates.",
+    "Unchanged reviewed executable source passed267tests and18subtests.",
+    "Prepared custody preserves ledgers, cursors,825predecessor evidence files, original pauses and single RNA archive attempt.",
+    "Commissioning cycle153 verified one new prospective metadata identity with healthy postflight and incomplete coverage.",
+    "Sole900-second timer with RunAtLoadfalse attempted startup; macOS Documents privacy denied configured stdout before a new worker cycle.",
+    "As of11:52:46UK:104verified metadata jobs,1queued,104attempts,latest persisted cycle153.",
+    "Unattended model lane remains paused with zero calls and zero additional spend.",
+    "The new source does not provide the required independently measured donor-disjoint PDAC cohort; no new biological result claimed.",
+    "142imported files remain checksum-identical.",
+    "Legitimate macOS access and a verified natural cycle remain required; settings inspection was blocked by the locked Mac."
+  ],
+  "public_evidence_references": {
+    "research/phase2/evidence/autonomy-recovery-public-20261202/summary.json": "5c4c3a143983158745acf859dcfa6480e4c17ceab0cae3618a3c828ebe57fec2",
+    "research/phase2/evidence/autonomy-recovery-public-20261202/startup-failure.json": "59f06ec845e0201f8c7baaad02261c9cfa1dec694176d343edbe6b8d363400eb",
+    "research/phase2/evidence/autonomy-recovery-public-20261202/source-review.json": "35c6debf423ddc7ed7cc219a0506837d2bd67b5c8d548c8c36c3434ebc0a340f",
+    "research/phase2/evidence/autonomy-recovery-public-20261202/local-evidence-digests.json": "4a667ead23e060e0764a9e574cbfe1f141db1ee19166bd002e3bacaac3df4a35"
+  },
+  "public_report_redaction_checks": {
+    "absolute_private_paths_absent": true,
+    "exact_account_allowance_omitted": true,
+    "raw_receipt_links_replaced": true,
+    "raw_diagnostic_payload_omitted": true
+  },
+  "factual_corrections": [],
+  "publication_status": "Pending; this review does not claim GitHub publication or replace separate disclosure review.",
+  "scope_limit": "Based on retained time-bound evidence; no new runtime action, network request, privacy change, scientific analysis or merge."
+}

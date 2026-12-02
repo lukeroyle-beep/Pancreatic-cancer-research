@@ -1,0 +1,22 @@
+{
+  "observed_utc": "2026-12-02T12:03:12.684966+00:00",
+  "positive_public_checks": 16,
+  "positive_original_checks": 53,
+  "isolated_negative_controls": [
+    {
+      "mutation": "false_natural_success",
+      "detected_failures": [
+        "public hash:summary.json",
+        "no invented natural success"
+      ]
+    },
+    {
+      "mutation": "altered_attempt_count",
+      "detected_failures": [
+        "public hash:summary.json",
+        "original current counts"
+      ]
+    }
+  ],
+  "no_runtime_or_network_actions": true
+}

@@ -123,7 +123,7 @@ def fixture(tmp_path):
             pass
 
     with patch.object(preparation, 'source_identity', return_value=REVISION), \
-            patch.object(runner, 'verify_snapshot', side_effect=lambda root: read(root / 'config.json')), \
+            patch.object(runner, 'verify_snapshot', side_effect=lambda root, **_: read(root / 'config.json')), \
             patch.object(runner, 'initialize', side_effect=initialize), \
             patch.object(standing, 'lifecycle_lock', return_value=nullcontext()), \
             patch.object(standing, 'schedule_path', side_effect=lambda label: schedule if label == standing.LABEL else tmp_path / 'original.plist'), \

@@ -1,0 +1,138 @@
+{
+  "classification": {
+    "applicable": true,
+    "confidence": "model_semantic",
+    "mode": "execute",
+    "reason": "semantic_intent"
+  },
+  "dependency_status": {
+    "runtime_root": "/Users/lukesmacminim41/Documents/Codex/Skill-Runtime",
+    "skill_runtime": "available"
+  },
+  "execution_contract": {
+    "acceptance_criteria": [
+      "Partial bounded/provider discovery can qualify with exact selected verified metadata and healthy postflight; protected failures remain blocked",
+      "Versioned preparation preserves both ledgers and all historical failed evidence without resets or reruns",
+      "Independent review and focused/full tests pass before host release",
+      "Current-revision pilot passes existing publication/search/output gates under corrected coverage policy",
+      "Sole natural15-minute launchd cycle verifies new eligible metadata with healthy postflight; no manual substitute",
+      "Final GitHub draft and current actual status distinguish metadata from biology and simulation"
+    ],
+    "affected_systems": [
+      "New frozen v4 runtime only afterreview",
+      "Sameownedstanding launchdservice",
+      "ExistingdraftPR10"
+    ],
+    "authoritative_context": {
+      "conflicts": [],
+      "fallback_reason": null,
+      "fallback_used": false,
+      "selected": {
+        "authority": "canonical",
+        "available": true,
+        "content_sha256": "4f605854d072339d4fbb8ca44f5bc0fb432a535b4976983bd8ae28df8777bbb0",
+        "source": "Current direct autonomy clarification plus standing-mandate.md and original programme request",
+        "verified": true,
+        "write_back_allowed": false
+      },
+      "status": "selected",
+      "warnings": [],
+      "write_back_allowed": false
+    },
+    "complexity": "material",
+    "complexity_reason": "repository_or_material_signal",
+    "constraints": [
+      "Preserve original v3 failed marker, all attempts/cursors and v2/original holds",
+      "Never reinterpret operator, health, cleanup, integrity or ownership failure as provider partial",
+      "One active consumer, existing15-minute schedule/resource/A398769/household checks",
+      "No new scientific numerical action, outcomes, licence decision, unattended model call or spend",
+      "No merge or external publication"
+    ],
+    "durable_outcomes_to_assess": [
+      "completed milestone",
+      "material project-state change",
+      "architectural decision",
+      "dependency or known limitation",
+      "validated reusable procedure"
+    ],
+    "expected_outputs": [
+      "work_result",
+      "validation_evidence",
+      "completion_report"
+    ],
+    "non_goals": [
+      "Changedscientificmethods",
+      "Repeatedarchivedbenchmark",
+      "Auto-releaseoftruehealth/operatorholds",
+      "Mergeorpublication"
+    ],
+    "objective": "Correct overrestrictive commissioning coverage gate, preserve v3 failed custody in reviewed v4 successor, restore standing autonomous metadata discovery and verify one natural scheduled cycle.",
+    "plan_gate": {
+      "required": true,
+      "satisfied": true
+    },
+    "recursion": {
+      "active": true,
+      "depth": 0,
+      "prompt_only_is_future_task": false
+    },
+    "repository": {
+      "agents_instructions": "AGENTS.md",
+      "architecture_files": [],
+      "branch": "research/pdac-evidence-milestone-20261202",
+      "dependency_files": [],
+      "dirty": false,
+      "readme": "README.md",
+      "recent_changes": [
+        "bebfc47 (HEAD -> research/pdac-evidence-milestone-20261202, origin/research/pdac-evidence-milestone-20261202) Record failed one-use commissioning and preserved paused custody",
+        "1722736 (origin/main, origin/HEAD) Merge pull request #9 from lukeroyle-beep/research/pdac-evidence-milestone-20261202",
+        "571c897 Record final paused host custody and scientific milestone handoff",
+        "82e595e Guard paused worker migration and one-use commissioning with verified custody",
+        "0126d72 Checkpoint complete source exclusions and independent scientific reviews"
+      ],
+      "remotes": [
+        "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (fetch) [blob:none]",
+        "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (push)"
+      ],
+      "requested": "/private/tmp/pdac-evidence-milestone-20261202",
+      "resolution_source": "explicit",
+      "root": "/private/tmp/pdac-evidence-milestone-20261202",
+      "status": "resolved",
+      "status_lines": [],
+      "test_paths": [
+        "tests"
+      ]
+    },
+    "required_permissions": {
+      "action_class": "external_reversible",
+      "gate_result": {
+        "action_gate_satisfied": true,
+        "allowed": true,
+        "reasons": [
+          "contract-capability-and-task-authority-satisfied"
+        ],
+        "requested_class": "external_reversible",
+        "skill_maximum_class": "external_reversible"
+      }
+    },
+    "resolved_project": {
+      "confidence": "high",
+      "name": "Pancreatic Cancer Research",
+      "source": "explicit",
+      "status": "resolved"
+    },
+    "rollback_considerations": [],
+    "task_mode": "execute",
+    "test_plan": [
+      "Synthetic partialcoverage and protected-failure tests",
+      "Custody-preserving recovery migration fixtures incl interruptedprep",
+      "Fullphase2suite and independentreview",
+      "Guardedcurrent-revisionmetadata pilot then naturalcycle"
+    ]
+  },
+  "failures": [],
+  "next_stage": "execute",
+  "ready_for_execution": true,
+  "status": "ready",
+  "warnings": []
+}

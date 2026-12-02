@@ -1,5 +1,11 @@
 # Standing successor operator instructions
 
+For the 2 December failed commissioning and its versioned recovery, follow
+[the autonomy correction](autonomy-recovery-2026-12-02.md). Preserve the failed
+runtime and its marker. Do not use the legacy rollback/uninstall commands below
+to replace a specific health or commissioning hold. Use the exact installed
+runtime recorded by the latest accepted release receipt, not a guessed version.
+
 The verified installation path and revision are recorded in
 `standing-acceptance-2026-11-29.md`. The failed-query pilot at `runtime/pdac-standing-v1` is retained paused and unregistered.
 The predecessor at `runtime/pdac` is retained

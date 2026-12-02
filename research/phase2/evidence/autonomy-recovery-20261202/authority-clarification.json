@@ -1,0 +1,8 @@
+{
+  "observed_utc": "2026-12-02T11:03:20.474840+00:00",
+  "user_message": "I thought the whole point was autonomy, not requiring incremental runs with my approval every time?",
+  "standing_instruction": "Select and carry out routine, authorised work without returning to me for each source, batch or commit.",
+  "interpretation": "The user corrects the assistant-imposed per-run boundary. Restore standing routine discovery and operational recovery after exact review/checks; do not require another approval for this provider-partial release correction. Preserve genuine health/operator pauses and all reserved scientific/spend/merge/publication decisions.",
+  "supersedes": "Assistant-authored commissioning stop rule insofar as ordinary partial source coverage prevented standing activation; does not erase original failed attempt or authorize bypassing frozen guards.",
+  "implementation": "Reviewed versioned v3-to-v4 migration through existing installation and submission architecture; no parallel scheduler, manual job bypass, old-marker rewrite or original archive rerun."
+}

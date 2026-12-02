@@ -1,0 +1,6 @@
+{
+  "files_checked": 142,
+  "failures": [],
+  "classification": "Imported snapshot identity checks only, no Lean rebuild or RNA archive rerun",
+  "manifest_sha256": "06da70cb0a0cb13215aeb72c3edba69ff8ba591c7dd8142ccec043205ed68a86"
+}

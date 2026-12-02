@@ -15,10 +15,79 @@ import subprocess
 import os
 
 from .common import atomic, digest, key_for, read
+from .commissioning_coverage import coverage_acceptable
 
 _ACTIVE = ContextVar("pdac_commissioning_runtime", default=None)
 RECEIPT = "commissioning.json"
 DECISION = "approve_one_diagnostic_commissioning"
+RECOVERY_REVISION = "571c8975be95801bdab2b27b7d1e8f82a7ce2bea"
+
+
+def recovery_custody(root, prep):
+    """Verify the explicit v3 recovery chain without rewriting its failed marker."""
+    from . import runner, standing
+    recovery = prep.get("recovery")
+    if recovery is None:
+        return "postflight_health"
+    if (type(recovery) is not dict or recovery.get("kind") != "provider_partial_recovery_v1"
+            or prep.get("old_revision") != RECOVERY_REVISION
+            or recovery.get("failed_cycle_id") != 152):
+        raise ValueError("unknown recovery identity")
+    old = Path(prep["old_runtime"])
+    failed_hash = recovery["failed_commissioning_sha256"]
+    history = recovery["history_directory"]
+    if history != "recovery-predecessor/" + failed_hash:
+        raise ValueError("invalid recovery history path")
+    expected_names = {"config.json", "predecessor.json", "preparation.json",
+                      "commissioning.json", "cycles/152.json"}
+    files = recovery["source_files_sha256"]
+    if set(files) != expected_names:
+        raise ValueError("incomplete recovery history")
+    for relative, expected in files.items():
+        for path in (old / relative, root / history / relative):
+            if path.is_symlink() or path.resolve() != path or digest(path) != expected:
+                raise ValueError("retained recovery evidence changed")
+    if (files["preparation.json"] != recovery["prior_preparation_sha256"]
+            or files["commissioning.json"] != failed_hash):
+        raise ValueError("recovery digest binding changed")
+    failed = read(old / RECEIPT)
+    cycle = read(old / "cycles/152.json")
+    if (failed.get("status") != "failed_paused" or "failure_class" in failed
+            or failed.get("source_revision") != RECOVERY_REVISION
+            or failed.get("cycle") != cycle or not coverage_acceptable(cycle)
+            or cycle.get("status") != "partial"
+            or not failed.get("stop_attempts")
+            or failed["stop_attempts"][-1].get("quiescent") is not True
+            or failed["stop_attempts"][-1].get("schedule_absent") is not True):
+        raise ValueError("old failed cycle is not a stopped provider-partial recovery")
+    retained = recovery["retained_v2"]
+    v2 = Path(retained["root"])
+    prior = read(old / "preparation.json")
+    if (str(v2) != prior["old_runtime"] or not v2.is_absolute() or v2.resolve() != v2
+            or retained["source_revision"] != prior["old_revision"]
+            or retained["config_sha256"] != prior["old_config_sha256"]
+            or retained["pause_settings"] != prior["old_pause_settings"]
+            or retained["pause_settings"].get("pause_reason") != "postflight_health"
+            or digest(v2 / "config.json") != retained["config_sha256"]
+            or settings(v2) != retained["pause_settings"]
+            or runner.verify_snapshot(v2)["source_revision"] != retained["source_revision"]):
+        raise ValueError("retained v2 health hold or identity changed")
+    if set(retained["databases"]) != {"jobs.sqlite3", "programme.sqlite3"}:
+        raise ValueError("both retained v2 ledgers required")
+    for name, entry in retained["databases"].items():
+        with closing(readonly(v2, name)) as db:
+            if (db.execute("PRAGMA quick_check").fetchall() != [("ok",)]
+                    or logical_digest(db) != entry["logical_sha256"]
+                    or digest(v2 / name) != entry["old_file_sha256"]):
+                raise ValueError("retained v2 ledger changed")
+    for relative, expected in retained["evidence_sha256"].items():
+        path = v2 / relative
+        if (Path(relative).is_absolute() or ".." in Path(relative).parts
+                or path.is_symlink() or path.resolve() != path or digest(path) != expected):
+            raise ValueError("retained v2 evidence changed")
+    if standing.launch_state(standing.LABEL, [str(v2 / "control"), "scheduled-cycle"]) != "absent":
+        raise ValueError("retained v2 schedule must remain absent")
+    return "commissioning_failed"
 
 
 def blocked_reason(root):
@@ -139,8 +208,9 @@ def validate(root, disposition):
     if old_cfg["source_revision"] != prep["old_revision"] or digest(old / "config.json") != prep["old_config_sha256"]:
         raise ValueError("old runtime identity changed")
     previous = settings(old)
+    expected_hold = recovery_custody(root, prep)
     if (previous != prep["old_pause_settings"] or settings(root) != previous
-            or previous.get("paused") != "1" or previous.get("pause_reason") != "postflight_health"
+            or previous.get("paused") != "1" or previous.get("pause_reason") != expected_hold
             or previous.get("released") != "1"):
         raise ValueError("exact carried-forward health hold required")
     predecessor = standing.check_predecessor(root)
@@ -179,11 +249,15 @@ def validate(root, disposition):
 
 def accepted(root, cfg, attempts_before, cycle):
     from . import standing
+    # A successful worker return cannot dispose of a pause recorded afterwards.
+    state = settings(root)
+    if state.get("paused") != "0" or state.get("pause_reason") != "":
+        return False
     worker = cycle.get("worker", {})
     selection = read(root / RECEIPT).get("selected_job", {})
     if worker.get("key") != selection.get("key") or not selection:
         return False
-    if (cycle.get("status") != "completed" or cycle.get("source_revision") != cfg["source_revision"]
+    if (not coverage_acceptable(cycle) or cycle.get("source_revision") != cfg["source_revision"]
             or worker.get("status") != "verified" or worker.get("post_health") is not True
             or not any(x.get("sha256") for x in cycle.get("discovery", {}).get("searches", []))):
         return False
@@ -235,6 +309,7 @@ def commission(root, disposition):
                 schedules_absent(root, old, Path(prep["predecessor_root"]))
                 if settings(old) != prep["old_pause_settings"] or settings(Path(prep["predecessor_root"])) != prep["predecessor_pause_settings"]:
                     raise ValueError("retained pause changed during commissioning")
+                recovery_custody(root, prep)
                 receipt["status"] = "accepted_paused" if accepted(root, cfg, attempts, cycle) else "failed_paused"
             except BaseException as error:
                 receipt.update(read(root / RECEIPT))
@@ -294,6 +369,7 @@ def stop(root):
                     or settings(old) != prep["old_pause_settings"]
                     or settings(predecessor) != prep["predecessor_pause_settings"]):
                 raise ValueError("retained ancestor custody changed")
+            recovery_custody(root, prep)
             event["stage"] = "ownership"
             path = standing.schedule_path(standing.LABEL)
             saved = standing.load_schedule(path, standing.LABEL, args)

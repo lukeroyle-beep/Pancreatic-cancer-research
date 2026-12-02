@@ -1,0 +1,32 @@
+{
+  "additional_spend_gbp": 0,
+  "checks": [
+    "Original19v2fixture cases preserved; kwargs-only mock compatibility change.",
+    "Recovery exact-source571/cycle152/103verified+1queued/103attempts, quiescent stop and all ancestor holds/custody.",
+    "New active marker absent, incomplete preparation blocks resume even after inherited released=1 clone; oldfailedmarker preserved separately byte-for-byte.",
+    "Current cursors/due times and both logical ledgers unchanged; no reset/reseed/consumer activation.",
+    "Operator/health/currentworkflow holds, unaccounted failure, changed selectedspec/disposition, changed retainedv2, extraattempt and unsafe existingtarget reject.",
+    "Actual synthetic prepare\u2192commissioning.validate\u2192commissioning.commission accepts classifiedpartial coverage only with one new queued metadata attempt; previously selectedverifiedjob staysoneattempt."
+  ],
+  "command": "env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 /Users/lukesmacminim41/Research/environments/phase1/bin/python -B -m pytest phase2/tests/test_v2_preparation.py phase2/tests/test_provider_recovery_preparation.py -q -p no:cacheprovider --maxfail=1 --junitxml=/private/tmp/pdac-provider-recovery-preparation.xml",
+  "elapsed_seconds": 6.77,
+  "junit_path": "/private/tmp/pdac-provider-recovery-preparation.xml",
+  "junit_sha256": "92fd75dbb12215ebdbc0a5ff68e92114e9649f6b4a5be876cd74919cb89717bc",
+  "limitations": [
+    "Host/frozen-execution/launchd interactions mocked in disposable runtimes. No production metadata result or deployment acceptance implied.",
+    "Dependencies commissioning.py and commissioning_coverage.py are root/otheragent owned; final complete suite will bind their final revision."
+  ],
+  "model_calls": 0,
+  "new_scientific_jobs": 0,
+  "observed_utc": "2026-12-02T11:14:12.587063+00:00",
+  "production_operations": 0,
+  "pytest_tests": 35,
+  "schema_version": 1,
+  "scope": "Synthetic v2 preservation, stopped provider-partial v3 preparation and new-preparation-to-commissioning integration; no production action",
+  "source_sha256": {
+    "phase2/tests/test_provider_recovery_preparation.py": "fe03d56c5578a2a5c7b985d1263ba2a3366c13b0fd734f57e061856242f8b843",
+    "phase2/tests/test_v2_preparation.py": "3432398d52827f67d1e6b8caec18716fdba53ed2684e6dd0fff0c0a59e1b2216",
+    "research/phase2/prepare_v2_successor.py": "6da8f2b5cca5addafff13551333c4ca30b697b1417c7595199f49a8cea6b9b08"
+  },
+  "subtests": 0
+}

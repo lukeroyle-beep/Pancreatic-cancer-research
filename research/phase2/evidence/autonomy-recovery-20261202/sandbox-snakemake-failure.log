@@ -1,0 +1,62 @@
+Traceback (most recent call last):
+
+  File "/Users/lukesmacminim41/Research/environments/phase1/lib/python3.13/site-packages/snakemake/cli.py", line 2217, in args_to_api
+    dag_api = workflow_api.dag(
+        dag_settings=DAGSettings(
+    ...<17 lines>...
+        ),
+    )
+
+  File "/Users/lukesmacminim41/Research/environments/phase1/lib/python3.13/site-packages/snakemake/api.py", line 362, in dag
+    return DAGApi(
+        self.snakemake_api,
+        self,
+        dag_settings=dag_settings,
+    )
+
+  File "<string>", line 6, in __init__
+
+  File "/Users/lukesmacminim41/Research/environments/phase1/lib/python3.13/site-packages/snakemake/api.py", line 469, in __post_init__
+    self.workflow_api._workflow.dag_settings = self.dag_settings
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/Users/lukesmacminim41/Research/environments/phase1/lib/python3.13/site-packages/snakemake/api.py", line 412, in _workflow
+    workflow = self._get_workflow()
+
+  File "/Users/lukesmacminim41/Research/environments/phase1/lib/python3.13/site-packages/snakemake/api.py", line 427, in _get_workflow
+    return Workflow(
+        config_settings=self.config_settings,
+    ...<8 lines>...
+        **kwargs,
+    )
+
+  File "<string>", line 22, in __init__
+
+  File "/Users/lukesmacminim41/Research/environments/phase1/lib/python3.13/site-packages/snakemake/workflow.py", line 219, in __post_init__
+    self._sourcecache = SourceCache(
+                        ~~~~~~~~~~~^
+        self.source_cache_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+        runtime_cache_path=self.workflow_settings.runtime_source_cache_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+
+  File "/Users/lukesmacminim41/Research/environments/phase1/lib/python3.13/site-packages/snakemake/sourcecache.py", line 795, in __init__
+    self.runtime_cache = tempfile.TemporaryDirectory(
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dir=runtime_cache_parent, ignore_cleanup_errors=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+
+  File "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/lib/python3.13/tempfile.py", line 887, in __init__
+    self.name = mkdtemp(suffix, prefix, dir)
+                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+
+  File "/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/lib/python3.13/tempfile.py", line 381, in mkdtemp
+    _os.mkdir(file, 0o700)
+    ~~~~~~~~~^^^^^^^^^^^^^
+
+PermissionError: [Errno 1] Operation not permitted: '/Users/lukesmacminim41/Library/Caches/snakemake/snakemake/source-cache/snakemake-runtime-cache/tmpaa1rd5lc'
+

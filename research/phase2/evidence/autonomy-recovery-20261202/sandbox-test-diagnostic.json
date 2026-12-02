@@ -1,0 +1,7 @@
+{
+  "cause": "Snakemake fixture could not create its normal user-cache directory under sandbox. Workflow returned blocked before checkpoint; existing interruption fixture later sent SIGTERM to pytest after waiting for absent checkpoint.",
+  "evidence": "sandbox-snakemake-failure.log",
+  "scope": "Disposable fixtures only; no production worker action",
+  "source_changed_between_runs": false,
+  "resolution": "Rerun same exact full suite with permission for normal Snakemake cache; no runtime/source workaround"
+}
