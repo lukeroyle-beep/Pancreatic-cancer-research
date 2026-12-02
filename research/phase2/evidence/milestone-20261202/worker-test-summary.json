@@ -1,0 +1,67 @@
+{
+  "after_cleanup": {
+    "errors": 0,
+    "failed_cases": [],
+    "failures": 0,
+    "seconds": 10.359,
+    "sha256": "269fad6c92e5e048f6fd11fa1e70a9fed89a4966791b5a8b18e6d5a8bfa94bfc",
+    "skipped": 0,
+    "tests": 4
+  },
+  "baseline_revision": "b7a2a58e4d75b9771271442e6d8435565881b0d7",
+  "baseline_runner_sha256": "9f5408589466b5b91593719cbd10b2dbebd1d991764dccbe999829bb02f37cd3",
+  "before": {
+    "errors": 0,
+    "failed_cases": [
+      "test_terminate_reaps_group_when_descendant_ignores_term[False]",
+      "test_terminate_reaps_group_when_descendant_ignores_term[True]"
+    ],
+    "failures": 2,
+    "seconds": 4.245,
+    "sha256": "27b5142644a9b1b7f505f4d7e07194e0e3c504939068702a0de7583f798bb03e",
+    "skipped": 0,
+    "tests": 2
+  },
+  "commands": {
+    "after_cleanup": "python -B -m pytest phase2/tests/test_process_cleanup.py -q -p no:cacheprovider --junitxml=/private/tmp/pdac-cleanup-after.xml",
+    "before": "python -B -m pytest phase2/tests/test_process_cleanup.py -q -p no:cacheprovider -k descendant_ignores_term --junitxml=/private/tmp/pdac-cleanup-before.xml",
+    "full_suite": "python -B -m pytest phase2/tests -q -p no:cacheprovider --junitxml=/private/tmp/pdac-worker-full-host.xml",
+    "targeted": "python -B -m pytest phase2/tests/test_process_cleanup.py phase2/tests/test_health_diagnostics.py phase2/tests/test_runner.py -q -p no:cacheprovider --junitxml=/private/tmp/pdac-worker-targeted-host.xml"
+  },
+  "environment": "existing phase1 Python 3.13.15; all six numerical thread settings 1",
+  "full_suite": {
+    "errors": 0,
+    "failures": 0,
+    "log_sha256": "752b560f62b87b112a9a0241f6df8765616975ae0ad27f5bc1d6433d80359e0a",
+    "seconds": 53.306,
+    "skipped": 0,
+    "subtests_passed": 18,
+    "tests": 134,
+    "xml_sha256": "8b99d43935ad61b9f14a5f9748537a21f77d8efb8bf448c17dc63b74a3e61e00"
+  },
+  "kind": "isolated software fixtures only",
+  "observed_utc": "2026-12-02T08:32:12.604317+00:00",
+  "production_changes": false,
+  "random_seed": "not applicable: deterministic sleeping-process and health-fault fixtures",
+  "sandbox_integration_failure": {
+    "classification": "environment restriction, not accepted validation",
+    "exit_code": 143,
+    "failure": "Snakemake could not create Mac cache; existing interruption test sent SIGTERM after missing checkpoint"
+  },
+  "source_sha256": {
+    "phase2/pdac/health.py": "5766de945b75326bb748716cfdcf262b0646136464a960f782c659ed6e3d7ca2",
+    "phase2/pdac/runner.py": "fed836593b73612d07174fb472e0220feed86d48dbf6f69b5ddc15a922395e29",
+    "phase2/tests/test_health_diagnostics.py": "82386b5940be23eef323ba4ba24772761fa958281b2965a01687ce8bee38b90f",
+    "phase2/tests/test_process_cleanup.py": "13a4ab65905de307c6065dc37c701fba60f6d1b3f772d4c84bcca2f2ddcfc237",
+    "phase2/tests/test_runner.py": "c3d888f1da3b3b0ad23f428d3ce498c798f2c2de8d0e3034b401fc244664827f"
+  },
+  "targeted": {
+    "errors": 0,
+    "failed_cases": [],
+    "failures": 0,
+    "seconds": 47.784,
+    "sha256": "a7678b19d96f6739e084bc92cc6b6016c682d95400193f73bca62a567a3f268e",
+    "skipped": 0,
+    "tests": 28
+  }
+}

@@ -169,6 +169,23 @@ def test_health_measurement_errors_are_fail_closed(tmp_path, monkeypatch):
     result = health.probe(tmp_path)
     assert not result["healthy"]
     assert result["reasons"] == ["health_measurement_unavailable"]
+    assert result["measurement_failure"] == {"component": "resources", "exception_type": "OSError"}
+
+
+def test_cleanup_failure_retains_attempt_and_durable_pause(runtime, monkeypatch):
+    cleanup = runner.terminate
+    def failed_cleanup(child):
+        cleanup(child)  # Do not leak an actual fixture process.
+        raise subprocess.TimeoutExpired("owned_process_group_cleanup", 10)
+    monkeypatch.setattr(runner, "terminate", failed_cleanup)
+    result = runner.dispatch(runtime)
+    state = runner.status(runtime)
+    assert result["status"] == "queued"
+    assert state["paused"]
+    assert state["pause_reason"] == "process_group_cleanup_failed"
+    assert not state["pilot_verified"]
+    assert job(runtime, result["key"])["attempts"] == 1
+    assert job(runtime, result["key"])["reason"] == "process_group_cleanup_failed"
 
 
 def test_direct_worker_refuses_paused_runtime(tmp_path):

@@ -1,0 +1,87 @@
+{
+  "decision": "No blocking contradiction found in reviewed final claims. Retain Driehuis numerical exclusion, new lead qualification gate, RNA publication review and no novelty claim. No fixture verifier is warranted for absent real input and undefined upstream method.",
+  "findings": [
+    {
+      "evidence": "S2 p39 reads precomputed score CSV; p43 groups by manuscript_id,combination and takes median of SYNERGY_DELTA_fAUC",
+      "id": "PCR004-aggregation",
+      "limitation": "Does not reconstruct upstream expected response, fitting, area bounds or matched controls.",
+      "verdict": "supported"
+    },
+    {
+      "evidence": "S2 p43 T1 MK-1775:Ge row is 0.0111 in median_DELTA_fAUC; p42 resolves Gemcitabine uniquely",
+      "id": "PCR004-target",
+      "limitation": "No complete source group, approved tolerance or newly reproduced value.",
+      "verdict": "supported_published_only"
+    },
+    {
+      "evidence": "Three-file inventory has no named CSV; barcodes/scan IDs do not identify independent biological units; PNAS article notice does not establish absent-file rights",
+      "id": "PCR004-input-rights-replicates",
+      "limitation": "No global nonexistence or reuse prohibition is asserted.",
+      "verdict": "blocked_supported"
+    },
+    {
+      "evidence": "Article Extended Data Fig8 c,d states five-day matrix viability as percent DMSO, technical duplicates and one of two independent experiments shown; actual ZIP member inventory present",
+      "id": "PCR004-next-lead",
+      "limitation": "Both experiments and usable controls/values/rights not yet qualified; no donor-independent replication, no executable method.",
+      "verdict": "source_candidate_supported"
+    },
+    {
+      "evidence": "Proper coloring checks each node class; gray levels0 and A-loop levels -b,+c are separated mod b+c+1; journal p15/Theorem10 implies fixed-sequence base-pair uniqueness; smaller WC/span competitor domain preserves it",
+      "id": "PCR005-pair-uniqueness",
+      "limitation": "P4 mapping typo retained; no new Lean formalization or external endorsement.",
+      "verdict": "derivation_supported_with_retained_source_discrepancy"
+    },
+    {
+      "evidence": "A-only outer region cannot satisfy Definition1 condition3 for any key; hence theorem3 cannot directly apply",
+      "id": "PCR005-2026-incompatibility",
+      "limitation": "Does not establish novelty; other published derivations could exist.",
+      "verdict": "supported"
+    },
+    {
+      "evidence": "Removing pairs in no original stack preserves every original stack and cannot create a stack; target unpaired A positions exclude compatible extra pairs",
+      "id": "PCR005-isolated-pair-bridge",
+      "limitation": "Only transfers a same-sequence/same-weight no-isolated theorem, whose locked premise still fails.",
+      "verdict": "prose_proof_supported"
+    },
+    {
+      "evidence": "Imported classification and mixed crossing bound give D>=93 when z=0 and D>=326*(b-1)-208>=444 when z=1; deleting outermost target AU pair removes exactly one -93 stack",
+      "id": "PCR005-weighted-bound-and-attainment",
+      "limitation": "Uses local weighted lemmas plus explicit published pair-uniqueness bridge; numerical value is frozen-model exactness, not experimental energy precision.",
+      "verdict": "supported"
+    }
+  ],
+  "methods": [
+    "Read primary appendix pp34-35 and modelling pp39-43 with page43 visual confirmation",
+    "Read primary article method/license passages, BioStudies file records and cited full GitHub tree",
+    "Read primary next-lead Extended Data Fig8 caption and article license; inspect ZIP directory only",
+    "Read current GDSC glossary p2 through PDFKit, preserving observed/expected wording discrepancy",
+    "Read journal Definitions2-3, p15 sequence convention, Theorem10 and 2026 locked Definition1/Theorems3,5; visually inspect 2025 pp5,15",
+    "Compare RNA sequence, admissibility, count definitions, saturation/crossing lemmas and Final.lean; independently follow prose algebra"
+  ],
+  "new_lean_build": false,
+  "new_scientific_computation": false,
+  "primary_file_checks": {
+    "next_lead_zip_inventory_exact_match": true,
+    "pcr004_hashes_and_sizes_verified": 10,
+    "pcr005_hashes_and_sizes_verified": 3,
+    "zip_numerical_members_opened": false
+  },
+  "production_change": false,
+  "review_changes": [
+    {
+      "issue": "A recursive filename tree alone does not rule out embedded combination code inside R files.",
+      "resolution": "Author narrowed report to six R filenames and missing CSV, explicitly retaining uninspected R-body limitation.",
+      "status": "resolved"
+    }
+  ],
+  "reviewed_files_sha256": {
+    "research/phase2/evidence/milestone-20261202/pcr004-sources.json": "198d991a95ab528dea3f8b1ae8f86389f570532db657e25e6b8c8672936982eb",
+    "research/phase2/evidence/milestone-20261202/pcr005-primary-sources.json": "2f2345fd6d106cb19f82bfcc9b5fe60ee1a6d73381160f2759fe5acfbf7b739d",
+    "research/phase2/pcr004-feasibility-2026-12-02.md": "fa2ee7ec3a429af438051eb19fe18148448277eabd9a606cfb5b1d934c816205",
+    "research/phase2/pcr005-implications-2026-12-02.md": "49eaa6f487d1f604dec949d924b2d47eb2eee45bfba07f373a62e88ceddbe645"
+  },
+  "reviewed_utc": "2026-12-02T08:37:11.074213+00:00",
+  "reviewer": "independent worker-audit agent; not author of scientific reports",
+  "schema": 1,
+  "scope": "PCR-004 full report including next lead; PCR-005 Sections 1-4 derivations and claimed final theorem scope"
+}

@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "kind": "source_qualification_only",
+  "science_executed": false,
+  "raw_or_held_out_outcomes_analyzed": false,
+  "published_control_value_read": {
+    "file": "pnas.1911273116.sd02.pdf",
+    "page": 43,
+    "group": "T1; MK-1775:Gemcitabine",
+    "field": "median_DELTA_fAUC",
+    "printed_value": "0.0111",
+    "status": "not_reproduced"
+  },
+  "environment": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.4",
+    "pdf": "Apple PDFKit through Swift; exact selected pages and page renders",
+    "seed": null
+  },
+  "files": [
+    {
+      "local_name": "article.html",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6936689/",
+      "bytes": 227758,
+      "sha256": "a1ac4caf2d139d10a5101cbbf191e4976b87e403f20ddfc7333b9c514f3b0cb5",
+      "receipt_time_utc": "2026-12-02T08:23:54.378997+00:00",
+      "response_class": "complete_source"
+    },
+    {
+      "local_name": "biostudies.json",
+      "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC6936689",
+      "bytes": 12007,
+      "sha256": "6f8069622c4d483ceb76ddd5ee5d84d7b3335f1ff1566ccdd2daea23699361a9",
+      "receipt_time_utc": "2026-12-02T08:25:28.243563+00:00",
+      "response_class": "complete_source"
+    },
+    {
+      "local_name": "appendix-biostudies.pdf",
+      "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC6936689/pnas.1911273116.sapp.pdf",
+      "bytes": 16722052,
+      "sha256": "9142c5fb5765424fee145063bdab27c0706a2fe9368efde187cae3a2d579c0ee",
+      "receipt_time_utc": "2026-12-02T08:26:46.521498+00:00",
+      "response_class": "complete_source"
+    },
+    {
+      "local_name": "modelling-biostudies.pdf",
+      "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC6936689/pnas.1911273116.sd02.pdf",
+      "bytes": 4662792,
+      "sha256": "d2cec6470cfb60065520fc4e8f1f9776671f1e6b7d1b748e76f7c8f66f9e317c",
+      "receipt_time_utc": "2026-12-02T08:26:42.918635+00:00",
+      "response_class": "complete_source"
+    },
+    {
+      "local_name": "europepmc-supplements",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6936689/supplementaryFiles",
+      "bytes": 296,
+      "sha256": "a14a099465f9879c14b32fa538eeab9ad32cd4cd462eb97ac1a889a3f6134f7a",
+      "receipt_time_utc": "2026-12-02T08:25:28.030366+00:00",
+      "response_class": "non_OA_API_error"
+    },
+    {
+      "local_name": "pancreas-github-tree.json",
+      "url": "https://api.github.com/repos/UMCUGenetics/Pancreas_biobank/git/trees/master?recursive=1",
+      "bytes": 2013,
+      "sha256": "4d84f7aa344e8633db9a178b6e5b6f4e6e4417db8d3aabc4fb2260d978b0901e",
+      "receipt_time_utc": "2026-12-02T08:28:35.740518+00:00",
+      "response_class": "complete_source"
+    },
+    {
+      "local_name": "gdsc-glossary.pdf",
+      "url": "https://gdsc-combinations.depmap.sanger.ac.uk/downloads/glossary.pdf",
+      "bytes": 84942,
+      "sha256": "601c38c53944f3e819627065920c9620a97c35e92ccf348341ca2a640bd584e9",
+      "receipt_time_utc": "2026-12-02T08:29:37.142982+00:00",
+      "response_class": "complete_source"
+    },
+    {
+      "local_name": "next-lead.html",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472880/",
+      "bytes": 320412,
+      "sha256": "a136e422f3909c3e45f2c006f55e3a88ce2dca78b5fa24f1e0f0438f1b5229fe",
+      "receipt_time_utc": "2026-12-02T08:29:36.986445+00:00",
+      "response_class": "complete_source"
+    },
+    {
+      "local_name": "next-biostudies.json",
+      "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC13472880",
+      "bytes": 20977,
+      "sha256": "dec184c579fc376ff28a83261df588f815d524eb868f5352d2c17fb068971dd7",
+      "receipt_time_utc": "2026-12-02T08:30:22.424501+00:00",
+      "response_class": "complete_source"
+    },
+    {
+      "local_name": "next-extended8.zip",
+      "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC13472880/41591_2026_4537_MOESM15_ESM.zip",
+      "bytes": 2424693,
+      "sha256": "a0569f953c9c4c1ee32d5905c9fe007a947e281de9b72c442033491a27721301",
+      "receipt_time_utc": "2026-12-02T08:30:48.381839+00:00",
+      "response_class": "complete_source"
+    }
+  ],
+  "next_archive_members": [
+    {
+      "name": "Singh_EDF8/",
+      "uncompressed_bytes": 0,
+      "crc32": "00000000"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8c HPAC Parental Western.jpg",
+      "uncompressed_bytes": 202905,
+      "crc32": "61d27ecd"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8c HPAC Parental Western.jpg",
+      "uncompressed_bytes": 226,
+      "crc32": "89a94409"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8d HPAC Parental Western.jpg",
+      "uncompressed_bytes": 275067,
+      "crc32": "c7a25d40"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8d HPAC Parental Western.jpg",
+      "uncompressed_bytes": 226,
+      "crc32": "86c7c87b"
+    },
+    {
+      "name": "Singh_EDF8/.DS_Store",
+      "uncompressed_bytes": 8196,
+      "crc32": "11ca18d7"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._.DS_Store",
+      "uncompressed_bytes": 120,
+      "crc32": "38c0880b"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8e_corrected.prism",
+      "uncompressed_bytes": 113212,
+      "crc32": "305648ea"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8e_corrected.prism",
+      "uncompressed_bytes": 481,
+      "crc32": "46700118"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8 c,d synergy plots.prism",
+      "uncompressed_bytes": 88131,
+      "crc32": "e6c16282"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8 c,d synergy plots.prism",
+      "uncompressed_bytes": 465,
+      "crc32": "7880474d"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8g.prism",
+      "uncompressed_bytes": 47375,
+      "crc32": "d3ab9c94"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8g.prism",
+      "uncompressed_bytes": 176,
+      "crc32": "689c047c"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8 a,c.prism",
+      "uncompressed_bytes": 798438,
+      "crc32": "266d4a02"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8 a,c.prism",
+      "uncompressed_bytes": 481,
+      "crc32": "5e5ccdac"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8d HPAC Resistant Western.jpg",
+      "uncompressed_bytes": 257286,
+      "crc32": "4ebb1aed"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8d HPAC Resistant Western.jpg",
+      "uncompressed_bytes": 226,
+      "crc32": "79060458"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8f.prism",
+      "uncompressed_bytes": 74008,
+      "crc32": "af935d7e"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8f.prism",
+      "uncompressed_bytes": 276,
+      "crc32": "8711bf2d"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8c HPAC Resistant Western.jpg",
+      "uncompressed_bytes": 228560,
+      "crc32": "24cc7799"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8c HPAC Resistant Western.jpg",
+      "uncompressed_bytes": 226,
+      "crc32": "0781048e"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8 b,d.prism",
+      "uncompressed_bytes": 770071,
+      "crc32": "461b5e62"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8 b,d.prism",
+      "uncompressed_bytes": 465,
+      "crc32": "03554f71"
+    }
+  ],
+  "files_not_opened": [
+    "pnas.1911273116.sd01.xlsx",
+    "numerical content of all next_archive_members"
+  ],
+  "failed_routes": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6936689/bin/pnas.1911273116.sapp.pdf",
+      "result": "404 obsolete route"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/6936689/bin/pnas.1911273116.sapp.pdf",
+      "result": "HTML preparing-download challenge, not PDF"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/6936689/bin/pnas.1911273116.sd02.pdf",
+      "result": "HTML preparing-download challenge, not PDF"
+    },
+    {
+      "url": "https://www.pnas.org/doi/suppl/10.1073/pnas.1911273116/suppl_file/pnas.1911273116.sapp.pdf",
+      "result": "403"
+    },
+    {
+      "url": "https://www.pnas.org/doi/suppl/10.1073/pnas.1911273116/suppl_file/pnas.1911273116.sd02.pdf",
+      "result": "403/HTML"
+    }
+  ],
+  "commands": [
+    "curl --fail --location --max-time 40 URL --output FILE",
+    "swift -module-cache-path SCRATCH/module-cache SCRATCH/read-method-pages.swift",
+    "Python hashlib.sha256(Path(FILE).read_bytes()).hexdigest()",
+    "Python zipfile.ZipFile(FILE).infolist(); no member extraction"
+  ],
+  "bounded_search_terms": [
+    "pnas.1911273116.sapp.pdf",
+    "pnas.1911273116.sd02.pdf",
+    "dfSyn_GDSC_Org_Panc_28Jan19_1201.csv",
+    "HUB_Org_Panc_28Jan19",
+    "SYNERGY_EXP_fAUC GDSC",
+    "Pancreas_biobank drug combination"
+  ],
+  "future_dispatch": "blocked pending exact input/method/rights/replicate qualification and review"
+}

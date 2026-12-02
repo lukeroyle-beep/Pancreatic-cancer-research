@@ -1,0 +1,325 @@
+{
+  "archive_sha256": "a0569f953c9c4c1ee32d5905c9fe007a947e281de9b72c442033491a27721301",
+  "scope": "schema only; no outcome or analysis member opened",
+  "members": [
+    {
+      "name": "Singh_EDF8/Singh_EDF_8 c,d synergy plots.prism",
+      "sha256": "d87f6aa3233fb9624424802ce2a3107aa9b2a4fa7f742b6350173f2315c883cf",
+      "bytes": 88131,
+      "opened_inner_members": [
+        "document.json",
+        "data/sheets/1D33C759-7B6C-4E7C-92A9-E65BC9A03C76/sheet.json",
+        "data/sheets/560ED51C-A1F9-495D-9EF9-6CEFAE566CC2/sheet.json",
+        "data/sheets/C967E086-B3BE-4C8B-8DF2-AA46DA610A16/sheet.json",
+        "data/sheets/E59DE685-8762-426E-899F-801B2717E9EC/sheet.json"
+      ],
+      "sheets": [
+        {
+          "member": "data/sheets/1D33C759-7B6C-4E7C-92A9-E65BC9A03C76/sheet.json",
+          "title": "HPAC Par 6236/BBI",
+          "table_uid": "82E5D663-EF7C-47CC-99BC-51C58816ABBB",
+          "format": "grouped",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "dataset_reference_count": 10
+        },
+        {
+          "member": "data/sheets/560ED51C-A1F9-495D-9EF9-6CEFAE566CC2/sheet.json",
+          "title": "HPAC 0.03 6236/BBI",
+          "table_uid": "C50F4F37-2AC7-44B2-A2AC-04326D73FD08",
+          "format": "grouped",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "dataset_reference_count": 10
+        },
+        {
+          "member": "data/sheets/C967E086-B3BE-4C8B-8DF2-AA46DA610A16/sheet.json",
+          "title": "HPAC 0.03 6236/AZN",
+          "table_uid": "D3C8F288-4A56-4838-A3C9-A21B51E20F97",
+          "format": "grouped",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "dataset_reference_count": 10
+        },
+        {
+          "member": "data/sheets/E59DE685-8762-426E-899F-801B2717E9EC/sheet.json",
+          "title": "HPAC Par 6236/AZN",
+          "table_uid": "A246E49D-A63B-407D-8F47-E0059BC497E7",
+          "format": "grouped",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "dataset_reference_count": 10
+        }
+      ],
+      "format_version": "1-4-1",
+      "min_prism_version": "10.1.0",
+      "csv_members_present": 4
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8 a,c.prism",
+      "sha256": "ef063df1f8d20ec952bd5b26521f3060931b1e905fc187e6d0946cb58f204439",
+      "bytes": 798438,
+      "opened_inner_members": [
+        "document.json",
+        "data/sheets/02F6DD2B-B547-4EC3-8A69-E862F4397FB4/sheet.json",
+        "data/sheets/1B1D7928-736E-43F2-8E94-1F737090F0E4/sheet.json",
+        "data/sheets/2EDFBA25-1166-4665-ACCD-6F16A817F038/sheet.json",
+        "data/sheets/32F86055-00E8-4EF3-90C6-0E78078130E5/sheet.json",
+        "data/sheets/462D223A-3C48-4AC0-BEBA-24D17933AEA8/sheet.json",
+        "data/sheets/930C3172-B474-43E6-A070-96A4D628E71B/sheet.json",
+        "data/sheets/B1C5B5F8-F7CE-41B7-8A70-AE828CD4D6E7/sheet.json",
+        "data/sheets/C1BFEF60-0D22-499B-A59A-7FA445847F85/sheet.json",
+        "data/sheets/C4CAD878-C842-4757-8CD8-509FD89238FB/sheet.json",
+        "data/sheets/C6056432-6914-43AF-B8FC-DD454B8637BE/sheet.json",
+        "data/sheets/D074D89E-790C-4E3F-AC88-CC863CFB26F3/sheet.json",
+        "data/sheets/D2BBFCCA-AED7-49ED-91B7-9458FBFD347D/sheet.json"
+      ],
+      "sheets": [
+        {
+          "member": "data/sheets/02F6DD2B-B547-4EC3-8A69-E862F4397FB4/sheet.json",
+          "title": "Nonlin fit of HPAC 0.03 Daraxon Fixed+Variable Azenosertib_DMSO Normalized:Curve",
+          "table_uid": "9B3064B9-A068-4D17-BAC6-0DC4D680DDB0",
+          "format": "view",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "dataset_reference_count": 10
+        },
+        {
+          "member": "data/sheets/1B1D7928-736E-43F2-8E94-1F737090F0E4/sheet.json",
+          "title": "Nonlin fit of Azenosertib:Curve",
+          "table_uid": "732D6254-9E25-4883-B7C9-37FE2B30DD06",
+          "format": "view",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "dataset_reference_count": 2
+        },
+        {
+          "member": "data/sheets/2EDFBA25-1166-4665-ACCD-6F16A817F038/sheet.json",
+          "title": "Nonlin fit of Azenosertib:Curve",
+          "table_uid": "AE007964-B2BA-491A-A85F-AB0B615641FD",
+          "format": "view",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "dataset_reference_count": 2
+        },
+        {
+          "member": "data/sheets/32F86055-00E8-4EF3-90C6-0E78078130E5/sheet.json",
+          "title": "Nonlin fit of HPAC Par Daraxon Fixed+Variable Azenosertib_DMSO :Table of results",
+          "table_uid": "E9750519-4D82-4B11-93F4-F0043C99ED3F",
+          "format": "view",
+          "data_format": "text",
+          "replicate_slots": null,
+          "dataset_reference_count": 10
+        },
+        {
+          "member": "data/sheets/462D223A-3C48-4AC0-BEBA-24D17933AEA8/sheet.json",
+          "title": "HPAC Par Daraxon Fixed+Variable Azenosertib_DMSO Normalized",
+          "table_uid": "AB0E48CC-A42B-4A26-9DA4-2E7301D343F0",
+          "format": "xy",
+          "data_format": "y_replicates",
+          "replicate_slots": 4,
+          "dataset_reference_count": 10
+        },
+        {
+          "member": "data/sheets/930C3172-B474-43E6-A070-96A4D628E71B/sheet.json",
+          "title": "HPAC 0.03 Daraxon Fixed+Variable Azenosertib_DMSO Normalized",
+          "table_uid": "1FAB4639-6B08-440E-8104-32CA637AEF3B",
+          "format": "xy",
+          "data_format": "y_replicates",
+          "replicate_slots": 4,
+          "dataset_reference_count": 10
+        },
+        {
+          "member": "data/sheets/B1C5B5F8-F7CE-41B7-8A70-AE828CD4D6E7/sheet.json",
+          "title": "Nonlin fit of HPAC 0.03 Daraxon Fixed+Variable Azenosertib_DMSO Normalized:Curve",
+          "table_uid": "8E2A6A57-F6B5-42F5-BE16-03B71144D913",
+          "format": "view",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "dataset_reference_count": 10
+        },
+        {
+          "member": "data/sheets/C1BFEF60-0D22-499B-A59A-7FA445847F85/sheet.json",
+          "title": "Nonlin fit of HPAC 0.03 Daraxon Fixed+Variable Azenosertib_DMSO:Table of results",
+          "table_uid": "D38EFE49-B58E-47FB-82F0-315E8FD4ABC1",
+          "format": "view",
+          "data_format": "text",
+          "replicate_slots": null,
+          "dataset_reference_count": 10
+        },
+        {
+          "member": "data/sheets/C4CAD878-C842-4757-8CD8-509FD89238FB/sheet.json",
+          "title": "Nonlin fit of HPAC Par Daraxon Fixed+Variable Azenosertib_DMSO Normalized:Curve",
+          "table_uid": "CDCEFE8D-797F-4F6E-826B-99658A574BD9",
+          "format": "view",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "dataset_reference_count": 10
+        },
+        {
+          "member": "data/sheets/C6056432-6914-43AF-B8FC-DD454B8637BE/sheet.json",
+          "title": "Nonlin fit of HPAC Par Daraxon Fixed+Variable Azenosertib_DMSO Normalized:Curve",
+          "table_uid": "801C0E3B-EE9C-4374-8420-1CE1904357BF",
+          "format": "view",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "dataset_reference_count": 10
+        },
+        {
+          "member": "data/sheets/D074D89E-790C-4E3F-AC88-CC863CFB26F3/sheet.json",
+          "title": "Azenosertib",
+          "table_uid": "11D73037-F4AA-49D9-9D69-B9AF55D96054",
+          "format": "xy",
+          "data_format": "y_replicates",
+          "replicate_slots": 4,
+          "dataset_reference_count": 2
+        },
+        {
+          "member": "data/sheets/D2BBFCCA-AED7-49ED-91B7-9458FBFD347D/sheet.json",
+          "title": "Nonlin fit of Azenosertib:Table of results",
+          "table_uid": "79100B11-4577-40E3-8DC8-2D92BACE6231",
+          "format": "view",
+          "data_format": "text",
+          "replicate_slots": null,
+          "dataset_reference_count": 2
+        }
+      ],
+      "format_version": "1-6-0",
+      "min_prism_version": "10.1.0",
+      "csv_members_present": 12
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8 b,d.prism",
+      "sha256": "47b683764166450463c8cc9868280b4095a7b3fe3947de1c4db0302756268029",
+      "bytes": 770071,
+      "opened_inner_members": [
+        "document.json",
+        "data/sheets/00E52D1B-1B83-4630-AE10-B7ED43C38123/sheet.json",
+        "data/sheets/04D9C612-51E3-4715-B15B-96E606D56E54/sheet.json",
+        "data/sheets/518A322D-75BD-4B83-A42F-2E53819A1C97/sheet.json",
+        "data/sheets/5833F235-89F0-4B8B-A979-3A8596CAB92F/sheet.json",
+        "data/sheets/58662976-D500-42F0-8B79-9F31E5EEF37F/sheet.json",
+        "data/sheets/73C22AF3-785D-4471-B612-7B06281F2D9C/sheet.json",
+        "data/sheets/827DD502-1996-46AE-8EB0-F7D443B1C79D/sheet.json",
+        "data/sheets/83FD52BB-1A4A-49C6-B3E4-036FB3130FAE/sheet.json",
+        "data/sheets/8DF3FFCC-D450-4424-A6FD-22B0A5FEDAE5/sheet.json",
+        "data/sheets/BC0362C2-B0DB-43EC-8B65-39919576D1FF/sheet.json",
+        "data/sheets/DD118F53-3FD8-4219-A78F-EA7A29291695/sheet.json",
+        "data/sheets/EB189FFE-9DF9-4D03-9463-C4DD0448A7A5/sheet.json"
+      ],
+      "sheets": [
+        {
+          "member": "data/sheets/00E52D1B-1B83-4630-AE10-B7ED43C38123/sheet.json",
+          "title": "Nonlin fit of HPAC Par Daraxon Fixed+Variable BBI-355_DMSO Norm:Table of results",
+          "table_uid": "615A0951-2BCD-43EC-9CA9-27CDD158D7FB",
+          "format": "view",
+          "data_format": "text",
+          "replicate_slots": null,
+          "dataset_reference_count": 7
+        },
+        {
+          "member": "data/sheets/04D9C612-51E3-4715-B15B-96E606D56E54/sheet.json",
+          "title": "Nonlin fit of BBI-355:Curve",
+          "table_uid": "3468A25E-8188-43E7-95F1-B4103239A79B",
+          "format": "view",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "dataset_reference_count": 2
+        },
+        {
+          "member": "data/sheets/518A322D-75BD-4B83-A42F-2E53819A1C97/sheet.json",
+          "title": "Nonlin fit of BBI-355:Table of results",
+          "table_uid": "361429CD-CF7D-4A92-8D21-B18140812043",
+          "format": "view",
+          "data_format": "text",
+          "replicate_slots": null,
+          "dataset_reference_count": 2
+        },
+        {
+          "member": "data/sheets/5833F235-89F0-4B8B-A979-3A8596CAB92F/sheet.json",
+          "title": "Nonlin fit of HPAC 0.03 Daraxon Fixed+Variable BBI-355_DMSO Normalized:Curve",
+          "table_uid": "E8FBC7A2-9DAF-47BD-9594-CA0418468835",
+          "format": "view",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "dataset_reference_count": 7
+        },
+        {
+          "member": "data/sheets/58662976-D500-42F0-8B79-9F31E5EEF37F/sheet.json",
+          "title": "Nonlin fit of HPAC 0.03 Daraxon Fixed+Variable BBI-355_DMSO Normalized:Curve",
+          "table_uid": "31F900CF-13B9-42EF-B169-BD91116A8424",
+          "format": "view",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "dataset_reference_count": 7
+        },
+        {
+          "member": "data/sheets/73C22AF3-785D-4471-B612-7B06281F2D9C/sheet.json",
+          "title": "HPAC 0.03 Daraxon Fixed+Variable BBI-355_DMSO Normalized",
+          "table_uid": "4E13C43E-23A6-4056-8A30-1CCD17BB62DF",
+          "format": "xy",
+          "data_format": "y_replicates",
+          "replicate_slots": 4,
+          "dataset_reference_count": 10
+        },
+        {
+          "member": "data/sheets/827DD502-1996-46AE-8EB0-F7D443B1C79D/sheet.json",
+          "title": "Nonlin fit of HPAC Par Daraxon Fixed+Variable BBI-355_DMSO Normalized:Curve",
+          "table_uid": "E481CECE-A3F7-42F4-B20C-158C3B5950E0",
+          "format": "view",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "dataset_reference_count": 7
+        },
+        {
+          "member": "data/sheets/83FD52BB-1A4A-49C6-B3E4-036FB3130FAE/sheet.json",
+          "title": "HPAC Par Daraxon Fixed+Variable BBI-355_DMSO Normalized",
+          "table_uid": "688FD012-59DF-4C3A-98E2-7AB17F4A9169",
+          "format": "xy",
+          "data_format": "y_replicates",
+          "replicate_slots": 4,
+          "dataset_reference_count": 10
+        },
+        {
+          "member": "data/sheets/8DF3FFCC-D450-4424-A6FD-22B0A5FEDAE5/sheet.json",
+          "title": "BBI-355",
+          "table_uid": "4464E2F6-3A7C-436E-A926-819638DDD934",
+          "format": "xy",
+          "data_format": "y_replicates",
+          "replicate_slots": 4,
+          "dataset_reference_count": 2
+        },
+        {
+          "member": "data/sheets/BC0362C2-B0DB-43EC-8B65-39919576D1FF/sheet.json",
+          "title": "Nonlin fit of HPAC 0.03 Daraxon Fixed+Variable BBI-355_DMSO Nor:Table of results",
+          "table_uid": "9A5EB901-0333-4599-9540-EBFA6EB9EAFC",
+          "format": "view",
+          "data_format": "text",
+          "replicate_slots": null,
+          "dataset_reference_count": 7
+        },
+        {
+          "member": "data/sheets/DD118F53-3FD8-4219-A78F-EA7A29291695/sheet.json",
+          "title": "Nonlin fit of HPAC Par Daraxon Fixed+Variable BBI-355_DMSO Normalized:Curve",
+          "table_uid": "DEEE5A30-CAA3-4C9D-8876-5F47A314F387",
+          "format": "view",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "dataset_reference_count": 7
+        },
+        {
+          "member": "data/sheets/EB189FFE-9DF9-4D03-9463-C4DD0448A7A5/sheet.json",
+          "title": "Nonlin fit of BBI-355:Curve",
+          "table_uid": "6605C4CF-2922-4282-AE16-CD8591FDE1A6",
+          "format": "view",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "dataset_reference_count": 2
+        }
+      ],
+      "format_version": "1-4-1",
+      "min_prism_version": "10.1.0",
+      "csv_members_present": 12
+    }
+  ]
+}

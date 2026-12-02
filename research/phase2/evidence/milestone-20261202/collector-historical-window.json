@@ -1,0 +1,29 @@
+{
+  "file_bytes_at_read": 6802263,
+  "file_sha256_at_read": "be75a08ff8290f710610ef7a8dfad002497a466c27507f0e7bf73d10aea7dd47",
+  "interpretation": "Delivery receipts near the failed check; not proof of instantaneous availability or failed component identity",
+  "observed_utc": "2026-12-02T08:32:59.714102+00:00",
+  "rows": [
+    {
+      "completedAt": "2026-12-01T05:24:37.835174Z",
+      "deliveredBatches": 1,
+      "queuedBatches": 1,
+      "status": "completed"
+    },
+    {
+      "completedAt": "2026-12-01T05:25:41.104216Z",
+      "deliveredBatches": 1,
+      "queuedBatches": 1,
+      "status": "completed"
+    },
+    {
+      "completedAt": "2026-12-01T05:26:43.897380Z",
+      "deliveredBatches": 1,
+      "queuedBatches": 1,
+      "status": "completed"
+    }
+  ],
+  "source": "HomeGreenhouseCollector/collector.log",
+  "window_end_exclusive_utc": "2026-12-01T05:27:00Z",
+  "window_start_utc": "2026-12-01T05:24:00Z"
+}

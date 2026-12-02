@@ -1,0 +1,151 @@
+{
+  "date_utc": "2026-12-02T08:34:30.530728+00:00",
+  "reviewer": "Independent child agent rna_implications, not author of PCR001/002/003 notes",
+  "verdict": "PASS after documented corrections",
+  "reviewed_files": [
+    {
+      "path": "research/phase2/pcr001-methods-2026-12-02.md",
+      "sha256": "a830da499cfec32b3938d6313ece05c32244d9eebda73d976cebd2c22cc40c8a"
+    },
+    {
+      "path": "research/phase2/pcr002-pcr003-review-2026-12-02.md",
+      "sha256": "979138a2c4d588ea51f5a9b70b326ad5ae70192c1bfdb4f094b3d1cf44097b3a"
+    },
+    {
+      "path": "research/phase2/evidence/milestone-20261202/biological-source-review.json",
+      "sha256": "355cf1f8e3c20962eb5777fe4be13bc88147125d89e31300fd37981f43310b46"
+    }
+  ],
+  "local_evidence_hash_checks": [
+    {
+      "path": "/private/tmp/pcr001-methods-20261202/labels.txt",
+      "sha256": "3218fdf83711569bbaccc864d3f9b23981c0b9a1df3b4291bf0ebb1df5c50593",
+      "matches_manifest": true
+    },
+    {
+      "path": "/private/tmp/pcr001-methods-20261202/locate.swift",
+      "sha256": "9c5709f948016edc5494903167cc72b6e1165fe8aad49ce00dd5b309397f0660",
+      "matches_manifest": true
+    },
+    {
+      "path": "/private/tmp/pcr001-methods-20261202/s8.png",
+      "sha256": "c7abd38c827872b529de464a50b588fbbfb6bfc1c23b006c27430bc114f3ef42",
+      "matches_manifest": true
+    },
+    {
+      "path": "/private/tmp/pcr001-methods-20261202/s8.pdf",
+      "sha256": "851fabe3f91c8586985025247eeb5519e04730aad20ed22db6aa9b802de0fd62",
+      "matches_manifest": true
+    },
+    {
+      "path": "/private/tmp/pcr-biological-metadata-20261202/figshare-32699721-v1.json",
+      "sha256": "c2a50c4cb51b7f7717e62f3494546bb02163602ca3b84085b08a1094705d2cbf",
+      "matches_manifest": true
+    },
+    {
+      "path": "/private/tmp/pcr-biological-metadata-20261202/figshare-32699694-v1.json",
+      "sha256": "f2eb01458e59a1f9b09b142e551a1191d9248f241ed0c9425a44ef02b052a48b",
+      "matches_manifest": true
+    },
+    {
+      "path": "/private/tmp/pcr001-methods-20261202/Heatmap_internal.R",
+      "sha256": "333b49172a58f05372c9a4716c1f335847956ade852f9bfafe070e8e7e257423",
+      "matches_manifest": true
+    },
+    {
+      "path": "/private/tmp/pcr001-methods-20261202/SignatureHeatmap.R",
+      "sha256": "548707e4e5df8b624a41aceab7131ddc8316dc090516bbcd695b3e1173cab7f0",
+      "matches_manifest": true
+    },
+    {
+      "path": "/private/tmp/pcr-biological-metadata-20261202/chan-cds1-cds2-2025.pdf",
+      "sha256": "99f472deb32ed3dc393187dc1ae476f50099b1ca455a97f5ffb557e4db8bad51",
+      "matches_manifest": true,
+      "semantic_status": "verified_source"
+    },
+    {
+      "path": "/private/tmp/pcr-biological-metadata-20261202/daraxonrasib-article.html",
+      "sha256": "d00c1e8db9d2480f60a67ca00113dc2b12b7a904044f39d452eb43bbcd1a3c70",
+      "matches_manifest": true,
+      "semantic_status": "failed_challenge"
+    },
+    {
+      "path": "/private/tmp/pcr-biological-metadata-20261202/geo-GSE194249.soft",
+      "sha256": "b9c38e5396e288daa2762bb2f6aa89a77ce873b249c0582b3396cecf2176299a",
+      "matches_manifest": true,
+      "semantic_status": "verified_source"
+    },
+    {
+      "path": "/private/tmp/pcr-biological-metadata-20261202/signature-commit.json",
+      "sha256": "18f33ab39d6624129481b3b54a8db5a7b6ee5d43ef9128c270f94972f85da38d",
+      "matches_manifest": true,
+      "semantic_status": "verified_source"
+    }
+  ],
+  "findings": [
+    {
+      "id": "S8",
+      "verdict": "PASS",
+      "evidence": "Visually inspected only isolated S8 render; independently read code/label results and recomputed original bundle SHA256/MD5. Upper y axis log2 expression, Spearman/p<0.01/clustering; no scoring formula/reference found on page. Full source has13 pages and independent PDFKit text extraction returns zero for every page.",
+      "interpretation": "Log-scale diagram does not identify averaging-z-score scale. Prior130 genes/38 external specimens constraints remain; no scoring or external outcome analysis."
+    },
+    {
+      "id": "Heatmap-code",
+      "verdict": "PASS",
+      "evidence": "prepareExpression lines52-74 defaults log_data=TRUE; filters intersection, removes duplicate symbols, computes log2(x+1), normalize byrow. Tiriac_2018 documentation explicitly basal/classical.",
+      "interpretation": "No inspected linkage to GEM scoring; adopting it is an unapproved method substitution."
+    },
+    {
+      "id": "Chan",
+      "verdict": "PASS with version qualifications",
+      "evidence": "Independently extracted author deposited PDF through PDFKit; pp1672-1673 identify ten uveal models; p1679 identifies937 Achilles22Q2; Figure6c identifies23Q4; Methods PDFp15 identifies ProjectScore/CellModelPassports and22Q4 expression.",
+      "interpretation": "New screens are not PDAC organoids; reused resources and unresolved version joins do not demonstrate independent eligible donors. Four-donor result is explicitly inherited, not independently rerun."
+    },
+    {
+      "id": "Dilly-metadata",
+      "verdict": "PASS",
+      "evidence": "Independently parsed both raw Figshare v1 JSONs: IDs32699721/Table1/file65619009 and32699694/Table8/file65618979; sizes, MD5 declarations, related DOI and CC BY4.0 agree.32699721 raw SHA256 matches retained29Nov receipt.",
+      "interpretation": "Metadata resolution only; no workbook-derived patient count/evaluability or new licence decision."
+    },
+    {
+      "id": "daraxonrasib",
+      "verdict": "PASS",
+      "evidence": "Primary PMC reader, Methods Circulating tumor DNA assessment in patients with acquired resistance and supplement inventory:44 paired160-300mg, Infinity,baseline somatic-variant rule; Table2:13 lower-dose; Table4:57 baseline.",
+      "interpretation": "Distinct drug question. Baseline shedding rule does not guarantee H95 detection at both times. No donor-independence claim or pooling."
+    },
+    {
+      "id": "structural-study",
+      "verdict": "PASS",
+      "evidence": "Primary publisher search reader, DOI10.1038/s41467-026-78133-4, Figure7 caption and cell-based assays Methods explicitly transiently transfected HEK293.",
+      "interpretation": "Mechanistic context only, no paired PDAC cohort."
+    }
+  ],
+  "issues_resolved": [
+    {
+      "issue": "Nayak et al. citation was incorrect first-author shorthand",
+      "resolution": "Changed to Aronchik et al.; verified primary author list."
+    },
+    {
+      "issue": "Only S8 rendered and viewed phrasing omitted transient full-page thumbnails",
+      "resolution": "Revised to distinguish transient rendering for margin OCR from uniquely saved and viewed S8."
+    },
+    {
+      "issue": "Chan different ProjectScore/Achilles versions omitted",
+      "resolution": "Added distinct22Q2,22Q4,23Q4 and ProjectScore/CellModelPassports source statements; requires input-specific resolution."
+    },
+    {
+      "issue": "Direct daraxonrasib HTTP200 was challenge HTML",
+      "resolution": "Manifest labels failed_challenge and disallows treating hash as article content; independent primary web reader supplies methodological evidence."
+    }
+  ],
+  "limitations": [
+    "No outcome workbooks opened by this reviewer.",
+    "No donor identities, rights of usable measurements or assay sensitivity independently verified; all remain gates.",
+    "Historical four-donor and130/38 specimen audits preserved, not repeated.",
+    "No independent live-download checksum for publisher search-reader pages; precise primary locators retained.",
+    "This is evidence review, not independent biological replication, statistical computation or human scientific review."
+  ],
+  "new_numerical_science": false,
+  "external_contacts": false,
+  "production_changes": false
+}
