@@ -134,6 +134,9 @@ def status(root):
 
 def pause(root, reason="operator_pause"):
     db = ledger.connect(root)
+    if (root / "snapshot/review-policy.json").is_file():
+        with db:
+            db.execute("INSERT INTO settings VALUES('review_pause_generation','1') ON CONFLICT(key) DO UPDATE SET value=CAST(CAST(value AS INTEGER)+1 AS TEXT)")
     ledger.setting(db, "paused", "1")
     ledger.setting(db, "pause_reason", reason)
     db.close()

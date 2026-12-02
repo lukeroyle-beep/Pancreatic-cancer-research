@@ -1,0 +1,48 @@
+{
+  "observation": "read-only stable copy of live runtime; not an executed research review",
+  "source_ledgers_unchanged": true,
+  "packet_id": "d3cd1599318cea9d38205f91766a3db0a55d3a45fc7db76e222ea1fe71b70510",
+  "runtime_revision": "a2cccdd2c0c4c04b493a807fe486e858d25801b6",
+  "bytes": 118788,
+  "counts": {
+    "acquired_candidate_inventory": 7,
+    "candidates": {
+      "eligible": 7,
+      "omitted": 0,
+      "selected": 7
+    },
+    "coverage": {
+      "eligible": 10,
+      "omitted": 0,
+      "selected": 10
+    },
+    "failures": {
+      "eligible": 62,
+      "omitted": 22,
+      "selected": 40
+    },
+    "integrity_exclusions": {
+      "eligible": 0,
+      "omitted": 0,
+      "selected": 0
+    },
+    "negative_events": {
+      "eligible": 75,
+      "omitted": 35,
+      "selected": 40
+    },
+    "verified_metadata": {
+      "eligible": 104,
+      "omitted": 64,
+      "selected": 40
+    },
+    "verified_metadata_inventory": 104
+  },
+  "integrity_exclusions": [],
+  "private_capture_receipt_sha256": "252302b2858939bab7cd45a923bcc113f44503e229ea8867b934d4f1b0b4a9ba",
+  "limitations": [
+    "Stable copy of live v4 data; no production review or worker execution.",
+    "40 of 104 reverified metadata entries selected for bounded packet; exact omissions retained.",
+    "Installed v4 predates new pinned review context. No new code was installed."
+  ]
+}

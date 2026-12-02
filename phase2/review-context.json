@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "findings": [
+    {
+      "stream": "PCR-001",
+      "summary": "Original scoring transformation and development reproduction target remain unresolved; the 130-gene requirement and same external specimens are retained.",
+      "source_document": "research/phase2/pcr001-methods-2026-12-02.md",
+      "source_sha256": "a830da499cfec32b3938d6313ece05c32244d9eebda73d976cebd2c22cc40c8a",
+      "source_ids": [
+        "research/phase2/pcr001-methods-2026-12-02.md"
+      ],
+      "classification": "reviewed_project_finding",
+      "limitations": [
+        "Published S8 correlation illustration does not define a portable score.",
+        "External response values remain masked."
+      ]
+    },
+    {
+      "stream": "PCR-002",
+      "summary": "The additional CDS1/CDS2 study does not supply a qualifying new PDAC organoid cohort.",
+      "source_document": "research/phase2/pcr002-pcr003-review-2026-12-02.md",
+      "source_sha256": "979138a2c4d588ea51f5a9b70b326ad5ae70192c1bfdb4f094b3d1cf44097b3a",
+      "source_ids": [
+        "research/phase2/pcr002-pcr003-review-2026-12-02.md"
+      ],
+      "classification": "reviewed_project_finding",
+      "limitations": [
+        "Retain the four-donor negative feasibility result.",
+        "Resource-version discrepancies and donor independence remain unresolved."
+      ]
+    },
+    {
+      "stream": "PCR-003",
+      "summary": "The alternate Dilly deposit is Table 8 rather than duplicate Table 1; evidence from other inhibitors cannot repair adagrasib-specific paired evaluability.",
+      "source_document": "research/phase2/pcr002-pcr003-review-2026-12-02.md",
+      "source_sha256": "979138a2c4d588ea51f5a9b70b326ad5ae70192c1bfdb4f094b3d1cf44097b3a",
+      "source_ids": [
+        "research/phase2/pcr002-pcr003-review-2026-12-02.md"
+      ],
+      "classification": "reviewed_project_finding",
+      "limitations": [
+        "Keep exposures separate.",
+        "Assay coverage, sensitivity and donor pairing are prerequisites."
+      ]
+    },
+    {
+      "stream": "PCR-004",
+      "summary": "Priority for source-method qualification moves to the Aronchik/Prism experiment mapping; replicate provenance remains unresolved before outcomes.",
+      "source_document": "research/phase2/pcr004-prism-qualification-2026-12-02.md",
+      "source_sha256": "6fe9f0aa0035a5a53aae26f224c386eb6d4ed7bda1d1a7de090174b5982e09fe",
+      "source_ids": [
+        "research/phase2/pcr004-prism-qualification-2026-12-02.md"
+      ],
+      "classification": "reviewed_project_finding",
+      "limitations": [
+        "Driehuis numerical reproduction remains blocked by missing inputs and provenance.",
+        "No numerical or alternate-method approval follows."
+      ]
+    },
+    {
+      "stream": "PCR-005",
+      "summary": "The archived computational benchmark is complete; the later theorem review changes attribution and retains a human-review requirement before external publication.",
+      "source_document": "research/phase2/pcr005-implications-2026-12-02.md",
+      "source_sha256": "49eaa6f487d1f604dec949d924b2d47eb2eee45bfba07f373a62e88ceddbe645",
+      "source_ids": [
+        "research/phase2/pcr005-implications-2026-12-02.md"
+      ],
+      "classification": "reviewed_project_finding",
+      "limitations": [
+        "No biological or clinical validation.",
+        "Do not rerun the original archived identity or claim novelty."
+      ]
+    }
+  ]
+}

@@ -46,3 +46,7 @@ directories must be new. Operate through the generated `control` command;
 editable-checkout CLI calls redirect to the frozen snapshot. Do not edit a
 snapshot or database to change a gate. A reviewed method change requires a new
 versioned runtime; preserve prior evidence.
+
+## Evidence-driven review stage
+
+The [review-stage design and operator guide](../research/phase2/automated-review-stage.md) describes bounded evidence packets, cited planning proposals, permitted metadata admission and explicit capability gates. The new source is not installed automatically; production reasoning remains blocked until its existing guarantees are verified.

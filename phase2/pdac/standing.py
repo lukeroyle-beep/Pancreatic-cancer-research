@@ -11,7 +11,7 @@ import subprocess
 import time
 from zoneinfo import ZoneInfo
 
-from . import admission, discovery, health, ledger, model_guard, runner
+from . import admission, discovery, health, ledger, model_guard, review, runner
 from .common import THREADS, atomic, digest, key_for, read
 
 LABEL = "uk.lukeroyle.pdac.standing.v1"
@@ -143,6 +143,14 @@ def recover_cycles(root, revision):
     return recovered
 
 
+def review_step(root, operation):
+    """Optional review failures cannot starve eligible deterministic work."""
+    try:
+        return operation(root)
+    except (ValueError, OSError, KeyError, TypeError, sqlite3.DatabaseError) as error:
+        return {"status": "review_fault", "reason": type(error).__name__, "model_calls": 0}
+
+
 def cycle(root, trigger="manual", force_discovery=False):
     with runner.exclusive(root / "cycle.lock") as fd:
         if fd is None: return {"status": "busy"}
@@ -181,10 +189,13 @@ def _cycle_locked(root, fd, trigger="manual", force_discovery=False):
                    "additional_spend_gbp": 0, "recovered_cycles": recovered_cycles}
         try:
             receipt["recovery"] = admission.recover_admissions(root)
+            receipt["review_admission"] = review_step(root, review.apply_pending)
             receipt["discovery"] = discovery.discover(root, force=force_discovery)
             receipt["advancement"] = discovery.advance(root)
             receipt["worker"] = runner.dispatch(root, extra_fds=(old_fd, fd))
             sync_results(root)
+            receipt["research_review"] = review_step(root, review.stage)
+            receipt["review_reasoning"] = review_step(root, review.run_pending)
             previous = read(root / "model-status.json")
             if time.time() - previous.get("checked_at", previous.get("observed_at", 0)) >= discovery.DAY:
                 model = model_guard.refresh(root)
@@ -240,6 +251,7 @@ def status(root):
         successor="standing-v1", last_successful_discovery_uk=uk_time(last), next_scan_due_uk=uk_time(due),
         schedule_interval_seconds=INTERVAL, schedule_dependency="logged-in awake Mac; next timer invocation may be delayed by sleep",
         model=read(root / "model-status.json"),
+        research_review=review_step(root, review.status),
         last_discovery_attempt=(read(root / "discovery/latest.json").get("status")
                                 if (root / "discovery/latest.json").is_file() else None),
         counts={"sources": sum(counts.values()), "new_leads": db.execute("SELECT count(*) FROM sources WHERE state='investigate'").fetchone()[0], "by_source_state": counts,
@@ -265,7 +277,7 @@ def status(root):
 def digest_week(root):
     state = status(root)
     iso = dt.datetime.now(dt.timezone.utc).isocalendar()
-    weekly = {"week": f"{iso.year}-W{iso.week:02}", "observed_uk": uk_time(time.time()), "counts": state["counts"], "streams": state["streams"], "decisions": state["decisions"], "last_discovery": state["last_successful_discovery_uk"], "next_action": state["next_autonomous_action"], "model_state": state["model"]["state"], "scope": "local cumulative status digest; no external message or scientific publication"}
+    weekly = {"week": f"{iso.year}-W{iso.week:02}", "observed_uk": uk_time(time.time()), "counts": state["counts"], "streams": state["streams"], "decisions": state["decisions"], "last_discovery": state["last_successful_discovery_uk"], "next_action": state["next_autonomous_action"], "model_state": state["model"]["state"], "research_review": state["research_review"], "scope": "local cumulative status digest; no external message or scientific publication"}
     atomic(root / "digests" / (weekly["week"] + ".json"), weekly)
 
 
@@ -458,6 +470,11 @@ def command(root, args):
     runner.verify_snapshot(root, require_execution=True)
     name = args.command
     if name == "status": return status(root)
+    if name == "review-status": return review.status(root)
+    if name == "review-import":
+        with runner.exclusive(root / "cycle.lock") as lock:
+            if lock is None: return {"status": "busy"}
+            return review.import_review(root, args.packet_id, review.read_response(args.response))
     if name in ("dispatch", "scheduled-cycle", "discover"):
         natural = name == "scheduled-cycle" and os.environ.get("XPC_SERVICE_NAME") == LABEL and os.getppid() == 1
         return cycle(root, trigger="launchd" if natural else "manual", force_discovery=name == "discover")
