@@ -1,0 +1,16 @@
+{
+  "public_consistency": {
+    "checks": 16,
+    "failures": [],
+    "original_local_receipts_checked": false,
+    "autonomous_execution_accepted": false,
+    "scope": "Retained evidence consistency only; no worker, network or scientific analysis executed"
+  },
+  "local_original_crosscheck": {
+    "checks": 53,
+    "failures": [],
+    "original_local_receipts_checked": true,
+    "autonomous_execution_accepted": false,
+    "scope": "Retained evidence consistency only; no worker, network or scientific analysis executed"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "source_id": "MED:42654112",
+  "doi": "10.3390/pharmaceutics18080995",
+  "primary_url": "https://www.mdpi.com/1999-4923/18/8/995",
+  "decisive_fields": {
+    "article_type": "Review",
+    "disease_scope": "oral squamous-cell carcinoma",
+    "Data Availability Statement": "States no new data were created or analysed"
+  },
+  "eligibility": "Does not supply independently measured donor-disjoint PDAC dependency evidence required by PCR-002",
+  "reopen_condition": "A separately identifiable measured PDAC dependency cohort with donor disjointness and usable rights",
+  "independently_checked": true,
+  "new_biological_result": false
+}
