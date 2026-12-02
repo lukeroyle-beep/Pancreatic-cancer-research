@@ -146,65 +146,72 @@ def recover_cycles(root, revision):
 def cycle(root, trigger="manual", force_discovery=False):
     with runner.exclusive(root / "cycle.lock") as fd:
         if fd is None: return {"status": "busy"}
-        config = runner.verify_snapshot(root, require_execution=True)
-        recovered_cycles = recover_cycles(root, config["source_revision"])
-        state = runner.status(root)
-        if state["paused"]: return {"status": "paused", "recovered_cycles": recovered_cycles}
-        old = Path(config["predecessor"])
-        if not (old / "dispatcher.lock").is_file():
-            raise ValueError("predecessor dispatcher lock unavailable")
-        # Shared exclusion with the known-good worker during pilot and rollback.
-        with runner.exclusive(old / "dispatcher.lock") as old_fd:
-            if old_fd is None: return {"status": "predecessor_busy"}
-            check_predecessor(root)
-            pre = health.probe(root)
-            atomic(root / "health/latest-cycle.json", pre)
-            if not pre["healthy"]:
-                db = discovery.connect(root)
-                with db: db.execute("INSERT INTO faults(observed,component,reason) VALUES(?,?,?)", (time.time(), "host_health", ",".join(pre["reasons"])))
-                db.close()
-                return {"status": "operationally_deferred", "reasons": pre["reasons"]}
-            db = discovery.connect(root)
-            with db:
-                identifier = db.execute("INSERT INTO cycles(started,trigger) VALUES(?,?)", (time.time(), trigger)).lastrowid
-            db.close()
-            receipt = {"cycle_id": identifier, "trigger": trigger, "started": time.time(),
-                       "source_revision": config["source_revision"], "model_calls": 0,
-                       "additional_spend_gbp": 0, "recovered_cycles": recovered_cycles}
-            try:
-                receipt["recovery"] = admission.recover_admissions(root)
-                receipt["discovery"] = discovery.discover(root, force=force_discovery)
-                receipt["advancement"] = discovery.advance(root)
-                receipt["worker"] = runner.dispatch(root, extra_fds=(old_fd, fd))
-                sync_results(root)
-                previous = read(root / "model-status.json")
-                if time.time() - previous.get("checked_at", previous.get("observed_at", 0)) >= discovery.DAY:
-                    model = model_guard.refresh(root)
-                    model["checked_at"] = time.time()
-                    atomic(root / "model-status.json", model)
-                discovery_state = receipt["discovery"]["status"]
-                worker_state = receipt["worker"]["status"]
-                if receipt["worker"].get("post_health") is False:
-                    receipt.update(status="operationally_deferred", reason="postflight_health")
-                elif worker_state in {"paused", "deferred", "other_research_busy", "busy"}:
-                    receipt.update(status="operationally_deferred", reason=worker_state)
-                elif discovery_state in {"unavailable", "partial", "partial_failure", "operationally_deferred"}:
-                    receipt.update(status="partial", reason=discovery_state)
-                else:
-                    receipt["status"] = "completed"
-            except Exception as error:
-                receipt.update(status="operational_fault", reason=type(error).__name__)
-                db = discovery.connect(root)
-                with db: db.execute("INSERT INTO faults(observed,component,reason) VALUES(?,?,?)", (time.time(), "cycle", type(error).__name__))
-                db.close()
-            receipt["finished"] = time.time()
-            atomic(root / "cycles" / (str(identifier) + ".json"), receipt)
-            db = discovery.connect(root)
-            with db: db.execute("UPDATE cycles SET finished=?,receipt=? WHERE id=?", (receipt["finished"], json.dumps(receipt), identifier))
-            db.close()
-            digest_week(root)
-            return receipt
+        return _cycle_locked(root, fd, trigger, force_discovery)
 
+
+def _cycle_locked(root, fd, trigger="manual", force_discovery=False):
+    """Internal cycle body; caller must retain the existing cycle exclusion."""
+    from .commissioning import blocked_reason
+    if blocked_reason(root):
+        return {"status": "paused", "reason": blocked_reason(root)}
+    config = runner.verify_snapshot(root, require_execution=True)
+    recovered_cycles = recover_cycles(root, config["source_revision"])
+    state = runner.status(root)
+    if state["paused"]: return {"status": "paused", "recovered_cycles": recovered_cycles}
+    old = Path(config["predecessor"])
+    if not (old / "dispatcher.lock").is_file():
+        raise ValueError("predecessor dispatcher lock unavailable")
+    # Shared exclusion with the known-good worker during pilot and rollback.
+    with runner.exclusive(old / "dispatcher.lock") as old_fd:
+        if old_fd is None: return {"status": "predecessor_busy"}
+        check_predecessor(root)
+        pre = health.probe(root)
+        atomic(root / "health/latest-cycle.json", pre)
+        if not pre["healthy"]:
+            db = discovery.connect(root)
+            with db: db.execute("INSERT INTO faults(observed,component,reason) VALUES(?,?,?)", (time.time(), "host_health", ",".join(pre["reasons"])))
+            db.close()
+            return {"status": "operationally_deferred", "reasons": pre["reasons"]}
+        db = discovery.connect(root)
+        with db:
+            identifier = db.execute("INSERT INTO cycles(started,trigger) VALUES(?,?)", (time.time(), trigger)).lastrowid
+        db.close()
+        receipt = {"cycle_id": identifier, "trigger": trigger, "started": time.time(),
+                   "source_revision": config["source_revision"], "model_calls": 0,
+                   "additional_spend_gbp": 0, "recovered_cycles": recovered_cycles}
+        try:
+            receipt["recovery"] = admission.recover_admissions(root)
+            receipt["discovery"] = discovery.discover(root, force=force_discovery)
+            receipt["advancement"] = discovery.advance(root)
+            receipt["worker"] = runner.dispatch(root, extra_fds=(old_fd, fd))
+            sync_results(root)
+            previous = read(root / "model-status.json")
+            if time.time() - previous.get("checked_at", previous.get("observed_at", 0)) >= discovery.DAY:
+                model = model_guard.refresh(root)
+                model["checked_at"] = time.time()
+                atomic(root / "model-status.json", model)
+            discovery_state = receipt["discovery"]["status"]
+            worker_state = receipt["worker"]["status"]
+            if receipt["worker"].get("post_health") is False:
+                receipt.update(status="operationally_deferred", reason="postflight_health")
+            elif worker_state in {"paused", "deferred", "other_research_busy", "busy"}:
+                receipt.update(status="operationally_deferred", reason=worker_state)
+            elif discovery_state in {"unavailable", "partial", "partial_failure", "operationally_deferred"}:
+                receipt.update(status="partial", reason=discovery_state)
+            else:
+                receipt["status"] = "completed"
+        except Exception as error:
+            receipt.update(status="operational_fault", reason=type(error).__name__)
+            db = discovery.connect(root)
+            with db: db.execute("INSERT INTO faults(observed,component,reason) VALUES(?,?,?)", (time.time(), "cycle", type(error).__name__))
+            db.close()
+        receipt["finished"] = time.time()
+        atomic(root / "cycles" / (str(identifier) + ".json"), receipt)
+        db = discovery.connect(root)
+        with db: db.execute("UPDATE cycles SET finished=?,receipt=? WHERE id=?", (receipt["finished"], json.dumps(receipt), identifier))
+        db.close()
+        digest_week(root)
+        return receipt
 
 def uk_time(timestamp):
     if not timestamp: return None
@@ -454,6 +461,12 @@ def command(root, args):
     if name in ("dispatch", "scheduled-cycle", "discover"):
         natural = name == "scheduled-cycle" and os.environ.get("XPC_SERVICE_NAME") == LABEL and os.getppid() == 1
         return cycle(root, trigger="launchd" if natural else "manual", force_discovery=name == "discover")
+    if name == "commission":
+        from .commissioning import commission
+        return commission(root, read(args.disposition))
+    if name == "commission-stop":
+        from .commissioning import stop
+        return stop(root)
     if name == "submit":
         return admission.admit_assignment(root, read(args.assignment))
     if name in ("pause", "stop"):

@@ -1,5 +1,10 @@
 # Five-stream plan, revision 1
 
+**Current handoff:** see the [2 December scientific milestone](milestone-2026-12-02.md)
+for the latest evidence, input priorities and installed-worker status. This
+revision-1 plan predates the retained successful archive pilot and standing
+worker activation; its launchd and acquisition status statements are historical.
+
 Effective 29 November 2026. This plan implements the existing four scientific
 gates in [research/README.md](../README.md). The user released the model-usage
 reserve blocker for implementation; that does not release real research jobs.

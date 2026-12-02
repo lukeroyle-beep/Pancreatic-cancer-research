@@ -41,31 +41,45 @@ def resources(root, group=None):
             "runtime_bytes": tree_bytes(root)}
 
 
+class MeasurementUnavailable(RuntimeError):
+    """Only allowlisted component and exception type; never raw command output."""
+    def __init__(self, component, error):
+        self.component = component
+        self.exception_type = type(error).__name__
+        super().__init__(component)
+
+
 def services():
-    html = command(["/usr/bin/curl", "--fail", "--silent", "--max-time", "8",
-                    "http://homeassistant.local/"])
-    vm = '"Home Assistant" {bed2196f-e139-45aa-8c78-c5885b358106}' in command([
-        "/Applications/VirtualBox.app/Contents/MacOS/VBoxManage", "list", "runningvms"])
-    log = Path.home() / "Library/Application Support/HomeGreenhouseCollector/collector.log"
-    with log.open("rb") as stream:
-        stream.seek(max(0, log.stat().st_size - 65536))
-        lines = stream.read().decode(errors="replace").splitlines()
-    last = None
-    for line in lines:
-        try:
-            item = json.loads(line)
-            if isinstance(item, dict) and "status" in item:
-                last = item
-        except ValueError:
-            pass
-    if last is None:
-        raise ValueError("collector unavailable")
-    age = time.time() - dt.datetime.fromisoformat(last["completedAt"].replace("Z", "+00:00")).timestamp()
-    collector_ok = (last.get("status") == "completed" and last.get("queuedBatches", 0) > 0
-                    and last.get("deliveredBatches") == last.get("queuedBatches") and 0 <= age <= 180)
-    return {"ha_ok": "home-assistant" in html.lower(), "vm_running": vm,
-            "ha_sha256": hashlib.sha256(html.encode()).hexdigest(),
-            "collector_ok": collector_ok, "collector_age_seconds": round(age, 3)}
+    component = "home_assistant_http"
+    try:
+        html = command(["/usr/bin/curl", "--fail", "--silent", "--max-time", "8",
+                        "http://homeassistant.local/"])
+        component = "home_assistant_vm"
+        vm = '"Home Assistant" {bed2196f-e139-45aa-8c78-c5885b358106}' in command([
+            "/Applications/VirtualBox.app/Contents/MacOS/VBoxManage", "list", "runningvms"])
+        component = "collector"
+        log = Path.home() / "Library/Application Support/HomeGreenhouseCollector/collector.log"
+        with log.open("rb") as stream:
+            stream.seek(max(0, log.stat().st_size - 65536))
+            lines = stream.read().decode(errors="replace").splitlines()
+        last = None
+        for line in lines:
+            try:
+                item = json.loads(line)
+                if isinstance(item, dict) and "status" in item:
+                    last = item
+            except ValueError:
+                pass
+        if last is None:
+            raise ValueError("collector unavailable")
+        age = time.time() - dt.datetime.fromisoformat(last["completedAt"].replace("Z", "+00:00")).timestamp()
+        collector_ok = (last.get("status") == "completed" and last.get("queuedBatches", 0) > 0
+                        and last.get("deliveredBatches") == last.get("queuedBatches") and 0 <= age <= 180)
+        return {"ha_ok": "home-assistant" in html.lower(), "vm_running": vm,
+                "ha_sha256": hashlib.sha256(html.encode()).hexdigest(),
+                "collector_ok": collector_ok, "collector_age_seconds": round(age, 3)}
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        raise MeasurementUnavailable(component, error) from None
 
 
 def research_processes():
@@ -88,9 +102,12 @@ def research_processes():
 
 def probe(root, group=None):
     result = {"observed_utc": dt.datetime.now(dt.timezone.utc).isoformat(), "healthy": False}
+    component = "resources"
     try:
         result.update(resources(root, group))
+        component = "services"
         result.update(services())
+        component = "research_processes"
         result["other_research"] = research_processes()
         reasons = []
         if result["free_bytes"] < MIN_FREE: reasons.append("storage_below_30GB")
@@ -101,6 +118,12 @@ def probe(root, group=None):
         if result["other_research"]: reasons.append("other_research_active")
         result["reasons"] = reasons
         result["healthy"] = not reasons
-    except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+    except MeasurementUnavailable as error:
+        result["measurement_failure"] = {"component": error.component,
+                                         "exception_type": error.exception_type}
+        result["reasons"] = ["health_measurement_unavailable"]
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        result["measurement_failure"] = {"component": component,
+                                         "exception_type": type(error).__name__}
         result["reasons"] = ["health_measurement_unavailable"]
     return result

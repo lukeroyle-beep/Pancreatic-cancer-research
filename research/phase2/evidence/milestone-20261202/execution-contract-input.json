@@ -1,0 +1,63 @@
+{
+  "objective": "Deliver a scientific evidence milestone across PCR-001 to PCR-005, independently review primary claims, diagnose and fixture-test worker repair while preserving production pauses, submit one consolidated draft PR.",
+  "semantic_intent": "execute",
+  "project": "Pancreatic Cancer Research",
+  "repository": "/private/tmp/pdac-evidence-milestone-20261202",
+  "context_candidates": [
+    {
+      "source": "Current user task, fetched main b7a2a58, AGENTS and standing mandate/runbook",
+      "authority": "canonical",
+      "available": true,
+      "verified": true,
+      "write_back_allowed": false,
+      "content_sha256": "d6930f916aa845c9e6af46c9ce2c5ade4ca2697e1458938225fb223627e19077"
+    }
+  ],
+  "constraints": [
+    "Preserve imports and prior reproductions",
+    "No new numerical science without review",
+    "No production changes or pause release",
+    "Mask external outcomes; retain donor and inhibitor distinctions",
+    "Zero additional spend; unattended model lane paused; shared 20 percent reserve",
+    "Owner retains merging and publication"
+  ],
+  "acceptance_criteria": [
+    "RNA uniqueness, lower bound and attainment mapped separately to primary literature and smallest unresolved implication",
+    "Driehuis feasibility advanced using exact methods and supplement inventory",
+    "Other biological leads reviewed for material changed evidence and reopening criteria",
+    "Live worker failing check identified; minimal cleanup repair tested including leader-first exit",
+    "Primary scientific claims independently reviewed; snapshot unchanged; consolidated draft PR"
+  ],
+  "expected_outputs": [
+    "Scientific milestone and evidence manifests",
+    "Minimal worker repair and fixture tests",
+    "One draft PR and consolidated decision package"
+  ],
+  "non_goals": [
+    "Held-out analyses",
+    "Sequence design, wet lab or synthesis",
+    "Deployment, pause release, merge or publication"
+  ],
+  "affected_systems": [
+    "Dedicated research worktree",
+    "Isolated fixture runtime"
+  ],
+  "plan_confirmed": true,
+  "execution_authority": {
+    "task_authorized": true,
+    "action_gate": {
+      "authorized": true,
+      "action_class": "external_reversible",
+      "scope": "/private/tmp/pdac-evidence-milestone-20261202",
+      "source": "User explicit request on 2 December 2026 for complete research milestone, isolated correction, branch and draft PR"
+    }
+  },
+  "rollback": [
+    "Revert branch commits; production remains unchanged"
+  ],
+  "test_plan": [
+    "Pinned Python pytest for affected code, fixture controls and full phase2 suite",
+    "Independent source/theorem review",
+    "Import manifest hash verification"
+  ]
+}

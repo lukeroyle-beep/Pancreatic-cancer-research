@@ -1,0 +1,213 @@
+{
+  "observed_at": "2026-12-02T08:32:51.694310+00:00",
+  "base_commit": "b7a2a58e4d75b9771271442e6d8435565881b0d7",
+  "scope": "Methods/source eligibility only, no biological computation, no outcome workbook download",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "swift": "6.4",
+    "phase1_changed": false
+  },
+  "seed": null,
+  "tiriac_s8": {
+    "source": {
+      "id": "supplemental-figures-22533064.pdf",
+      "url": "https://ndownloader.figshare.com/files/39996310",
+      "version_doi": "10.1158/2159-8290.22533064.v1",
+      "observed_at": "2026-11-29T15:02:29.773713+00:00",
+      "bytes": 28684461,
+      "sha256": "1a8d3529cd3f874c4909111e43da4ded15457afb9a3807c4da51090eebb98df6",
+      "provider_md5": "e1cef1bb26a979398ea5e8d15b44afd4",
+      "md5_match": true,
+      "scope": "Source PDF retrieval for programmatic S8 page isolation only; no response data table"
+    },
+    "fresh_source_hash_match": true,
+    "source_provider_md5_match": true,
+    "selected_page_one_based": 8,
+    "pages": 13,
+    "label_only_margin_scan": {
+      "local_path": "/private/tmp/pcr001-methods-20261202/labels.txt",
+      "size_bytes": 387,
+      "sha256": "3218fdf83711569bbaccc864d3f9b23981c0b9a1df3b4291bf0ebb1df5c50593"
+    },
+    "script": {
+      "local_path": "/private/tmp/pcr001-methods-20261202/locate.swift",
+      "size_bytes": 1572,
+      "sha256": "9c5709f948016edc5494903167cc72b6e1165fe8aad49ce00dd5b309397f0660"
+    },
+    "render": {
+      "local_path": "/private/tmp/pcr001-methods-20261202/s8.png",
+      "size_bytes": 646741,
+      "sha256": "c7abd38c827872b529de464a50b588fbbfb6bfc1c23b006c27430bc114f3ef42"
+    },
+    "extracted_pdf": {
+      "local_path": "/private/tmp/pcr001-methods-20261202/s8.pdf",
+      "size_bytes": 930594,
+      "sha256": "851fabe3f91c8586985025247eeb5519e04730aad20ed22db6aa9b802de0fd62"
+    },
+    "execution": "CLANG_MODULE_CACHE_PATH=/tmp/pcr001-swift-module-cache /usr/bin/swift /private/tmp/pcr001-methods-20261202/locate.swift",
+    "method": "Full-page thumbnails transiently rendered for Vision OCR with top/bottom15 percent ROI. Only uniquely identified S8 saved and visually viewed. Illustrative development scatter visible but not digitised. Other full-page figures unviewed.",
+    "failures": [
+      "Initial Swift cache /private/tmp versus /tmp alias clash, exit139; reused original path spelling.",
+      "Sandbox Vision invocation raised nilError; approved CPU-only local recognition succeeded."
+    ],
+    "unresolved": [
+      "log offset and score scale",
+      "z-score reference and SD convention",
+      "published scalar development target",
+      "exact development donor/sample intersection"
+    ]
+  },
+  "source_retrievals": [
+    {
+      "file": "chan-cds1-cds2-2025.pdf",
+      "url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/f7d2f327-8fde-44aa-b09e-67aa11ffa9e0/content",
+      "observed_at": "2026-12-02T08:28:17.556044+00:00",
+      "status": 200,
+      "content_type": "application/pdf;charset=UTF-8",
+      "bytes": 6971065,
+      "sha256": "99f472deb32ed3dc393187dc1ae476f50099b1ca455a97f5ffb557e4db8bad51",
+      "semantic_status": "verified_source"
+    },
+    {
+      "file": "daraxonrasib-article.html",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472880/",
+      "observed_at": "2026-12-02T08:28:18.416886+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 21399,
+      "sha256": "d00c1e8db9d2480f60a67ca00113dc2b12b7a904044f39d452eb43bbcd1a3c70",
+      "semantic_status": "failed_challenge",
+      "reason": "HTTP200 is Google reCAPTCHA HTML, not article content; claims checked against web-reader primary PMC methods and supplement inventory"
+    },
+    {
+      "file": "geo-GSE194249.soft",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194249&targ=self&form=text&view=brief",
+      "observed_at": "2026-12-02T08:28:18.592232+00:00",
+      "status": 200,
+      "content_type": "geo/text",
+      "bytes": 6004,
+      "sha256": "b9c38e5396e288daa2762bb2f6aa89a77ce873b249c0582b3396cecf2176299a",
+      "semantic_status": "verified_source"
+    },
+    {
+      "file": "signature-commit.json",
+      "url": "https://api.github.com/repos/adeschen/SignatureHeatmap/commits/main",
+      "observed_at": "2026-12-02T08:28:18.983933+00:00",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 5090,
+      "sha256": "18f33ab39d6624129481b3b54a8db5a7b6ee5d43ef9128c270f94972f85da38d",
+      "commit": "cdc1a3dac6c0ad7d983cee1e6822bdb0dec44e46",
+      "semantic_status": "verified_source"
+    }
+  ],
+  "figshare_metadata": [
+    {
+      "local_path": "/private/tmp/pcr-biological-metadata-20261202/figshare-32699721-v1.json",
+      "size_bytes": 15456,
+      "sha256": "c2a50c4cb51b7f7717e62f3494546bb02163602ca3b84085b08a1094705d2cbf",
+      "url": "https://api.figshare.com/v2/articles/32699721/versions/1",
+      "article_id": 32699721,
+      "version": 1,
+      "title": "Supplemental Table 1 from Mechanisms of Resistance to Oncogenic KRAS Inhibition in Pancreatic Cancer",
+      "doi": "10.1158/2159-8290.32699721",
+      "parent_doi": "10.1158/2159-8290.CD-24-0177",
+      "license": {
+        "value": 52,
+        "name": "CC BY",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "files": [
+        {
+          "id": 65619009,
+          "name": "cd-24-0177_supplemental_table_1_suppst1.xlsx",
+          "size": 19979,
+          "computed_md5": "1e64a9785233ad0bd9ce57b52699a455"
+        }
+      ],
+      "workbook_downloaded": false
+    },
+    {
+      "local_path": "/private/tmp/pcr-biological-metadata-20261202/figshare-32699694-v1.json",
+      "size_bytes": 15366,
+      "sha256": "f2eb01458e59a1f9b09b142e551a1191d9248f241ed0c9425a44ef02b052a48b",
+      "url": "https://api.figshare.com/v2/articles/32699694/versions/1",
+      "article_id": 32699694,
+      "version": 1,
+      "title": "Supplemental Table 8 from Mechanisms of Resistance to Oncogenic KRAS Inhibition in Pancreatic Cancer",
+      "doi": "10.1158/2159-8290.32699694",
+      "parent_doi": "10.1158/2159-8290.CD-24-0177",
+      "license": {
+        "value": 52,
+        "name": "CC BY",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "files": [
+        {
+          "id": 65618979,
+          "name": "cd-24-0177_supplemental_table_8_suppst8.xlsx",
+          "size": 11956,
+          "computed_md5": "32f056c0f96a3cd77ea56ce96c48fdb9"
+        }
+      ],
+      "workbook_downloaded": false
+    }
+  ],
+  "source_code_review": [
+    {
+      "local_path": "/private/tmp/pcr001-methods-20261202/Heatmap_internal.R",
+      "size_bytes": 6832,
+      "sha256": "333b49172a58f05372c9a4716c1f335847956ade852f9bfafe070e8e7e257423",
+      "path": "R/Heatmap_internal.R",
+      "repository": "adeschen/SignatureHeatmap",
+      "commit": "cdc1a3dac6c0ad7d983cee1e6822bdb0dec44e46",
+      "provider_git_blob_sha1": "a4a904a0f8c8cfb2579881ea6dc356e8dd4367c7",
+      "note": "Connector text materialization for review; SHA256 identifies local text, provider Git blob identifies exact original bytes. Not executed or imported."
+    },
+    {
+      "local_path": "/private/tmp/pcr001-methods-20261202/SignatureHeatmap.R",
+      "size_bytes": 6857,
+      "sha256": "548707e4e5df8b624a41aceab7131ddc8316dc090516bbcd695b3e1173cab7f0",
+      "path": "R/SignatureHeatmap.R",
+      "repository": "adeschen/SignatureHeatmap",
+      "commit": "cdc1a3dac6c0ad7d983cee1e6822bdb0dec44e46",
+      "provider_git_blob_sha1": "a488fb20f68764e4ecea01bb9beff2df5a5087f1",
+      "note": "Connector text materialization for review; SHA256 identifies local text, provider Git blob identifies exact original bytes. Not executed or imported."
+    }
+  ],
+  "web_primary_reviews": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472880/",
+      "locators": [
+        "Methods: Circulating tumor DNA assessment in patients with acquired resistance",
+        "Supplementary Tables1-5 descriptions",
+        "Data Availability Statement"
+      ],
+      "reason": "New daraxonrasib candidate fails locked adagrasib exposure criterion; no tables downloaded."
+    },
+    {
+      "url": "https://www.nature.com/articles/s41467-026-78133-4",
+      "locator": "Figure7 legend",
+      "status": "Independently verified primary publisher search reader: Figure 7 legend and Methods Cell-based ERK and AKT phosphorylation assays; direct open/find requests failed and that limitation is retained.",
+      "independent_review": "biological-independent-review.json",
+      "review_queries": [
+        "\"s41467-026-78133-4\" \"HEK293\"",
+        "\"s41467-026-78133-4\" \"Fig. 7\""
+      ]
+    }
+  ],
+  "queries": [
+    "Tiriac 2018 pancreatic organoids pharmacotranscriptomic signature z-score S8 gemcitabine scoring code",
+    "\"CD-18-0349\" \"signature\" \"github\"",
+    "\"Tiriac\" \"signature\" \"Supplementary Figure S8\"",
+    "\"GSE194249\" \"unfiltered\" expression",
+    "CDS1 CDS2 pancreatic organoid CRISPR independent donor dependency 2026",
+    "\"The synthetic lethal interaction between CDS1 and CDS2\" nature2025",
+    "Dilly KRAS pancreatic resistance paired baseline progression adagrasib2026 H95",
+    "\"Dilly\" \"32699694\"",
+    "\"KRAS\" \"H95\" \"adagrasib\" \"pancreatic\" \"2026\" resistance paired"
+  ],
+  "coverage": "Named primary records and directly linked methods; not systematic or exhaustive; failed direct fetches remain explicit.",
+  "next_unmasked_analysis_authorized": false
+}

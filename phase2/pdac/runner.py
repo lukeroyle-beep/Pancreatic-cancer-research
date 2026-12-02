@@ -125,6 +125,10 @@ def status(root):
               "worker_seconds": db.execute("SELECT COALESCE(SUM(elapsed),0) FROM attempts").fetchone()[0],
               "additional_spend_gbp": 0, "unattended_model_calls": 0}
     db.close()
+    from .commissioning import blocked_reason
+    hold = blocked_reason(root)
+    if hold:
+        result.update(paused=True, pause_reason=hold)
     return result
 
 
@@ -136,6 +140,9 @@ def pause(root, reason="operator_pause"):
 
 
 def resume(root, release=None):
+    from .commissioning import blocked_reason
+    if blocked_reason(root):
+        raise ValueError("commissioning hold requires separate review; ordinary resume is blocked")
     config = verify_snapshot(root, require_execution=True)
     db = ledger.connect(root)
     if config["mode"] == "real" and ledger.setting(db, "released") != "1":
@@ -150,13 +157,37 @@ def resume(root, release=None):
 
 
 def terminate(child):
-    if child.poll() is None:
-        os.killpg(child.pid, signal.SIGTERM)
+    # Popen uses start_new_session=True: the owned group can outlive its leader.
+    # Reaping that leader is not evidence that all descendants have stopped.
+    def group_exists():
+        child.poll()  # Reap our leader, so it cannot keep an otherwise empty group.
         try:
-            child.wait(timeout=5)
-        except subprocess.TimeoutExpired:
-            os.killpg(child.pid, signal.SIGKILL)
-            child.wait(timeout=5)
+            os.killpg(child.pid, 0)
+            return True
+        except ProcessLookupError:
+            return False
+
+    def send(sig):
+        try:
+            os.killpg(child.pid, sig)
+        except ProcessLookupError:
+            pass  # The last process may exit between the probe and signal.
+
+    def wait_group(seconds):
+        deadline = time.monotonic() + seconds
+        while group_exists():
+            if time.monotonic() >= deadline:
+                return False
+            time.sleep(0.05)
+        return True
+
+    if group_exists():
+        send(signal.SIGTERM)
+        if not wait_group(5):
+            send(signal.SIGKILL)
+            if not wait_group(5):
+                raise subprocess.TimeoutExpired("owned_process_group_cleanup", 10)
+    child.wait(timeout=5)
 
 
 def dispatch(root, extra_fds=()):
@@ -165,6 +196,9 @@ def dispatch(root, extra_fds=()):
         if lock_fd is None:
             return {"status": "busy"}
         config = verify_snapshot(root, require_execution=True)
+        from .commissioning import blocked_reason
+        if blocked_reason(root):
+            return {"status": "paused", "reason": blocked_reason(root)}
         db = ledger.connect(root)
         try:
             if ledger.setting(db, "paused") != "0":
@@ -196,12 +230,14 @@ def dispatch(root, extra_fds=()):
 
 
 def run_claim(root, config, db, inherited_fds):
+    from .commissioning import metadata_claim_only
+    expected_key = metadata_claim_only(root, db)
     pre = health.probe(root)
     atomic(root / "health/latest-pre.json", pre)
     if not pre["healthy"]:
         pause(root, "preflight_health")
         return {"status": "deferred", "reasons": pre["reasons"]}
-    row = ledger.claim(db)
+    row = ledger.claim(db, expected_key=expected_key)
     if row is None:
         return {"status": "idle"}
     key = row["key"]
@@ -264,8 +300,13 @@ def run_claim(root, config, db, inherited_fds):
     except (OSError, ValueError, subprocess.SubprocessError):
         interrupted = "runtime_or_health_measurement_error"
     finally:
-        if child is not None: terminate(child)
-        signal.signal(signal.SIGTERM, old_handler)
+        try:
+            if child is not None:
+                terminate(child)
+        except (OSError, subprocess.SubprocessError):
+            interrupted = "process_group_cleanup_failed"
+        finally:
+            signal.signal(signal.SIGTERM, old_handler)
     post = health.probe(root)
     atomic(root / "health/latest-post.json", post)
     atomic(root / "health" / (key + f"-{attempt}.json"), {"pre": pre, "post": post})

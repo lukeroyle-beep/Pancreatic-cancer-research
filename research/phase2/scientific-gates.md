@@ -1,5 +1,10 @@
 # Phase 2 scientific gates
 
+**Current review, 2 December 2026:** the [five-stream scientific milestone](milestone-2026-12-02.md)
+records newer primary-source findings, completed RNA implications and current
+worker pauses. Read it alongside the gate requirements below. The 29 November
+observations remain historical evidence; they are not the current worker status.
+
 Metadata/source review on 29 November 2026. Baseline: merged audit commit
 `c34d7fdf1b6be26cf4923bf7ebb81688e1db10c6`, preserved in main
 `b9831327c716a243c8f1837219733afd59623c44`. This is a bounded source review and

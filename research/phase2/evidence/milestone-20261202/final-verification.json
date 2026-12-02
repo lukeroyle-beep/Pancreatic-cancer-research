@@ -1,0 +1,12 @@
+{
+  "observed_utc": "2026-12-02T09:17:29.296082+00:00",
+  "command": "/Users/lukesmacminim41/Research/environments/phase1/bin/python -B research/phase2/evidence/milestone-20261202/verify_receipts.py",
+  "verifier_sha256": "8767330b3fae3a28eee9f42781443a8b2c60d0a66c171fd94484caf193a954e3",
+  "result": {
+    "imported_files": 142,
+    "checks": 206,
+    "failures": [],
+    "interpretation": "Identity checks only; not a repeated proof or biological analysis"
+  },
+  "scope": "Hash-bound imports, historical original worker checkpoint, current independently reviewed scientific reports and final tested source. No scientific analysis or production execution."
+}

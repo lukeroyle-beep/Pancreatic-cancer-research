@@ -1,0 +1,136 @@
+{
+  "archive_sha256": "a0569f953c9c4c1ee32d5905c9fe007a947e281de9b72c442033491a27721301",
+  "archive_bytes": 2424693,
+  "report_equal": true,
+  "open_count_reader": 34,
+  "open_count_total": 65,
+  "all_opened_members_allowlisted": true,
+  "counts": [
+    {
+      "name": "Singh_EDF8/Singh_EDF_8 c,d synergy plots.prism",
+      "sheet_count": 4,
+      "schema_groups": [
+        {
+          "format": "grouped",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8 a,c.prism",
+      "sheet_count": 12,
+      "schema_groups": [
+        {
+          "format": "view",
+          "data_format": "text",
+          "replicate_slots": null,
+          "count": 3
+        },
+        {
+          "format": "view",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "count": 6
+        },
+        {
+          "format": "xy",
+          "data_format": "y_replicates",
+          "replicate_slots": 4,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8 b,d.prism",
+      "sheet_count": 12,
+      "schema_groups": [
+        {
+          "format": "view",
+          "data_format": "text",
+          "replicate_slots": null,
+          "count": 3
+        },
+        {
+          "format": "view",
+          "data_format": "y_single",
+          "replicate_slots": null,
+          "count": 6
+        },
+        {
+          "format": "xy",
+          "data_format": "y_replicates",
+          "replicate_slots": 4,
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "reviewer": "independent RNA/source-review agent",
+  "reviewed_at_utc": "2026-12-02",
+  "status": "PASS for bounded schema qualification only",
+  "reviewed_files": [
+    {
+      "path": "research/phase2/inspect_prism_metadata.py",
+      "sha256": "a8e05bd8709b27136e008b12ef9f151f974e165f319c4fc3acdf744467771cbf"
+    },
+    {
+      "path": "research/phase2/test_prism_metadata.py",
+      "sha256": "75dae73636183e8fceecc95654cbc85d23697b851c46a1635f26cef9a6cd302d"
+    },
+    {
+      "path": "research/phase2/pcr004-prism-qualification-2026-12-02.md",
+      "sha256": "6fe9f0aa0035a5a53aae26f224c386eb6d4ed7bda1d1a7de090174b5982e09fe"
+    },
+    {
+      "path": "research/phase2/evidence/milestone-20261202/pcr004-prism-schema.json",
+      "sha256": "610a791088b97a1ebc1048a9d7a932972a26751f2f41c25a8cc795c71b7a11c7"
+    }
+  ],
+  "environment": {
+    "python_executable": "/Users/lukesmacminim41/Research/environments/phase1/bin/python",
+    "python_version": "3.13.15"
+  },
+  "verification": [
+    "Read source and fixture code; reran fixtures on unchanged Phase 1 Python: 2 passed in 0.03s.",
+    "Verified outer archive SHA-256 and byte count before inspection; independently verified each selected Prism member SHA-256 and byte count.",
+    "Wrapped ZipFile.open with an exact observed-path allowlist and explicit rejection of data.csv, data/sets, analyses and graphs; reader output equals committed schema receipt.",
+    "Performed a separate metadata parse and grouping of sheet format/dataFormat/replicatesCount; 31 additional allowed opens (no document reads in recount).",
+    "Confirmed addendum distinguishes four storage slots from four biological replicates or two experiments times two wells; fitted views are not additional measurements.",
+    "Confirmed no change to worker catalog, source outcome arrays, fitted outputs, graphs, experimental work or numerical protocol is implied."
+  ],
+  "commands": [
+    "/Users/lukesmacminim41/Research/environments/phase1/bin/python -B -m pytest research/phase2/test_prism_metadata.py -q -p no:cacheprovider",
+    "Independent inline Python audit: assert outer hash/size; import reader; intercept ZipFile.open; compare inspect output with receipt; independently read listed sheet.json metadata and count table format/dataFormat/replicatesCount."
+  ],
+  "source_format_review": {
+    "queries": [
+      "site.graphpad.com prism file format data sets json schema .prism",
+      "site.graphpad.com \"data/sets\" prism",
+      "site.graphpad.com \"replicatesCount\"",
+      "site.graphpad.com \"sheet.json\""
+    ],
+    "sources": [
+      {
+        "url": "https://www.graphpad.com/guides/prism/latest/user-guide/prism_file_format.htm",
+        "locator": "More Open, More Accessible",
+        "finding": "Primary vendor documentation describes CSV measurements and JSON analysis parameters/results inside the bundle; it does not establish data/sets as a label-only schema."
+      },
+      {
+        "url": "https://www.graphpad.com/guides/prism/latest/user-guide/adddatasetstograph.htm",
+        "locator": "Key points about plotting data sets",
+        "finding": "Primary vendor documentation permits curves as data sets and graphs with multiple source tables; dataset-reference count is not biological replication."
+      }
+    ],
+    "negative_result": "No primary specification for the exact data/sets or replicatesCount JSON fields was found in these bounded searches. No data/sets member was opened."
+  },
+  "unresolved": [
+    "The four slots cannot be mapped to experiment identifiers, plates, wells or the displayed panel from the selected schema.",
+    "The two independent experiments stated by the published caption do not identify which slots represent technical wells, experiments, empty capacity or another grouping.",
+    "A known metadata pathname is not a general guarantee that an arbitrary file of that name contains no outcomes; this receipt is bound to the verified archive identity.",
+    "The guarded rerun independently establishes its own read boundary; it does not instrument the earlier exploratory inspection retrospectively."
+  ],
+  "smallest_next_source_requirement": "Obtain an existing source-provided experiment/plate/well-to-replicate mapping for the six original tables, including displayed-experiment ID and panel mapping; alternatively first establish an authoritative label-only schema for exact JSON paths, then inspect only those fields. A schema without study labels cannot resolve biological provenance.",
+  "scientific_result": "No numerical biological result or inferred synergy endpoint. Outcome access and numerical execution remain gated."
+}

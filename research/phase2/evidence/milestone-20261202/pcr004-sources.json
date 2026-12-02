@@ -1,0 +1,651 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "kind": "source_qualification_only",
+  "science_executed": false,
+  "raw_or_held_out_outcomes_analyzed": false,
+  "published_control_value_read": {
+    "file": "pnas.1911273116.sd02.pdf",
+    "page": 43,
+    "group": "T1; MK-1775:Gemcitabine",
+    "field": "median_DELTA_fAUC",
+    "printed_value": "0.0111",
+    "status": "not_reproduced"
+  },
+  "environment": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.4",
+    "pdf": "Apple PDFKit through Swift; exact selected pages and page renders",
+    "seed": null
+  },
+  "files": [
+    {
+      "local_name": "article.html",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6936689/",
+      "bytes": 227758,
+      "sha256": "a1ac4caf2d139d10a5101cbbf191e4976b87e403f20ddfc7333b9c514f3b0cb5",
+      "receipt_time_utc": "2026-12-02T08:23:54.378997+00:00",
+      "response_class": "complete_source"
+    },
+    {
+      "local_name": "biostudies.json",
+      "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC6936689",
+      "bytes": 12007,
+      "sha256": "6f8069622c4d483ceb76ddd5ee5d84d7b3335f1ff1566ccdd2daea23699361a9",
+      "receipt_time_utc": "2026-12-02T08:25:28.243563+00:00",
+      "response_class": "complete_source"
+    },
+    {
+      "local_name": "appendix-biostudies.pdf",
+      "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC6936689/pnas.1911273116.sapp.pdf",
+      "bytes": 16722052,
+      "sha256": "9142c5fb5765424fee145063bdab27c0706a2fe9368efde187cae3a2d579c0ee",
+      "receipt_time_utc": "2026-12-02T08:26:46.521498+00:00",
+      "response_class": "complete_source"
+    },
+    {
+      "local_name": "modelling-biostudies.pdf",
+      "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC6936689/pnas.1911273116.sd02.pdf",
+      "bytes": 4662792,
+      "sha256": "d2cec6470cfb60065520fc4e8f1f9776671f1e6b7d1b748e76f7c8f66f9e317c",
+      "receipt_time_utc": "2026-12-02T08:26:42.918635+00:00",
+      "response_class": "complete_source"
+    },
+    {
+      "local_name": "europepmc-supplements",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6936689/supplementaryFiles",
+      "bytes": 296,
+      "sha256": "a14a099465f9879c14b32fa538eeab9ad32cd4cd462eb97ac1a889a3f6134f7a",
+      "receipt_time_utc": "2026-12-02T08:25:28.030366+00:00",
+      "response_class": "non_OA_API_error"
+    },
+    {
+      "local_name": "pancreas-github-tree.json",
+      "url": "https://api.github.com/repos/UMCUGenetics/Pancreas_biobank/git/trees/master?recursive=1",
+      "bytes": 2013,
+      "sha256": "4d84f7aa344e8633db9a178b6e5b6f4e6e4417db8d3aabc4fb2260d978b0901e",
+      "receipt_time_utc": "2026-12-02T08:28:35.740518+00:00",
+      "response_class": "complete_source"
+    },
+    {
+      "local_name": "gdsc-glossary.pdf",
+      "url": "https://gdsc-combinations.depmap.sanger.ac.uk/downloads/glossary.pdf",
+      "bytes": 84942,
+      "sha256": "601c38c53944f3e819627065920c9620a97c35e92ccf348341ca2a640bd584e9",
+      "receipt_time_utc": "2026-12-02T08:29:37.142982+00:00",
+      "response_class": "complete_source"
+    },
+    {
+      "local_name": "next-lead.html",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472880/",
+      "bytes": 320412,
+      "sha256": "a136e422f3909c3e45f2c006f55e3a88ce2dca78b5fa24f1e0f0438f1b5229fe",
+      "receipt_time_utc": "2026-12-02T08:29:36.986445+00:00",
+      "response_class": "complete_source"
+    },
+    {
+      "local_name": "next-biostudies.json",
+      "url": "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC13472880",
+      "bytes": 20977,
+      "sha256": "dec184c579fc376ff28a83261df588f815d524eb868f5352d2c17fb068971dd7",
+      "receipt_time_utc": "2026-12-02T08:30:22.424501+00:00",
+      "response_class": "complete_source"
+    },
+    {
+      "local_name": "next-extended8.zip",
+      "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC13472880/41591_2026_4537_MOESM15_ESM.zip",
+      "bytes": 2424693,
+      "sha256": "a0569f953c9c4c1ee32d5905c9fe007a947e281de9b72c442033491a27721301",
+      "receipt_time_utc": "2026-12-02T08:30:48.381839+00:00",
+      "response_class": "complete_source"
+    },
+    {
+      "local_name": "pancreas-github-commit.json",
+      "url": "https://api.github.com/repos/UMCUGenetics/Pancreas_biobank/commits/master",
+      "bytes": 82958,
+      "sha256": "bc6fda534bda6e7ad7a2297ed608b509decbec4b5dbd3307d34acca93c715710",
+      "receipt_time_utc": "2026-12-02T08:42:58.091682+00:00",
+      "response_class": "complete_source_code_commit_metadata"
+    }
+  ],
+  "next_archive_members": [
+    {
+      "name": "Singh_EDF8/",
+      "uncompressed_bytes": 0,
+      "crc32": "00000000"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8c HPAC Parental Western.jpg",
+      "uncompressed_bytes": 202905,
+      "crc32": "61d27ecd"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8c HPAC Parental Western.jpg",
+      "uncompressed_bytes": 226,
+      "crc32": "89a94409"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8d HPAC Parental Western.jpg",
+      "uncompressed_bytes": 275067,
+      "crc32": "c7a25d40"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8d HPAC Parental Western.jpg",
+      "uncompressed_bytes": 226,
+      "crc32": "86c7c87b"
+    },
+    {
+      "name": "Singh_EDF8/.DS_Store",
+      "uncompressed_bytes": 8196,
+      "crc32": "11ca18d7"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._.DS_Store",
+      "uncompressed_bytes": 120,
+      "crc32": "38c0880b"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8e_corrected.prism",
+      "uncompressed_bytes": 113212,
+      "crc32": "305648ea"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8e_corrected.prism",
+      "uncompressed_bytes": 481,
+      "crc32": "46700118"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8 c,d synergy plots.prism",
+      "uncompressed_bytes": 88131,
+      "crc32": "e6c16282"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8 c,d synergy plots.prism",
+      "uncompressed_bytes": 465,
+      "crc32": "7880474d"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8g.prism",
+      "uncompressed_bytes": 47375,
+      "crc32": "d3ab9c94"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8g.prism",
+      "uncompressed_bytes": 176,
+      "crc32": "689c047c"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8 a,c.prism",
+      "uncompressed_bytes": 798438,
+      "crc32": "266d4a02"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8 a,c.prism",
+      "uncompressed_bytes": 481,
+      "crc32": "5e5ccdac"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8d HPAC Resistant Western.jpg",
+      "uncompressed_bytes": 257286,
+      "crc32": "4ebb1aed"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8d HPAC Resistant Western.jpg",
+      "uncompressed_bytes": 226,
+      "crc32": "79060458"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8f.prism",
+      "uncompressed_bytes": 74008,
+      "crc32": "af935d7e"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8f.prism",
+      "uncompressed_bytes": 276,
+      "crc32": "8711bf2d"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8c HPAC Resistant Western.jpg",
+      "uncompressed_bytes": 228560,
+      "crc32": "24cc7799"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8c HPAC Resistant Western.jpg",
+      "uncompressed_bytes": 226,
+      "crc32": "0781048e"
+    },
+    {
+      "name": "Singh_EDF8/Singh_EDF_8 b,d.prism",
+      "uncompressed_bytes": 770071,
+      "crc32": "461b5e62"
+    },
+    {
+      "name": "__MACOSX/Singh_EDF8/._Singh_EDF_8 b,d.prism",
+      "uncompressed_bytes": 465,
+      "crc32": "03554f71"
+    }
+  ],
+  "files_not_opened": [
+    "pnas.1911273116.sd01.xlsx",
+    "numerical content of all next_archive_members"
+  ],
+  "failed_routes": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6936689/bin/pnas.1911273116.sapp.pdf",
+      "result": "404 obsolete route"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/6936689/bin/pnas.1911273116.sapp.pdf",
+      "result": "HTML preparing-download challenge, not PDF"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/6936689/bin/pnas.1911273116.sd02.pdf",
+      "result": "HTML preparing-download challenge, not PDF"
+    },
+    {
+      "url": "https://www.pnas.org/doi/suppl/10.1073/pnas.1911273116/suppl_file/pnas.1911273116.sapp.pdf",
+      "result": "403"
+    },
+    {
+      "url": "https://www.pnas.org/doi/suppl/10.1073/pnas.1911273116/suppl_file/pnas.1911273116.sd02.pdf",
+      "result": "403/HTML"
+    }
+  ],
+  "commands": [
+    "curl --fail --location --max-time 40 URL --output FILE",
+    "swift -module-cache-path SCRATCH/module-cache SCRATCH/read-method-pages.swift",
+    "Python hashlib.sha256(Path(FILE).read_bytes()).hexdigest()",
+    "Python zipfile.ZipFile(FILE).infolist(); no member extraction",
+    "Read exact pinned raw.githubusercontent.com source URLs; no R interpreter invoked",
+    "Python git-blob SHA1: hashlib.sha1(b\"blob \"+str(len(bytes)).encode()+b\"\\0\"+bytes); compare tree blob IDs",
+    "Full source reading plus case-insensitive regex search; no referenced dataset fetched"
+  ],
+  "bounded_search_terms": [
+    "pnas.1911273116.sapp.pdf",
+    "pnas.1911273116.sd02.pdf",
+    "dfSyn_GDSC_Org_Panc_28Jan19_1201.csv",
+    "HUB_Org_Panc_28Jan19",
+    "SYNERGY_EXP_fAUC GDSC",
+    "Pancreas_biobank drug combination"
+  ],
+  "future_dispatch": "blocked pending exact input/method/rights/replicate qualification and review",
+  "pinned_code_review": {
+    "commit": "a177dc53bd807fea4060208e0e7522c09d967229",
+    "scope": "All six complete R source bodies read without execution; file identities verified against pinned Git tree",
+    "code_executed": false,
+    "referenced_data_fetched": false,
+    "query_endpoints_contacted": false,
+    "licence_decision_made": false,
+    "files": [
+      {
+        "path": "GATA6_characterization.R",
+        "url": "https://raw.githubusercontent.com/UMCUGenetics/Pancreas_biobank/a177dc53bd807fea4060208e0e7522c09d967229/GATA6_characterization.R",
+        "tree_commit": "a177dc53bd807fea4060208e0e7522c09d967229",
+        "git_blob_sha": "5b96281d3a18abf91888d110cee731eff78663aa",
+        "git_blob_verified": true,
+        "bytes": 9702,
+        "sha256": "85173e217d1867c76b8e4ba1684ad858bf0a6919b9bbdea90ef82974605285de",
+        "retrieved_utc": "2026-12-02T08:37:30.295055+00:00",
+        "line_count": 240,
+        "findings": [
+          {
+            "lines": [
+              18,
+              18
+            ],
+            "kind": "local_input",
+            "value": "sato_et_al/mmc4.xlsx; Sheet2"
+          },
+          {
+            "lines": [
+              37,
+              86
+            ],
+            "function": "plotGATA6",
+            "scope": "expression by culture medium"
+          },
+          {
+            "lines": [
+              90,
+              133
+            ],
+            "function": "query_GATA6copynumber_SU2C",
+            "scope": "gene copy-number SPARQL; unresolved endpoint and auth_options; graph identifiers are not dataset download URLs"
+          }
+        ],
+        "search_match_counts": {
+          "synerg": 0,
+          "dfSyn": 0,
+          "HUB_Org_Panc": 0,
+          "fAUC": 0,
+          "bliss": 0,
+          "anchor": 0,
+          "Trametinib": 0,
+          "Gemcitabine": 0,
+          "\\bintegrate\\s*\\(": 0,
+          "\\bnls\\s*\\(": 0
+        }
+      },
+      {
+        "path": "MTAP_characterization.R",
+        "url": "https://raw.githubusercontent.com/UMCUGenetics/Pancreas_biobank/a177dc53bd807fea4060208e0e7522c09d967229/MTAP_characterization.R",
+        "tree_commit": "a177dc53bd807fea4060208e0e7522c09d967229",
+        "git_blob_sha": "0bfd6c8c84bbbcd1e0eac10fb599d622fe879466",
+        "git_blob_verified": true,
+        "bytes": 21233,
+        "sha256": "f50df28395d2212ad8c9f2d33022466f542e70d33fbed9d2485ac5dc7e7aa211",
+        "retrieved_utc": "2026-12-02T08:37:30.518524+00:00",
+        "line_count": 465,
+        "findings": [
+          {
+            "lines": [
+              6,
+              6
+            ],
+            "kind": "local_input",
+            "value": "fingerprint_pancreas_correct_match.xlsx; Overview"
+          },
+          {
+            "lines": [
+              27,
+              28
+            ],
+            "kind": "external_service_literal",
+            "value": "grch37.ensembl.org/biomart/martservice",
+            "scope": "gene annotation; not queried"
+          },
+          {
+            "lines": [
+              42,
+              48
+            ],
+            "kind": "local_inputs",
+            "value": [
+              "SU2C_raw_counts.txt",
+              "SU2C_RPKM.txt",
+              "SU2C_normalized.txt"
+            ]
+          },
+          {
+            "lines": [
+              165,
+              188
+            ],
+            "function": "diff_expr",
+            "scope": "DESeq size factors, dispersions, nbinomTest; not dose-response fit"
+          },
+          {
+            "lines": [
+              206,
+              206
+            ],
+            "kind": "local_input",
+            "value": "MTAP_CDKN2A.RData"
+          },
+          {
+            "lines": [
+              353,
+              360
+            ],
+            "scope": "Imports precomputed SampleID_short, IC50, IC50_2, AUC from fingerprint workbook; not a combination calculation"
+          }
+        ],
+        "search_match_counts": {
+          "synerg": 0,
+          "dfSyn": 0,
+          "HUB_Org_Panc": 0,
+          "fAUC": 0,
+          "bliss": 0,
+          "anchor": 0,
+          "Trametinib": 0,
+          "Gemcitabine": 0,
+          "\\bintegrate\\s*\\(": 0,
+          "\\bnls\\s*\\(": 0
+        }
+      },
+      {
+        "path": "copy_number_plot.R",
+        "url": "https://raw.githubusercontent.com/UMCUGenetics/Pancreas_biobank/a177dc53bd807fea4060208e0e7522c09d967229/copy_number_plot.R",
+        "tree_commit": "a177dc53bd807fea4060208e0e7522c09d967229",
+        "git_blob_sha": "8686490d0a2b1a9ba94803e5ef41b088edbe9ddf",
+        "git_blob_verified": true,
+        "bytes": 5452,
+        "sha256": "a20efc244464b9ae65c77e4268ee3277b0286f934a2ca1a0682c599dea1cca98",
+        "retrieved_utc": "2026-12-02T08:37:30.753710+00:00",
+        "line_count": 107,
+        "findings": [
+          {
+            "lines": [
+              8,
+              8
+            ],
+            "kind": "local_input",
+            "value": "Results_CopyNumber.tsv"
+          },
+          {
+            "lines": [
+              15,
+              24
+            ],
+            "scope": "writes copy_numbers_Pancreas.tsv; relative copy number and aneuploidy"
+          }
+        ],
+        "search_match_counts": {
+          "synerg": 0,
+          "dfSyn": 0,
+          "HUB_Org_Panc": 0,
+          "fAUC": 0,
+          "bliss": 0,
+          "anchor": 0,
+          "Trametinib": 0,
+          "Gemcitabine": 0,
+          "\\bintegrate\\s*\\(": 0,
+          "\\bnls\\s*\\(": 0
+        }
+      },
+      {
+        "path": "oncogenes_overview.R",
+        "url": "https://raw.githubusercontent.com/UMCUGenetics/Pancreas_biobank/a177dc53bd807fea4060208e0e7522c09d967229/oncogenes_overview.R",
+        "tree_commit": "a177dc53bd807fea4060208e0e7522c09d967229",
+        "git_blob_sha": "f175f11344363e6b658acdf384820d44f419494f",
+        "git_blob_verified": true,
+        "bytes": 21898,
+        "sha256": "cae38fd8de6f36655600c1d7b2c34a21f045035b4b5828e15af65be4f39b2a95",
+        "retrieved_utc": "2026-12-02T08:37:30.974625+00:00",
+        "line_count": 473,
+        "findings": [
+          {
+            "lines": [
+              13,
+              13
+            ],
+            "kind": "commented_code_url",
+            "value": "https://bioconductor.org/biocLite.R",
+            "scope": "package setup, not fetched"
+          },
+          {
+            "lines": [
+              31,
+              39
+            ],
+            "kind": "local_input",
+            "value": "VCF glob; readVcf"
+          },
+          {
+            "lines": [
+              76,
+              80
+            ],
+            "kind": "local_inputs",
+            "value": [
+              "1-s2.0-S009286741830237X-mmc1.xlsx; Table S1",
+              "gene_MoA.tsv"
+            ]
+          },
+          {
+            "lines": [
+              88,
+              198
+            ],
+            "function": "query_cancer_gemes_SU2C_data",
+            "scope": "copy-number and somatic variant SPARQL, includes INSERT/CLEAR; unresolved endpoint; never executed"
+          },
+          {
+            "lines": [
+              351,
+              351
+            ],
+            "kind": "local_input",
+            "value": "overview_revised.xlsx; Sheet2"
+          }
+        ],
+        "search_match_counts": {
+          "synerg": 0,
+          "dfSyn": 0,
+          "HUB_Org_Panc": 0,
+          "fAUC": 0,
+          "bliss": 0,
+          "anchor": 0,
+          "Trametinib": 0,
+          "Gemcitabine": 0,
+          "\\bintegrate\\s*\\(": 0,
+          "\\bnls\\s*\\(": 0
+        }
+      },
+      {
+        "path": "ploidyEstimatorl.R",
+        "url": "https://raw.githubusercontent.com/UMCUGenetics/Pancreas_biobank/a177dc53bd807fea4060208e0e7522c09d967229/ploidyEstimatorl.R",
+        "tree_commit": "a177dc53bd807fea4060208e0e7522c09d967229",
+        "git_blob_sha": "dce65e5f3471a0d0a832fb225fc725a5ddb6c6b3",
+        "git_blob_verified": true,
+        "bytes": 9588,
+        "sha256": "524ff60643ccb6224ec5d64df22fb434a13137374eab737df05bd7e80e58df10",
+        "retrieved_utc": "2026-12-02T08:37:31.229635+00:00",
+        "line_count": 256,
+        "findings": [
+          {
+            "lines": [
+              3,
+              9
+            ],
+            "function": "readFile",
+            "scope": "reads caller-specified tabular file"
+          },
+          {
+            "lines": [
+              216,
+              246
+            ],
+            "function": "ploidyEstimator",
+            "scope": "local .purple.cnv file search; ploidy; writes Results_MajorAP.tsv, Results_MinorAP.tsv, Results_CopyNumber.tsv; invocation uses author local directory"
+          }
+        ],
+        "search_match_counts": {
+          "synerg": 0,
+          "dfSyn": 0,
+          "HUB_Org_Panc": 0,
+          "fAUC": 0,
+          "bliss": 0,
+          "anchor": 0,
+          "Trametinib": 0,
+          "Gemcitabine": 0,
+          "\\bintegrate\\s*\\(": 0,
+          "\\bnls\\s*\\(": 0
+        }
+      },
+      {
+        "path": "signatures_plot.R",
+        "url": "https://raw.githubusercontent.com/UMCUGenetics/Pancreas_biobank/a177dc53bd807fea4060208e0e7522c09d967229/signatures_plot.R",
+        "tree_commit": "a177dc53bd807fea4060208e0e7522c09d967229",
+        "git_blob_sha": "ef6b3cfb475b65c9b8b24db765e157e3ced83b51",
+        "git_blob_verified": true,
+        "bytes": 20743,
+        "sha256": "2b38755f81462461f1cbef780dacf6052c1aec08c4cc9b752a4a9326bef66aed",
+        "retrieved_utc": "2026-12-02T08:37:31.479058+00:00",
+        "line_count": 381,
+        "findings": [
+          {
+            "lines": [
+              75,
+              79
+            ],
+            "kind": "local_inputs",
+            "value": [
+              "all data pool 8-1-2019.xlsx (commented)",
+              "fingerprint_pancreas_correct_match.xlsx",
+              "DR-047_metadata.tsv",
+              "DR47_samples.txt"
+            ]
+          },
+          {
+            "lines": [
+              89,
+              90
+            ],
+            "kind": "constructed_external_data_url",
+            "value": "http://cancer.sanger.ac.uk/cancergenome/assets/signatures_probabilities.txt",
+            "scope": "mutation-signature reference; not fetched"
+          },
+          {
+            "lines": [
+              97,
+              98
+            ],
+            "kind": "local_input",
+            "value": "HMF SNV matrix files"
+          },
+          {
+            "lines": [
+              119,
+              121
+            ],
+            "kind": "local_input",
+            "value": "pancreas SNV matrices"
+          },
+          {
+            "lines": [
+              145,
+              145
+            ],
+            "function": "fit_to_signatures",
+            "scope": "mutation-spectra fit, not response-curve fit"
+          },
+          {
+            "lines": [
+              177,
+              183
+            ],
+            "kind": "local_input",
+            "value": "indel matrices"
+          },
+          {
+            "lines": [
+              201,
+              207
+            ],
+            "kind": "local_input",
+            "value": "structural-variant matrices"
+          }
+        ],
+        "search_match_counts": {
+          "synerg": 0,
+          "dfSyn": 0,
+          "HUB_Org_Panc": 0,
+          "fAUC": 0,
+          "bliss": 0,
+          "anchor": 0,
+          "Trametinib": 0,
+          "Gemcitabine": 0,
+          "\\bintegrate\\s*\\(": 0,
+          "\\bnls\\s*\\(": 0
+        }
+      }
+    ],
+    "conclusion": "The six inspected bodies do not supply the fixed-anchor combination calculation or a retrieval route for dfSyn_GDSC_Org_Panc_28Jan19_1201.csv. This bounded exclusion does not address unpublished code, other repositories, or later revisions.",
+    "commit_metadata_check": {
+      "commit_sha": "a177dc53bd807fea4060208e0e7522c09d967229",
+      "content_tree_sha": "03a9265c90b45b073e87b894f73c7cf855bcca2c",
+      "note": "The commits/master response confirms a177dc53 is the containing commit; the earlier git/trees/master response echoes that revision in its sha and enumerates six verified blobs."
+    }
+  }
+}

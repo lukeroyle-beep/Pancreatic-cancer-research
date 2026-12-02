@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-02T08:23:50.115294+00:00",
+  "base_commit": "b7a2a58e4d75b9771271442e6d8435565881b0d7",
+  "source_commit": "512777e4b72a412e80af1dc1f6ea40bb820e3522",
+  "files_checked": 142,
+  "bytes": 889730,
+  "mismatches": [],
+  "manifest_sha256": "06da70cb0a0cb13215aeb72c3edba69ff8ba591c7dd8142ccec043205ed68a86",
+  "environment": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.4",
+  "seed": null,
+  "method": "SHA-256 and byte count for every imported file against unchanged import manifest; no scientific computation"
+}

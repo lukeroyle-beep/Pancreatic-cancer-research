@@ -1,0 +1,70 @@
+{
+  "review_type": "Primary-source and mathematical implication review; no numerical experiment",
+  "sources": [
+    {
+      "id": "boury2024",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol312-wabi2024/LIPIcs.WABI.2024.19/LIPIcs.WABI.2024.19.pdf",
+      "size": 1396541,
+      "sha256": "33d191f7cb6221f646e294edb6ef33a8d7ce094d62d2da336ffad08ba082c6df",
+      "retrieved_utc": "2026-12-02",
+      "pdf_pages": 23,
+      "local_path": "/private/tmp/pdac-rna-primary-20261202/boury2024.pdf"
+    },
+    {
+      "id": "boury2025",
+      "url": "https://link.springer.com/content/pdf/10.1186/s13015-025-00278-6.pdf",
+      "size": 3942105,
+      "sha256": "91bafc06188015a3951768f40e6ec93c538ef0ea649892c7122b90e07803182d",
+      "retrieved_utc": "2026-12-02",
+      "pdf_pages": 25,
+      "local_path": "/private/tmp/pdac-rna-primary-20261202/boury2025.pdf"
+    },
+    {
+      "id": "boury2026",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol390-wabi2026/LIPIcs.WABI.2026.12/LIPIcs.WABI.2026.12.pdf",
+      "size": 1467424,
+      "sha256": "54a35a5bd2047adb109e722db9bb99eac66a2c91434213d170e5ab3e1d898ca1",
+      "retrieved_utc": "2026-12-02",
+      "pdf_pages": 21,
+      "local_path": "/private/tmp/pdac-rna-primary-20261202/boury2026.pdf"
+    }
+  ],
+  "retrieval": {
+    "method": "Python urllib.request.urlopen publisher PDF URLs, timeout 30 seconds, exact bytes saved",
+    "initial_sandbox_attempt": "DNS failure; retained outside Git; successful authorized network retrieval followed",
+    "source_location": "Publisher PDF, not a secondary summary"
+  },
+  "extraction": {
+    "method": "macOS PDFKit via Swift; page.string with explicit page boundaries; pages 4,5,6,15 of 2025 rendered and visually inspected",
+    "script_sha256": "ec7446eb0bd02f760525d1e6141d08fcae160b156ec9279ca921fa393464289a",
+    "script_path": "/private/tmp/pdac-rna-primary-20261202/read-pdf.swift",
+    "command": "CLANG_MODULE_CACHE_PATH=/private/tmp/pdac-rna-primary-20261202/module-cache swift -module-cache-path /private/tmp/pdac-rna-primary-20261202/module-cache /private/tmp/pdac-rna-primary-20261202/read-pdf.swift",
+    "note": "Phase1 Python lacked pypdf; no package installed. PDFKit emitted a CoreGraphics PDF warning but all page counts/text and selected renders were available."
+  },
+  "environment": {
+    "system": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.4",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx26.0"
+  },
+  "seed": null,
+  "new_scientific_execution": false,
+  "source_disagreements": [
+    {
+      "source": "boury2025",
+      "locator": "p4 color mapping bullets versus p15 explicit sequence-color mapping and p5 Figure4",
+      "observation": "p4 prints CG for both black and white; p15 maps GC to black and CG to white, agreeing with 2024 p19:5. Derivation explicitly uses p15."
+    }
+  ],
+  "preserved_controls": [
+    {
+      "path": "imports/bioinformatics/results/stage3/separated_gc_grid.json",
+      "field": "rows[0]",
+      "expected": "unique_target=true; gap=93; target_energy=-1490"
+    },
+    {
+      "path": "imports/bioinformatics/results/stage3/counterexample.json",
+      "field": "target_energy, competitor_energy, gap",
+      "expected": "-1024, -1024, 0; distinct displayed folds"
+    }
+  ]
+}

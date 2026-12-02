@@ -1,0 +1,26 @@
+{
+  "observed_utc": "2026-12-02T08:55:59.842672+00:00",
+  "reviewer": "root",
+  "scope": "Scientific source/report and unchanged-import identity checks, separate from operational commissioning preparation",
+  "base_commit": "b7a2a58e4d75b9771271442e6d8435565881b0d7",
+  "command": "/Users/lukesmacminim41/Research/environments/phase1/bin/python -B /private/tmp/pdac-evidence-milestone-20261202/research/phase2/evidence/milestone-20261202/verify_receipts.py",
+  "result": {
+    "imported_files": 142,
+    "checks": 159,
+    "failures": [],
+    "interpretation": "Identity checks only; not a repeated proof or biological analysis"
+  },
+  "verifier_sha256": "329c80f5c79de7acfd59ad4c7a2a4c04a7501d6c7c038f52c7b12681a717443c",
+  "imports_and_proof_receipt_git_diff_empty": true,
+  "local_report_link_check": {
+    "checked": 52,
+    "broken": 0
+  },
+  "primary_review": "Root checked RNA paper definitions and frozen Lean model/count/bound/final statements, weighted algebra and deletion witness; independent source receipts retain additional primary-PDF, code and metadata verification. No new Lean build or biological analysis.",
+  "limitations": [
+    "Identity checks are not theorem or biological replication",
+    "Commissioning helpers are separately tested and reviewed; this record does not certify production release"
+  ],
+  "verifier_revision": "0126d72744be90b2f40136d891cee1ab6f152b3f",
+  "version_note": "The recorded159 checks used the verifier preserved at this checkpoint. Later commissioning code has a separate final test receipt; current verifier reads initial worker source from c0b1176."
+}

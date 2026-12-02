@@ -21,6 +21,9 @@ def main():
     sub.add_parser("discover")
     submit = sub.add_parser("submit")
     submit.add_argument("--assignment", required=True, type=Path)
+    commissioning = sub.add_parser("commission")
+    commissioning.add_argument("--disposition", required=True, type=Path)
+    sub.add_parser("commission-stop")
     sub.add_parser("rollback")
     sub.add_parser("model-status")
     sub.add_parser("pause")
@@ -38,6 +41,8 @@ def main():
         tail = [args.command]
         if args.command == "resume" and args.release_pause:
             tail += ["--release-pause", args.release_pause]
+        if args.command == "commission":
+            tail += ["--disposition", str(args.disposition.resolve())]
         if args.command == "submit":
             tail += ["--assignment", str(args.assignment.resolve())]
         os.execv(config["python"], [config["python"], "-B", str(root / "snapshot/control.py"),

@@ -1,0 +1,357 @@
+{
+  "execution_contract": {
+    "acceptance_criteria": [
+      "RNA uniqueness, lower bound and attainment mapped separately to primary literature and smallest unresolved implication",
+      "Driehuis feasibility advanced using exact methods and supplement inventory",
+      "Other biological leads reviewed for material changed evidence and reopening criteria",
+      "Live worker failing check identified; minimal cleanup repair tested including leader-first exit",
+      "Primary scientific claims independently reviewed; snapshot unchanged; consolidated draft PR"
+    ],
+    "affected_systems": [
+      "Dedicated research worktree",
+      "Isolated fixture runtime"
+    ],
+    "authoritative_context": {
+      "conflicts": [],
+      "fallback_reason": null,
+      "fallback_used": false,
+      "selected": {
+        "authority": "canonical",
+        "available": true,
+        "content_sha256": "d6930f916aa845c9e6af46c9ce2c5ade4ca2697e1458938225fb223627e19077",
+        "source": "Current user task, fetched main b7a2a58, AGENTS and standing mandate/runbook",
+        "verified": true,
+        "write_back_allowed": false
+      },
+      "status": "selected",
+      "warnings": [],
+      "write_back_allowed": false
+    },
+    "complexity": "material",
+    "complexity_reason": "repository_or_material_signal",
+    "constraints": [
+      "Preserve imports and prior reproductions",
+      "No new numerical science without review",
+      "No production changes or pause release",
+      "Mask external outcomes; retain donor and inhibitor distinctions",
+      "Zero additional spend; unattended model lane paused; shared 20 percent reserve",
+      "Owner retains merging and publication"
+    ],
+    "durable_outcomes_to_assess": [
+      "completed milestone",
+      "material project-state change",
+      "architectural decision",
+      "dependency or known limitation",
+      "validated reusable procedure"
+    ],
+    "expected_outputs": [
+      "work_result",
+      "validation_evidence",
+      "completion_report"
+    ],
+    "non_goals": [
+      "Held-out analyses",
+      "Sequence design, wet lab or synthesis",
+      "Deployment, pause release, merge or publication"
+    ],
+    "objective": "Deliver a scientific evidence milestone across PCR-001 to PCR-005, independently review primary claims, diagnose and fixture-test worker repair while preserving production pauses, submit one consolidated draft PR.",
+    "plan_gate": {
+      "required": true,
+      "satisfied": true
+    },
+    "recursion": {
+      "active": true,
+      "depth": 0,
+      "prompt_only_is_future_task": false
+    },
+    "repository": {
+      "agents_instructions": "AGENTS.md",
+      "architecture_files": [],
+      "branch": "research/pdac-evidence-milestone-20261202",
+      "dependency_files": [],
+      "dirty": true,
+      "readme": "README.md",
+      "recent_changes": [
+        "b7a2a58 (HEAD -> research/pdac-evidence-milestone-20261202, origin/main, origin/HEAD) Merge pull request #8 from lukeroyle-beep/research/import-bioinformatics-20261202",
+        "8493a2a (origin/research/import-bioinformatics-20261202) Import Bioinformatics snapshot excluding upstream README",
+        "e4b4a00 Merge pull request #7 from lukeroyle-beep/research/pdac-standing-discovery-20261129",
+        "f792dc5 (origin/research/pdac-standing-discovery-20261129, research/pdac-standing-discovery-20261129) Record active successor and independently verified natural cycle",
+        "a1bc9e7 Repair public search sorting and preserve pilot state on versioned migration"
+      ],
+      "remotes": [
+        "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (fetch) [blob:none]",
+        "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (push)"
+      ],
+      "requested": "/private/tmp/pdac-evidence-milestone-20261202",
+      "resolution_source": "explicit",
+      "root": "/private/tmp/pdac-evidence-milestone-20261202",
+      "status": "resolved",
+      "status_lines": [
+        "?? research/phase2/evidence/milestone-20261202/"
+      ],
+      "test_paths": [
+        "tests"
+      ]
+    },
+    "required_permissions": {
+      "action_class": "external_reversible",
+      "gate_result": {
+        "action_gate_satisfied": true,
+        "allowed": true,
+        "reasons": [
+          "contract-capability-and-task-authority-satisfied"
+        ],
+        "requested_class": "external_reversible",
+        "skill_maximum_class": "external_reversible"
+      }
+    },
+    "resolved_project": {
+      "confidence": "high",
+      "name": "Pancreatic Cancer Research",
+      "source": "explicit",
+      "status": "resolved"
+    },
+    "rollback_considerations": [],
+    "task_mode": "execute",
+    "test_plan": [
+      "Pinned Python pytest for affected code, fixture controls and full phase2 suite",
+      "Independent source/theorem review",
+      "Import manifest hash verification"
+    ]
+  },
+  "preflight": {
+    "classification": {
+      "applicable": true,
+      "confidence": "model_semantic",
+      "mode": "execute",
+      "reason": "semantic_intent"
+    },
+    "dependency_status": {
+      "runtime_root": "/Users/lukesmacminim41/Documents/Codex/Skill-Runtime",
+      "skill_runtime": "available"
+    },
+    "execution_contract": {
+      "acceptance_criteria": [
+        "RNA uniqueness, lower bound and attainment mapped separately to primary literature and smallest unresolved implication",
+        "Driehuis feasibility advanced using exact methods and supplement inventory",
+        "Other biological leads reviewed for material changed evidence and reopening criteria",
+        "Live worker failing check identified; minimal cleanup repair tested including leader-first exit",
+        "Primary scientific claims independently reviewed; snapshot unchanged; consolidated draft PR"
+      ],
+      "affected_systems": [
+        "Dedicated research worktree",
+        "Isolated fixture runtime"
+      ],
+      "authoritative_context": {
+        "conflicts": [],
+        "fallback_reason": null,
+        "fallback_used": false,
+        "selected": {
+          "authority": "canonical",
+          "available": true,
+          "content_sha256": "d6930f916aa845c9e6af46c9ce2c5ade4ca2697e1458938225fb223627e19077",
+          "source": "Current user task, fetched main b7a2a58, AGENTS and standing mandate/runbook",
+          "verified": true,
+          "write_back_allowed": false
+        },
+        "status": "selected",
+        "warnings": [],
+        "write_back_allowed": false
+      },
+      "complexity": "material",
+      "complexity_reason": "repository_or_material_signal",
+      "constraints": [
+        "Preserve imports and prior reproductions",
+        "No new numerical science without review",
+        "No production changes or pause release",
+        "Mask external outcomes; retain donor and inhibitor distinctions",
+        "Zero additional spend; unattended model lane paused; shared 20 percent reserve",
+        "Owner retains merging and publication"
+      ],
+      "durable_outcomes_to_assess": [
+        "completed milestone",
+        "material project-state change",
+        "architectural decision",
+        "dependency or known limitation",
+        "validated reusable procedure"
+      ],
+      "expected_outputs": [
+        "work_result",
+        "validation_evidence",
+        "completion_report"
+      ],
+      "non_goals": [
+        "Held-out analyses",
+        "Sequence design, wet lab or synthesis",
+        "Deployment, pause release, merge or publication"
+      ],
+      "objective": "Deliver a scientific evidence milestone across PCR-001 to PCR-005, independently review primary claims, diagnose and fixture-test worker repair while preserving production pauses, submit one consolidated draft PR.",
+      "plan_gate": {
+        "required": true,
+        "satisfied": true
+      },
+      "recursion": {
+        "active": true,
+        "depth": 0,
+        "prompt_only_is_future_task": false
+      },
+      "repository": {
+        "agents_instructions": "AGENTS.md",
+        "architecture_files": [],
+        "branch": "research/pdac-evidence-milestone-20261202",
+        "dependency_files": [],
+        "dirty": true,
+        "readme": "README.md",
+        "recent_changes": [
+          "b7a2a58 (HEAD -> research/pdac-evidence-milestone-20261202, origin/main, origin/HEAD) Merge pull request #8 from lukeroyle-beep/research/import-bioinformatics-20261202",
+          "8493a2a (origin/research/import-bioinformatics-20261202) Import Bioinformatics snapshot excluding upstream README",
+          "e4b4a00 Merge pull request #7 from lukeroyle-beep/research/pdac-standing-discovery-20261129",
+          "f792dc5 (origin/research/pdac-standing-discovery-20261129, research/pdac-standing-discovery-20261129) Record active successor and independently verified natural cycle",
+          "a1bc9e7 Repair public search sorting and preserve pilot state on versioned migration"
+        ],
+        "remotes": [
+          "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (fetch) [blob:none]",
+          "origin\thttps://github.com/lukeroyle-beep/Pancreatic-cancer-research.git (push)"
+        ],
+        "requested": "/private/tmp/pdac-evidence-milestone-20261202",
+        "resolution_source": "explicit",
+        "root": "/private/tmp/pdac-evidence-milestone-20261202",
+        "status": "resolved",
+        "status_lines": [
+          "?? research/phase2/evidence/milestone-20261202/"
+        ],
+        "test_paths": [
+          "tests"
+        ]
+      },
+      "required_permissions": {
+        "action_class": "external_reversible",
+        "gate_result": {
+          "action_gate_satisfied": true,
+          "allowed": true,
+          "reasons": [
+            "contract-capability-and-task-authority-satisfied"
+          ],
+          "requested_class": "external_reversible",
+          "skill_maximum_class": "external_reversible"
+        }
+      },
+      "resolved_project": {
+        "confidence": "high",
+        "name": "Pancreatic Cancer Research",
+        "source": "explicit",
+        "status": "resolved"
+      },
+      "rollback_considerations": [],
+      "task_mode": "execute",
+      "test_plan": [
+        "Pinned Python pytest for affected code, fixture controls and full phase2 suite",
+        "Independent source/theorem review",
+        "Import manifest hash verification"
+      ]
+    },
+    "failures": [],
+    "next_stage": "execute",
+    "ready_for_execution": true,
+    "status": "ready",
+    "warnings": []
+  },
+  "completion_scope": "Scientific evidence milestone, isolated worker correction and concrete release-decision preparation, delivered in draft PR9. Not a biological replication or operational release.",
+  "milestone_status": "scientific_evidence_milestone_complete",
+  "implementation_performed": true,
+  "plan_mode_used": false,
+  "plan_context": "Default collaboration mode; explicit authorised user scope and confirmed execution contract. No new permission was required for isolated work.",
+  "acceptance_results": [
+    {
+      "criterion": "RNA uniqueness, lower bound and attainment mapped separately to primary literature and smallest unresolved implication",
+      "status": "passed"
+    },
+    {
+      "criterion": "Driehuis feasibility advanced using exact methods and supplement inventory",
+      "status": "passed"
+    },
+    {
+      "criterion": "Other biological leads reviewed for material changed evidence and reopening criteria",
+      "status": "passed"
+    },
+    {
+      "criterion": "Live worker failing check identified; minimal cleanup repair tested including leader-first exit",
+      "status": "passed"
+    },
+    {
+      "criterion": "Primary scientific claims independently reviewed; snapshot unchanged; consolidated draft PR",
+      "status": "passed"
+    }
+  ],
+  "acceptance_qualifications": [
+    "The historical health failure is localised to service measurement; exact subcheck was discarded and remains unknown. This limitation is explicit, separately from the reproduced cleanup defect.",
+    "Draft PR9 is open/unmerged at tested code checkpoint82e595; final report-only evidence is appended without source changes."
+  ],
+  "test_results": [
+    {
+      "name": "Final phase2 fixtures",
+      "status": "passed",
+      "tests": 162,
+      "subtests": 18
+    },
+    {
+      "name": "Prism read-boundary fixtures",
+      "status": "passed",
+      "tests": 2
+    }
+  ],
+  "validation_results": [
+    {
+      "name": "Primary scientific claims independently reviewed with preserved disagreements",
+      "status": "passed"
+    },
+    {
+      "name": "206 receipt identity checks including142imports",
+      "status": "passed"
+    },
+    {
+      "name": "Default live read-only preparation plan; new runtime absent",
+      "status": "passed"
+    },
+    {
+      "name": "Final09:21:31UK production custody and pauses unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "Draft PR9 creation verified open/draft/unmerged, base b7a2a58",
+      "status": "passed"
+    }
+  ],
+  "blockers": [],
+  "user_actions": [
+    {
+      "decision": "Approve the single staged diagnostic commissioning and conditional activation package, or retain the current hold",
+      "evidence": "research/phase2/worker-release-decision-2026-12-02.md",
+      "reason": "Explicit disposition is needed for the preserved durable health hold whose historical subcheck is unknown; this is not permission for already completed isolated repairs."
+    }
+  ],
+  "work_succeeded": [
+    "RNA exact-sequence prior-art implication resolved; weighted bound and attainment separately derived",
+    "Driehuis calculation/input gap bounded by complete pinned source-body review; alternative archive schema qualified without outcomes",
+    "PCR001\u2013003 source provenance and exclusions advanced",
+    "Cleanup/diagnostic repair and custody/commissioning/stop paths fixture-tested and cross-reviewed",
+    "Snapshot, Lean receipt, original one-attempt archive and installed holds retained",
+    "Consolidated draft PR9 published"
+  ],
+  "work_remaining": [
+    "No new biological result; scoring, donor-disjoint measured evidence, paired assay evaluability and combination-method/input/rights provenance remain gated",
+    "No production migration, commissioning or activation; one explicit staged owner decision pending",
+    "Source-only qualification remains authorised; timer observes pause every900seconds while logged in and awake",
+    "User retains merge and external scientific publication"
+  ],
+  "delivery": {
+    "pull_request": "https://github.com/lukeroyle-beep/Pancreatic-cancer-research/pull/9",
+    "tested_code_commit": "82e595eb867fc235df46da88c2b1e9e35d7fb82a",
+    "draft": true,
+    "merged": false
+  },
+  "rollback_performed": false,
+  "execution_surface": "codex-local",
+  "platform": "macOS",
+  "observation_kind": "actual"
+}

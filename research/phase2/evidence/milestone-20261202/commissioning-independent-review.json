@@ -1,0 +1,40 @@
+{
+  "additional_spend_gbp": 0,
+  "checks": [
+    "Exact frozen real execution, preparation/config/old hold/ancestor identity, logical ledger and retained evidence checks precede commissioning mutation and repeat under lifecycle/cycle exclusions.",
+    "Preparation marker blocks ordinary resume/cycle/dispatch before owner disposition even with inherited released=1; one consumed claimed marker and private ContextVar constrain temporary access.",
+    "Actual selected unattempted metadata spec/key is persisted before the existing expected-key transaction; changed queue selection rolls back without an attempt.",
+    "Acceptance needs current-revision successful search, exactly one finished verified selected metadata attempt, healthy postflight and current output hash; inherited results cannot certify a new revision.",
+    "Finally restores pause, preserves specific failure reason, and retained claimed marker prevents resume/dispatch after abrupt process exit; success remains accepted_paused.",
+    "Guarded stop validates own frozen identity, establishes durable hold before ancestor/ownership checks, unregisters only exact-owned schedule and requires absence plus locks/no unfinished attempt before claiming quiescence.",
+    "Stop does not resume ancestors. Busy, unfinished, unknown/foreign ownership, bootout failure and changed ancestor leave a hold and no false quiescence; exact-source identity failure remains an investigation boundary.",
+    "Accepted-paused permits ordinary resume intentionally only for activation under the same explicit staged owner decision and existing current-revision install gates; the helper never activates itself."
+  ],
+  "decision": "No remaining blocking implementation defect in the bounded reviewed guard. Production commissioning and activation remain unperformed and require the explicit staged owner disposition.",
+  "evidence_limitations": [
+    "Commissioning tests mock frozen execution, network and launchd. Code review and fixtures do not prove a live release, healthy postflight or natural scheduled acceptance.",
+    "No owner approval is inferred from fixture attestations, source hashes, successful tests, clean source or a healthy spot check."
+  ],
+  "model_turns": 0,
+  "production_operations": 0,
+  "review_corrections": [
+    {
+      "issue": "Stop checked ancestor custody before pausing its own validated runtime; changed ancestor could leave the accepted successor unheld.",
+      "resolution": "Moved ancestor check after durable failed marker/pause and added changed-ancestor fixture; inspected final implementation.",
+      "status": "resolved"
+    }
+  ],
+  "reviewed_files_sha256": {
+    "phase2/control.py": "f1ba2f5f2df1383f41bd2a160face50429ee03ba06d8cbdcce7af0e1a2af30de",
+    "phase2/pdac/commissioning.py": "b91e8b304e3961515eb58655d4ef94e4bebebc21f3530cc8231ae342e9cf303b",
+    "phase2/pdac/ledger.py": "3209d32c1d83069acd35d1d988eba2a2f42f24d10b274599d1942349d033a255",
+    "phase2/pdac/runner.py": "f48d2ade9a66193a487d1897eee1b06fe8e876590690477c00097ac6e96ce380",
+    "phase2/pdac/standing.py": "e7f337690dd33301530c14c4c3aacc80aa0158f0331622b15107f2384c4f82d2",
+    "phase2/tests/test_commissioning.py": "7ff46551dddbad99b189ecfe2feec51027ed259d47cebaed95b0840fc82b6caa"
+  },
+  "reviewed_utc": "2026-12-02T09:14:57.652920+00:00",
+  "reviewer": "worker-audit agent; independent of commissioning/control/ledger guard author",
+  "schema_version": 1,
+  "scientific_jobs": 0,
+  "scope": "Independent static review of one-use commissioning, admission integration and guarded stop; fixture cases inspected. Isolated preparation author cross-reviewed by RNA agent separately."
+}
