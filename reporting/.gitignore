@@ -1,0 +1,4 @@
+__pycache__/
+worker-snapshot.json
+verification.json
+link-check.json
