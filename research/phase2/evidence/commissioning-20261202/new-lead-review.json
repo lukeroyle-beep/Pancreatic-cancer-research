@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "reviewed_utc": "2026-12-02T10:31:13.025145+00:00",
+  "scope": "Bounded source-methods follow-up after an already completed metadata qualification; no worker action or outcome-file access.",
+  "source_id": "MED:42632864",
+  "pmid": "42632864",
+  "pmcid": "PMC13740322",
+  "doi": "10.1038/s41416-026-03577-w",
+  "title": "Dual-oxygen pancreatic cancer organoids recapitulate basal-classical heterogeneity validated by spatial transcriptomics.",
+  "metadata_evidence": {
+    "path": "/Users/lukesmacminim41/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac-standing-v3/inputs/7cdc4431d41b61a2e88ca55b9f9ce975defd2e5919c75b2e73255b0c5b03b08b.blob",
+    "bytes": 12592,
+    "sha256": "7cdc4431d41b61a2e88ca55b9f9ce975defd2e5919c75b2e73255b0c5b03b08b",
+    "independently_verified": true,
+    "exact_fields_checked": [
+      "resultList.result[0].id",
+      "source",
+      "doi",
+      "title",
+      "abstractText",
+      "fullTextUrlList",
+      "license"
+    ]
+  },
+  "worker_output_reference": {
+    "job_key": "e794d9d9c554996fe9a8b254ae28d71b72c79f57ab677aff69cf1570f600b26e",
+    "output_sha256": "ef59af1443df7ae12fe269df9f56118bc5c5783bd32d7b85ad5b8662ff3ac348",
+    "provenance": "Job key supplied by parent. Root hashed the retained output file; independent metadata semantic verification is in terminal-independent-review.json. Source-review agent did not open the output."
+  },
+  "baseline_reports": [
+    {
+      "path": "research/phase2/pcr001-methods-2026-12-02.md",
+      "sha256": "a830da499cfec32b3938d6313ece05c32244d9eebda73d976cebd2c22cc40c8a"
+    },
+    {
+      "path": "research/phase2/standing-source-review.md",
+      "sha256": "eac4b2b7dfe1b0493a8c29bb7775540665aa886388368e4cf70aa185a1fea4e7"
+    },
+    {
+      "path": "research/phase2/scientific-gates.md",
+      "sha256": "4693720e4f04c77ce8416b88068afd7c8408a7a4d977b537a90a04fdcb98096b"
+    }
+  ],
+  "primary_evidence": [
+    {
+      "url": "https://www.nature.com/articles/s41416-026-03577-w",
+      "access": "Primary publisher search reader, recovered with exact DOI/domain query; direct open and find failed.",
+      "locator": "Materials and methods > Subtype scores",
+      "exact_passages": [
+        "25 basal-like genes and 25 classical genes",
+        "subtracting the total Z-score of Classical genes from the total Z-score of Basal-like genes"
+      ],
+      "inference": "This defines Moffitt subtype classification, not the 130-gene GEM score."
+    },
+    {
+      "url": "https://www.nature.com/articles/s41416-026-03577-w",
+      "locator": "Materials and methods > Clinical samples; Abstract > Methods",
+      "paraphrase": "The source describes 24 surgical cases at Tsukuba and spatial analysis of 12 tumours with paired oxygen-condition organoids."
+    },
+    {
+      "url": "https://www.nature.com/articles/s41416-026-03577-w",
+      "locator": "Data availability; Code availability",
+      "paraphrase": "The study names GSE283850 and https://github.com/KumanoKoichiro/PDAC-PCO. Neither linked measurements nor repository code was opened."
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE283850",
+      "locator": "GEO accession status message in indexed primary search result",
+      "exact_passage": "currently private and is scheduled to be released on Dec 02, 2028",
+      "qualification": "Search output reported a crawl two months earlier. Direct landing-page open returned reCAPTCHA today; current public access is unverified. No secure token, contact or access application was attempted."
+    }
+  ],
+  "conclusion": {
+    "status": "NO_CHANGE_TO_LOCKED_PCR001_ELIGIBILITY",
+    "scoring_provenance": "The inspected subtype method does not establish the original GEM transform, standardisation reference or frozen parameters; substitution is not authorised.",
+    "development_only_reproduction": "No inspected evidence supplies the original development input/intersection, donor mapping or a GEM numerical target. The new cohort is not a substitute.",
+    "full_130_gene_external_test": "No inspected source links a complete measured matrix to the same 38 Shi specimens. The 130-gene requirement and masked responses remain unchanged.",
+    "rights": "Retained metadata labels the article cc by-nc-nd. This is not a file-level reuse determination; no licence decision was made.",
+    "scientific_value": "The source is relevant context for culture-condition confounding, without supplying an eligible original-score reproduction."
+  },
+  "reopen_if": [
+    "An explicit primary author source connects exact original GEM score code, transform and reference parameters to the Tiriac signature.",
+    "A permitted complete measured matrix with independently verified identity covers all 130 genes in the same 38 external specimens.",
+    "A separate prospective question is reviewed before any use of this different cohort or subtype score; newly public GSE283850 alone does not satisfy the original gate."
+  ],
+  "bounded_access_record": [
+    {
+      "action": "Open publisher and PMC article landing pages",
+      "result": "publisher internal error; PMC reCAPTCHA"
+    },
+    {
+      "action": "Open Europe PMC article landing/API document route",
+      "result": "reader inaccessible"
+    },
+    {
+      "action": "One local fullTextXML retrieval, 20-second timeout and 3MB cap",
+      "result": "sandbox DNS URLError before retrieval; no source XML saved; diagnostic retained in kumano-retrieval.json"
+    },
+    {
+      "action": "Exact DOI primary-domain search, then targeted method/accession source queries",
+      "result": "primary publisher methods and GEO indexed status recovered; unrelated search hits were excluded"
+    },
+    {
+      "action": "Live GEO landing-page open",
+      "result": "reCAPTCHA; no live public-access claim"
+    }
+  ],
+  "exclusions": {
+    "failed_worker_search_retries": 0,
+    "worker_dispatches": 0,
+    "requalifications": 0,
+    "ledger_or_scheduler_mutations": 0,
+    "source_checkout_writes": 0,
+    "measurement_files_opened": 0,
+    "worker_output_files_opened": 0,
+    "new_numerical_analyses": 0,
+    "new_licence_decisions": 0,
+    "external_contact": 0,
+    "model_lane_changes": 0
+  },
+  "limitations": [
+    "Only selected published methods and availability statements were reviewed; this is not an exhaustive search of all supplementary materials or code.",
+    "Published article text returned by the primary reader includes result captions, but no measurement arrays, supplementary outcome files or masked external responses were accessed.",
+    "Primary web-reader text has source URL and section locators but no independently downloaded article-byte hash. The retained qualification payload itself was hash-verified."
+  ],
+  "root_corrections": [
+    {
+      "issue": "Initial source-review reference labelled the job key as output SHA256.",
+      "resolution": "Separated exact job_key and independently hashed output_sha256; no scientific conclusion changed.",
+      "initial_report_sha256": "09a1b659da211ee32b94979a52badfdf5e935d8c04f6df8d151b16e94ea7833b"
+    }
+  ]
+}

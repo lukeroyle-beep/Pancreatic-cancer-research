@@ -1,0 +1,74 @@
+{
+  "observed_utc": "2026-12-02T10:26:15.998206+00:00",
+  "scope": "read-only copied-ledger observation; no dispatch or submission",
+  "latest_cycle": {
+    "id": 152,
+    "started": 1796206839.6240242,
+    "finished": 1796207065.816291,
+    "trigger": "commissioning"
+  },
+  "recent_retrievals": [
+    {
+      "observed": 1796207038.724431,
+      "status": "unavailable",
+      "reason": "TimeoutError",
+      "stream": "PCR-001",
+      "source_id": null
+    },
+    {
+      "observed": 1796207030.52106,
+      "status": "ok",
+      "reason": null,
+      "stream": "PCR-001",
+      "source_id": "MED:42632864"
+    },
+    {
+      "observed": 1796207014.4520519,
+      "status": "unavailable",
+      "reason": "TimeoutError",
+      "stream": "PCR-001",
+      "source_id": null
+    },
+    {
+      "observed": 1796206998.3800251,
+      "status": "unavailable",
+      "reason": "TimeoutError",
+      "stream": "PCR-004",
+      "source_id": null
+    },
+    {
+      "observed": 1796206997.239511,
+      "status": "ok",
+      "reason": null,
+      "stream": "PCR-003",
+      "source_id": "MED:38975874"
+    }
+  ],
+  "recent_faults": [
+    {
+      "observed": 1796206942.5316548,
+      "component": "search:PCR-001:backfill",
+      "reason": "TimeoutError"
+    },
+    {
+      "observed": 1796206926.45615,
+      "component": "search:PCR-002:backfill",
+      "reason": "TimeoutError"
+    },
+    {
+      "observed": 1796206903.1192691,
+      "component": "search:PCR-004:backfill",
+      "reason": "TimeoutError"
+    },
+    {
+      "observed": 1796206865.553955,
+      "component": "search:PCR-002:recent",
+      "reason": "TimeoutError"
+    },
+    {
+      "observed": 1795968067.348795,
+      "component": "search:PCR-002:backfill",
+      "reason": "HTTPError"
+    }
+  ]
+}

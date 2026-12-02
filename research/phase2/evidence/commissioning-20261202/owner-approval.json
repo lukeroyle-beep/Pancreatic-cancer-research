@@ -1,0 +1,17 @@
+{
+  "approved_utc_observed": "2026-12-02T10:17:03.647655+00:00",
+  "user_message": "Approved",
+  "scope": "Single staged commissioning package explicitly proposed in preceding final reply: one guarded metadata pilot, conditional activation only after gates, first natural cycle verification; no retry or successor replacement after failure.",
+  "source_commit": "571c8975be95801bdab2b27b7d1e8f82a7ce2bea",
+  "pull_request": "https://github.com/lukeroyle-beep/Pancreatic-cancer-research/pull/9",
+  "known_uncertainty": "Historical service-measurement subcheck was discarded and remains unknown. Approval disposes of the carried hold for this single bounded commissioning, not as root-cause resolution.",
+  "preserve": [
+    "v2 postflight_health pause",
+    "original predecessor operator_pause",
+    "original RNA one-attempt result",
+    "model lane pause",
+    "zero additional spend",
+    "existing resource and A398769 coordination"
+  ],
+  "merge_and_external_publication_authorized": false
+}

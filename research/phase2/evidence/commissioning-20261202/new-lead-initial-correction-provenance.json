@@ -1,0 +1,10 @@
+{
+  "scope": "Correction provenance extracted from the preserved initial report; avoids duplicating article excerpts",
+  "original_retained_path": "/private/tmp/pdac-live-release-20261202/new-lead-review-before-correction.json",
+  "original_sha256": "09a1b659da211ee32b94979a52badfdf5e935d8c04f6df8d151b16e94ea7833b",
+  "initial_worker_output_reference": {
+    "sha256": "e794d9d9c554996fe9a8b254ae28d71b72c79f57ab677aff69cf1570f600b26e",
+    "provenance": "parent-reported existing metadata output; output file deliberately not opened or independently reverified here"
+  },
+  "correction": "Initial output SHA label held the job key. Corrected new-lead-review.json separates job_key from the independently hashed retained output. No scientific conclusion changed."
+}

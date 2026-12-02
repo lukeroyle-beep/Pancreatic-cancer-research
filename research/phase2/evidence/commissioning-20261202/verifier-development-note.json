@@ -1,0 +1,9 @@
+{
+  "scope": "Offline audit helper correction, not runtime or scientific-method change",
+  "initial_check_count": 56,
+  "initial_failures": ["disposition bytes", "preparation bytes"],
+  "cause": "Initial audit treated the canonical disposition-object digest as a file digest, and checked formatted preparation stdout against the underlying preparation-file digest.",
+  "correction": "Follow frozen commissioning.py: hash canonical JSON for disposition; copy and hash the exact preparation.json bytes; separately compare preparation stdout and file semantically.",
+  "runtime_mutations": 0,
+  "source_evidence_changed": false
+}

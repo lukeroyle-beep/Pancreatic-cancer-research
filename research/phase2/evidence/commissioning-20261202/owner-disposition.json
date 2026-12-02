@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "decision": "approve_one_diagnostic_commissioning",
+  "authorized_by": "Luke",
+  "preparation_sha256": "b8b68a3526ab4c8f0f21640a66e7b0ac13ce5ae8ca82c4cbfda8c29bcb78d41c",
+  "old_runtime": "/Users/lukesmacminim41/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac-standing-v2",
+  "old_revision": "a1bc9e75c700ae739d15b514d2781159582767c9",
+  "old_config_sha256": "704e299c8e5cea08b00ac6da0987cbe0798b813bd16b1c39755649ec205103fd",
+  "old_pause_settings_sha256": "e01ac0e4f014aeaa00cafe942b57891fd7622229577c55a16662d20d3136ad33",
+  "new_runtime": "/Users/lukesmacminim41/Documents/ChatGPT/Pancreatic Cancer Research/runtime/pdac-standing-v3",
+  "new_revision": "571c8975be95801bdab2b27b7d1e8f82a7ce2bea",
+  "new_config_sha256": "00dd91999eb3e3070aaf7feb704064c4828e232a9d8d189da18de967f83834dd",
+  "attestation": "Luke replied \"Approved\" in this Codex conversation to the explicit staged package in PR9 at571c8975be95801bdab2b27b7d1e8f82a7ce2bea: one guarded metadata pilot and conditional activation/natural-cycle acceptance. The historical service subcheck remains unknown. One use only; failure ends authority, no retry or replacement. Source approval record SHA256 3cdcf1e66237e68e54aaa13548a9f619a3845f2c644b972d2922a588ba8a8ffc."
+}
