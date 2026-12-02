@@ -38,3 +38,19 @@ manual dispatch, a forced tick or a human-added job.
 Live commissioning, activation and natural-cycle receipts are recorded below
 when observed. No scientific protocol, original or held-out analysis, numerical
 executable, controlled access, contact, spending or publication gate is released.
+
+## Installation startup repair
+
+The first read-only installation plan found that v5 had never dispatched a
+worker and therefore had no worker lock. It created no successor and consumed no
+model attempt. [The negative receipt](evidence/review-recovery-20261202/preparation-preflight-negative.json)
+retains that result. The final preparation helper initializes this lock only
+under the existing cycle, review and shared predecessor exclusions, for an
+unscheduled review-only successor whose inherited jobs and attempts are unchanged.
+Read-only planning still creates nothing.
+
+The affected upgrade, preparation and scheduler suites passed **64 tests and
+5 subtests**, with independent review of the lock repair. The production review,
+transport, scheduler and scientific code are byte-identical to the full-suite
+validation. [Final validation](evidence/review-recovery-20261202/lock-repair-validation.json)
+binds the two changed files and all final tested inputs.

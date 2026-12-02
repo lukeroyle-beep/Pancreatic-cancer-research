@@ -402,3 +402,52 @@ def test_recovery_rejects_mismatched_structured_failure_binding(setup, field, va
     with pytest.raises(ValueError, match="diagnostic"):
         recover(env, old, new)
     assert not new.exists()
+
+
+def test_review_only_successor_missing_dispatcher_plans_readonly_and_initializes_under_exclusion(setup, monkeypatch):
+    env = setup; old, new = failed_successor(env)
+    (old / "dispatcher.lock").unlink()
+    before = review_upgrade.database_identity(old, "jobs.sqlite3")
+    plan = recover(env, old, new, False)
+    assert plan["dispatcher_lock_state"] == "missing_never_dispatched"
+    assert not (old / "dispatcher.lock").exists() and not new.exists()
+    assert review_upgrade.database_identity(old, "jobs.sqlite3") == before
+    opened, original_open = [], preparation.os.open
+    def checked_open(path, flags, *args, **kwargs):
+        if Path(path) == old / "dispatcher.lock" and flags & preparation.os.O_CREAT:
+            for lock_path in (old / "cycle.lock", old / "review.lock", env.original / "dispatcher.lock"):
+                with lock_path.open("r") as stream:
+                    with pytest.raises(BlockingIOError):
+                        preparation.fcntl.flock(stream, preparation.fcntl.LOCK_EX | preparation.fcntl.LOCK_NB)
+            opened.append(str(path))
+        return original_open(path, flags, *args, **kwargs)
+    monkeypatch.setattr(preparation.os, "open", checked_open)
+    receipt = recover(env, old, new)
+    assert opened == [str(old / "dispatcher.lock")]
+    assert receipt["dispatcher_lock_initialized"] is True
+    assert (old / "dispatcher.lock").is_file()
+    assert commissioning.blocked_reason(new) == "review_upgrade_not_released"
+    assert review.attempt_counts(old) == review.attempt_counts(new)
+
+
+@pytest.mark.parametrize("blocker", ["scheduled", "worker_changed", "symlink", "busy"])
+def test_missing_or_competing_dispatcher_is_not_a_general_lock_bypass(setup, blocker):
+    env = setup; old, new = failed_successor(env)
+    lock = old / "dispatcher.lock"
+    if blocker == "busy":
+        with preparation.legacy.existing_lock(lock):
+            with pytest.raises(ValueError, match="active consumer"):
+                recover(env, old, new)
+    else:
+        lock.unlink()
+        if blocker == "scheduled":
+            env.schedule.write_bytes(plistlib.dumps({"Label": standing.LABEL, "ProgramArguments": standing.schedule_arguments(old)}))
+            env.state["live"] = "owned"
+        elif blocker == "worker_changed":
+            with closing(ledger.connect(old)) as db, db:
+                db.execute("UPDATE jobs SET attempts=attempts+1 WHERE state='queued'")
+        else:
+            lock.symlink_to(env.original / "dispatcher.lock")
+        with pytest.raises(ValueError, match="dispatcher lock"):
+            recover(env, old, new, False)
+    assert not new.exists() and review_upgrade.settings(old)["paused"] == "0"

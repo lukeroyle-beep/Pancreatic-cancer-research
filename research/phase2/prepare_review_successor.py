@@ -6,13 +6,15 @@ transfer pause, and copies its ledgers/evidence to a fresh frozen revision. It
 never releases a pause, calls a model, dispatches a job or installs a schedule.
 """
 import argparse
-from contextlib import closing, nullcontext
+from contextlib import closing, nullcontext, contextmanager, ExitStack
 import importlib.util
+import fcntl
 import json
 import os
 from pathlib import Path
 import shutil
 import sqlite3
+import stat
 import subprocess
 import sys
 
@@ -137,6 +139,49 @@ def _holds(old, cfg):
     return result
 
 
+@contextmanager
+def _dispatcher_lock(root, *, create=False, allow_missing=False):
+    """Acquire an existing inode, or initialize only during guarded preparation."""
+    path = root / "dispatcher.lock"
+    if path.is_symlink() or (path.exists() and not path.is_file()):
+        raise ValueError("unsafe dispatcher lock")
+    if not path.exists() and not create:
+        if not allow_missing: raise ValueError("missing dispatcher lock")
+        yield {"created": False, "missing": True}
+        return
+    created = False
+    if create:
+        try:
+            descriptor = os.open(path, os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+            created = True
+        except FileExistsError:
+            descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    else:
+        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        owned, current = os.fstat(descriptor), path.lstat()
+        if not stat.S_ISREG(owned.st_mode) or (owned.st_dev, owned.st_ino) != (current.st_dev, current.st_ino):
+            raise ValueError("dispatcher lock identity changed")
+        try:
+            fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise ValueError("active consumer holds dispatcher lock") from error
+        yield {"created": created, "missing": False}
+    finally:
+        os.close(descriptor)
+
+
+def _dispatcher_state(old, before, recovery, live, saved):
+    path = old / "dispatcher.lock"
+    if path.is_symlink() or (path.exists() and not path.is_file()):
+        raise ValueError("unsafe dispatcher lock")
+    if path.exists(): return "existing"
+    if (not recovery or live != "absent" or saved is not None
+            or before["jobs_and_attempts_sha256"] != read(old / "review-preparation.json")["old_jobs"]["jobs_and_attempts_sha256"]):
+        raise ValueError("missing dispatcher lock requires an unscheduled review-only successor")
+    return "missing_never_dispatched"
+
+
 def inspect(old, new, source, expected, recovery_authorization=None):
     old, new, source = [Path(p).absolute() for p in (old, new, source)]
     if any(p.resolve() != p for p in (old, new, source)) or new.exists() or old in new.parents or new in old.parents or source in new.parents:
@@ -188,6 +233,7 @@ def inspect(old, new, source, expected, recovery_authorization=None):
             "history_files": {name: digest(review_upgrade._file(old, name)) for name in history_names},
             "preserved_files": legacy.custody.tree_manifest(old),
             "schedule_state": live, "saved_schedule": saved,
+            "dispatcher_lock_state": _dispatcher_state(old, before, recovering, live, saved),
             "new_attempts": 0, "model_calls": 0, **recovery}
 
 
@@ -195,10 +241,16 @@ def prepare(old, new, source, expected, mutate=False, recovery_authorization=Non
     old, new, source = [Path(p).absolute() for p in (old, new, source)]
     inspect(old, new, source, expected, recovery_authorization)
     if not mutate:
-        with legacy.existing_lock(old / "cycle.lock"), legacy.existing_lock(old / "dispatcher.lock"):
+        with legacy.existing_lock(old / "cycle.lock"), _dispatcher_lock(old, allow_missing=True):
             return inspect(old, new, source, expected, recovery_authorization)
-    with standing.lifecycle_lock(), legacy.existing_lock(old / "cycle.lock"), legacy.existing_lock(old / "dispatcher.lock"), (legacy.existing_lock(old / "review.lock") if (old / "review-preparation.json").exists() else nullcontext()):
+    with standing.lifecycle_lock(), legacy.existing_lock(old / "cycle.lock"), (legacy.existing_lock(old / "review.lock") if (old / "review-preparation.json").exists() else nullcontext()), ExitStack() as locks:
         plan = inspect(old, new, source, expected, recovery_authorization)
+        # inspect() already takes the shared predecessor lock itself. Acquire it
+        # here only after inspection, for explicit lock-only initialization; then
+        # release it before runner.initialize() takes that shared lock again.
+        with legacy.existing_lock(Path(plan["original_custody"]["root"]) / "dispatcher.lock"):
+            held = locks.enter_context(_dispatcher_lock(old, create=plan["dispatcher_lock_state"] == "missing_never_dispatched"))
+        plan["dispatcher_lock_initialized"] = held["created"]
         args = standing.schedule_arguments(old)
         schedule = standing.schedule_path(standing.LABEL)
         if plan["schedule_state"] == "owned":
