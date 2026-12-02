@@ -1,0 +1,33 @@
+name = "rna_stage4"
+version = "0.1.0"
+defaultTargets = ["Model", "Gap", "Classification", "Energy", "TargetEnergy", "Reconstruction", "CountAlgebra", "Counts", "Bounds", "Final"]
+
+[[lean_lib]]
+name = "Model"
+
+[[lean_lib]]
+name = "Gap"
+
+[[lean_lib]]
+name = "Classification"
+
+[[lean_lib]]
+name = "Energy"
+
+[[lean_lib]]
+name = "TargetEnergy"
+
+[[lean_lib]]
+name = "Reconstruction"
+
+[[lean_lib]]
+name = "CountAlgebra"
+
+[[lean_lib]]
+name = "Counts"
+
+[[lean_lib]]
+name = "Bounds"
+
+[[lean_lib]]
+name = "Final"

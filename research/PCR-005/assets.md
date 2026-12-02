@@ -2,6 +2,15 @@
 
 **Audit date:** 27 November 2026. **Source:** the owner's public [Bioinformatics repository at 512777e4b72a412e80af1dc1f6ea40bb820e3522][upstream], dated 11 October 2026. The cancer repository's [founding note][foundation] left this location unresolved. It is a separately maintained project. References here point back to its source.
 
+**Import update, 2 December 2026:** At the owner's explicit request, all 142
+tracked files except the source README were imported unchanged under
+[imports/bioinformatics](../../imports/bioinformatics/), at the same pinned
+commit. The [import record](../../imports/bioinformatics-import.md) and
+[checksum manifest](../../imports/bioinformatics-manifest.json) document this
+transfer. The audit below retains its original date and findings; its statements
+that import permission had not been established describe the 27 November audit.
+The new import adds no license grant, scientific result or biological validation.
+
 ## What the existing proof establishes
 
 One target class has a formal result. An outer helix encloses two hairpins, with no unpaired junction positions. Each of three helix lengths and two loop lengths independently ranges over every integer at least three. For the construction specified in the source, the target uniquely minimises the model energy and the best distinct admissible fold lies exactly **0.93 kilocalories per mole higher**. The bound holds over every admissible competitor, including isolated pairs, arbitrary admitted topologies and the empty fold. Removing the outermost pair attains the bound. The final theorem supplies both the universal lower bound and an attaining witness. Its inputs impose no upper bound on structure size. The proof's model uses pseudoknot-free partial matchings, Watson–Crick pairing, at least three enclosed positions in each pair, and only adjacent nested stacks. It uses 16 oriented entries from a fixed two-decimal table based on Turner 2004 at 37 °C. [Formal final statements][final] · [Model definitions][model] · [Parameter provenance][parameters] · [Historical internal verification report][verified]
