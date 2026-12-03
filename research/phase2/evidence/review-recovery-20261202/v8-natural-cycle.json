@@ -1,0 +1,137 @@
+{
+  "audit_limitation": "SELF-AUDIT for previously authored custody implementation; runtime observations were fresh and directly observed. Not independent scientific approval.",
+  "custody": {
+    "original_pcr005_attempts": 1,
+    "original_pcr005_state": "verified",
+    "original_scientific_holds_retained": true,
+    "previous_failure_count": 3,
+    "previous_failures_retained": true,
+    "previous_runtime_review_holds_retained": true,
+    "recursive_inheritance_verified": true,
+    "worker_attempts": 105,
+    "worker_queued_jobs": 1,
+    "worker_verified_jobs": 105
+  },
+  "final_recheck_at": "2026-12-03T10:07:44.939861+00:00",
+  "natural_cycle": {
+    "elapsed_seconds": 269.48,
+    "finished_at": "2026-12-03T10:07:09.498299Z",
+    "id": 154,
+    "next_review_status": "not_due",
+    "reason": "partial",
+    "review_admission_status": "applied",
+    "started_at": "2026-12-03T10:02:40.018469Z",
+    "status": "partial",
+    "trigger": "launchd",
+    "worker_elapsed_seconds": 6.191,
+    "worker_post_health": true,
+    "worker_status": "verified"
+  },
+  "observed_at": "2026-12-03T10:07:20.898685+00:00",
+  "public_discovery": {
+    "measurement_files_opened": 0,
+    "methods_watch_status": "not_due",
+    "new_leads": 31,
+    "no_pending_window_searches": 1,
+    "pagination_coverage": "partial_backfill_or_window for returned search pages",
+    "search_failures": [
+      {
+        "lane": "recent",
+        "reason": "TimeoutError",
+        "stream": "PCR-003"
+      },
+      {
+        "lane": "recent",
+        "reason": "TimeoutError",
+        "stream": "PCR-004"
+      },
+      {
+        "lane": "recent",
+        "reason": "TimeoutError",
+        "stream": "PCR-005"
+      },
+      {
+        "lane": "backfill",
+        "reason": "TimeoutError",
+        "stream": "PCR-002"
+      }
+    ],
+    "service": "Europe PMC",
+    "source_refresh_failure_reason": "TimeoutError",
+    "status": "partial",
+    "successful_search_pages": 5,
+    "successful_source_refreshes": 7,
+    "unavailable_searches": 4,
+    "unavailable_source_refreshes": 5
+  },
+  "review": {
+    "activation_state": "active",
+    "additional_model_calls_in_natural_cycle": 0,
+    "overall_attempt_counts": {
+      "accepted": 1,
+      "completed": 2,
+      "dispatch_attempts": 4,
+      "reservations": 4
+    },
+    "pilot_packet_id": "9e6f47bc9781673615c467abe161d4859191f8cbe0377a9dbe668ea0b6d2eac3",
+    "plan_applied_cycle": 154,
+    "purpose_counts": {
+      "commissioning_recovery": {
+        "accepted": 1,
+        "completed": 2,
+        "dispatch_attempts": 3,
+        "reservations": 3
+      },
+      "initial_commissioning": {
+        "accepted": 0,
+        "completed": 0,
+        "dispatch_attempts": 1,
+        "reservations": 1
+      },
+      "routine": {
+        "accepted": 0,
+        "completed": 0,
+        "dispatch_attempts": 0,
+        "reservations": 0
+      }
+    },
+    "response_sha256": "b2b5547913b95d4f196e84200902b379281b05bb77a30e7777c05ad3d36962a7",
+    "selected_job_key": "601fd38fd8c584b32a025d9134d38ba77c0c44645718a3e30a73e422895265ae",
+    "selected_source_id": "MED:42658041",
+    "stream": "PCR-002"
+  },
+  "runtime_version": "v8",
+  "scheduler": {
+    "baseline_runs": 0,
+    "canonical_arguments_verified": true,
+    "final_runs": 1,
+    "forced_cycles": 0,
+    "interval_seconds": 900,
+    "last_exit_code": 0,
+    "parent_pid_observed": 1,
+    "run_at_load": false,
+    "sole_registered_consumer": true
+  },
+  "schema_version": 1,
+  "scope": "Operational review-to-metadata-qualification acceptance; no biological, experimental or clinical validation.",
+  "selected_metadata_verification": {
+    "attempts": 1,
+    "evidence_decision": {
+      "human_scientific_review_required": true,
+      "linked_file_access": "unresolved",
+      "linked_file_rights": "unresolved",
+      "scientific_suitability": "unresolved",
+      "stream_gate": "blocked_independent_measured_cohort"
+    },
+    "input_manifest_spec_result_binding_verified": true,
+    "input_sha256": "941c5d8725f4b53de93d7d5ac3871914be8cfc188dc6da87cc54426b4d407a96",
+    "job_key": "601fd38fd8c584b32a025d9134d38ba77c0c44645718a3e30a73e422895265ae",
+    "manifest_file_sha256": "70479c5ff674bd7092689b684d1cc448f662c76704605bd296f5bb869093abe8",
+    "manifest_identity_sha256": "5da7691218678339e018eea7a71d88a4fa381851e0bbef8c2a0d3745a8b18099",
+    "result_sha256": "cfde110120087ae6a24ced5b3da034dddc7a7127745bf6ed7a6a552618e49f6d",
+    "scientific_key": "4f8e01d25dddd3dd7cf12e31f9846552932065eed88c65c59fda44e1c4462a9c",
+    "state": "verified",
+    "verification_basis": "Same pinned metadata response, independent SQLite JSON reader"
+  },
+  "source_revision": "409bb8454a6496fe51adece1c8cf50fd1a985fbd"
+}

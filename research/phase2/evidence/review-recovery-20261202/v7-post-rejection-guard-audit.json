@@ -1,0 +1,21 @@
+{
+  "observed_utc": "2026-12-02T20:11:32.621072+00:00",
+  "packet_id_matches": true,
+  "guard_matches": true,
+  "current_guard": {
+    "paused": false,
+    "released": true,
+    "pause_generation": "2",
+    "hold": null,
+    "config_sha256": "ba8a9dcbae4efbd6229d82d80827a3d5823511ea1181d8cc71e21790f3a5e529"
+  },
+  "stored_guard": {
+    "config_sha256": "ba8a9dcbae4efbd6229d82d80827a3d5823511ea1181d8cc71e21790f3a5e529",
+    "hold": null,
+    "pause_generation": "2",
+    "paused": false,
+    "released": true
+  },
+  "scope": "Read-only current-state comparison after rejection, not proof of all transient states during the completed turn.",
+  "source_private_audit_sha256": "ec1680d9b843f0b96f9a21f48048113b1c4df56a98fa8c64fa3ce73cbcf21918"
+}

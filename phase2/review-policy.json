@@ -16,5 +16,8 @@
   "reasoning_effort": "medium",
   "service_tier": "standard",
   "wire_service_tier": "default",
-  "scope": "metadata-informed research planning; no scientific gate is opened by a review"
+  "scope": "metadata-informed research planning; no scientific gate is opened by a review",
+  "commissioning_allowance_version": 1,
+  "maximum_recovery_reservations": 3,
+  "routine_budget_excludes_commissioning": true
 }

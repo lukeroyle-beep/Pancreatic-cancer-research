@@ -3,9 +3,12 @@
 Production turns require a separately commissioned, frozen subscription-only
 transport. Review authority never changes scientific eligibility or methods.
 """
-from contextlib import closing
+from contextlib import closing, ExitStack
+from hashlib import sha256
+import base64
 import json
 import math
+import os
 from pathlib import Path
 import re
 import sqlite3
@@ -22,6 +25,8 @@ POLICY = {
     "schema_version": 2, "policy_version": "review-v2", "minimum_interval_seconds": 86400,
     "weekly_interval_seconds": 604800, "new_metadata_threshold": 10,
     "maximum_attempts_per_day": 1, "maximum_attempts_per_week": 3,
+    "commissioning_allowance_version": 1, "maximum_recovery_reservations": 3,
+    "routine_budget_excludes_commissioning": True,
     "maximum_turn_seconds": 300, "maximum_packet_age_seconds": 86400,
     "maximum_response_bytes": 24000, "production_reasoning": "commissioned_subscription_only",
     "subscription_reserve": None, "allow_credit_use": False,
@@ -66,7 +71,7 @@ def connect(root):
         with db: db.execute("ALTER TABLE research_reviews ADD COLUMN bound_at REAL")
     columns = {r["name"] for r in db.execute("PRAGMA table_info(research_review_attempts)")}
     for name, kind in (("dispatch_started", "REAL"), ("completed", "REAL"), ("transport_receipt", "TEXT"),
-                       ("failure_diagnostic", "TEXT")):
+                       ("failure_diagnostic", "TEXT"), ("purpose", "TEXT"), ("authorization_id", "TEXT")):
         if name not in columns:
             with db: db.execute(f"ALTER TABLE research_review_attempts ADD COLUMN {name} {kind}")
     return db
@@ -97,6 +102,149 @@ def attempt_counts(root):
             zero["dispatch_attempts"], zero["completed"] = db.execute(
                 "SELECT count(dispatch_started),count(completed) FROM research_review_attempts WHERE kind='production'").fetchone()
     return zero
+
+
+def _commissioned_ids(db):
+    """Classify inherited pilots without changing their historical attempt rows."""
+    result = set()
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE name='research_review_control_history'").fetchone():
+        return result
+    for row in db.execute("SELECT receipt FROM research_review_control_history"):
+        try:
+            receipt = json.loads(row[0])
+            identifier = receipt.get("pilot_id")
+            if type(identifier) is str and re.fullmatch(r"[a-f0-9]{64}", identifier):
+                result.add(identifier)
+        except (ValueError, TypeError, AttributeError):
+            pass  # Unverifiable history never earns a routine-budget exemption.
+    return result
+
+
+def _purpose(row, commissioned):
+    purpose = row.get("purpose")
+    if purpose in {"initial_commissioning", "commissioning_recovery", "routine"}:
+        return purpose
+    if purpose is not None: return "routine"
+    return "initial_commissioning" if row["review_id"] in commissioned else "routine"
+
+
+def purpose_counts(root):
+    """All production attempts remain visible, separately from routine cadence."""
+    result = {name: {"reservations": 0, "dispatch_attempts": 0, "completed": 0, "accepted": 0}
+              for name in ("initial_commissioning", "commissioning_recovery", "routine")}
+    path = Path(root).resolve() / "programme.sqlite3"
+    if not path.is_file(): return result
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='research_review_attempts'").fetchone(): return result
+        commissioned = _commissioned_ids(db)
+        for row in db.execute("SELECT * FROM research_review_attempts WHERE kind='production'"):
+            item = dict(row)
+            counts = result[_purpose(item, commissioned)]
+            counts["reservations"] += 1
+            counts["dispatch_attempts"] += item.get("dispatch_started") is not None
+            counts["completed"] += item.get("completed") is not None
+            counts["accepted"] += item["outcome"] == "accepted"
+    return result
+
+
+def _routine_budget(db, now):
+    commissioned = _commissioned_ids(db)
+    attempts = [dict(row) for row in db.execute("SELECT * FROM research_review_attempts WHERE kind='production'")]
+    routine = [row for row in attempts if _purpose(row, commissioned) == "routine"]
+    return (sum(row["started"] > now - 86400 for row in routine),
+            sum(row["started"] > now - 604800 for row in routine))
+
+
+def _recovery_binding(root, authorization, db, *, starting=False):
+    """A verified successor can consume one slot of a fixed inherited allowance."""
+    from hashlib import sha256
+    from . import review_upgrade
+    authority = review_upgrade.recovery_authority(root)
+    config = read(root / "config.json")
+    if (authority.get("new_config_sha256") != digest(root / "config.json")
+            or authority.get("new_source_revision") != config["source_revision"]
+            or authority.get("maximum_recovery_dispatches") != POLICY["maximum_recovery_reservations"]
+            or authority.get("authorization_sha256") != sha256(authorization.encode()).hexdigest()
+            or type(authority.get("authorization_id")) is not str
+            or not re.fullmatch(r"[a-f0-9]{64}", authority["authorization_id"])):
+        raise ValueError("commissioning recovery authority does not bind this runtime")
+    control = db.execute("SELECT * FROM research_review_control WHERE singleton=1").fetchone()
+    if starting and (control is None or control["state"] != "held"
+                     or control["config_sha256"] == authority["new_config_sha256"]):
+        raise ValueError("recovery requires the unchanged inherited commissioning hold")
+    used = db.execute("SELECT count(*) FROM research_review_attempts WHERE kind='production' AND purpose='commissioning_recovery' AND authorization_id=?",
+                      (authority["authorization_id"],)).fetchone()[0]
+    inherited = {row[0] for row in db.execute("SELECT DISTINCT authorization_id FROM research_review_attempts WHERE kind='production' AND purpose='commissioning_recovery'")}
+    if inherited - {authority["authorization_id"]}:
+        raise ValueError("commissioning recovery authorization changed")
+    if used >= POLICY["maximum_recovery_reservations"]:
+        raise ValueError("commissioning recovery allowance exhausted")
+    for row in db.execute("SELECT r.packet FROM research_review_attempts a JOIN research_reviews r ON r.id=a.review_id WHERE a.kind='production'"):
+        if json.loads(row[0])["content"].get("runtime_revision") == config["source_revision"]:
+            raise ValueError("commissioning recovery already consumed for this frozen revision")
+    return authority
+
+
+def _write_private_artifact(root, identifier, filename, payload):
+    """Exclusive local evidence; a failed or partial write is never overwritten."""
+    if (type(identifier) is not str or not re.fullmatch(r"[a-f0-9]{64}", identifier)
+            or filename not in {"transport-private.json", "response-private.json"}):
+        raise ValueError("invalid private review artifact identity")
+    raw = canonical(payload) + b"\n"
+    directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    with ExitStack() as stack:
+        directory = os.open(root, directory_flags)
+        stack.callback(os.close, directory)
+        for component in ("reviews", identifier):
+            directory = os.open(component, directory_flags, dir_fd=directory)
+            stack.callback(os.close, directory)
+        fd = os.open(filename, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                     0o600, dir_fd=directory)
+        with os.fdopen(fd, "wb") as stream:
+            os.fchmod(stream.fileno(), 0o600)
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.fsync(directory)
+    return sha256(raw).hexdigest()
+
+
+def _retain_private_response(root, identifier, raw):
+    """Retain returned bytes before validation without trusting their contents."""
+    try:
+        if type(raw) is not bytes:
+            return {"private_response_retained": False}
+        prefix = raw[:review_transport.MAX_OUTPUT_BYTES]
+        private = {"schema_version": 1, "encoding": "base64",
+                   "response_base64": base64.b64encode(prefix).decode("ascii"),
+                   "response_sha256": sha256(raw).hexdigest(), "response_bytes": len(raw),
+                   "retained_bytes": len(prefix), "truncated": len(prefix) != len(raw)}
+        checksum = _write_private_artifact(root, identifier, "response-private.json", private)
+        return {"private_response_retained": True, "private_response_sha256": checksum,
+                "private_response_truncated": private["truncated"]}
+    except Exception:
+        # Auxiliary evidence cannot replace the original acceptance or rejection.
+        return {"private_response_retained": False}
+
+
+def _retain_private_failure(root, identifier, error):
+    """Best-effort private event identity; only retention metadata escapes."""
+    try:
+        private = review_transport.private_event_diagnostic(error)
+        if private is None: return {}
+        if (type(private) is not dict or set(private) != {"schema_version", "event_method", "method_sha256", "truncated"}
+                or type(private["schema_version"]) is not int or private["schema_version"] != 1
+                or type(private["event_method"]) is not str or len(private["event_method"]) > 256
+                or type(private["method_sha256"]) is not str or not re.fullmatch(r"[a-f0-9]{64}", private["method_sha256"])
+                or type(private["truncated"]) is not bool
+                or type(identifier) is not str or not re.fullmatch(r"[a-f0-9]{64}", identifier)):
+            return {"private_diagnostic_retained": False}
+        checksum = _write_private_artifact(root, identifier, "transport-private.json", private)
+        return {"private_diagnostic_retained": True, "private_diagnostic_sha256": checksum}
+    except Exception:
+        # Diagnostics are subordinate to the already persisted rejection/hold.
+        return {"private_diagnostic_retained": False}
 
 
 def activation_status(root):
@@ -144,7 +292,7 @@ def activation_status(root):
         return result
 
 
-def _control(root, db, state, authorization, *, pilot_id=None, reason=None, expected_state=None):
+def _control(root, db, state, authorization, *, pilot_id=None, reason=None, expected_state=None, expected_control=None):
     receipt = {"state": state, "config_sha256": digest(root / "config.json"),
                "authorization": authorization, "pilot_id": pilot_id, "reason": reason, "updated": time.time()}
     with db:
@@ -153,6 +301,10 @@ def _control(root, db, state, authorization, *, pilot_id=None, reason=None, expe
             current = db.execute("SELECT state FROM research_review_control WHERE singleton=1").fetchone()
             actual = current["state"] if current else "awaiting_commissioning"
             if actual != expected_state:
+                raise ValueError("review control changed concurrently")
+        if expected_control is not None:
+            actual = db.execute("SELECT * FROM research_review_control WHERE singleton=1").fetchone()
+            if actual is None or dict(actual) != expected_control:
                 raise ValueError("review control changed concurrently")
         db.execute("INSERT INTO research_review_control VALUES(1,?,?,?,?,?,?) ON CONFLICT(singleton) DO UPDATE SET state=excluded.state,config_sha256=excluded.config_sha256,authorization=excluded.authorization,pilot_id=excluded.pilot_id,reason=excluded.reason,updated=excluded.updated",
                    tuple(receipt[k] for k in ("state", "config_sha256", "authorization", "pilot_id", "reason", "updated")))
@@ -174,8 +326,8 @@ def _authorization(value):
         raise ValueError("explicit bounded review authorization required")
 
 
-def commission(root, authorization):
-    """One real proposal pilot; no job, schedule, scientific release or retry."""
+def commission(root, authorization, *, recovery=False):
+    """One pilot per frozen revision; recovery needs inherited explicit authority."""
     from . import health
     root = Path(root).resolve()
     _authorization(authorization)
@@ -187,21 +339,32 @@ def commission(root, authorization):
         current = guard(root)
         if current["paused"] or current["hold"] or not current["released"]:
             return {"status": "paused"}
-        if activation_status(root)["state"] != "awaiting_commissioning" or attempt_counts(root)["reservations"]:
-            return {"status": "pilot_already_consumed"}
+        control = activation_status(root)
+        if recovery:
+            if control["state"] != "held": raise ValueError("only a failed commissioning hold can recover")
+            with closing(connect(root)) as db:
+                _recovery_binding(root, authorization, db, starting=True)
+                inherited_control = dict(db.execute("SELECT * FROM research_review_control WHERE singleton=1").fetchone())
+            expected_state = "held"
+        else:
+            if control["state"] != "awaiting_commissioning" or attempt_counts(root)["reservations"]:
+                return {"status": "pilot_already_consumed"}
+            expected_state = "awaiting_commissioning"
+            inherited_control = None
         gate = review_transport.production_admission(root)
         if gate["status"] != "ready": return {"status": "blocked_capabilities", "capability_gate": gate}
         if not health.probe(root)["healthy"]: return {"status": "operationally_deferred"}
         with closing(ledger.connect(root)) as jobs:
             if jobs.execute("SELECT count(*) FROM jobs WHERE state IN ('queued','running')").fetchone()[0] >= 2:
                 return {"status": "queue_sufficient"}
-        staged = stage(root)
+        staged = stage(root, _commissioning_recovery=recovery)
         identifier = staged.get("packet_id")
         if identifier is None: return staged
         with closing(connect(root)) as db:
-            _control(root, db, "pilot_running", authorization, pilot_id=identifier, expected_state="awaiting_commissioning")
+            _control(root, db, "pilot_running", authorization, pilot_id=identifier,
+                     expected_state=expected_state, expected_control=inherited_control)
         try:
-            result = run_pending(root, _pilot=True)
+            result = run_pending(root, _pilot=True, _recovery=recovery)
         except BaseException:
             hold(root, "pilot_interrupted")
             raise
@@ -294,12 +457,12 @@ def output_schema():
     })
 
 
-def wire_schema():
-    """Use the provider's core schema subset; local validation keeps every gate.
+def wire_schema(packet=None):
+    """Provider-core schema with explicit application rules and packet identities.
 
-    Provider schema acceptance is not implied by a local JSON Schema validator.
-    Bounds, citation uniqueness and scientific identity remain enforced by
-    validate_response even when they are only guidance in the wire schema.
+    This constrains choices without selecting a scientific conclusion. Array
+    uniqueness and cross-field rules still require the unchanged local validator.
+    A locally valid schema is not proof of provider acceptance.
     """
     keep = {"type", "properties", "required", "additionalProperties", "items", "enum", "anyOf"}
 
@@ -317,14 +480,85 @@ def wire_schema():
             result["description"] = "Application validation also requires: " + json.dumps(constraints, sort_keys=True)
         return result
 
+    def clone(value):
+        return json.loads(json.dumps(value))
+
     schema = convert(output_schema())
-    schema["description"] = (
-        "Metadata-informed planning proposal, not scientific approval. Assess all five streams "
-        "PCR-001 through PCR-005 exactly once, using unique same-stream evidence identifiers. "
-        "Rank at most three existing candidates and record at most five reserved decisions. "
-        "Every text field must be nonempty, single-line and at most 1600 characters. "
-        "Retain uncertainties. Only PCR-005 may be complete_existing_scope."
+    fields = schema["properties"]
+    schema["description"] = review_transport.RESPONSE_CONTRACT
+    fields["assessments"]["description"] = (
+        "Exactly five rows: one each for PCR-001, PCR-002, PCR-003, PCR-004 and PCR-005. No duplicate or "
+        "missing streams. hold, reserved_decision and complete_existing_scope permit no selected action "
+        "for that stream; selecting any candidate requires continue_metadata. A reserved_decision "
+        "requires a same-stream concrete reserved_decisions question."
     )
+    fields["next_actions"]["description"] = (
+        "Rank zero to three DISTINCT candidate IDs from the packet. Each selected candidate requires "
+        "continue_metadata in its stream assessment. Cite the candidate's exact evidence_id, not its "
+        "candidate_id and not merely the stream baseline. Return [] when no eligible candidate is justified."
+    )
+    fields["none_reason"]["description"] = (
+        "Exactly JSON null when next_actions contains any action. When next_actions is [], give a "
+        "nonempty, trimmed, single-line explanation of at most 1600 characters; null is then invalid."
+    )
+    fields["reserved_decisions"]["description"] = (
+        "Zero to five concrete human decision questions, each using a registered category and 1-12 "
+        "distinct same-stream evidence IDs. Include at least one question for every assessment whose "
+        "disposition is reserved_decision. No question opens a scientific gate or permits a new method."
+    )
+    if packet is None:
+        return schema
+    if (type(packet) is not dict or type(packet.get("content")) is not dict
+            or packet.get("packet_id") != key_for(packet["content"])):
+        raise ValueError("invalid review packet for schema")
+    content = packet["content"]
+    citations = {stream: sorted({row["id"] for collection in
+                ("evidence", "negative_events", "coverage", "failures", "integrity_exclusions")
+                for row in content.get(collection, []) if row.get("stream") == stream})
+                for stream in STREAMS}
+    if any(not references for references in citations.values()):
+        raise ValueError("review schema requires evidence for every stream")
+    fields["packet_id"]["enum"] = [packet["packet_id"]]
+    for field in ("assessments", "reserved_decisions"):
+        template = fields[field]["items"]
+        branches = []
+        for stream in STREAMS:
+            branch = clone(template)
+            properties = branch["properties"]
+            properties["stream"]["enum"] = [stream]
+            properties["evidence_ids"]["items"]["enum"] = citations[stream]
+            properties["evidence_ids"]["description"] = (
+                "Choose 1-12 DISTINCT IDs from this stream's enum. Copy each complete ID exactly."
+            )
+            if field == "assessments":
+                properties["disposition"]["enum"] = [x for x in DISPOSITIONS
+                    if x != "complete_existing_scope" or stream == "PCR-005"]
+                properties["unknowns"]["description"] = "One to eight nonempty, concise genuine uncertainties; do not omit uncertainty even for PCR-005."
+            branches.append(branch)
+        fields[field]["items"] = {"anyOf": branches}
+    candidates = content.get("candidates", [])
+    if candidates:
+        template = fields["next_actions"]["items"]
+        branches = []
+        for candidate in candidates:
+            stream = candidate["stream"]
+            if stream not in citations or candidate["evidence_id"] not in citations[stream]:
+                raise ValueError("review schema candidate evidence mismatch")
+            branch = clone(template)
+            properties = branch["properties"]
+            properties["candidate_id"]["enum"] = [candidate["id"]]
+            # A single exact citation is sufficient for this action. Additional
+            # supporting same-stream citations may appear in its assessment.
+            properties["evidence_ids"]["items"]["enum"] = [candidate["evidence_id"]]
+            properties["evidence_ids"]["description"] = "Return exactly one element: the sole offered evidence ID. Do not repeat it."
+            branch["description"] = (
+                "This candidate belongs to " + stream + ". Selecting it REQUIRES that stream's "
+                "assessment disposition to be continue_metadata and none_reason to be JSON null."
+            )
+            branches.append(branch)
+        fields["next_actions"]["items"] = {"anyOf": branches}
+    else:
+        fields["next_actions"]["description"] = "The packet has NO eligible candidates. Return [] and a nonempty none_reason."
     return schema
 
 
@@ -413,7 +647,7 @@ def _row(db, identifier):
     return row, packet
 
 
-def stage(root, *, now=None):
+def stage(root, *, now=None, _commissioning_recovery=False):
     """Produce actionable review requests, never fabricate a model assessment."""
     root = Path(root).resolve()
     if policy(root) is None: return {"status": "not_installed"}
@@ -427,6 +661,10 @@ def stage(root, *, now=None):
             old = db.execute("SELECT * FROM research_reviews ORDER BY created DESC,id DESC LIMIT 1").fetchone()
             existing = db.execute("SELECT * FROM research_reviews WHERE id=?", (packet["packet_id"],)).fetchone()
             if existing:
+                if _commissioning_recovery:
+                    if existing["response"] is not None or db.execute("SELECT 1 FROM research_review_attempts WHERE review_id=?", (packet["packet_id"],)).fetchone():
+                        raise ValueError("commissioning recovery request already consumed")
+                    db.execute("UPDATE research_reviews SET reason='commissioning_recovery' WHERE id=?", (packet["packet_id"],))
                 # Refresh only an unattempted request against identical evidence.
                 # Preserve its original packet and every binding; this creates no
                 # new review identity, model attempt, or retry of a consumed turn.
@@ -437,7 +675,7 @@ def stage(root, *, now=None):
                     db.execute("INSERT INTO research_review_bindings VALUES(?,?,?)", (packet["packet_id"], now, canonical(current_guard).decode()))
                     db.execute("UPDATE research_reviews SET bound_at=?,guard=? WHERE id=?", (now, canonical(current_guard).decode(), packet["packet_id"]))
                 return {"status": "unchanged", "packet_id": packet["packet_id"]}
-            reason = trigger(packet, old, now)
+            reason = "commissioning_recovery" if _commissioning_recovery else trigger(packet, old, now)
             if reason is None: return {"status": "not_due"}
             gate = review_transport.production_admission(root)
             # Staging alone grants no production or scientific authority.
@@ -448,7 +686,7 @@ def stage(root, *, now=None):
         folder = root / "reviews" / packet["packet_id"]
         atomic(folder / "evidence.json", packet)
         atomic(folder / "output-schema.json", output_schema())
-        atomic(folder / "wire-schema.json", wire_schema())
+        atomic(folder / "wire-schema.json", wire_schema(packet))
         return {"status": state, "packet_id": packet["packet_id"], "trigger": reason, "model_calls": 0, "capability_gate": gate}
 
 
@@ -597,6 +835,7 @@ def status(root):
     return {"status": rows[0]["status"] if rows else "awaiting_evidence", "recent": rows, "counts": counts,
             "latest_synthesis": synthesis, "fixture_attempts": attempts, "production_attempts_reserved": production,
             "model_calls": attempt_counts(root)["dispatch_attempts"], "attempt_counts": attempt_counts(root),
+            "purpose_counts": purpose_counts(root),
             "activation": activation_status(root), "capability_gate": gate,
             "scope": POLICY["scope"]}
 
@@ -609,12 +848,14 @@ def model_status(root):
             "activation": control["state"], "reason": control.get("reason") or gate["status"],
             "model": POLICY["model"], "effort": POLICY["reasoning_effort"], "tier": POLICY["service_tier"],
             "subscription_reserve": None, "model_calls": counts["dispatch_attempts"],
-            "attempt_counts": counts, "checked_at": time.time(), "scientific_approval": False}
+            "attempt_counts": counts, "purpose_counts": purpose_counts(root),
+            "checked_at": time.time(), "scientific_approval": False}
 
 
-def run_pending(root, *, now=None, _pilot=False):
+def run_pending(root, *, now=None, _pilot=False, _recovery=False):
     """Reserve before dispatch; only the commissioned lane or one pilot can run."""
     root = Path(root).resolve()
+    if _recovery and not _pilot: raise ValueError("recovery is a commissioning-only allowance")
     if policy(root) is None: return {"status": "not_installed"}
     gate = review_transport.production_admission(root)
     if gate["status"] != "ready":
@@ -636,7 +877,10 @@ def run_pending(root, *, now=None, _pilot=False):
             # Reconcile abandoned reservations even when no new evidence is due.
             db.execute("UPDATE research_reviews SET status='interrupted' WHERE id IN (SELECT review_id FROM research_review_attempts WHERE outcome='reserved' AND deadline<=?)", (now,))
             db.execute("UPDATE research_review_attempts SET outcome='interrupted' WHERE outcome='reserved' AND deadline<=?", (now,))
-            row = db.execute("SELECT * FROM research_reviews WHERE status='blocked_capabilities' ORDER BY created DESC LIMIT 1").fetchone()
+            if _pilot:
+                row = db.execute("SELECT * FROM research_reviews WHERE status='blocked_capabilities' AND id=?", (control.get("pilot_id"),)).fetchone()
+            else:
+                row = db.execute("SELECT * FROM research_reviews WHERE status='blocked_capabilities' ORDER BY created DESC LIMIT 1").fetchone()
             if row is None:
                 db.commit(); return {"status": "no_pending_review", "model_calls": 0}
             identifier = row["id"]
@@ -648,11 +892,16 @@ def run_pending(root, *, now=None, _pilot=False):
             if current != json.loads(row["guard"]) or current["paused"] or current["hold"] or not current["released"] or now-bound > POLICY["maximum_packet_age_seconds"] or now < bound or review_packet.build_packet(root, now=now)["packet_id"] != identifier:
                 db.execute("UPDATE research_reviews SET status='superseded' WHERE id=?", (identifier,)); db.commit()
                 return {"status": "superseded", "model_calls": 0}
-            daily = db.execute("SELECT count(*) FROM research_review_attempts WHERE started>?", (now-86400,)).fetchone()[0]
-            weekly = db.execute("SELECT count(*) FROM research_review_attempts WHERE started>?", (now-604800,)).fetchone()[0]
-            if daily >= 1 or weekly >= 3 or db.execute("SELECT 1 FROM research_review_attempts WHERE outcome='reserved'").fetchone() or db.execute("SELECT 1 FROM research_review_attempts WHERE review_id=?", (identifier,)).fetchone():
+            purpose, authorization_id = ("initial_commissioning" if _pilot else "routine"), None
+            if _recovery:
+                binding = _recovery_binding(root, control["authorization"], db)
+                purpose, authorization_id = "commissioning_recovery", binding["authorization_id"]
+            daily, weekly = _routine_budget(db, now)
+            if ((not _pilot and (daily >= POLICY["maximum_attempts_per_day"] or weekly >= POLICY["maximum_attempts_per_week"]))
+                    or db.execute("SELECT 1 FROM research_review_attempts WHERE outcome='reserved'").fetchone()
+                    or db.execute("SELECT 1 FROM research_review_attempts WHERE review_id=?", (identifier,)).fetchone()):
                 db.commit(); return {"status": "attempt_budget_exhausted", "model_calls": 0}
-            db.execute("INSERT INTO research_review_attempts(review_id,started,deadline,outcome,kind) VALUES(?,?,?,'reserved','production')", (identifier, now, now+300))
+            db.execute("INSERT INTO research_review_attempts(review_id,started,deadline,outcome,kind,purpose,authorization_id) VALUES(?,?,?,'reserved','production',?,?)", (identifier, now, now+300, purpose, authorization_id))
             db.execute("UPDATE research_reviews SET status='attempt_reserved' WHERE id=?", (identifier,)); db.commit()
             def dispatched(receipt):
                 checkpoint()
@@ -674,10 +923,12 @@ def run_pending(root, *, now=None, _pilot=False):
                     hold(root, "host_health_during_review")
                     raise ValueError("host health changed during review")
 
+            response_retention = {}
             try:
-                raw = review_transport.propose(root, packet, wire_schema(), timeout=300,
+                raw = review_transport.propose(root, packet, wire_schema(packet), timeout=300,
                                                on_dispatch=dispatched, on_complete=completed,
                                                on_checkpoint=checkpoint)
+                response_retention = _retain_private_response(root, identifier, raw)
                 record = db.execute("SELECT dispatch_started,completed FROM research_review_attempts WHERE review_id=?", (identifier,)).fetchone()
                 if record["dispatch_started"] is None or record["completed"] is None:
                     raise ValueError("transport completion receipt absent")
@@ -693,9 +944,11 @@ def run_pending(root, *, now=None, _pilot=False):
                     hold(root, "transport_incident:" + diagnostic["code"])
                 attempted = db.execute("SELECT dispatch_started IS NOT NULL FROM research_review_attempts WHERE review_id=?", (identifier,)).fetchone()[0]
                 return {"status": "rejected", "reason": type(error).__name__, "attempts_reserved": 1,
-                        "model_calls": int(attempted), "diagnostic": diagnostic}
+                        "model_calls": int(attempted), "diagnostic": diagnostic,
+                        **response_retention,
+                        **_retain_private_failure(root, identifier, error)}
             with db: db.execute("UPDATE research_review_attempts SET outcome='accepted' WHERE review_id=?", (identifier,))
-            return {**result, "model_calls": 1, "attempts_reserved": 1}
+            return {**result, "model_calls": 1, "attempts_reserved": 1, **response_retention}
 
 
 def apply_pending(root, *, now=None):

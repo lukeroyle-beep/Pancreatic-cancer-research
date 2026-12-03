@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-12-03T09:47:46.409235+00:00",
+  "current": {
+    "runtime": "pdac-standing-v8",
+    "source_revision": "409bb8454a6496fe51adece1c8cf50fd1a985fbd",
+    "config_sha256": "9ea03d655d8870c60a19eaadc9ed637c066e2cc7a70a516a741785217f067210",
+    "settings": {
+      "paused": "0",
+      "pause_reason": "",
+      "released": "1",
+      "pilot_verified": "1",
+      "review_pause_generation": "3"
+    },
+    "job_states": {
+      "queued": 1,
+      "verified": 104
+    },
+    "worker_attempts": 104,
+    "unfinished_worker_attempts": 0,
+    "verified_result_count": 104,
+    "result_hash_mismatches": [],
+    "snapshot_files": 56,
+    "snapshot_mismatches": []
+  },
+  "review_control": [
+    {
+      "state": "active",
+      "config_sha256": "9ea03d655d8870c60a19eaadc9ed637c066e2cc7a70a516a741785217f067210",
+      "pilot_id": "9e6f47bc9781673615c467abe161d4859191f8cbe0377a9dbe668ea0b6d2eac3",
+      "reason": null,
+      "updated": 1796291242.6123211
+    }
+  ],
+  "pcr005": [
+    {
+      "key": "716aa7442668b976587d2719cf8652de3556f88f06f7daa304c74e9b56cdb346",
+      "state": "verified",
+      "attempts": 1,
+      "output_hash": "54688aa8f4543acb5e395aa03502d58b6640cd38af1d69ab83cb3b2f9727a57e",
+      "result_hash_verified": true
+    }
+  ],
+  "scope": "Activation and initial scheduler registration; not natural-cycle proof.",
+  "activation_utc": "2026-12-03T09:47:22.612321+00:00",
+  "schedule": {
+    "label": "uk.lukeroyle.pdac.standing.v1",
+    "registered": true,
+    "runs": 0,
+    "interval_seconds": 900,
+    "run_at_load": false,
+    "protocol": "python-entry-v1",
+    "runtime": "pdac-standing-v8",
+    "verified_exact_program_arguments": true,
+    "original_finite_worker_registered": false
+  },
+  "commands": [
+    "frozen control.py --root pdac-standing-v8 review-activate --authorization <retained user authority>",
+    "frozen control.py --root pdac-standing-v8 install-launchd"
+  ],
+  "scientific_approval": false,
+  "source_private_observation_sha256": "e528f9984f75183f8826b0689c712a52aee2c145bfdbfb8803f8dccac71ef5ac"
+}

@@ -513,6 +513,7 @@ def command(root, args):
     if name == "status": return status(root)
     if name == "review-status": return review.status(root)
     if name == "review-commission": return review.commission(root, args.authorization)
+    if name == "review-commission-recovery": return review.commission(root, args.authorization, recovery=True)
     if name == "review-activate": return review.activate(root, args.authorization)
     if name == "review-hold": return review.hold(root, args.reason)
     if name == "review-upgrade-release":

@@ -1,0 +1,298 @@
+{
+  "schema_version": "1.0.0",
+  "audited_at": "2026-12-03T10:07:20.898685+00:00",
+  "audit_target": {
+    "target_id": "pdac-review-v8-runtime",
+    "type": "runtime-acceptance",
+    "description": "V8 real review commissioning and natural selected metadata verification",
+    "self_audit": true
+  },
+  "audit_scope": {
+    "included": [
+      "Fresh runtime and preserved predecessor evidence",
+      "Model attempt receipt custody",
+      "Natural scheduler and selected job verification"
+    ],
+    "excluded": [
+      "Biological replication or independent scientific approval",
+      "Deployment or runtime mutation by auditor",
+      "Repository delivery acceptance owned by parent"
+    ]
+  },
+  "requirements_sources": [
+    {
+      "source_id": "user-authority",
+      "source_type": "conversation",
+      "description": "User authorized repair through automatic reviews and a verified natural cycle, with scientific gates and all failures retained. Parent delegated read-only runtime verification.",
+      "authority": "conversation_context",
+      "precedence": 1
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "custody",
+      "description": "Retain v5-v7 failures, review history and one bounded recovery authorization",
+      "mandatory": true,
+      "category": "operational",
+      "source_ids": [
+        "user-authority"
+      ],
+      "implementation_required": false,
+      "implementation_refs": [],
+      "evidence_refs": [
+        "final-runtime-observation"
+      ],
+      "verification_refs": [
+        "verify-custody"
+      ]
+    },
+    {
+      "requirement_id": "science",
+      "description": "Retain all prior scientific holds and original PCR005 once-verified output",
+      "mandatory": true,
+      "category": "operational",
+      "source_ids": [
+        "user-authority"
+      ],
+      "implementation_required": false,
+      "implementation_refs": [],
+      "evidence_refs": [
+        "final-runtime-observation"
+      ],
+      "verification_refs": [
+        "verify-science"
+      ]
+    },
+    {
+      "requirement_id": "pilot",
+      "description": "Accept a real completed exact-revision review pilot",
+      "mandatory": true,
+      "category": "operational",
+      "source_ids": [
+        "user-authority"
+      ],
+      "implementation_required": false,
+      "implementation_refs": [],
+      "evidence_refs": [
+        "final-runtime-observation"
+      ],
+      "verification_refs": [
+        "verify-pilot"
+      ]
+    },
+    {
+      "requirement_id": "activation",
+      "description": "Conditionally activate and install the sole v8 consumer",
+      "mandatory": true,
+      "category": "operational",
+      "source_ids": [
+        "user-authority"
+      ],
+      "implementation_required": false,
+      "implementation_refs": [],
+      "evidence_refs": [
+        "final-runtime-observation"
+      ],
+      "verification_refs": [
+        "verify-activation"
+      ]
+    },
+    {
+      "requirement_id": "natural",
+      "description": "Observe subsequent real launchd-triggered cycle on exact v8 revision",
+      "mandatory": true,
+      "category": "operational",
+      "source_ids": [
+        "user-authority"
+      ],
+      "implementation_required": false,
+      "implementation_refs": [],
+      "evidence_refs": [
+        "final-runtime-observation"
+      ],
+      "verification_refs": [
+        "verify-natural"
+      ]
+    },
+    {
+      "requirement_id": "selected",
+      "description": "Verify the pilot-selected metadata identity through existing admission and worker",
+      "mandatory": true,
+      "category": "operational",
+      "source_ids": [
+        "user-authority"
+      ],
+      "implementation_required": false,
+      "implementation_refs": [],
+      "evidence_refs": [
+        "final-runtime-observation"
+      ],
+      "verification_refs": [
+        "verify-selected"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "final-runtime-observation",
+      "kind": "natural-timer-receipt-custody-and-output-hash",
+      "provenance": "directly_observed",
+      "summary": "A natural launchd cycle applied the accepted pilot plan and independently verified its exact selected metadata job. The overall cycle was partial because Europe PMC had four search timeouts and five source-refresh timeouts. All prior failures and scientific holds were revalidated.",
+      "source": "v8-natural-cycle.json",
+      "observed_at": "2026-12-03T10:07:20.898685+00:00",
+      "state_identifier": "9ea03d655d8870c60a19eaadc9ed637c066e2cc7a70a516a741785217f067210:natural-cycle-154",
+      "supports_requirement_ids": [
+        "custody",
+        "science",
+        "pilot",
+        "activation",
+        "natural",
+        "selected"
+      ],
+      "artifact_sha256": "c33db2e3f300eba0c995c730fa591bc42188525f620e3a644207099ea8bffd85"
+    }
+  ],
+  "verifications": [
+    {
+      "verification_id": "verify-custody",
+      "method": "read-only runtime receipts, SQLite mode=ro, hash validation and launchctl print",
+      "status": "PASS",
+      "observation_kind": "actual",
+      "requirement_ids": [
+        "custody"
+      ],
+      "evidence_ids": [
+        "final-runtime-observation"
+      ],
+      "state_identifier": "9ea03d655d8870c60a19eaadc9ed637c066e2cc7a70a516a741785217f067210:natural-cycle-154",
+      "performed_at": "2026-12-03T10:07:20.898685+00:00",
+      "summary": "Fresh actual natural cycle and exact selected job/output/manifest plus retained custody verified; no forced cycles or model calls by auditor."
+    },
+    {
+      "verification_id": "verify-science",
+      "method": "read-only runtime receipts, SQLite mode=ro, hash validation and launchctl print",
+      "status": "PASS",
+      "observation_kind": "actual",
+      "requirement_ids": [
+        "science"
+      ],
+      "evidence_ids": [
+        "final-runtime-observation"
+      ],
+      "state_identifier": "9ea03d655d8870c60a19eaadc9ed637c066e2cc7a70a516a741785217f067210:natural-cycle-154",
+      "performed_at": "2026-12-03T10:07:20.898685+00:00",
+      "summary": "Fresh actual natural cycle and exact selected job/output/manifest plus retained custody verified; no forced cycles or model calls by auditor."
+    },
+    {
+      "verification_id": "verify-pilot",
+      "method": "read-only runtime receipts, SQLite mode=ro, hash validation and launchctl print",
+      "status": "PASS",
+      "observation_kind": "actual",
+      "requirement_ids": [
+        "pilot"
+      ],
+      "evidence_ids": [
+        "final-runtime-observation"
+      ],
+      "state_identifier": "9ea03d655d8870c60a19eaadc9ed637c066e2cc7a70a516a741785217f067210:natural-cycle-154",
+      "performed_at": "2026-12-03T10:07:20.898685+00:00",
+      "summary": "Fresh actual natural cycle and exact selected job/output/manifest plus retained custody verified; no forced cycles or model calls by auditor."
+    },
+    {
+      "verification_id": "verify-activation",
+      "method": "read-only runtime receipts, SQLite mode=ro, hash validation and launchctl print",
+      "status": "PASS",
+      "observation_kind": "actual",
+      "requirement_ids": [
+        "activation"
+      ],
+      "evidence_ids": [
+        "final-runtime-observation"
+      ],
+      "state_identifier": "9ea03d655d8870c60a19eaadc9ed637c066e2cc7a70a516a741785217f067210:natural-cycle-154",
+      "performed_at": "2026-12-03T10:07:20.898685+00:00",
+      "summary": "Fresh actual natural cycle and exact selected job/output/manifest plus retained custody verified; no forced cycles or model calls by auditor."
+    },
+    {
+      "verification_id": "verify-natural",
+      "method": "read-only runtime receipts, SQLite mode=ro, hash validation and launchctl print",
+      "status": "PASS",
+      "observation_kind": "actual",
+      "requirement_ids": [
+        "natural"
+      ],
+      "evidence_ids": [
+        "final-runtime-observation"
+      ],
+      "state_identifier": "9ea03d655d8870c60a19eaadc9ed637c066e2cc7a70a516a741785217f067210:natural-cycle-154",
+      "performed_at": "2026-12-03T10:07:20.898685+00:00",
+      "summary": "Fresh actual natural cycle and exact selected job/output/manifest plus retained custody verified; no forced cycles or model calls by auditor."
+    },
+    {
+      "verification_id": "verify-selected",
+      "method": "read-only runtime receipts, SQLite mode=ro, hash validation and launchctl print",
+      "status": "PASS",
+      "observation_kind": "actual",
+      "requirement_ids": [
+        "selected"
+      ],
+      "evidence_ids": [
+        "final-runtime-observation"
+      ],
+      "state_identifier": "9ea03d655d8870c60a19eaadc9ed637c066e2cc7a70a516a741785217f067210:natural-cycle-154",
+      "performed_at": "2026-12-03T10:07:20.898685+00:00",
+      "summary": "Fresh actual natural cycle and exact selected job/output/manifest plus retained custody verified; no forced cycles or model calls by auditor."
+    }
+  ],
+  "final_state": {
+    "identifier": "9ea03d655d8870c60a19eaadc9ed637c066e2cc7a70a516a741785217f067210:natural-cycle-154",
+    "observed_at": "2026-12-03T10:07:20.898685+00:00",
+    "directly_observed": true,
+    "commit": "409bb8454a6496fe51adece1c8cf50fd1a985fbd",
+    "deployment_revision": "409bb8454a6496fe51adece1c8cf50fd1a985fbd"
+  },
+  "residual_work": [],
+  "warnings": [
+    "SELF-AUDIT limitation: this agent helped implement custody code; runtime facts are freshly directly observed."
+  ],
+  "policy": {
+    "allow_conditional_acceptance": false,
+    "conditional_completion_allowed": false
+  },
+  "prior_audit": {
+    "verdict": "INCOMPLETE",
+    "final_state_identifier": "9ea03d655d8870c60a19eaadc9ed637c066e2cc7a70a516a741785217f067210:before-activation",
+    "findings": [
+      "pending-natural"
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "partial-public-discovery",
+      "severity": "OBSERVATION",
+      "classification": "observation",
+      "summary": "Europe PMC discovery was partial: five successful search pages, four search timeouts and one window with no pending work; seven successful source refreshes and five timeouts. The selected metadata job verified in the same natural cycle.",
+      "requirement_ids": [
+        "natural",
+        "selected"
+      ],
+      "evidence_ids": [
+        "final-runtime-observation"
+      ],
+      "status": "open"
+    },
+    {
+      "finding_id": "scientific-scope-retained",
+      "severity": "OBSERVATION",
+      "classification": "observation",
+      "summary": "Metadata qualification leaves scientific suitability, linked-file access/rights and the independent measured cohort gate unresolved; human scientific review remains required.",
+      "requirement_ids": [
+        "science"
+      ],
+      "evidence_ids": [
+        "final-runtime-observation"
+      ],
+      "status": "open"
+    }
+  ]
+}

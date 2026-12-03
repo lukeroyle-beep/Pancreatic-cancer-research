@@ -1,6 +1,7 @@
 """Disposable successor custody and fake launchd; no production mutation."""
 from contextlib import closing, nullcontext
 import importlib.util
+import json
 from pathlib import Path
 import plistlib
 import shutil
@@ -94,7 +95,8 @@ def setup(tmp_path, monkeypatch):
     def initialize(fresh, requested_source, mode, previous):
         assert (requested_source, mode, previous) == (source, "real", predecessor)
         fresh.mkdir(exist_ok=False); shutil.copytree(source, fresh / "snapshot")
-        config = dict(cfg, source_revision=REVISION)
+        config = dict(cfg, source_revision=state.get("revision", REVISION))
+        config["snapshot_sha256"] = {p.relative_to(fresh / "snapshot").as_posix(): digest(p) for p in (fresh / "snapshot").rglob("*") if p.is_file()}
         atomic(fresh / "config.json", config); atomic(fresh / "predecessor.json", history)
         atomic(fresh / "model-status.json", {"state": "paused_fixture", "model_calls": 0})
         for name in ("cycle.lock", "dispatcher.lock"): (fresh / name).touch()
@@ -252,3 +254,200 @@ def test_activation_requires_current_transport_even_after_pilot_passed(setup, mo
     assert evidence["kind"] == "inherited_scientific_custody_and_new_review_pilot"
     assert evidence["scientific_rerun"] is False
     assert evidence["scientific_source_revision"] == review_upgrade.OLD_REVISION
+
+
+RECOVERY_AUTH = "Luke explicitly authorizes at most three bounded failed commissioning recovery attempts across repaired successors, without a routine 24-hour delay."
+
+
+def failed_successor(env):
+    env.state["revision"] = review_upgrade.FAILED_REVIEW_REVISION
+    old_policy = {k: v for k, v in review.POLICY.items() if "recovery" not in k and "commissioning" not in k}
+    atomic(env.source / "review-policy.json", old_policy)
+    preparation.prepare(env.old, env.new, env.source, env.state["revision"], True)
+    review_upgrade.release_upgrade(env.new, "Luke explicitly authorizes this bounded review upgrade.")
+    (env.new / "review.lock").touch()
+    atomic(env.new / "review-transport-commissioning.json", {"fixture": "real-shaped failed transport receipt"})
+    atomic(env.new / "model-status.json", {"state": "paused", "model_calls": 1})
+    record_failed_review(env.new, "f" * 64)
+    atomic(env.new / "reviews" / ("f" * 64) / "evidence.json", {"fixture": "immutable failed pilot packet"})
+    env.state["revision"] = "c" * 40
+    atomic(env.source / "review-policy.json", review.POLICY)
+    return env.new, env.new.parent / "recovered"
+
+
+def record_failed_review(root, identifier, authorization_id=None, diagnostic=None):
+    with closing(review.connect(root)) as db, db:
+        db.execute("INSERT INTO research_reviews(id,packet,created,status,reason,guard) VALUES(?,?,1,'rejected','ReviewTransportIncident','{}')", (identifier, '{}'))
+        columns = {r["name"] for r in db.execute("PRAGMA table_info(research_review_attempts)")}
+        for name in ("purpose", "authorization_id"):
+            if name not in columns: db.execute("ALTER TABLE research_review_attempts ADD COLUMN " + name + " TEXT")
+        db.execute("INSERT INTO research_review_attempts(review_id,started,deadline,outcome,kind,dispatch_started,purpose,authorization_id) VALUES(?,1,301,'ReviewTransportIncident','production',2,?,?)", (identifier, "commissioning_recovery" if authorization_id else None, authorization_id))
+        if diagnostic is not None:
+            db.execute("UPDATE research_review_attempts SET outcome=?,failure_diagnostic=? WHERE review_id=?", (diagnostic["subtype"], json.dumps(diagnostic), identifier))
+            db.execute("UPDATE research_reviews SET reason=? WHERE id=?", (diagnostic["subtype"], identifier))
+    with closing(review.connect(root)) as db:
+        reason = diagnostic["code"] if diagnostic is not None else "ReviewTransportIncident"
+        review._control(root, db, "held", RECOVERY_AUTH, pilot_id=identifier, reason="transport_incident:" + reason)
+
+
+def recover(env, old, new, mutate=True, authorization=RECOVERY_AUTH):
+    return preparation.prepare(old, new, env.source, env.state["revision"], mutate, authorization)
+
+
+def test_failed_review_recovery_preserves_attempts_hold_history_and_scientific_custody(setup):
+    env = setup; old, new = failed_successor(env)
+    before = review_upgrade.database_identity(old, "programme.sqlite3")
+    plan = recover(env, old, new, False)
+    assert plan["kind"] == review_upgrade.RECOVERY_KIND and not new.exists()
+    assert review_upgrade.database_identity(old, "programme.sqlite3") == before
+    receipt = recover(env, old, new)
+    assert review_upgrade.database_identity(new, "programme.sqlite3") == before
+    assert review_upgrade.settings(old)["review_pause_generation"] == "1"
+    assert review_upgrade.settings(new)["pause_reason"] == review_upgrade.TRANSFER_PAUSE
+    assert read(new / "model-status.json")["model_calls"] == 1
+    assert digest(new / "reviews" / ("f" * 64) / "evidence.json") == digest(old / "reviews" / ("f" * 64) / "evidence.json")
+    assert review.activation_status(new)["state"] == "held"
+    assert commissioning.blocked_reason(new) == "review_upgrade_not_released"
+    authority = review_upgrade.recovery_authority(new)
+    assert authority["maximum_recovery_dispatches"] == 3
+    assert authority["failed_review_id"] == "f" * 64
+    assert authority["new_config_sha256"] == digest(new / "config.json")
+    assert receipt["scientific_runtime"] == str(env.old)
+    review_upgrade.release_upgrade(new, "Luke authorizes release of this recovery transfer pause only.")
+    assert commissioning.blocked_reason(new) is None
+    assert review.activation_status(new)["state"] == "held"  # Model controller must consume separate authority.
+    assert not env.schedule.exists() and env.state["bootouts"] == 1
+
+
+@pytest.mark.parametrize("target", ["attempt", "history", "review", "old_receipt", "authorization", "archive", "review_artifact"])
+def test_recovery_tamper_does_not_erase_failed_pilot_or_reset_allowance(setup, target):
+    env = setup; old, new = failed_successor(env); receipt = recover(env, old, new)
+    if target in {"attempt", "history", "review"}:
+        with closing(review.connect(new)) as db, db:
+            if target == "attempt": db.execute("DELETE FROM research_review_attempts")
+            elif target == "history": db.execute("DELETE FROM research_review_control_history")
+            else: db.execute("UPDATE research_reviews SET status='reviewed_no_action'")
+    elif target == "old_receipt":
+        atomic(old / "review-transport-commissioning.json", {"changed": True})
+    elif target == "archive":
+        atomic(new / "review-predecessor" / receipt["old_config_sha256"] / "review-preparation.json", {})
+    elif target == "review_artifact":
+        atomic(new / "reviews" / ("f" * 64) / "evidence.json", {})
+    else:
+        receipt["recovery_authorization"]["maximum_recovery_dispatches"] = 4
+        atomic(new / "review-preparation.json", receipt)
+    with pytest.raises(ValueError): review_upgrade.recovery_authority(new)
+
+
+def test_recovery_requires_new_revision_explicit_authority_and_failed_control(setup):
+    env = setup; old, new = failed_successor(env)
+    with pytest.raises(ValueError, match="authorization"):
+        recover(env, old, new, authorization=None)
+    env.state["revision"] = review_upgrade.FAILED_REVIEW_REVISION
+    with pytest.raises(ValueError, match="new revision"):
+        recover(env, old, new)
+    env.state["revision"] = "c" * 40
+    with closing(review.connect(old)) as db, db:
+        db.execute("UPDATE research_review_control SET state='active'")
+    with pytest.raises(ValueError, match="held"):
+        recover(env, old, new)
+    assert not new.exists() and review_upgrade.settings(old)["paused"] == "0"
+
+
+def test_later_recovery_successors_share_one_global_three_attempt_authority(setup):
+    env = setup; old, new = failed_successor(env)
+    receipt = recover(env, old, new)
+    authority = receipt["recovery_authorization"]
+    for number in range(1, 4):
+        review_upgrade.release_upgrade(new, "Luke authorizes release of this recovery transfer pause only.")
+        (new / "review.lock").touch()
+        atomic(new / "review-transport-commissioning.json", {"fixture": number})
+        error = review_transport.ReviewTransportHold("native_turn_error")
+        error.native_error = {"code": "badRequest", "http_status": None, "will_retry": False}
+        error.provider_detail = {"category": "invalid_schema", "schema_keyword": "uniqueItems"}
+        record_failed_review(new, str(number) * 64, authority["authorization_id"], review_transport.safe_diagnostic(error))
+        next_root = new.parent / ("recovered-" + str(number))
+        env.state["revision"] = format(number + 12, "x") * 40
+        if number == 3:
+            with pytest.raises(ValueError, match="exhausted"):
+                recover(env, new, next_root)
+            assert not next_root.exists()
+        else:
+            with pytest.raises(ValueError, match="cannot reset"):
+                recover(env, new, next_root, authorization=RECOVERY_AUTH + " New budget.")
+            descendant = recover(env, new, next_root)
+            assert descendant["recovery_authorization"] == authority
+            assert review_upgrade.recovery_authority(next_root)["authorization_id"] == authority["authorization_id"]
+            old, new = new, next_root
+
+
+def test_recovery_does_not_dispose_an_unrelated_operator_review_hold(setup):
+    env = setup; old, new = failed_successor(env)
+    with closing(review.connect(old)) as db:
+        review._control(old, db, "held", RECOVERY_AUTH, pilot_id="f" * 64, reason="operator_review_hold")
+    with pytest.raises(ValueError, match="unrelated review hold"):
+        recover(env, old, new)
+    assert not new.exists() and review_upgrade.settings(old)["paused"] == "0"
+
+
+@pytest.mark.parametrize("field,value", [("code", "arbitrary_code"), ("subtype", "ReviewTransportIncident"), ("hold_required", False), ("incident", True)])
+def test_recovery_rejects_mismatched_structured_failure_binding(setup, field, value):
+    env = setup; old, new = failed_successor(env)
+    diagnostic = review_transport.safe_diagnostic(review_transport.ReviewTransportHold("native_turn_error"))
+    diagnostic[field] = value
+    with closing(review.connect(old)) as db, db:
+        db.execute("UPDATE research_review_attempts SET outcome='ReviewTransportHold',failure_diagnostic=?", (json.dumps(diagnostic),))
+    with closing(review.connect(old)) as db:
+        review._control(old, db, "held", RECOVERY_AUTH, pilot_id="f" * 64, reason="transport_incident:native_turn_error")
+    with pytest.raises(ValueError, match="diagnostic"):
+        recover(env, old, new)
+    assert not new.exists()
+
+
+def test_review_only_successor_missing_dispatcher_plans_readonly_and_initializes_under_exclusion(setup, monkeypatch):
+    env = setup; old, new = failed_successor(env)
+    (old / "dispatcher.lock").unlink()
+    before = review_upgrade.database_identity(old, "jobs.sqlite3")
+    plan = recover(env, old, new, False)
+    assert plan["dispatcher_lock_state"] == "missing_never_dispatched"
+    assert not (old / "dispatcher.lock").exists() and not new.exists()
+    assert review_upgrade.database_identity(old, "jobs.sqlite3") == before
+    opened, original_open = [], preparation.os.open
+    def checked_open(path, flags, *args, **kwargs):
+        if Path(path) == old / "dispatcher.lock" and flags & preparation.os.O_CREAT:
+            for lock_path in (old / "cycle.lock", old / "review.lock", env.original / "dispatcher.lock"):
+                with lock_path.open("r") as stream:
+                    with pytest.raises(BlockingIOError):
+                        preparation.fcntl.flock(stream, preparation.fcntl.LOCK_EX | preparation.fcntl.LOCK_NB)
+            opened.append(str(path))
+        return original_open(path, flags, *args, **kwargs)
+    monkeypatch.setattr(preparation.os, "open", checked_open)
+    receipt = recover(env, old, new)
+    assert opened == [str(old / "dispatcher.lock")]
+    assert receipt["dispatcher_lock_initialized"] is True
+    assert (old / "dispatcher.lock").is_file()
+    assert commissioning.blocked_reason(new) == "review_upgrade_not_released"
+    assert review.attempt_counts(old) == review.attempt_counts(new)
+
+
+@pytest.mark.parametrize("blocker", ["scheduled", "worker_changed", "symlink", "busy"])
+def test_missing_or_competing_dispatcher_is_not_a_general_lock_bypass(setup, blocker):
+    env = setup; old, new = failed_successor(env)
+    lock = old / "dispatcher.lock"
+    if blocker == "busy":
+        with preparation.legacy.existing_lock(lock):
+            with pytest.raises(ValueError, match="active consumer"):
+                recover(env, old, new)
+    else:
+        lock.unlink()
+        if blocker == "scheduled":
+            env.schedule.write_bytes(plistlib.dumps({"Label": standing.LABEL, "ProgramArguments": standing.schedule_arguments(old)}))
+            env.state["live"] = "owned"
+        elif blocker == "worker_changed":
+            with closing(ledger.connect(old)) as db, db:
+                db.execute("UPDATE jobs SET attempts=attempts+1 WHERE state='queued'")
+        else:
+            lock.symlink_to(env.original / "dispatcher.lock")
+        with pytest.raises(ValueError, match="dispatcher lock"):
+            recover(env, old, new, False)
+    assert not new.exists() and review_upgrade.settings(old)["paused"] == "0"

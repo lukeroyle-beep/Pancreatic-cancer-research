@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "stage": "read-only recovery installation planning",
+  "status": "rejected_before_runtime_mutation",
+  "reason": "missing_dispatcher_lock_for_never_dispatched_v5",
+  "observed": {
+    "cycle_lock_exists": true,
+    "review_lock_exists": true,
+    "dispatcher_lock_exists": false,
+    "v6_created": false,
+    "additional_model_turns": 0
+  },
+  "interpretation": "The existing preparation helper assumed every predecessor had already dispatched a worker. v5 had attempted only review commissioning. The missing lock is an integration startup case, not scientific evidence or a model failure.",
+  "recorded_utc": "2026-12-02T19:51:14.738091+00:00",
+  "observed_before_utc": "2026-12-02T19:49:42Z"
+}

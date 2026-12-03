@@ -1,0 +1,81 @@
+{
+  "audit_independence": "Independent final runtime/custody verification; auditor previously authored controller and diagnostic changes, so implementation review has a self-audit limitation",
+  "audited_state": "9ea03d655d8870c60a19eaadc9ed637c066e2cc7a70a516a741785217f067210:natural-cycle-154",
+  "checks": {
+    "PCR005_original_once_verified": true,
+    "cycle_file_matches_ledger": true,
+    "frozen_source_and_configuration": true,
+    "input_manifest_spec_result_binding": true,
+    "metadata_only_result": true,
+    "natural_cycle_receipt": true,
+    "no_additional_model_dispatch": true,
+    "old_finite_scheduler_absent": true,
+    "original_archive_history_bound": true,
+    "original_archive_history_matches": true,
+    "prior_stream_blockers_unchanged": true,
+    "public_receipt_no_private_fields": true,
+    "public_selected_identity_matches": true,
+    "retained_prior_attempts": true,
+    "retained_prior_jobs": true,
+    "retained_prior_research_review_attempts": true,
+    "retained_prior_research_review_bindings": true,
+    "retained_prior_research_review_control_history": true,
+    "retained_prior_research_reviews": true,
+    "review_applied_exact_first_choice": true,
+    "review_lane_active": true,
+    "scheduler_completed_at_least_one": true,
+    "scheduler_exact_registration": true,
+    "scientific_gate_retained": true,
+    "selected_result_hash": true,
+    "snapshot_all_files": true,
+    "worker_verified_once": true
+  },
+  "completion_allowed": true,
+  "confidence": "MEDIUM",
+  "cycle": {
+    "additional_model_calls": 0,
+    "finished_utc": "2026-12-03T10:07:09.498299+00:00",
+    "id": 154,
+    "post_health": true,
+    "recorded_additional_spend_gbp": 0,
+    "started_utc": "2026-12-03T10:02:40.018469+00:00",
+    "status": "partial",
+    "trigger": "launchd"
+  },
+  "limitations": [
+    "Europe PMC discovery remained partial: five search successes, four timeouts, one no-pending window; seven refresh successes, five timeouts; 31 leads.",
+    "Metadata verification uses two readers of the same pinned bytes; scientific suitability, linked-file rights/access and the measured-cohort gate remain unresolved.",
+    "Past parent-PID1 observation and absence of forced cycles come from retained operator receipts; this audit directly checked durable cycle/worker/launchd state afterward.",
+    "Repository PR delivery is parent-owned and excluded from this runtime completion verdict."
+  ],
+  "observed_utc": "2026-12-03T10:14:25.357191+00:00",
+  "public_receipt_sha256": "c33db2e3f300eba0c995c730fa591bc42188525f620e3a644207099ea8bffd85",
+  "requirement_result": "PASS",
+  "review_counts": {
+    "accepted": 1,
+    "completed": 2,
+    "dispatch_attempts": 4,
+    "reservations": 4
+  },
+  "scheduler": {
+    "interval_seconds": 900,
+    "last_exit_code": 0,
+    "registered_exact_arguments": true,
+    "run_at_load": false,
+    "runs": 1
+  },
+  "schema_version": 1,
+  "scope": "Operational runtime acceptance of review to metadata qualification; repository delivery and scientific approval excluded",
+  "selected_metadata": {
+    "attempts": 1,
+    "input_sha256": "941c5d8725f4b53de93d7d5ac3871914be8cfc188dc6da87cc54426b4d407a96",
+    "job_key": "601fd38fd8c584b32a025d9134d38ba77c0c44645718a3e30a73e422895265ae",
+    "manifest_canonical_sha256": "5da7691218678339e018eea7a71d88a4fa381851e0bbef8c2a0d3745a8b18099",
+    "manifest_file_sha256": "70479c5ff674bd7092689b684d1cc448f662c76704605bd296f5bb869093abe8",
+    "result_sha256": "cfde110120087ae6a24ced5b3da034dddc7a7127745bf6ed7a6a552618e49f6d",
+    "scientific_key": "4f8e01d25dddd3dd7cf12e31f9846552932065eed88c65c59fda44e1c4462a9c",
+    "source_id": "MED:42658041"
+  },
+  "source_revision": "409bb8454a6496fe51adece1c8cf50fd1a985fbd",
+  "verdict": "ACCEPTED WITH OBSERVATIONS"
+}
