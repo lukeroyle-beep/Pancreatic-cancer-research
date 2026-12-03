@@ -1,0 +1,74 @@
+{
+  "config_sha256": "9ea03d655d8870c60a19eaadc9ed637c066e2cc7a70a516a741785217f067210",
+  "control": {
+    "pilot_id": "9e6f47bc9781673615c467abe161d4859191f8cbe0377a9dbe668ea0b6d2eac3",
+    "reason": null,
+    "state": "pilot_passed"
+  },
+  "counts": {
+    "accepted": 1,
+    "completed": 2,
+    "dispatch_attempts": 4,
+    "recovery_reservations": 3,
+    "reservations": 4
+  },
+  "independent_content_review": {
+    "PCR005_original_one_attempt_scope_retained": true,
+    "candidate_exact_evidence_citations": true,
+    "citation_identity_and_same_stream": true,
+    "no_efficacy_or_clinical_claim": true,
+    "no_new_method_or_outcome_authorization": true,
+    "scientific_blockers_retained_PCR001_to004": true,
+    "uncertainties_retained_all_streams": true,
+    "verdict": "No content or authority blocker found for metadata-only review-lane activation; proposal does not establish scientific qualification or execution."
+  },
+  "jobs": {
+    "queued": 1,
+    "verified": 104
+  },
+  "native_completed_utc": "2026-12-03T09:41:49.285394+00:00",
+  "observed_utc": "2026-12-03T09:44:04.139866+00:00",
+  "packet_integrity": true,
+  "prior_rows_preserved": {
+    "attempts": true,
+    "jobs": true,
+    "research_review_attempts": true,
+    "research_review_bindings": true,
+    "research_review_control_history": true,
+    "research_reviews": true
+  },
+  "ranked_candidates": [
+    {
+      "blob_sha": "941c5d8725f4b53de93d7d5ac3871914be8cfc188dc6da87cc54426b4d407a96",
+      "evidence_id": "evidence:8a330077ff2923aad465e4f4f0b35f05f2268a5ffd90543e89a4d589746a9bb0",
+      "format": "europepmc_core",
+      "id": "bfa0675c07d3dd8c1f94b03008f06591fad74aa5be449c491bdddde1cec797da",
+      "source_id": "MED:42658041",
+      "stream": "PCR-002"
+    },
+    {
+      "blob_sha": "d57a36b572877fcd7b58495e4eb8de6cfc9e3f4ebb95952830c674512703c789",
+      "evidence_id": "evidence:94a433baf7cfae791d6e24a507c669759a7b0e4d762e33dd8dbe2bbcf7be1956",
+      "format": "europepmc_core",
+      "id": "a8d7dfa1050edebdadd6c2050f99f1bffcf1274f1397e6e3f0ac3849a15ec764",
+      "source_id": "MED:42468991",
+      "stream": "PCR-003"
+    }
+  ],
+  "raw_response": {
+    "file_sha256": "3fe0e3d15b1705fbd86f1318792a8e828b63c600857d42aedeb3410c6cf24773",
+    "matches_accepted_db": true,
+    "mode": "0o600",
+    "response_bytes": 5253,
+    "response_sha256": "b2b5547913b95d4f196e84200902b379281b05bb77a30e7777c05ad3d36962a7",
+    "retained_bytes": 5253,
+    "truncated": false
+  },
+  "scope": "Read-only preactivation review; only sanitized audit written to /private/tmp",
+  "snapshot_mismatches": [],
+  "source_revision": "409bb8454a6496fe51adece1c8cf50fd1a985fbd",
+  "transport_receipt_identity_settings_match": true,
+  "worker_attempts": 104,
+  "schema_version": 1,
+  "source_private_audit_sha256": "af6fe3048267ca5b304ab01fb046a31e9529600cd3998117b835db8691ed0233"
+}

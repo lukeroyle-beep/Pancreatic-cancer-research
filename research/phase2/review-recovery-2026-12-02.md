@@ -1,4 +1,4 @@
-# Bounded review commissioning recovery, 2 December 2026
+# Bounded review commissioning recovery, 2–3 December 2026
 
 Luke explicitly directed fixing the integration through automatic reviews and a
 verified natural cycle without a 24-hour commissioning delay. That delay came
@@ -6,6 +6,11 @@ from applying routine review limits to commissioning; it was not a scientific
 gate. [Policy v2](review-policy-v2.md) now separates a finite recovery allowance
 from the unchanged routine cadence. The original failed attempt and all holds
 remain in the audit history.
+
+Current observation on 3 December: the final real pilot passed, automatic reviews
+are active, and natural launchd cycle 154 applied its plan and independently
+verified the selected metadata job. Broader discovery was partial because of
+source timeouts. See the final sections for dated operational evidence.
 
 At most three additional commissioning reservations share one authorization
 across fresh frozen successors, with one reservation per revision. A failed
@@ -129,3 +134,89 @@ retain exact hashes, commands, positive controls and negative checks. The
 specialized schema fits the [documented provider limits](https://developers.openai.com/api/docs/guides/structured-outputs#supported-schemas);
 that check alone is not proof of live acceptance. A fresh no-turn subscription
 check on 3 December confirmed the approved model/tier and no available credits.
+
+## Successful final recovery pilot and activation
+
+The frozen v8 successor runs revision
+`409bb8454a6496fe51adece1c8cf50fd1a985fbd`, with all 56 snapshot files verified
+and configuration SHA-256
+`9ea03d655d8870c60a19eaadc9ed637c066e2cc7a70a516a741785217f067210`.
+The approved `gpt-5.6-luna` medium/ordinary subscription turn completed at
+**09:41:49 UTC on 3 December** and passed local acceptance. Its 5,253 response
+bytes are retained privately, untruncated, with mode 0600 and an exact match to
+the accepted database response. Public evidence contains hashes and structural
+findings only. [Independent pilot audit](evidence/review-recovery-20261202/v8-accepted-pilot-audit.json)
+found no scientific overclaim, unsupported citation or expansion of authority.
+
+The proposal holds PCR-001 and PCR-004, continues metadata qualification only
+for PCR-002 and PCR-003, and retains PCR-005 as complete within its original
+one-attempt archive scope. The first ranked action is existing PCR-002 candidate
+`MED:42658041`; relevance, rights and assay suitability still require the existing
+qualification checks. PCR-003 candidate `MED:42468991` is second-ranked and is
+not automatically admitted by this accepted plan. No scientific blocker is
+released.
+
+The cumulative record contains **four reservations and dispatches, two confirmed
+completions and one accepted proposal**. All three additional recovery
+reservations are consumed; successful commissioning closes that authorization.
+Every prior failure and historical hold remains retained.
+
+The review lane was activated at **09:47:22 UTC**. The sole standing scheduler
+was registered with its normal **900-second interval**, `RunAtLoad=false` and the
+direct Python entry point. Its initial run count was zero; the original finite
+worker remained unscheduled and paused. [Activation readback](evidence/review-recovery-20261202/v8-activation.json)
+is installation evidence only. Natural execution is recorded separately below.
+
+## Verified natural cycle
+
+At **10:02:40 UTC on 3 December**, launchd started cycle **154** on the exact v8
+snapshot. A live process observation confirmed parent PID 1 and the canonical
+scheduled command; the service run count advanced from zero to one. The cycle
+finished at **10:07:09 UTC**, with launchd exit status zero and healthy postflight.
+No forced tick, manual dispatch, queue insertion or priority change was used.
+
+The cycle applied pilot packet
+`9e6f47bc9781673615c467abe161d4859191f8cbe0377a9dbe668ea0b6d2eac3`
+before discovery. The selected PCR-002 metadata job
+`601fd38fd8c584b32a025d9134d38ba77c0c44645718a3e30a73e422895265ae`
+then completed and was independently verified on its first attempt. Its stable
+scientific identity is
+`4f8e01d25dddd3dd7cf12e31f9846552932065eed88c65c59fda44e1c4462a9c`,
+and its retained result SHA-256 is
+`cfde110120087ae6a24ced5b3da034dddc7a7127745bf6ed7a6a552618e49f6d`.
+The frozen metadata bytes, manifest, job specification, review admission and
+result were reconciled independently. Worker totals are now **105 verified and
+one queued**, with 105 retained attempts.
+
+This verifies the automatic review-to-metadata-job path. It does not establish a
+qualifying measured cohort: the result still records
+`blocked_independent_measured_cohort`, unresolved linked-file access and rights,
+unresolved scientific suitability, and required human scientific review. The
+metadata check uses a second reader of the same pinned source bytes; it is not
+independent biological evidence. All earlier scientific holds and PCR-005's
+single original verified archive attempt remain intact.
+
+The overall cycle is honestly marked **partial**: five search responses and
+seven watched-source responses were retained, while four search requests and
+five watched-source requests timed out. One backfill lane had no pending window.
+Discovery added 31 leads, opened zero measurement files and claimed no exhaustive
+coverage. These acquisition limitations did not prevent application or
+verification of the already acquired review target.
+
+Routine review staging correctly returned `not_due`; reasoning returned
+`no_pending_review`. This natural cycle made **zero additional model calls** and
+recorded zero additional spend. Cumulative review counts remain four reservations,
+four dispatches, two completions and one accepted proposal. Evidence-driven
+routine reviews remain active under the one-per-day and three-per-week limits.
+
+The [natural-cycle audit](evidence/review-recovery-20261202/v8-natural-cycle.json)
+retains the observed scheduler, identity, custody and partial-discovery evidence.
+The [operational acceptance audit](evidence/review-recovery-20261202/v8-runtime-acceptance.md)
+passed all six mandatory requirements with observations, retaining its self-audit
+limitation for the previously authored custody code. A separate
+[final runtime readback](evidence/review-recovery-20261202/v8-independent-runtime-audit.json)
+passed 27 checks at 10:14 UTC, reconciling live custody and exact hashes; its
+implementation self-audit limitation is also retained.
+The deployed code remains revision `409bb8454a6496fe51adece1c8cf50fd1a985fbd`;
+subsequent branch commits add delivery evidence only. The pull request remains
+unmerged. No scientific or publication approval is implied.
