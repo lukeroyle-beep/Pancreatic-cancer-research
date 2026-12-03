@@ -1,0 +1,473 @@
+{
+  "manifest_version": "1.0.0",
+  "protocol_id": "PCR-006",
+  "status": "dormant_preparation_only",
+  "observation_window_utc": [
+    "2026-12-03T17:22:15Z",
+    "2026-12-03T17:24:33Z"
+  ],
+  "patient_data_acquisition_enabled": false,
+  "clinical_numerical_execution_enabled": false,
+  "worker_enabled": false,
+  "controlled_access_request_sent": false,
+  "external_contact_sent": false,
+  "outcome_files_downloaded": false,
+  "held_out_data_accessed": false,
+  "public_article_incidental_exposure_disclosed": "prior-knowledge.md",
+  "sources": [
+    {
+      "source_id": "doi:10.1038/s41591-026-04537-w",
+      "url": "https://www.nature.com/articles/s41591-026-04537-w",
+      "source_kind": "public_article_methods_and_inventory",
+      "observed_at_utc": "2026-12-03T17:24:33Z",
+      "version": "version of record 2026-08-11; displayed authorship correction 2026-08-18",
+      "access_observation": "HTML read; incidental public result snippets disclosed in prior-knowledge.md; no outcome supplement retrieved",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed",
+      "verified_checksum": null,
+      "checksum_verification_status": "publisher_checksum_not_verified",
+      "file_rights": "CC BY 4.0 for article; third-party credit-line exceptions; file-specific rights unresolved",
+      "metadata_schema": "HTML narrative methods, supplement descriptors and hyperlink inventory; no verified clinical table schema"
+    },
+    {
+      "source_id": "NCT05379985",
+      "url": "https://clinicaltrials.gov/study/NCT05379985",
+      "source_kind": "trial_registration_metadata",
+      "observed_at_utc": "2026-12-03T17:24:33Z",
+      "version": "lastUpdatePostDate 2026-05-15; studyFirstPostDate 2022-05-18",
+      "access_observation": "landing page not informative; selected-field v2 API metadata read successfully",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed",
+      "verified_checksum": null,
+      "checksum_verification_status": "publisher_checksum_not_verified",
+      "file_rights": "public registry access; no patient-data grant inferred",
+      "metadata_schema": "ClinicalTrials.gov v2 protocolSection selected fields; resultsSection not requested",
+      "metadata_response_bytes": 636,
+      "metadata_response_sha256": "0adf4d4d6b2fd9c5be2c5e1b30a62cb9a9629caa21d9210c1d860c134f58b87c",
+      "metadata_response_sha256_status": "computed_on_selected_field_response; not compared_to_publisher_checksum; raw_response_not_retained",
+      "selected_field_api_url": "https://clinicaltrials.gov/api/v2/studies/NCT05379985?format=json&fields=NCTId,BriefTitle,OfficialTitle,LastUpdatePostDate,StudyFirstPostDate,OverallStatus,OrgStudyId,StudyType,Phase,InterventionName,IPDSharing,IPDSharingDescription,IPDSharingInfoType,IPDSharingTimeFrame,IPDSharingAccessCriteria,IPDSharingURL",
+      "observed_metadata": {
+        "nctId": "NCT05379985",
+        "orgStudyId": "RMC-6236-001",
+        "briefTitle": "Study of RMC-6236 in Patients With Advanced Solid Tumors Harboring Specific Mutations in RAS",
+        "officialTitle": "A Multicenter Open-Label Study of RMC-6236 in Patients With Advanced Solid Tumors Harboring Specific Mutations in RAS",
+        "overallStatus": "RECRUITING",
+        "studyFirstPostDate": "2022-05-18",
+        "lastUpdatePostDate": "2026-05-15",
+        "studyType": "INTERVENTIONAL",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "intervention": "RMC-6236",
+        "requested_ipd_fields_present": false
+      }
+    },
+    {
+      "source_id": "doi:10.1056/NEJMoa2505783",
+      "url": "https://www.nejm.org/doi/10.1056/NEJMoa2505783",
+      "source_kind": "linked_clinical_access_route",
+      "observed_at_utc": "2026-12-03T17:24:33Z",
+      "version": "published online 2026-05-06; issue 2026-05-07",
+      "access_observation": "official search inventory observed; no outcome appendix retrieved",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed",
+      "verified_checksum": null,
+      "checksum_verification_status": "publisher_checksum_not_verified",
+      "file_rights": "Copyright 2026 Massachusetts Medical Society; personal use terms observed; no clinical data rights inferred",
+      "metadata_schema": "HTML publication and supplementary-material inventory"
+    },
+    {
+      "source_id": "NEJMoa2505783:data-sharing",
+      "url": "https://www.nejm.org/doi/suppl/10.1056/NEJMoa2505783/suppl_file/nejmoa2505783_data-sharing.pdf",
+      "source_kind": "clinical_data_sharing_statement",
+      "observed_at_utc": "2026-12-03T17:24:33Z",
+      "version": "unverified policy revision; official inventory declared size 90.71 KB",
+      "access_observation": "web unavailable; direct HTTP 403; policy contents not acquired",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed",
+      "verified_checksum": null,
+      "checksum_verification_status": "publisher_checksum_not_verified",
+      "file_rights": "unverified; approval required before controlled access or contact",
+      "metadata_schema": "policy fields unavailable; permitted data, recipients, route, dates, supporting documents and restrictions unknown"
+    },
+    {
+      "source_id": "GSE335219",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE335219",
+      "source_kind": "preclinical_accession",
+      "observed_at_utc": "2026-12-03T17:24:33Z",
+      "version": "GEO version unverified",
+      "access_observation": "GEO browser challenge; article identifies parental/resistant HPAC xenograft sequencing; no files accessed",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed",
+      "verified_checksum": null,
+      "checksum_verification_status": "publisher_checksum_not_verified",
+      "file_rights": "unverified file rights; excluded from clinical denominator",
+      "metadata_schema": "GEO metadata not retrieved; no sequencing schema inspected"
+    }
+  ],
+  "supplement_inventory": [
+    {
+      "inventory_id": "MOESM1",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04537-w/MediaObjects/41591_2026_4537_MOESM1_ESM.pdf",
+      "file_format": "pdf",
+      "display_label_mapping": "not_preserved_in_link_only_capture",
+      "accessed": false,
+      "downloaded": false,
+      "outcome_exposure_risk": "potential",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed_on_inventory_page",
+      "verified_checksum": null,
+      "checksum_verification_status": "not_performed_file_not_retrieved",
+      "version": "unverified_file_version",
+      "file_rights": "unverified; article CC BY 4.0 does not replace file-specific checks",
+      "metadata_schema": "unverified_file_contents_not_opened",
+      "permitted_now": [
+        "inventory_only"
+      ]
+    },
+    {
+      "inventory_id": "MOESM2",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04537-w/MediaObjects/41591_2026_4537_MOESM2_ESM.pdf",
+      "file_format": "pdf",
+      "display_label_mapping": "not_preserved_in_link_only_capture",
+      "accessed": false,
+      "downloaded": false,
+      "outcome_exposure_risk": "potential",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed_on_inventory_page",
+      "verified_checksum": null,
+      "checksum_verification_status": "not_performed_file_not_retrieved",
+      "version": "unverified_file_version",
+      "file_rights": "unverified; article CC BY 4.0 does not replace file-specific checks",
+      "metadata_schema": "unverified_file_contents_not_opened",
+      "permitted_now": [
+        "inventory_only"
+      ]
+    },
+    {
+      "inventory_id": "MOESM3",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04537-w/MediaObjects/41591_2026_4537_MOESM3_ESM.xlsx",
+      "file_format": "xlsx",
+      "display_label_mapping": "not_preserved_in_link_only_capture",
+      "accessed": false,
+      "downloaded": false,
+      "outcome_exposure_risk": "outcome_bearing",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed_on_inventory_page",
+      "verified_checksum": null,
+      "checksum_verification_status": "not_performed_file_not_retrieved",
+      "version": "unverified_file_version",
+      "file_rights": "unverified; article CC BY 4.0 does not replace file-specific checks",
+      "metadata_schema": "unverified_file_contents_not_opened",
+      "permitted_now": [
+        "inventory_only"
+      ]
+    },
+    {
+      "inventory_id": "MOESM4",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04537-w/MediaObjects/41591_2026_4537_MOESM4_ESM.zip",
+      "file_format": "zip",
+      "display_label_mapping": "not_preserved_in_link_only_capture",
+      "accessed": false,
+      "downloaded": false,
+      "outcome_exposure_risk": "outcome_bearing",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed_on_inventory_page",
+      "verified_checksum": null,
+      "checksum_verification_status": "not_performed_file_not_retrieved",
+      "version": "unverified_file_version",
+      "file_rights": "unverified; article CC BY 4.0 does not replace file-specific checks",
+      "metadata_schema": "unverified_file_contents_not_opened",
+      "permitted_now": [
+        "inventory_only"
+      ]
+    },
+    {
+      "inventory_id": "MOESM5",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04537-w/MediaObjects/41591_2026_4537_MOESM5_ESM.zip",
+      "file_format": "zip",
+      "display_label_mapping": "not_preserved_in_link_only_capture",
+      "accessed": false,
+      "downloaded": false,
+      "outcome_exposure_risk": "outcome_bearing",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed_on_inventory_page",
+      "verified_checksum": null,
+      "checksum_verification_status": "not_performed_file_not_retrieved",
+      "version": "unverified_file_version",
+      "file_rights": "unverified; article CC BY 4.0 does not replace file-specific checks",
+      "metadata_schema": "unverified_file_contents_not_opened",
+      "permitted_now": [
+        "inventory_only"
+      ]
+    },
+    {
+      "inventory_id": "MOESM6",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04537-w/MediaObjects/41591_2026_4537_MOESM6_ESM.zip",
+      "file_format": "zip",
+      "display_label_mapping": "not_preserved_in_link_only_capture",
+      "accessed": false,
+      "downloaded": false,
+      "outcome_exposure_risk": "outcome_bearing",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed_on_inventory_page",
+      "verified_checksum": null,
+      "checksum_verification_status": "not_performed_file_not_retrieved",
+      "version": "unverified_file_version",
+      "file_rights": "unverified; article CC BY 4.0 does not replace file-specific checks",
+      "metadata_schema": "unverified_file_contents_not_opened",
+      "permitted_now": [
+        "inventory_only"
+      ]
+    },
+    {
+      "inventory_id": "MOESM7",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04537-w/MediaObjects/41591_2026_4537_MOESM7_ESM.zip",
+      "file_format": "zip",
+      "display_label_mapping": "not_preserved_in_link_only_capture",
+      "accessed": false,
+      "downloaded": false,
+      "outcome_exposure_risk": "outcome_bearing",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed_on_inventory_page",
+      "verified_checksum": null,
+      "checksum_verification_status": "not_performed_file_not_retrieved",
+      "version": "unverified_file_version",
+      "file_rights": "unverified; article CC BY 4.0 does not replace file-specific checks",
+      "metadata_schema": "unverified_file_contents_not_opened",
+      "permitted_now": [
+        "inventory_only"
+      ]
+    },
+    {
+      "inventory_id": "MOESM8",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04537-w/MediaObjects/41591_2026_4537_MOESM8_ESM.zip",
+      "file_format": "zip",
+      "display_label_mapping": "not_preserved_in_link_only_capture",
+      "accessed": false,
+      "downloaded": false,
+      "outcome_exposure_risk": "outcome_bearing",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed_on_inventory_page",
+      "verified_checksum": null,
+      "checksum_verification_status": "not_performed_file_not_retrieved",
+      "version": "unverified_file_version",
+      "file_rights": "unverified; article CC BY 4.0 does not replace file-specific checks",
+      "metadata_schema": "unverified_file_contents_not_opened",
+      "permitted_now": [
+        "inventory_only"
+      ]
+    },
+    {
+      "inventory_id": "MOESM9",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04537-w/MediaObjects/41591_2026_4537_MOESM9_ESM.zip",
+      "file_format": "zip",
+      "display_label_mapping": "not_preserved_in_link_only_capture",
+      "accessed": false,
+      "downloaded": false,
+      "outcome_exposure_risk": "outcome_bearing",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed_on_inventory_page",
+      "verified_checksum": null,
+      "checksum_verification_status": "not_performed_file_not_retrieved",
+      "version": "unverified_file_version",
+      "file_rights": "unverified; article CC BY 4.0 does not replace file-specific checks",
+      "metadata_schema": "unverified_file_contents_not_opened",
+      "permitted_now": [
+        "inventory_only"
+      ]
+    },
+    {
+      "inventory_id": "MOESM10",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04537-w/MediaObjects/41591_2026_4537_MOESM10_ESM.zip",
+      "file_format": "zip",
+      "display_label_mapping": "not_preserved_in_link_only_capture",
+      "accessed": false,
+      "downloaded": false,
+      "outcome_exposure_risk": "outcome_bearing",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed_on_inventory_page",
+      "verified_checksum": null,
+      "checksum_verification_status": "not_performed_file_not_retrieved",
+      "version": "unverified_file_version",
+      "file_rights": "unverified; article CC BY 4.0 does not replace file-specific checks",
+      "metadata_schema": "unverified_file_contents_not_opened",
+      "permitted_now": [
+        "inventory_only"
+      ]
+    },
+    {
+      "inventory_id": "MOESM11",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04537-w/MediaObjects/41591_2026_4537_MOESM11_ESM.zip",
+      "file_format": "zip",
+      "display_label_mapping": "not_preserved_in_link_only_capture",
+      "accessed": false,
+      "downloaded": false,
+      "outcome_exposure_risk": "outcome_bearing",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed_on_inventory_page",
+      "verified_checksum": null,
+      "checksum_verification_status": "not_performed_file_not_retrieved",
+      "version": "unverified_file_version",
+      "file_rights": "unverified; article CC BY 4.0 does not replace file-specific checks",
+      "metadata_schema": "unverified_file_contents_not_opened",
+      "permitted_now": [
+        "inventory_only"
+      ]
+    },
+    {
+      "inventory_id": "MOESM12",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04537-w/MediaObjects/41591_2026_4537_MOESM12_ESM.zip",
+      "file_format": "zip",
+      "display_label_mapping": "not_preserved_in_link_only_capture",
+      "accessed": false,
+      "downloaded": false,
+      "outcome_exposure_risk": "outcome_bearing",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed_on_inventory_page",
+      "verified_checksum": null,
+      "checksum_verification_status": "not_performed_file_not_retrieved",
+      "version": "unverified_file_version",
+      "file_rights": "unverified; article CC BY 4.0 does not replace file-specific checks",
+      "metadata_schema": "unverified_file_contents_not_opened",
+      "permitted_now": [
+        "inventory_only"
+      ]
+    },
+    {
+      "inventory_id": "MOESM13",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04537-w/MediaObjects/41591_2026_4537_MOESM13_ESM.zip",
+      "file_format": "zip",
+      "display_label_mapping": "not_preserved_in_link_only_capture",
+      "accessed": false,
+      "downloaded": false,
+      "outcome_exposure_risk": "outcome_bearing",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed_on_inventory_page",
+      "verified_checksum": null,
+      "checksum_verification_status": "not_performed_file_not_retrieved",
+      "version": "unverified_file_version",
+      "file_rights": "unverified; article CC BY 4.0 does not replace file-specific checks",
+      "metadata_schema": "unverified_file_contents_not_opened",
+      "permitted_now": [
+        "inventory_only"
+      ]
+    },
+    {
+      "inventory_id": "MOESM14",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04537-w/MediaObjects/41591_2026_4537_MOESM14_ESM.zip",
+      "file_format": "zip",
+      "display_label_mapping": "not_preserved_in_link_only_capture",
+      "accessed": false,
+      "downloaded": false,
+      "outcome_exposure_risk": "outcome_bearing",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed_on_inventory_page",
+      "verified_checksum": null,
+      "checksum_verification_status": "not_performed_file_not_retrieved",
+      "version": "unverified_file_version",
+      "file_rights": "unverified; article CC BY 4.0 does not replace file-specific checks",
+      "metadata_schema": "unverified_file_contents_not_opened",
+      "permitted_now": [
+        "inventory_only"
+      ]
+    },
+    {
+      "inventory_id": "MOESM15",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04537-w/MediaObjects/41591_2026_4537_MOESM15_ESM.zip",
+      "file_format": "zip",
+      "display_label_mapping": "not_preserved_in_link_only_capture",
+      "accessed": false,
+      "downloaded": false,
+      "outcome_exposure_risk": "outcome_bearing",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed_on_inventory_page",
+      "verified_checksum": null,
+      "checksum_verification_status": "not_performed_file_not_retrieved",
+      "version": "unverified_file_version",
+      "file_rights": "unverified; article CC BY 4.0 does not replace file-specific checks",
+      "metadata_schema": "unverified_file_contents_not_opened",
+      "permitted_now": [
+        "inventory_only"
+      ]
+    },
+    {
+      "inventory_id": "MOESM16",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04537-w/MediaObjects/41591_2026_4537_MOESM16_ESM.zip",
+      "file_format": "zip",
+      "display_label_mapping": "not_preserved_in_link_only_capture",
+      "accessed": false,
+      "downloaded": false,
+      "outcome_exposure_risk": "outcome_bearing",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed_on_inventory_page",
+      "verified_checksum": null,
+      "checksum_verification_status": "not_performed_file_not_retrieved",
+      "version": "unverified_file_version",
+      "file_rights": "unverified; article CC BY 4.0 does not replace file-specific checks",
+      "metadata_schema": "unverified_file_contents_not_opened",
+      "permitted_now": [
+        "inventory_only"
+      ]
+    },
+    {
+      "inventory_id": "MOESM17",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-026-04537-w/MediaObjects/41591_2026_4537_MOESM17_ESM.zip",
+      "file_format": "zip",
+      "display_label_mapping": "not_preserved_in_link_only_capture",
+      "accessed": false,
+      "downloaded": false,
+      "outcome_exposure_risk": "outcome_bearing",
+      "declared_checksum": null,
+      "declared_checksum_status": "not_observed_on_inventory_page",
+      "verified_checksum": null,
+      "checksum_verification_status": "not_performed_file_not_retrieved",
+      "version": "unverified_file_version",
+      "file_rights": "unverified; article CC BY 4.0 does not replace file-specific checks",
+      "metadata_schema": "unverified_file_contents_not_opened",
+      "permitted_now": [
+        "inventory_only"
+      ]
+    }
+  ],
+  "inventory_declared_labels": [
+    "Reporting Summary PDF",
+    "Peer Review File PDF",
+    "Supplementary Tables 1\u20135 XLSX",
+    "Source Data Figs. 1\u20135 ZIPs",
+    "Source Data Extended Data Figs. 1\u20133 and 5\u20139 ZIPs",
+    "Statistical source data ZIP; final displayed label does not name a figure"
+  ],
+  "source_schema_status": "Narrative metadata only; exact clinical file columns, types, IDs, missing-value encodings, hidden sheets, units and assay variables unverified. Proposed eligibility schema is not asserted to match source files.",
+  "controlled_extraction_required": true,
+  "required_metadata_groups": [
+    "independent patient identity and pair/specimen linkage",
+    "cohort overlap and publication crosswalk",
+    "PDAC histology, metastatic status, RAS mutation qualification",
+    "daraxonrasib monotherapy, treatment line and prior exposures",
+    "planned and actual doses, changes and interruptions",
+    "baseline/progression/EOT timing and masked published eligibility attestations",
+    "amplification-specific panel/caller versions, coverage, sample sensitivity and QC at both timepoints",
+    "call vocabulary and version-matched interpretation approval",
+    "file rights, access scope, immutable revision and verified checksums"
+  ],
+  "unresolved_gates": [
+    "human scientific approval of frozen protocol and exact inputs",
+    "primary clinical sharing policy not readable",
+    "outcome-masked controlled extraction feasibility and authority",
+    "patient/pair independence and overlap unverified",
+    "eligible denominator unknown",
+    "amplification-specific sensitivity/version/quality unverified",
+    "dose changes/timing/prior exposure unknown",
+    "source schema and file-specific rights/checksums unverified",
+    "precision justification and bounded execution approval"
+  ],
+  "negative_findings": [
+    "Public method baseline somatic-variant detection does not demonstrate KRAS amplification-specific negative sensitivity.",
+    "Public cohort count is not the stricter eligible denominator.",
+    "GSE335219 cannot supply clinical patients.",
+    "No verified assay threshold is implemented from public copy-number wording.",
+    "No clinical source-file hash verified because no such file was retrieved."
+  ]
+}

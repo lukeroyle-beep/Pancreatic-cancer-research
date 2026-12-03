@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "protocol_id": "PCR-006",
+  "reviewer_context": "/root/independent_verifier",
+  "protocol_author_context": "/root",
+  "primary_implementation_author_context": "/root/synthetic_implementation",
+  "observed_at_utc": "2026-12-03T17:37:45.506137+00:00",
+  "base_revision": "a5d5281c7641055ff3c78546e6557311893dccdf",
+  "reviewed_state": "prepared source bytes; final commit must match this hash map",
+  "verdict": "ready_for_draft_review_only",
+  "human_scientific_approval": false,
+  "clinical_acquisition_or_execution_authorized": false,
+  "publication_or_merge_authorized": false,
+  "remaining_must_fix_in_reviewed_preparation": [],
+  "independent_test_rerun": {
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /Users/lukesmacminim41/Research/environments/phase1/bin/python -B -m pytest research/PCR-006/tests -q -p no:cacheprovider",
+    "result": "82 passed in 0.38s",
+    "returncode": 0
+  },
+  "independent_interval_verification": {
+    "candidate_grid_cases": 1034,
+    "n500_stress_cases": 5,
+    "maximum_absolute_difference": 1.1102230246251565e-16,
+    "absolute_tolerance": 1e-12,
+    "method": "independent 50-digit beta-CDF inversion written before primary code inspection"
+  },
+  "prospective_count_grid_rows": 1798,
+  "baseline_scope_check": {
+    "changed_existing_files": [
+      "research/README.md"
+    ],
+    "registry_original_bytes_preserved_as_prefix": true,
+    "baseline_files_unchanged": 539
+  },
+  "validation_hashes_rechecked": 18,
+  "full_phase2_regression_status": "not_certified_passed; sandbox cache PermissionError and interrupted initial run retained in regression-limitations.json",
+  "scope_limits": [
+    "Reviewer authored the verifier and precision artifacts; their verification is independent of the primary kernel, not a separate review of the reviewer own code.",
+    "Public source qualification was assessed through bounded source manifests and the separate methods review, not repeated patient/outcome source access.",
+    "Incidental public article patient examples were exposed during source qualification; prior-knowledge.md records this deviation and no complete patient-level blinding is claimed.",
+    "No clinical denominator, amplification rule version, source file rights or controlled extraction has been qualified for execution.",
+    "Synthetic performance is not a clinical resource benchmark or a live worker health audit."
+  ],
+  "resolved_findings": [
+    "Global alias-to-primary-ID and cross-patient specimen collisions withhold identity certification.",
+    "Unresolved identity suppresses point estimates, intervals and participant bounds, preserving provisional labels.",
+    "Selected-baseline positives remain excluded from outer sensitivity risk sets despite progression-only uncertainty; raw historical positive flags are separate.",
+    "Unreviewed baseline timing cannot certify baseline positivity for risk-set removal.",
+    "Missing specimen dates/linkage do not silently discard potentially selection-changing repeats.",
+    "Dose gaps require explicit interruption evidence; later EOT requires unchanged-exposure attestation.",
+    "Validation captures stable source bytes and hashes scientific prose, metadata and precision output."
+  ],
+  "file_hashes": {
+    "research/README.md": "2fbf67718fae615676da4ea23aa3e36f81f29aa618b59b804aa383c5772b34c4",
+    "research/PCR-006/README.md": "4deb2adb3c820e16d2d1028a785aeac665f6898139101d2192458d5f60643e94",
+    "research/PCR-006/analysis.py": "42c3762586d1199b8e26da25ec1b27c1565af8c2492168088351753b43ff4c32",
+    "research/PCR-006/eligibility-dictionary.md": "7eb4ae4b10959810d3c6fb89ecb6f6fa49ac6f795531a3c6142d0c9bdc8e1915",
+    "research/PCR-006/eligibility.schema.json": "ce50e61d1ade87bada1d01441fae9623cd309a47918e17bb64c17d611539cf36",
+    "research/PCR-006/environment-lock.txt": "42348c8f629b55af31e7923bc018f06996ccd30e50d4fbbbe7f8176bccc2ab81",
+    "research/PCR-006/environment.json": "2220f5d1cb16fabea81a26c03840e936191344838cf01329f5815e97cbb654c4",
+    "research/PCR-006/fixture_factory.py": "d5f4250f3442434a13ebd1beb6b8dff340fc8a44208632f4664e58e4ae80630c",
+    "research/PCR-006/governance.md": "ca9bc633d1d26faed0a28d74bc9500b1c7b0aafcc9b16b8b2d019165ffa20dd0",
+    "research/PCR-006/independent-verification.json": "b11e391494ccb465456fdbe58b00bbc67427deff77b9abcc9da39c7126df7184",
+    "research/PCR-006/independent_verifier.py": "dae4fd06dc64be61e55e8836b490095d004031db3b50de8ca92233489fa9ff8a",
+    "research/PCR-006/methods-review.md": "b7a5130a1fe6b1069393c727ca899ce6ef15f29defe598beef69d989ed53823a",
+    "research/PCR-006/precision-all-counts.csv": "9ca0c63c30a19f7eba87597d364dccc07ffbe572a828baf226e499168de2e719",
+    "research/PCR-006/precision.json": "f55de1d1558817702f8c9aeaf2081961b65d348af4bf18129c61d4096a5cd431",
+    "research/PCR-006/precision.md": "67056a3eb5116a6847fc851ba4b946f14b6c94864c08a57f1a038916ae837581",
+    "research/PCR-006/prior-knowledge.md": "0dc4f3324af35710cc3a97a279177317068f2c0f732bd02c77b55adf6c04a6b4",
+    "research/PCR-006/provenance-access.json": "0f079991dfc0f404e10bd212f3fcf237267a0c0bad75bc7e1e4c57f9a1f2c3e3",
+    "research/PCR-006/public-methods.md": "1f4f827b8d30eab0aca3a241c9581a1461a75ffa6865cc9f5615d75959fa2b79",
+    "research/PCR-006/regression-limitations.json": "3099a3ffb14110823c2c1f3922a59d4c8868b3329f775921f043d57852c16679",
+    "research/PCR-006/requirements-validation.txt": "3298b729c339be535feff47faed78cd4a1c5cffa3375f28ebd785d9af9f4e7ac",
+    "research/PCR-006/synthetic-fixtures.json": "fd6744f225c732302457b7f2b99d3c0ca55913f669c9f1d90a02f34870b6795f",
+    "research/PCR-006/synthetic-result.json": "00eae76657aef963ba60b1cff8c20a4f50005d4b408bac82c5fa3f2dbe3ab0a9",
+    "research/PCR-006/tests/test_analysis.py": "ba0add7015627ce0f6de9623840cdc217bad8aebe2fd5b9ae8d90d6237b5e098",
+    "research/PCR-006/validate_preparation.py": "ce2536b99d2add3c509456295ab4a8e04648f9b3944c01e4bcc27f1a4a8981c4",
+    "research/PCR-006/validation-evidence.json": "299fa186983ff8373dfd9169ef0b1fab5c6bcf537cbe13ac08da37a688395261",
+    "research/PCR-006/validation.md": "0fba0fbeed656e9130ad6a6cfe9574439598b64724c133e829a77e2384356126"
+  }
+}
