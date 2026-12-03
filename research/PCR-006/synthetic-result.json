@@ -1,0 +1,208 @@
+{
+  "baseline_positive_calls_seen": 2,
+  "bounds_caveat": "Logical extreme-completion bounds, not confidence intervals. Primary estimates and all bounds withheld if independent identity cannot be certified; counts then describe provisional labels only.",
+  "count_status": "synthetic_independent_participants",
+  "data_class": "synthetic",
+  "denominator": 5,
+  "denominator_certified": true,
+  "duplicate_patient_rows_removed": 1,
+  "eligibility_and_outcome_bounds": [
+    0.2,
+    0.7
+  ],
+  "eligibility_and_outcome_completion_intervals": [
+    [
+      0.025210726326833376,
+      0.5560954623076415
+    ],
+    [
+      0.3475471499400027,
+      0.9332604888222655
+    ]
+  ],
+  "eligibility_unknown_potential_risk_set": 3,
+  "exact_95_interval": [
+    0.05274495052631689,
+    0.853367200365327
+  ],
+  "input_rows": 13,
+  "missing_outcome_bounds": [
+    0.2857142857142857,
+    0.5714285714285714
+  ],
+  "missing_outcome_completion_intervals": [
+    [
+      0.036692566176085545,
+      0.7095791362626573
+    ],
+    [
+      0.184051567640083,
+      0.9010117215574922
+    ]
+  ],
+  "numerator": 2,
+  "participant_flow": {
+    "baseline_positive": 1,
+    "eligibility_unknown": 3,
+    "evaluable_negative": 3,
+    "evaluable_positive": 2,
+    "excluded": 1,
+    "outcome_unknown": 2
+  },
+  "patient_execution_enabled": false,
+  "proportion": 0.4,
+  "records": [
+    {
+      "baseline_positive_call_present": false,
+      "category": "evaluable_positive",
+      "duplicate_sample_rows": 0,
+      "participant_id": "SYN-P001",
+      "reasons": [],
+      "selected_baseline_positive_confirmed": false,
+      "selected_sample_ids": [
+        "SYN-P001-B",
+        "SYN-P001-E"
+      ]
+    },
+    {
+      "baseline_positive_call_present": false,
+      "category": "evaluable_negative",
+      "duplicate_sample_rows": 0,
+      "participant_id": "SYN-P002",
+      "reasons": [],
+      "selected_baseline_positive_confirmed": false,
+      "selected_sample_ids": [
+        "SYN-P002-B",
+        "SYN-P002-E"
+      ]
+    },
+    {
+      "baseline_positive_call_present": false,
+      "category": "outcome_unknown",
+      "duplicate_sample_rows": 0,
+      "participant_id": "SYN-P003",
+      "reasons": [
+        "progression_amplification_evaluability"
+      ],
+      "selected_baseline_positive_confirmed": false,
+      "selected_sample_ids": [
+        "SYN-P003-B",
+        "SYN-P003-E"
+      ]
+    },
+    {
+      "baseline_positive_call_present": false,
+      "category": "eligibility_unknown",
+      "duplicate_sample_rows": 0,
+      "participant_id": "SYN-P004",
+      "reasons": [
+        "baseline_amplification_evaluability"
+      ],
+      "selected_baseline_positive_confirmed": false,
+      "selected_sample_ids": [
+        "SYN-P004-B",
+        "SYN-P004-E"
+      ]
+    },
+    {
+      "baseline_positive_call_present": true,
+      "category": "baseline_positive",
+      "duplicate_sample_rows": 0,
+      "participant_id": "SYN-P005",
+      "reasons": [
+        "baseline_assay_reported_amplification"
+      ],
+      "selected_baseline_positive_confirmed": true,
+      "selected_sample_ids": [
+        "SYN-P005-B",
+        "SYN-P005-E"
+      ]
+    },
+    {
+      "baseline_positive_call_present": false,
+      "category": "evaluable_positive",
+      "duplicate_sample_rows": 0,
+      "participant_id": "SYN-P006",
+      "reasons": [],
+      "selected_baseline_positive_confirmed": false,
+      "selected_sample_ids": [
+        "SYN-P006-B",
+        "SYN-P006-E"
+      ]
+    },
+    {
+      "baseline_positive_call_present": false,
+      "category": "excluded",
+      "duplicate_sample_rows": 0,
+      "participant_id": "SYN-P007",
+      "reasons": [
+        "cohort",
+        "dose_outside_160_300"
+      ],
+      "selected_baseline_positive_confirmed": false,
+      "selected_sample_ids": []
+    },
+    {
+      "baseline_positive_call_present": false,
+      "category": "eligibility_unknown",
+      "duplicate_sample_rows": 0,
+      "participant_id": "SYN-P008",
+      "reasons": [
+        "dose_history"
+      ],
+      "selected_baseline_positive_confirmed": false,
+      "selected_sample_ids": []
+    },
+    {
+      "baseline_positive_call_present": true,
+      "category": "evaluable_negative",
+      "duplicate_sample_rows": 0,
+      "participant_id": "SYN-P009",
+      "reasons": [],
+      "selected_baseline_positive_confirmed": false,
+      "selected_sample_ids": [
+        "SYN-P009-B",
+        "SYN-P009-E"
+      ]
+    },
+    {
+      "baseline_positive_call_present": false,
+      "category": "eligibility_unknown",
+      "duplicate_sample_rows": 0,
+      "participant_id": "SYN-P010",
+      "reasons": [
+        "ambiguous_timepoint_tie"
+      ],
+      "selected_baseline_positive_confirmed": false,
+      "selected_sample_ids": []
+    },
+    {
+      "baseline_positive_call_present": false,
+      "category": "evaluable_negative",
+      "duplicate_sample_rows": 1,
+      "participant_id": "SYN-P011",
+      "reasons": [],
+      "selected_baseline_positive_confirmed": false,
+      "selected_sample_ids": [
+        "SYN-P011-B",
+        "SYN-P011-E"
+      ]
+    },
+    {
+      "baseline_positive_call_present": false,
+      "category": "outcome_unknown",
+      "duplicate_sample_rows": 0,
+      "participant_id": "SYN-P012",
+      "reasons": [
+        "progression_amplification_evaluability"
+      ],
+      "selected_baseline_positive_confirmed": false,
+      "selected_sample_ids": [
+        "SYN-P012-B",
+        "SYN-P012-E"
+      ]
+    }
+  ],
+  "selected_baseline_positives_confirmed": 1,
+  "unique_identity_labels": 12
+}

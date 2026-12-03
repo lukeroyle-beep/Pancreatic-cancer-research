@@ -1,0 +1,474 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pcr006:synthetic-eligibility:1",
+  "title": "PCR-006 proposed eligibility contract exercised only with synthetic records",
+  "description": "No patient data are permitted. All evidence tokens are explicitly synthetic; no clinical thresholds are specified.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "data_class",
+    "patients"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "data_class": {
+      "const": "synthetic"
+    },
+    "patients": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "participant_id",
+          "identity_aliases",
+          "source_doi",
+          "cohort",
+          "identity_verified",
+          "independence_verified",
+          "overlap_reviewed",
+          "histology",
+          "metastatic",
+          "ras_mutant",
+          "line_of_therapy",
+          "prior_exposures",
+          "prior_exposure_reviewed",
+          "treatment",
+          "monotherapy",
+          "progression_confirmed",
+          "baseline_somatic_detected",
+          "start_date",
+          "progression_date",
+          "next_treatment_status",
+          "next_treatment_date",
+          "timing_reviewed",
+          "dose_history_complete",
+          "dose_history",
+          "amplification_comparability_verified",
+          "source_refs",
+          "samples",
+          "response_criterion_met",
+          "pfs_over_three_months",
+          "dose_interruptions",
+          "postprogression_exposure_unchanged_verified"
+        ],
+        "properties": {
+          "participant_id": {
+            "type": "string",
+            "pattern": "^SYN-[A-Za-z0-9_.:-]+$"
+          },
+          "identity_aliases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^SYN-[A-Za-z0-9_.:-]+$"
+            },
+            "minItems": 1,
+            "maxItems": 1000,
+            "uniqueItems": true
+          },
+          "source_doi": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "cohort": {
+            "enum": [
+              "160-300",
+              "lower-dose",
+              "unknown"
+            ]
+          },
+          "identity_verified": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "independence_verified": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "overlap_reviewed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "histology": {
+            "enum": [
+              "PDAC",
+              "other",
+              "unknown"
+            ]
+          },
+          "metastatic": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "ras_mutant": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "line_of_therapy": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 100
+          },
+          "prior_exposures": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^SYN-[A-Za-z0-9_.:-]+$"
+                },
+                "minItems": 0,
+                "maxItems": 1000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "prior_exposure_reviewed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "treatment": {
+            "enum": [
+              "daraxonrasib",
+              "other",
+              "unknown"
+            ]
+          },
+          "monotherapy": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "progression_confirmed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "baseline_somatic_detected": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "start_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "progression_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "next_treatment_status": {
+            "enum": [
+              "none",
+              "date_known",
+              "unknown"
+            ]
+          },
+          "next_treatment_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "timing_reviewed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "dose_history_complete": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "dose_history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "start",
+                "end",
+                "mg"
+              ],
+              "properties": {
+                "start": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "end": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "mg": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "exclusiveMinimum": 0,
+                  "maximum": 10000
+                }
+              }
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "amplification_comparability_verified": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^SYN-[A-Za-z0-9_.:-]+$"
+            },
+            "minItems": 1,
+            "maxItems": 1000
+          },
+          "samples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sample_id",
+                "role",
+                "date",
+                "pair_link_verified",
+                "eot_link_verified",
+                "source_refs",
+                "assay"
+              ],
+              "properties": {
+                "sample_id": {
+                  "type": "string",
+                  "pattern": "^SYN-[A-Za-z0-9_.:-]+$"
+                },
+                "role": {
+                  "enum": [
+                    "baseline",
+                    "progression"
+                  ]
+                },
+                "date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date"
+                },
+                "pair_link_verified": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "eot_link_verified": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "source_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^SYN-[A-Za-z0-9_.:-]+$"
+                  },
+                  "minItems": 1,
+                  "maxItems": 1000
+                },
+                "assay": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "version",
+                    "amplification_rule_id",
+                    "rule_approved",
+                    "rule_evidence",
+                    "coverage_adequate",
+                    "coverage_evidence",
+                    "sensitivity_adequate",
+                    "sensitivity_evidence",
+                    "qc_pass",
+                    "qc_evidence",
+                    "call"
+                  ],
+                  "properties": {
+                    "name": {
+                      "enum": [
+                        "Guardant Infinity",
+                        "other",
+                        "unknown"
+                      ]
+                    },
+                    "version": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^SYN-[A-Za-z0-9_.:-]+$"
+                    },
+                    "amplification_rule_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^SYN-[A-Za-z0-9_.:-]+$"
+                    },
+                    "rule_approved": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "rule_evidence": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^SYN-[A-Za-z0-9_.:-]+$"
+                    },
+                    "coverage_adequate": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "coverage_evidence": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^SYN-[A-Za-z0-9_.:-]+$"
+                    },
+                    "sensitivity_adequate": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "sensitivity_evidence": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^SYN-[A-Za-z0-9_.:-]+$"
+                    },
+                    "qc_pass": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "qc_evidence": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^SYN-[A-Za-z0-9_.:-]+$"
+                    },
+                    "call": {
+                      "enum": [
+                        "positive",
+                        "negative",
+                        "failure",
+                        "unknown"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "response_criterion_met": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "pfs_over_three_months": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "dose_interruptions": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "start",
+                "end",
+                "evidence"
+              ],
+              "properties": {
+                "start": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "end": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "evidence": {
+                  "type": "string",
+                  "pattern": "^SYN-[A-Za-z0-9_.:-]+$"
+                }
+              }
+            }
+          },
+          "postprogression_exposure_unchanged_verified": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    }
+  }
+}

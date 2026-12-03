@@ -1,0 +1,1329 @@
+{
+  "data_class": "synthetic",
+  "patients": [
+    {
+      "amplification_comparability_verified": true,
+      "baseline_somatic_detected": true,
+      "cohort": "160-300",
+      "dose_history": [
+        {
+          "end": "2025-06-01",
+          "mg": 200,
+          "start": "2025-01-02"
+        }
+      ],
+      "dose_history_complete": true,
+      "dose_interruptions": [],
+      "histology": "PDAC",
+      "identity_aliases": [
+        "SYN-P001-alias"
+      ],
+      "identity_verified": true,
+      "independence_verified": true,
+      "line_of_therapy": 2,
+      "metastatic": true,
+      "monotherapy": true,
+      "next_treatment_date": null,
+      "next_treatment_status": "none",
+      "overlap_reviewed": true,
+      "participant_id": "SYN-P001",
+      "pfs_over_three_months": true,
+      "postprogression_exposure_unchanged_verified": true,
+      "prior_exposure_reviewed": true,
+      "prior_exposures": [
+        "SYN-prior-regimen"
+      ],
+      "progression_confirmed": true,
+      "progression_date": "2025-06-01",
+      "ras_mutant": true,
+      "response_criterion_met": true,
+      "samples": [
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-01-01",
+          "eot_link_verified": false,
+          "pair_link_verified": true,
+          "role": "baseline",
+          "sample_id": "SYN-P001-B",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        },
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "positive",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-06-02",
+          "eot_link_verified": true,
+          "pair_link_verified": true,
+          "role": "progression",
+          "sample_id": "SYN-P001-E",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        }
+      ],
+      "source_doi": "10.1038/s41591-026-04537-w",
+      "source_refs": [
+        "SYN-identity-overlap-histology-exposure-timing-review"
+      ],
+      "start_date": "2025-01-02",
+      "timing_reviewed": true,
+      "treatment": "daraxonrasib"
+    },
+    {
+      "amplification_comparability_verified": true,
+      "baseline_somatic_detected": true,
+      "cohort": "160-300",
+      "dose_history": [
+        {
+          "end": "2025-06-01",
+          "mg": 200,
+          "start": "2025-01-02"
+        }
+      ],
+      "dose_history_complete": true,
+      "dose_interruptions": [],
+      "histology": "PDAC",
+      "identity_aliases": [
+        "SYN-P002-alias"
+      ],
+      "identity_verified": true,
+      "independence_verified": true,
+      "line_of_therapy": 2,
+      "metastatic": true,
+      "monotherapy": true,
+      "next_treatment_date": null,
+      "next_treatment_status": "none",
+      "overlap_reviewed": true,
+      "participant_id": "SYN-P002",
+      "pfs_over_three_months": true,
+      "postprogression_exposure_unchanged_verified": true,
+      "prior_exposure_reviewed": true,
+      "prior_exposures": [
+        "SYN-prior-regimen"
+      ],
+      "progression_confirmed": true,
+      "progression_date": "2025-06-01",
+      "ras_mutant": true,
+      "response_criterion_met": true,
+      "samples": [
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-01-01",
+          "eot_link_verified": false,
+          "pair_link_verified": true,
+          "role": "baseline",
+          "sample_id": "SYN-P002-B",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        },
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-06-02",
+          "eot_link_verified": true,
+          "pair_link_verified": true,
+          "role": "progression",
+          "sample_id": "SYN-P002-E",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        }
+      ],
+      "source_doi": "10.1038/s41591-026-04537-w",
+      "source_refs": [
+        "SYN-identity-overlap-histology-exposure-timing-review"
+      ],
+      "start_date": "2025-01-02",
+      "timing_reviewed": true,
+      "treatment": "daraxonrasib"
+    },
+    {
+      "amplification_comparability_verified": true,
+      "baseline_somatic_detected": true,
+      "cohort": "160-300",
+      "dose_history": [
+        {
+          "end": "2025-06-01",
+          "mg": 200,
+          "start": "2025-01-02"
+        }
+      ],
+      "dose_history_complete": true,
+      "dose_interruptions": [],
+      "histology": "PDAC",
+      "identity_aliases": [
+        "SYN-P003-alias"
+      ],
+      "identity_verified": true,
+      "independence_verified": true,
+      "line_of_therapy": 2,
+      "metastatic": true,
+      "monotherapy": true,
+      "next_treatment_date": null,
+      "next_treatment_status": "none",
+      "overlap_reviewed": true,
+      "participant_id": "SYN-P003",
+      "pfs_over_three_months": true,
+      "postprogression_exposure_unchanged_verified": true,
+      "prior_exposure_reviewed": true,
+      "prior_exposures": [
+        "SYN-prior-regimen"
+      ],
+      "progression_confirmed": true,
+      "progression_date": "2025-06-01",
+      "ras_mutant": true,
+      "response_criterion_met": true,
+      "samples": [
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-01-01",
+          "eot_link_verified": false,
+          "pair_link_verified": true,
+          "role": "baseline",
+          "sample_id": "SYN-P003-B",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        },
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "failure",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": false,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-06-02",
+          "eot_link_verified": true,
+          "pair_link_verified": true,
+          "role": "progression",
+          "sample_id": "SYN-P003-E",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        }
+      ],
+      "source_doi": "10.1038/s41591-026-04537-w",
+      "source_refs": [
+        "SYN-identity-overlap-histology-exposure-timing-review"
+      ],
+      "start_date": "2025-01-02",
+      "timing_reviewed": true,
+      "treatment": "daraxonrasib"
+    },
+    {
+      "amplification_comparability_verified": true,
+      "baseline_somatic_detected": true,
+      "cohort": "160-300",
+      "dose_history": [
+        {
+          "end": "2025-06-01",
+          "mg": 200,
+          "start": "2025-01-02"
+        }
+      ],
+      "dose_history_complete": true,
+      "dose_interruptions": [],
+      "histology": "PDAC",
+      "identity_aliases": [
+        "SYN-P004-alias"
+      ],
+      "identity_verified": true,
+      "independence_verified": true,
+      "line_of_therapy": 2,
+      "metastatic": true,
+      "monotherapy": true,
+      "next_treatment_date": null,
+      "next_treatment_status": "none",
+      "overlap_reviewed": true,
+      "participant_id": "SYN-P004",
+      "pfs_over_three_months": true,
+      "postprogression_exposure_unchanged_verified": true,
+      "prior_exposure_reviewed": true,
+      "prior_exposures": [
+        "SYN-prior-regimen"
+      ],
+      "progression_confirmed": true,
+      "progression_date": "2025-06-01",
+      "ras_mutant": true,
+      "response_criterion_met": true,
+      "samples": [
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": null,
+            "version": "SYN-version-1"
+          },
+          "date": "2025-01-01",
+          "eot_link_verified": false,
+          "pair_link_verified": true,
+          "role": "baseline",
+          "sample_id": "SYN-P004-B",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        },
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-06-02",
+          "eot_link_verified": true,
+          "pair_link_verified": true,
+          "role": "progression",
+          "sample_id": "SYN-P004-E",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        }
+      ],
+      "source_doi": "10.1038/s41591-026-04537-w",
+      "source_refs": [
+        "SYN-identity-overlap-histology-exposure-timing-review"
+      ],
+      "start_date": "2025-01-02",
+      "timing_reviewed": true,
+      "treatment": "daraxonrasib"
+    },
+    {
+      "amplification_comparability_verified": true,
+      "baseline_somatic_detected": true,
+      "cohort": "160-300",
+      "dose_history": [
+        {
+          "end": "2025-06-01",
+          "mg": 200,
+          "start": "2025-01-02"
+        }
+      ],
+      "dose_history_complete": true,
+      "dose_interruptions": [],
+      "histology": "PDAC",
+      "identity_aliases": [
+        "SYN-P005-alias"
+      ],
+      "identity_verified": true,
+      "independence_verified": true,
+      "line_of_therapy": 2,
+      "metastatic": true,
+      "monotherapy": true,
+      "next_treatment_date": null,
+      "next_treatment_status": "none",
+      "overlap_reviewed": true,
+      "participant_id": "SYN-P005",
+      "pfs_over_three_months": true,
+      "postprogression_exposure_unchanged_verified": true,
+      "prior_exposure_reviewed": true,
+      "prior_exposures": [
+        "SYN-prior-regimen"
+      ],
+      "progression_confirmed": true,
+      "progression_date": "2025-06-01",
+      "ras_mutant": true,
+      "response_criterion_met": true,
+      "samples": [
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "positive",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-01-01",
+          "eot_link_verified": false,
+          "pair_link_verified": true,
+          "role": "baseline",
+          "sample_id": "SYN-P005-B",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        },
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-06-02",
+          "eot_link_verified": true,
+          "pair_link_verified": true,
+          "role": "progression",
+          "sample_id": "SYN-P005-E",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        }
+      ],
+      "source_doi": "10.1038/s41591-026-04537-w",
+      "source_refs": [
+        "SYN-identity-overlap-histology-exposure-timing-review"
+      ],
+      "start_date": "2025-01-02",
+      "timing_reviewed": true,
+      "treatment": "daraxonrasib"
+    },
+    {
+      "amplification_comparability_verified": true,
+      "baseline_somatic_detected": true,
+      "cohort": "160-300",
+      "dose_history": [
+        {
+          "end": "2025-03-01",
+          "mg": 300,
+          "start": "2025-01-02"
+        },
+        {
+          "end": "2025-06-01",
+          "mg": 160,
+          "start": "2025-03-02"
+        }
+      ],
+      "dose_history_complete": true,
+      "dose_interruptions": [],
+      "histology": "PDAC",
+      "identity_aliases": [
+        "SYN-P006-alias"
+      ],
+      "identity_verified": true,
+      "independence_verified": true,
+      "line_of_therapy": 2,
+      "metastatic": true,
+      "monotherapy": true,
+      "next_treatment_date": null,
+      "next_treatment_status": "none",
+      "overlap_reviewed": true,
+      "participant_id": "SYN-P006",
+      "pfs_over_three_months": true,
+      "postprogression_exposure_unchanged_verified": true,
+      "prior_exposure_reviewed": true,
+      "prior_exposures": [
+        "SYN-prior-regimen"
+      ],
+      "progression_confirmed": true,
+      "progression_date": "2025-06-01",
+      "ras_mutant": true,
+      "response_criterion_met": true,
+      "samples": [
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-01-01",
+          "eot_link_verified": false,
+          "pair_link_verified": true,
+          "role": "baseline",
+          "sample_id": "SYN-P006-B",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        },
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "positive",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-06-02",
+          "eot_link_verified": true,
+          "pair_link_verified": true,
+          "role": "progression",
+          "sample_id": "SYN-P006-E",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        }
+      ],
+      "source_doi": "10.1038/s41591-026-04537-w",
+      "source_refs": [
+        "SYN-identity-overlap-histology-exposure-timing-review"
+      ],
+      "start_date": "2025-01-02",
+      "timing_reviewed": true,
+      "treatment": "daraxonrasib"
+    },
+    {
+      "amplification_comparability_verified": true,
+      "baseline_somatic_detected": true,
+      "cohort": "lower-dose",
+      "dose_history": [
+        {
+          "end": "2025-06-01",
+          "mg": 120,
+          "start": "2025-01-02"
+        }
+      ],
+      "dose_history_complete": true,
+      "dose_interruptions": [],
+      "histology": "PDAC",
+      "identity_aliases": [
+        "SYN-P007-alias"
+      ],
+      "identity_verified": true,
+      "independence_verified": true,
+      "line_of_therapy": 2,
+      "metastatic": true,
+      "monotherapy": true,
+      "next_treatment_date": null,
+      "next_treatment_status": "none",
+      "overlap_reviewed": true,
+      "participant_id": "SYN-P007",
+      "pfs_over_three_months": true,
+      "postprogression_exposure_unchanged_verified": true,
+      "prior_exposure_reviewed": true,
+      "prior_exposures": [
+        "SYN-prior-regimen"
+      ],
+      "progression_confirmed": true,
+      "progression_date": "2025-06-01",
+      "ras_mutant": true,
+      "response_criterion_met": true,
+      "samples": [
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-01-01",
+          "eot_link_verified": false,
+          "pair_link_verified": true,
+          "role": "baseline",
+          "sample_id": "SYN-P007-B",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        },
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-06-02",
+          "eot_link_verified": true,
+          "pair_link_verified": true,
+          "role": "progression",
+          "sample_id": "SYN-P007-E",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        }
+      ],
+      "source_doi": "10.1038/s41591-026-04537-w",
+      "source_refs": [
+        "SYN-identity-overlap-histology-exposure-timing-review"
+      ],
+      "start_date": "2025-01-02",
+      "timing_reviewed": true,
+      "treatment": "daraxonrasib"
+    },
+    {
+      "amplification_comparability_verified": true,
+      "baseline_somatic_detected": true,
+      "cohort": "160-300",
+      "dose_history": [
+        {
+          "end": "2025-06-01",
+          "mg": null,
+          "start": "2025-01-02"
+        }
+      ],
+      "dose_history_complete": true,
+      "dose_interruptions": [],
+      "histology": "PDAC",
+      "identity_aliases": [
+        "SYN-P008-alias"
+      ],
+      "identity_verified": true,
+      "independence_verified": true,
+      "line_of_therapy": 2,
+      "metastatic": true,
+      "monotherapy": true,
+      "next_treatment_date": null,
+      "next_treatment_status": "none",
+      "overlap_reviewed": true,
+      "participant_id": "SYN-P008",
+      "pfs_over_three_months": true,
+      "postprogression_exposure_unchanged_verified": true,
+      "prior_exposure_reviewed": true,
+      "prior_exposures": [
+        "SYN-prior-regimen"
+      ],
+      "progression_confirmed": true,
+      "progression_date": "2025-06-01",
+      "ras_mutant": true,
+      "response_criterion_met": true,
+      "samples": [
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-01-01",
+          "eot_link_verified": false,
+          "pair_link_verified": true,
+          "role": "baseline",
+          "sample_id": "SYN-P008-B",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        },
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-06-02",
+          "eot_link_verified": true,
+          "pair_link_verified": true,
+          "role": "progression",
+          "sample_id": "SYN-P008-E",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        }
+      ],
+      "source_doi": "10.1038/s41591-026-04537-w",
+      "source_refs": [
+        "SYN-identity-overlap-histology-exposure-timing-review"
+      ],
+      "start_date": "2025-01-02",
+      "timing_reviewed": true,
+      "treatment": "daraxonrasib"
+    },
+    {
+      "amplification_comparability_verified": true,
+      "baseline_somatic_detected": true,
+      "cohort": "160-300",
+      "dose_history": [
+        {
+          "end": "2025-06-01",
+          "mg": 200,
+          "start": "2025-01-02"
+        }
+      ],
+      "dose_history_complete": true,
+      "dose_interruptions": [],
+      "histology": "PDAC",
+      "identity_aliases": [
+        "SYN-P009-alias"
+      ],
+      "identity_verified": true,
+      "independence_verified": true,
+      "line_of_therapy": 2,
+      "metastatic": true,
+      "monotherapy": true,
+      "next_treatment_date": null,
+      "next_treatment_status": "none",
+      "overlap_reviewed": true,
+      "participant_id": "SYN-P009",
+      "pfs_over_three_months": true,
+      "postprogression_exposure_unchanged_verified": true,
+      "prior_exposure_reviewed": true,
+      "prior_exposures": [
+        "SYN-prior-regimen"
+      ],
+      "progression_confirmed": true,
+      "progression_date": "2025-06-01",
+      "ras_mutant": true,
+      "response_criterion_met": true,
+      "samples": [
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-01-01",
+          "eot_link_verified": false,
+          "pair_link_verified": true,
+          "role": "baseline",
+          "sample_id": "SYN-P009-B",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        },
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-06-02",
+          "eot_link_verified": true,
+          "pair_link_verified": true,
+          "role": "progression",
+          "sample_id": "SYN-P009-E",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        },
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "positive",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2024-12-01",
+          "eot_link_verified": false,
+          "pair_link_verified": true,
+          "role": "baseline",
+          "sample_id": "SYN-P009-earlier",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        },
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "positive",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-06-03",
+          "eot_link_verified": true,
+          "pair_link_verified": true,
+          "role": "progression",
+          "sample_id": "SYN-P009-later",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        }
+      ],
+      "source_doi": "10.1038/s41591-026-04537-w",
+      "source_refs": [
+        "SYN-identity-overlap-histology-exposure-timing-review"
+      ],
+      "start_date": "2025-01-02",
+      "timing_reviewed": true,
+      "treatment": "daraxonrasib"
+    },
+    {
+      "amplification_comparability_verified": true,
+      "baseline_somatic_detected": true,
+      "cohort": "160-300",
+      "dose_history": [
+        {
+          "end": "2025-06-01",
+          "mg": 200,
+          "start": "2025-01-02"
+        }
+      ],
+      "dose_history_complete": true,
+      "dose_interruptions": [],
+      "histology": "PDAC",
+      "identity_aliases": [
+        "SYN-P010-alias"
+      ],
+      "identity_verified": true,
+      "independence_verified": true,
+      "line_of_therapy": 2,
+      "metastatic": true,
+      "monotherapy": true,
+      "next_treatment_date": null,
+      "next_treatment_status": "none",
+      "overlap_reviewed": true,
+      "participant_id": "SYN-P010",
+      "pfs_over_three_months": true,
+      "postprogression_exposure_unchanged_verified": true,
+      "prior_exposure_reviewed": true,
+      "prior_exposures": [
+        "SYN-prior-regimen"
+      ],
+      "progression_confirmed": true,
+      "progression_date": "2025-06-01",
+      "ras_mutant": true,
+      "response_criterion_met": true,
+      "samples": [
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-01-01",
+          "eot_link_verified": false,
+          "pair_link_verified": true,
+          "role": "baseline",
+          "sample_id": "SYN-P010-B",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        },
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-06-02",
+          "eot_link_verified": true,
+          "pair_link_verified": true,
+          "role": "progression",
+          "sample_id": "SYN-P010-E",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        },
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-01-01",
+          "eot_link_verified": false,
+          "pair_link_verified": true,
+          "role": "baseline",
+          "sample_id": "SYN-P010-tie",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        }
+      ],
+      "source_doi": "10.1038/s41591-026-04537-w",
+      "source_refs": [
+        "SYN-identity-overlap-histology-exposure-timing-review"
+      ],
+      "start_date": "2025-01-02",
+      "timing_reviewed": true,
+      "treatment": "daraxonrasib"
+    },
+    {
+      "amplification_comparability_verified": true,
+      "baseline_somatic_detected": true,
+      "cohort": "160-300",
+      "dose_history": [
+        {
+          "end": "2025-06-01",
+          "mg": 200,
+          "start": "2025-01-02"
+        }
+      ],
+      "dose_history_complete": true,
+      "dose_interruptions": [],
+      "histology": "PDAC",
+      "identity_aliases": [
+        "SYN-P011-alias"
+      ],
+      "identity_verified": true,
+      "independence_verified": true,
+      "line_of_therapy": 2,
+      "metastatic": true,
+      "monotherapy": true,
+      "next_treatment_date": null,
+      "next_treatment_status": "none",
+      "overlap_reviewed": true,
+      "participant_id": "SYN-P011",
+      "pfs_over_three_months": true,
+      "postprogression_exposure_unchanged_verified": true,
+      "prior_exposure_reviewed": true,
+      "prior_exposures": [
+        "SYN-prior-regimen"
+      ],
+      "progression_confirmed": true,
+      "progression_date": "2025-06-01",
+      "ras_mutant": true,
+      "response_criterion_met": true,
+      "samples": [
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-01-01",
+          "eot_link_verified": false,
+          "pair_link_verified": true,
+          "role": "baseline",
+          "sample_id": "SYN-P011-B",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        },
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-06-02",
+          "eot_link_verified": true,
+          "pair_link_verified": true,
+          "role": "progression",
+          "sample_id": "SYN-P011-E",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        },
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-06-02",
+          "eot_link_verified": true,
+          "pair_link_verified": true,
+          "role": "progression",
+          "sample_id": "SYN-P011-E",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        }
+      ],
+      "source_doi": "10.1038/s41591-026-04537-w",
+      "source_refs": [
+        "SYN-identity-overlap-histology-exposure-timing-review"
+      ],
+      "start_date": "2025-01-02",
+      "timing_reviewed": true,
+      "treatment": "daraxonrasib"
+    },
+    {
+      "amplification_comparability_verified": true,
+      "baseline_somatic_detected": true,
+      "cohort": "160-300",
+      "dose_history": [
+        {
+          "end": "2025-06-01",
+          "mg": 200,
+          "start": "2025-01-02"
+        }
+      ],
+      "dose_history_complete": true,
+      "dose_interruptions": [],
+      "histology": "PDAC",
+      "identity_aliases": [
+        "SYN-P012-alias"
+      ],
+      "identity_verified": true,
+      "independence_verified": true,
+      "line_of_therapy": 2,
+      "metastatic": true,
+      "monotherapy": true,
+      "next_treatment_date": null,
+      "next_treatment_status": "none",
+      "overlap_reviewed": true,
+      "participant_id": "SYN-P012",
+      "pfs_over_three_months": true,
+      "postprogression_exposure_unchanged_verified": true,
+      "prior_exposure_reviewed": true,
+      "prior_exposures": [
+        "SYN-prior-regimen"
+      ],
+      "progression_confirmed": true,
+      "progression_date": "2025-06-01",
+      "ras_mutant": true,
+      "response_criterion_met": true,
+      "samples": [
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-01-01",
+          "eot_link_verified": false,
+          "pair_link_verified": true,
+          "role": "baseline",
+          "sample_id": "SYN-P012-B",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        },
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "unknown",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-06-02",
+          "eot_link_verified": true,
+          "pair_link_verified": true,
+          "role": "progression",
+          "sample_id": "SYN-P012-E",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        }
+      ],
+      "source_doi": "10.1038/s41591-026-04537-w",
+      "source_refs": [
+        "SYN-identity-overlap-histology-exposure-timing-review"
+      ],
+      "start_date": "2025-01-02",
+      "timing_reviewed": true,
+      "treatment": "daraxonrasib"
+    },
+    {
+      "amplification_comparability_verified": true,
+      "baseline_somatic_detected": true,
+      "cohort": "160-300",
+      "dose_history": [
+        {
+          "end": "2025-06-01",
+          "mg": 200,
+          "start": "2025-01-02"
+        }
+      ],
+      "dose_history_complete": true,
+      "dose_interruptions": [],
+      "histology": "PDAC",
+      "identity_aliases": [
+        "SYN-P002-alias"
+      ],
+      "identity_verified": true,
+      "independence_verified": true,
+      "line_of_therapy": 2,
+      "metastatic": true,
+      "monotherapy": true,
+      "next_treatment_date": null,
+      "next_treatment_status": "none",
+      "overlap_reviewed": true,
+      "participant_id": "SYN-P002",
+      "pfs_over_three_months": true,
+      "postprogression_exposure_unchanged_verified": true,
+      "prior_exposure_reviewed": true,
+      "prior_exposures": [
+        "SYN-prior-regimen"
+      ],
+      "progression_confirmed": true,
+      "progression_date": "2025-06-01",
+      "ras_mutant": true,
+      "response_criterion_met": true,
+      "samples": [
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-01-01",
+          "eot_link_verified": false,
+          "pair_link_verified": true,
+          "role": "baseline",
+          "sample_id": "SYN-P002-B",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        },
+        {
+          "assay": {
+            "amplification_rule_id": "SYN-rule-1",
+            "call": "negative",
+            "coverage_adequate": true,
+            "coverage_evidence": "SYN-coverage-evidence",
+            "name": "Guardant Infinity",
+            "qc_evidence": "SYN-qc-evidence",
+            "qc_pass": true,
+            "rule_approved": true,
+            "rule_evidence": "SYN-rule-evidence",
+            "sensitivity_adequate": true,
+            "sensitivity_evidence": "SYN-sensitivity-evidence",
+            "version": "SYN-version-1"
+          },
+          "date": "2025-06-02",
+          "eot_link_verified": true,
+          "pair_link_verified": true,
+          "role": "progression",
+          "sample_id": "SYN-P002-E",
+          "source_refs": [
+            "SYN-pair-receipt"
+          ]
+        }
+      ],
+      "source_doi": "10.1038/s41591-026-04537-w",
+      "source_refs": [
+        "SYN-identity-overlap-histology-exposure-timing-review"
+      ],
+      "start_date": "2025-01-02",
+      "timing_reviewed": true,
+      "treatment": "daraxonrasib"
+    }
+  ],
+  "schema_version": 1
+}

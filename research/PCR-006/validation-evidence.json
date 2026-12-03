@@ -1,0 +1,81 @@
+{
+  "status": "pass",
+  "classification": "synthetic_only_not_clinical_execution",
+  "base_revision": "a5d5281c7641055ff3c78546e6557311893dccdf",
+  "commands": [
+    {
+      "command": [
+        "/Users/lukesmacminim41/Research/environments/phase1/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "research/PCR-006/tests",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.4662029594182968,
+      "child_cpu_seconds": 0.45758899999999997,
+      "session_child_peak_rss_bytes": 43106304,
+      "output_sha256": "f7f763f646268c4fda8df300ca1fabd78c39806e6f40f047af20a56c8a698199",
+      "output_bytes": 179,
+      "pytest_output": "........................................................................ [ 87%]\n..........                                                               [100%]\n82 passed in 0.38s\n"
+    },
+    {
+      "command": [
+        "/Users/lukesmacminim41/Research/environments/phase1/bin/python",
+        "-B",
+        "research/PCR-006/analysis.py",
+        "--synthetic"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.059689000248909,
+      "child_cpu_seconds": 0.05766500000000002,
+      "session_child_peak_rss_bytes": 43106304,
+      "output_sha256": "00eae76657aef963ba60b1cff8c20a4f50005d4b408bac82c5fa3f2dbe3ab0a9",
+      "output_bytes": 5537
+    },
+    {
+      "command": [
+        "/Users/lukesmacminim41/Research/environments/phase1/bin/python",
+        "-B",
+        "research/PCR-006/independent_verifier.py",
+        "--write-report",
+        "--verify-primary"
+      ],
+      "returncode": 0,
+      "wall_seconds": 12.292942791245878,
+      "child_cpu_seconds": 12.279604,
+      "session_child_peak_rss_bytes": 43106304,
+      "output_sha256": "7a941ab3ac7c10e57d40ce8c4f5ee357a87d5d3b8e48145a163428323f34a17d",
+      "output_bytes": 3748
+    }
+  ],
+  "file_hashes": {
+    "research/PCR-006/README.md": "4deb2adb3c820e16d2d1028a785aeac665f6898139101d2192458d5f60643e94",
+    "research/PCR-006/analysis.py": "42c3762586d1199b8e26da25ec1b27c1565af8c2492168088351753b43ff4c32",
+    "research/PCR-006/eligibility-dictionary.md": "7eb4ae4b10959810d3c6fb89ecb6f6fa49ac6f795531a3c6142d0c9bdc8e1915",
+    "research/PCR-006/eligibility.schema.json": "ce50e61d1ade87bada1d01441fae9623cd309a47918e17bb64c17d611539cf36",
+    "research/PCR-006/environment-lock.txt": "42348c8f629b55af31e7923bc018f06996ccd30e50d4fbbbe7f8176bccc2ab81",
+    "research/PCR-006/fixture_factory.py": "d5f4250f3442434a13ebd1beb6b8dff340fc8a44208632f4664e58e4ae80630c",
+    "research/PCR-006/governance.md": "ca9bc633d1d26faed0a28d74bc9500b1c7b0aafcc9b16b8b2d019165ffa20dd0",
+    "research/PCR-006/independent_verifier.py": "dae4fd06dc64be61e55e8836b490095d004031db3b50de8ca92233489fa9ff8a",
+    "research/PCR-006/precision-all-counts.csv": "9ca0c63c30a19f7eba87597d364dccc07ffbe572a828baf226e499168de2e719",
+    "research/PCR-006/precision.md": "67056a3eb5116a6847fc851ba4b946f14b6c94864c08a57f1a038916ae837581",
+    "research/PCR-006/prior-knowledge.md": "0dc4f3324af35710cc3a97a279177317068f2c0f732bd02c77b55adf6c04a6b4",
+    "research/PCR-006/provenance-access.json": "0f079991dfc0f404e10bd212f3fcf237267a0c0bad75bc7e1e4c57f9a1f2c3e3",
+    "research/PCR-006/public-methods.md": "1f4f827b8d30eab0aca3a241c9581a1461a75ffa6865cc9f5615d75959fa2b79",
+    "research/PCR-006/regression-limitations.json": "3099a3ffb14110823c2c1f3922a59d4c8868b3329f775921f043d57852c16679",
+    "research/PCR-006/requirements-validation.txt": "3298b729c339be535feff47faed78cd4a1c5cffa3375f28ebd785d9af9f4e7ac",
+    "research/PCR-006/synthetic-fixtures.json": "fd6744f225c732302457b7f2b99d3c0ca55913f669c9f1d90a02f34870b6795f",
+    "research/PCR-006/tests/test_analysis.py": "ba0add7015627ce0f6de9623840cdc217bad8aebe2fd5b9ae8d90d6237b5e098",
+    "research/PCR-006/validate_preparation.py": "ce2536b99d2add3c509456295ab4a8e04648f9b3944c01e4bcc27f1a4a8981c4"
+  },
+  "default_execution_refused": true,
+  "baseline_tracked_files_verified_unchanged_except_additive_registry": 539,
+  "operational_state_mutations": 0,
+  "new_autonomous_allowance": false,
+  "resource_interpretation": "RSS is maximum across child processes in this validation session, not per-command isolated RSS; one sequential command at a time. No live worker health claim.",
+  "protocol_tree_bytes": 349794
+}
