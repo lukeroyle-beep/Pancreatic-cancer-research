@@ -44,7 +44,7 @@ def fake_transport(monkeypatch, *, actions=True, failure=None, initial_counts=No
 
     def propose(root, packet, schema, *, timeout, on_dispatch, on_complete, on_checkpoint=None):
         assert timeout == 300
-        assert schema == review.wire_schema()
+        assert schema == review.wire_schema(packet)
         assert read(root / "config.json")["mode"] == "real"
         assert review.attempt_counts(root)["reservations"] == initial_counts["reservations"] + len(calls) + 1
         calls.append(packet["packet_id"])

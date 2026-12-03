@@ -10,7 +10,7 @@ import pytest
 
 import control
 from pdac import admission, discovery, health, ledger, qualification, review, review_packet, review_transport, runner, standing
-from pdac.common import atomic, canonical, digest, read
+from pdac.common import atomic, canonical, digest, key_for, read
 from test_review_packet import acquire, complete, fixture as packet_fixture
 
 
@@ -569,6 +569,7 @@ def test_review_selected_fixture_metadata_executes_through_real_worker(tmp_path,
 
 def test_wire_schema_uses_core_provider_subset_and_retains_exact_classification():
     schema = review.wire_schema()
+    assert schema["description"] == review_transport.RESPONSE_CONTRACT
     allowed = {"type", "properties", "required", "additionalProperties", "items", "enum", "anyOf", "description"}
     def check(node):
         assert set(node) <= allowed
@@ -587,10 +588,100 @@ def test_wire_schema_uses_core_provider_subset_and_retains_exact_classification(
 def test_wire_schema_simplification_does_not_relax_local_validation(tmp_path, change):
     root, _, _ = setup(tmp_path)
     packet, proposal = staged(root)
-    assert read(root / "reviews" / packet["packet_id"] / "wire-schema.json") == review.wire_schema()
+    assert read(root / "reviews" / packet["packet_id"] / "wire-schema.json") == review.wire_schema(packet)
     if change == "duplicate_citation":
         proposal["assessments"][0]["evidence_ids"] *= 2
     elif change == "missing_stream": proposal["assessments"].pop()
     elif change == "long_text": proposal["synthesis"] = "x" * 1601
     else: proposal["packet_id"] = "not-the-pinned-packet"
     with pytest.raises(ValueError): review.validate_response(canonical(proposal), packet)
+
+
+def test_packet_wire_schema_binds_stream_evidence_and_exact_candidate(tmp_path):
+    import jsonschema
+    root, _, _ = setup(tmp_path)
+    packet = review_packet.build_packet(root, now=NOW)
+    schema = review.wire_schema(packet)
+    assert schema["description"] == review_transport.RESPONSE_CONTRACT
+    jsonschema.Draft202012Validator.check_schema(schema)
+    proposal = response(packet)
+    jsonschema.validate(proposal, schema)
+    assert review.validate_response(canonical(proposal), packet) == proposal
+    assert schema["properties"]["packet_id"]["enum"] == [packet["packet_id"]]
+    for branch in schema["properties"]["assessments"]["items"]["anyOf"]:
+        props = branch["properties"]
+        stream, = props["stream"]["enum"]
+        allowed = props["evidence_ids"]["items"]["enum"]
+        evidence = {e["id"]:e for collection in ("evidence", "negative_events", "coverage", "failures", "integrity_exclusions")
+                    for e in packet["content"].get(collection, [])}
+        assert all(evidence[e]["stream"] == stream for e in allowed)
+        assert ("complete_existing_scope" in props["disposition"]["enum"]) == (stream == "PCR-005")
+    for branch in schema["properties"]["next_actions"]["items"]["anyOf"]:
+        candidate_id, = branch["properties"]["candidate_id"]["enum"]
+        candidate = next(c for c in packet["content"]["candidates"] if c["id"] == candidate_id)
+        assert branch["properties"]["evidence_ids"]["items"]["enum"] == [candidate["evidence_id"]]
+
+
+@pytest.mark.parametrize("change", ["packet", "cross_stream", "biological_completion", "candidate", "candidate_citation"])
+def test_packet_wire_schema_rejects_wrong_identity_choices(tmp_path, change):
+    import jsonschema
+    root, _, _ = setup(tmp_path)
+    packet = review_packet.build_packet(root, now=NOW)
+    proposal = response(packet)
+    if change == "packet": proposal["packet_id"] = "f" * 64
+    elif change == "cross_stream": proposal["assessments"][0]["evidence_ids"] = proposal["assessments"][1]["evidence_ids"]
+    elif change == "biological_completion": proposal["assessments"][0]["disposition"] = "complete_existing_scope"
+    elif change == "candidate": proposal["next_actions"][0]["candidate_id"] = "f" * 64
+    else: proposal["next_actions"][0]["evidence_ids"] = proposal["assessments"][1]["evidence_ids"]
+    with pytest.raises(jsonschema.ValidationError): jsonschema.validate(proposal, review.wire_schema(packet))
+    with pytest.raises(ValueError): review.validate_response(canonical(proposal), packet)
+
+
+@pytest.mark.parametrize("change", ["action_disposition", "none_reason", "reserved_question", "duplicate_stream", "duplicate_citation"])
+def test_explicit_cross_field_contract_keeps_local_gates_authoritative(tmp_path, change):
+    root, _, _ = setup(tmp_path)
+    packet = review_packet.build_packet(root, now=NOW)
+    proposal = response(packet)
+    if change == "action_disposition": proposal["assessments"][1]["disposition"] = "hold"
+    elif change == "none_reason": proposal["none_reason"] = "Contradicts the selected action."
+    elif change == "reserved_question": proposal["assessments"][0]["disposition"] = "reserved_decision"
+    elif change == "duplicate_stream": proposal["assessments"][0] = deepcopy(proposal["assessments"][1])
+    else: proposal["assessments"][0]["evidence_ids"] *= 2
+    with pytest.raises(ValueError): review.validate_response(canonical(proposal), packet)
+    description = review.wire_schema(packet)["description"]
+    for rule in ("continue_metadata", "candidate.evidence_id", "none_reason", "JSON null", "reserved_decisions", "24000", "exactly once", "distinct"):
+        assert rule in description
+
+
+def test_packet_wire_schema_no_candidates_allows_empty_actions_without_inventing_ids(tmp_path):
+    import jsonschema
+    root, _, _ = setup(tmp_path)
+    packet = review_packet.build_packet(root, now=NOW)
+    packet["content"]["candidates"] = []
+    packet["packet_id"] = key_for(packet["content"])
+    schema = review.wire_schema(packet)
+    proposal = response(packet, actions=False)
+    jsonschema.validate(proposal, schema)
+    assert review.validate_response(canonical(proposal), packet) == proposal
+    assert "NO eligible candidates" in schema["properties"]["next_actions"]["description"]
+
+
+def test_packet_wire_schema_allows_metadata_action_and_same_stream_human_question(tmp_path):
+    import jsonschema
+    root, _, _ = setup(tmp_path)
+    packet = review_packet.build_packet(root, now=NOW)
+    proposal = response(packet)
+    selected = packet["content"]["candidates"][0]
+    proposal["reserved_decisions"] = [{"stream": selected["stream"], "category": "new_method",
+        "question": "Which further protocol review is needed before opening any scientific outcomes?",
+        "evidence_ids": [selected["evidence_id"]]}]
+    jsonschema.validate(proposal, review.wire_schema(packet))
+    assert review.validate_response(canonical(proposal), packet) == proposal
+    # A different stream can also use reserved_decision with a concrete question.
+    row = proposal["assessments"][0]
+    row["disposition"] = "reserved_decision"
+    proposal["reserved_decisions"].append({"stream": row["stream"], "category": "new_method",
+        "question": "What scoring normalization must a human reviewer establish before analysis?",
+        "evidence_ids": row["evidence_ids"]})
+    jsonschema.validate(proposal, review.wire_schema(packet))
+    assert review.validate_response(canonical(proposal), packet) == proposal

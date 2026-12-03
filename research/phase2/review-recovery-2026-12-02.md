@@ -88,3 +88,44 @@ The final full suite passed **492 tests and 111 subtests**, with no open blocker
 in independent review. [The validation receipt](evidence/review-recovery-20261202/v7-validation.json)
 binds every tested input, native schema inventory and test log checksum. A
 second real recovery pilot remains separately required.
+
+## Second recovery pilot: v7
+
+Revision `89fc2cbf054e53643cd86e213a808e98605fc02f` was installed as v7. The native
+model turn completed at **20:08:15 UTC**, about 47.1 seconds after dispatch. The
+local acceptance stage then rejected it with `ValueError` / `validation_failed`.
+The old controller discarded rejected response bytes and retained no more
+specific validation reason, so the exact failing rule cannot be established.
+
+[Independent audit](evidence/review-recovery-20261202/v7-failed-pilot-audit.json)
+records **three reservations, three dispatches, one confirmed completion and zero
+accepted proposals**. Two of three recovery reservations are consumed. All
+preceding reviews, worker rows, scientific files and PCR-005 custody remain
+intact; no schedule was installed. A later
+[read-only comparison](evidence/review-recovery-20261202/v7-post-rejection-guard-audit.json)
+found the packet and approval guard still identical; it does not prove every
+transient state during the turn.
+
+## Final response-contract repair, 3 December
+
+The packet-specific provider schema now fixes the packet ID, separates permitted
+citations by stream and binds each action to an existing candidate and its exact
+evidence ID. Explicit instructions cover action/disposition consistency,
+no-action reasons, concrete reserved questions, uncertainty and bounded text.
+A single static application contract is supplied as its own input before a
+separately labelled untrusted evidence packet. No source text enters those
+trusted instructions. The scientific validator and admission rules are unchanged.
+
+Returned model bytes are retained before local acceptance in a private,
+write-once artifact, bounded to 32,768 bytes with full length/hash and an explicit
+truncation flag. Fixed local failure messages now map to specific diagnostic
+codes. Raw response text and arbitrary exception prose never enter public
+diagnostics. Diagnostic-storage failure does not replace the original outcome.
+
+The final full suite passed **528 tests and 111 subtests**; independent review
+found no blocker. [Final validation](evidence/review-recovery-20261202/v8-validation.json)
+and [offline acceptance checks](evidence/review-recovery-20261202/v8-offline-acceptance-audit.json)
+retain exact hashes, commands, positive controls and negative checks. The
+specialized schema fits the [documented provider limits](https://developers.openai.com/api/docs/guides/structured-outputs#supported-schemas);
+that check alone is not proof of live acceptance. A fresh no-turn subscription
+check on 3 December confirmed the approved model/tier and no available credits.

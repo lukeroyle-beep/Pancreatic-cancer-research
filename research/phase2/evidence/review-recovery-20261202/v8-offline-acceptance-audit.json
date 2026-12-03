@@ -1,0 +1,69 @@
+{
+  "focused_tests": {
+    "failed": 0,
+    "passed": 94
+  },
+  "negative_controls": [
+    {
+      "code": "review_candidate_citation",
+      "mode": "wrong_same_stream_action_citation",
+      "rejected": true
+    },
+    {
+      "code": "review_action_disposition",
+      "mode": "action_disposition",
+      "rejected": true
+    },
+    {
+      "code": "review_contradictory_none_reason",
+      "mode": "none_reason",
+      "rejected": true
+    },
+    {
+      "code": "review_missing_decision",
+      "mode": "reserved_question",
+      "rejected": true
+    }
+  ],
+  "observed_utc": "2026-12-03T09:33:59.042103+00:00",
+  "packet_id": "2823db1f8af41fe570eb787d93d97d63164623a455afaebbd26c9f81733975bc",
+  "positive_controls": [
+    {
+      "bytes": 1925,
+      "mode": "candidate_metadata",
+      "wire_and_local_valid": true
+    },
+    {
+      "bytes": 1721,
+      "mode": "no_action",
+      "wire_and_local_valid": true
+    },
+    {
+      "bytes": 1954,
+      "mode": "reserved_question",
+      "wire_and_local_valid": true
+    }
+  ],
+  "schema_bytes": 40483,
+  "schema_sha256": "1edd20f46c2a9eddeb884b4b5a7953eb619bdddf33730c826bb15e85d80670c9",
+  "schema_stats": {
+    "enum_string_chars": 23249,
+    "enum_values": 376,
+    "properties": 73
+  },
+  "scope": "Offline synthetic proposals against retained actual v7 packet; no model call or runtime mutation",
+  "source_sha256": {
+    "phase2/pdac/review.py": "4aba65284d863cec20a37fb62c43d00bc3f25c5462d8a050be220cce13700e3b",
+    "phase2/pdac/review_transport.py": "532f42ee482afc92bcd87bcc872dc86f658e2a1d921769d7021f7a77d1444257",
+    "phase2/tests/test_review_activation.py": "96319530c8ceccbef10839267448618111ba3b051e80e23e25813dbb24ba3a9f",
+    "phase2/tests/test_review_private_response.py": "273d054fe1e0a596fe7f454a3ac22f76ebed55e0190059fd26c24520b1b4e618"
+  },
+  "validator_and_admission_functions_unchanged_from_v7": {
+    "_accept": true,
+    "_apply_pending": true,
+    "_exact": true,
+    "_text": true,
+    "validate_response": true
+  },
+  "note": "This audit preceded the final static-contract extraction; v8-validation.json binds final inputs and subsequent independent review."
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-12-02T20:10:51.108717+00:00",
+  "runtime": "pdac-standing-v7",
+  "source_revision": "89fc2cbf054e53643cd86e213a808e98605fc02f",
+  "scope": "Read-only terminal pilot audit. Only sanitized temporary audit file written.",
+  "config_sha256": "ba8a9dcbae4efbd6229d82d80827a3d5823511ea1181d8cc71e21790f3a5e529",
+  "snapshot_mismatches": [],
+  "control": {
+    "state": "held",
+    "pilot_id": "2823db1f8af41fe570eb787d93d97d63164623a455afaebbd26c9f81733975bc",
+    "reason": "pilot_not_accepted:rejected",
+    "updated": 1796242096.033259,
+    "updated_utc": "2026-12-02T20:08:16.033259+00:00"
+  },
+  "attempts": [
+    {
+      "id": 1,
+      "started": 1796238901.01086,
+      "deadline": 1796239201.01086,
+      "outcome": "ReviewTransportIncident",
+      "dispatch_started": 1796238911.060351,
+      "completed": null,
+      "purpose": null,
+      "failure_diagnostic": null,
+      "started_utc": "2026-12-02T19:15:01.010860+00:00",
+      "deadline_utc": "2026-12-02T19:20:01.010860+00:00",
+      "dispatch_started_utc": "2026-12-02T19:15:11.060351+00:00",
+      "completed_utc": null
+    },
+    {
+      "id": 2,
+      "started": 1796241277.398884,
+      "deadline": 1796241577.398884,
+      "outcome": "ReviewTransportIncident",
+      "dispatch_started": 1796241287.915898,
+      "completed": null,
+      "purpose": "commissioning_recovery",
+      "failure_diagnostic": {
+        "code": "unexpected_notification",
+        "event_method": "unrecognized",
+        "hold_required": true,
+        "incident": true,
+        "subtype": "ReviewTransportIncident"
+      },
+      "started_utc": "2026-12-02T19:54:37.398884+00:00",
+      "deadline_utc": "2026-12-02T19:59:37.398884+00:00",
+      "dispatch_started_utc": "2026-12-02T19:54:47.915898+00:00",
+      "completed_utc": null
+    },
+    {
+      "id": 3,
+      "started": 1796242037.5025148,
+      "deadline": 1796242337.5025148,
+      "outcome": "ValueError",
+      "dispatch_started": 1796242048.4157681,
+      "completed": 1796242095.482002,
+      "purpose": "commissioning_recovery",
+      "failure_diagnostic": {
+        "code": "validation_failed",
+        "hold_required": false,
+        "incident": false,
+        "subtype": "ValueError"
+      },
+      "started_utc": "2026-12-02T20:07:17.502515+00:00",
+      "deadline_utc": "2026-12-02T20:12:17.502515+00:00",
+      "dispatch_started_utc": "2026-12-02T20:07:28.415768+00:00",
+      "completed_utc": "2026-12-02T20:08:15.482002+00:00"
+    }
+  ],
+  "counts": {
+    "reservations": 3,
+    "dispatch_attempts": 3,
+    "completed": 1,
+    "accepted": 0,
+    "recovery_reservations": 2
+  },
+  "latest_review": {
+    "status": "rejected",
+    "reason": "ValueError",
+    "origin": null,
+    "has_response": 0,
+    "has_selected_job": 0
+  },
+  "scientific_blockers": [
+    {
+      "id": "PCR-001",
+      "blocker": "The external matrix covers 123 of 130 genes. Exact scoring normalization, development specimen membership and a numerical published control are unresolved."
+    },
+    {
+      "id": "PCR-002",
+      "blocker": "The audited Sanger ceiling is four paired pancreatic donors, only one explicitly ductal. No additional qualifying measured cohort has been verified."
+    },
+    {
+      "id": "PCR-003",
+      "blocker": "The original-cohort supplement declares CC BY 4.0. Per-timepoint H95 assay coverage, sensitivity, paired evaluability and adequate precision are unresolved."
+    },
+    {
+      "id": "PCR-004",
+      "blocker": "Supplement filenames are verified. The methods appendix, matched controls, dosages, replicate-level measurements, measurement terms and exact fitted-AUC method remain unqualified."
+    },
+    {
+      "id": "PCR-005",
+      "blocker": "complete"
+    }
+  ],
+  "cycles": 153,
+  "prior_review_rows_preserved": {
+    "research_review_attempts": true,
+    "research_reviews": true,
+    "research_review_bindings": true,
+    "research_review_control_history": true
+  },
+  "worker_rows_preserved": {
+    "jobs": true,
+    "attempts": true
+  },
+  "job_states": {
+    "queued": 1,
+    "verified": 104
+  },
+  "worker_attempts": 104,
+  "worker_settings": {
+    "paused": "0",
+    "pause_reason": "",
+    "released": "1",
+    "pilot_verified": "1",
+    "review_pause_generation": "2"
+  },
+  "scientific_files": {
+    "pdac/admission.py": {
+      "sha256": "1320b23539b31f7f22bd1b877c4338af04ea71545a6a9c163d4a04f260edfe98",
+      "v6_matches": true,
+      "v7_matches": true
+    },
+    "pdac/jobs.py": {
+      "sha256": "ed24b03a9f4fd6ca58ae4da22a4cedc6b7f24e02c2826617ef21ffbbf3ca2326",
+      "v6_matches": true,
+      "v7_matches": true
+    },
+    "pdac/qualification.py": {
+      "sha256": "149a68e699c180e42e7473bacd9b256f58875c29d7cc206e40ca9e8d406c2ab6",
+      "v6_matches": true,
+      "v7_matches": true
+    },
+    "pdac/rna.py": {
+      "sha256": "cc4d43d41a717c4a460bfa58af3fb8710a80253312668e457f157f41e1709fa2",
+      "v6_matches": true,
+      "v7_matches": true
+    },
+    "protocols.json": {
+      "sha256": "f91f59a85539dbdf37caed8c7ffdd0edae14e47e225e24ece1c1a0a8789a5379",
+      "v6_matches": true,
+      "v7_matches": true
+    }
+  },
+  "pcr005": [
+    {
+      "key": "716aa7442668b976587d2719cf8652de3556f88f06f7daa304c74e9b56cdb346",
+      "state": "verified",
+      "attempts": 1,
+      "output_hash": "54688aa8f4543acb5e395aa03502d58b6640cd38af1d69ab83cb3b2f9727a57e",
+      "output_hash_verified": true
+    }
+  ],
+  "conclusion": "Native model turn completion was recorded, but local validation rejected the response. No accepted proposal, selected admission, scientific activation or natural scheduled successor cycle is established.",
+  "diagnostic_limit": "Only ValueError/validation_failed was retained; the rejected response and precise local validation failure were not retained. The actual rejected content cannot be independently reviewed or retroactively diagnosed.",
+  "source_private_audit_sha256": "120195f3b0eab191f5fda00702e69c60f8fccae079b34ad26b1e6d87afa643d7"
+}

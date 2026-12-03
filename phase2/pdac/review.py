@@ -5,6 +5,7 @@ transport. Review authority never changes scientific eligibility or methods.
 """
 from contextlib import closing, ExitStack
 from hashlib import sha256
+import base64
 import json
 import math
 import os
@@ -185,13 +186,50 @@ def _recovery_binding(root, authorization, db, *, starting=False):
     return authority
 
 
-def _retain_private_failure(root, identifier, error):
-    """Best-effort private event identity; never replace the primary failure.
+def _write_private_artifact(root, identifier, filename, payload):
+    """Exclusive local evidence; a failed or partial write is never overwritten."""
+    if (type(identifier) is not str or not re.fullmatch(r"[a-f0-9]{64}", identifier)
+            or filename not in {"transport-private.json", "response-private.json"}):
+        raise ValueError("invalid private review artifact identity")
+    raw = canonical(payload) + b"\n"
+    directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    with ExitStack() as stack:
+        directory = os.open(root, directory_flags)
+        stack.callback(os.close, directory)
+        for component in ("reviews", identifier):
+            directory = os.open(component, directory_flags, dir_fd=directory)
+            stack.callback(os.close, directory)
+        fd = os.open(filename, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                     0o600, dir_fd=directory)
+        with os.fdopen(fd, "wb") as stream:
+            os.fchmod(stream.fileno(), 0o600)
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.fsync(directory)
+    return sha256(raw).hexdigest()
 
-    Directory descriptors prevent symlink traversal. Exclusive creation keeps
-    prior forensic bytes intact, including a partial file from an interrupted
-    write. Only retention metadata can escape this helper.
-    """
+
+def _retain_private_response(root, identifier, raw):
+    """Retain returned bytes before validation without trusting their contents."""
+    try:
+        if type(raw) is not bytes:
+            return {"private_response_retained": False}
+        prefix = raw[:review_transport.MAX_OUTPUT_BYTES]
+        private = {"schema_version": 1, "encoding": "base64",
+                   "response_base64": base64.b64encode(prefix).decode("ascii"),
+                   "response_sha256": sha256(raw).hexdigest(), "response_bytes": len(raw),
+                   "retained_bytes": len(prefix), "truncated": len(prefix) != len(raw)}
+        checksum = _write_private_artifact(root, identifier, "response-private.json", private)
+        return {"private_response_retained": True, "private_response_sha256": checksum,
+                "private_response_truncated": private["truncated"]}
+    except Exception:
+        # Auxiliary evidence cannot replace the original acceptance or rejection.
+        return {"private_response_retained": False}
+
+
+def _retain_private_failure(root, identifier, error):
+    """Best-effort private event identity; only retention metadata escapes."""
     try:
         private = review_transport.private_event_diagnostic(error)
         if private is None: return {}
@@ -202,23 +240,8 @@ def _retain_private_failure(root, identifier, error):
                 or type(private["truncated"]) is not bool
                 or type(identifier) is not str or not re.fullmatch(r"[a-f0-9]{64}", identifier)):
             return {"private_diagnostic_retained": False}
-        raw = canonical(private) + b"\n"
-        directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
-        with ExitStack() as stack:
-            directory = os.open(root, directory_flags)
-            stack.callback(os.close, directory)
-            for component in ("reviews", identifier):
-                directory = os.open(component, directory_flags, dir_fd=directory)
-                stack.callback(os.close, directory)
-            fd = os.open("transport-private.json", os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
-                         0o600, dir_fd=directory)
-            with os.fdopen(fd, "wb") as stream:
-                os.fchmod(stream.fileno(), 0o600)
-                stream.write(raw)
-                stream.flush()
-                os.fsync(stream.fileno())
-            os.fsync(directory)
-        return {"private_diagnostic_retained": True, "private_diagnostic_sha256": sha256(raw).hexdigest()}
+        checksum = _write_private_artifact(root, identifier, "transport-private.json", private)
+        return {"private_diagnostic_retained": True, "private_diagnostic_sha256": checksum}
     except Exception:
         # Diagnostics are subordinate to the already persisted rejection/hold.
         return {"private_diagnostic_retained": False}
@@ -434,12 +457,12 @@ def output_schema():
     })
 
 
-def wire_schema():
-    """Use the provider's core schema subset; local validation keeps every gate.
+def wire_schema(packet=None):
+    """Provider-core schema with explicit application rules and packet identities.
 
-    Provider schema acceptance is not implied by a local JSON Schema validator.
-    Bounds, citation uniqueness and scientific identity remain enforced by
-    validate_response even when they are only guidance in the wire schema.
+    This constrains choices without selecting a scientific conclusion. Array
+    uniqueness and cross-field rules still require the unchanged local validator.
+    A locally valid schema is not proof of provider acceptance.
     """
     keep = {"type", "properties", "required", "additionalProperties", "items", "enum", "anyOf"}
 
@@ -457,14 +480,85 @@ def wire_schema():
             result["description"] = "Application validation also requires: " + json.dumps(constraints, sort_keys=True)
         return result
 
+    def clone(value):
+        return json.loads(json.dumps(value))
+
     schema = convert(output_schema())
-    schema["description"] = (
-        "Metadata-informed planning proposal, not scientific approval. Assess all five streams "
-        "PCR-001 through PCR-005 exactly once, using unique same-stream evidence identifiers. "
-        "Rank at most three existing candidates and record at most five reserved decisions. "
-        "Every text field must be nonempty, single-line and at most 1600 characters. "
-        "Retain uncertainties. Only PCR-005 may be complete_existing_scope."
+    fields = schema["properties"]
+    schema["description"] = review_transport.RESPONSE_CONTRACT
+    fields["assessments"]["description"] = (
+        "Exactly five rows: one each for PCR-001, PCR-002, PCR-003, PCR-004 and PCR-005. No duplicate or "
+        "missing streams. hold, reserved_decision and complete_existing_scope permit no selected action "
+        "for that stream; selecting any candidate requires continue_metadata. A reserved_decision "
+        "requires a same-stream concrete reserved_decisions question."
     )
+    fields["next_actions"]["description"] = (
+        "Rank zero to three DISTINCT candidate IDs from the packet. Each selected candidate requires "
+        "continue_metadata in its stream assessment. Cite the candidate's exact evidence_id, not its "
+        "candidate_id and not merely the stream baseline. Return [] when no eligible candidate is justified."
+    )
+    fields["none_reason"]["description"] = (
+        "Exactly JSON null when next_actions contains any action. When next_actions is [], give a "
+        "nonempty, trimmed, single-line explanation of at most 1600 characters; null is then invalid."
+    )
+    fields["reserved_decisions"]["description"] = (
+        "Zero to five concrete human decision questions, each using a registered category and 1-12 "
+        "distinct same-stream evidence IDs. Include at least one question for every assessment whose "
+        "disposition is reserved_decision. No question opens a scientific gate or permits a new method."
+    )
+    if packet is None:
+        return schema
+    if (type(packet) is not dict or type(packet.get("content")) is not dict
+            or packet.get("packet_id") != key_for(packet["content"])):
+        raise ValueError("invalid review packet for schema")
+    content = packet["content"]
+    citations = {stream: sorted({row["id"] for collection in
+                ("evidence", "negative_events", "coverage", "failures", "integrity_exclusions")
+                for row in content.get(collection, []) if row.get("stream") == stream})
+                for stream in STREAMS}
+    if any(not references for references in citations.values()):
+        raise ValueError("review schema requires evidence for every stream")
+    fields["packet_id"]["enum"] = [packet["packet_id"]]
+    for field in ("assessments", "reserved_decisions"):
+        template = fields[field]["items"]
+        branches = []
+        for stream in STREAMS:
+            branch = clone(template)
+            properties = branch["properties"]
+            properties["stream"]["enum"] = [stream]
+            properties["evidence_ids"]["items"]["enum"] = citations[stream]
+            properties["evidence_ids"]["description"] = (
+                "Choose 1-12 DISTINCT IDs from this stream's enum. Copy each complete ID exactly."
+            )
+            if field == "assessments":
+                properties["disposition"]["enum"] = [x for x in DISPOSITIONS
+                    if x != "complete_existing_scope" or stream == "PCR-005"]
+                properties["unknowns"]["description"] = "One to eight nonempty, concise genuine uncertainties; do not omit uncertainty even for PCR-005."
+            branches.append(branch)
+        fields[field]["items"] = {"anyOf": branches}
+    candidates = content.get("candidates", [])
+    if candidates:
+        template = fields["next_actions"]["items"]
+        branches = []
+        for candidate in candidates:
+            stream = candidate["stream"]
+            if stream not in citations or candidate["evidence_id"] not in citations[stream]:
+                raise ValueError("review schema candidate evidence mismatch")
+            branch = clone(template)
+            properties = branch["properties"]
+            properties["candidate_id"]["enum"] = [candidate["id"]]
+            # A single exact citation is sufficient for this action. Additional
+            # supporting same-stream citations may appear in its assessment.
+            properties["evidence_ids"]["items"]["enum"] = [candidate["evidence_id"]]
+            properties["evidence_ids"]["description"] = "Return exactly one element: the sole offered evidence ID. Do not repeat it."
+            branch["description"] = (
+                "This candidate belongs to " + stream + ". Selecting it REQUIRES that stream's "
+                "assessment disposition to be continue_metadata and none_reason to be JSON null."
+            )
+            branches.append(branch)
+        fields["next_actions"]["items"] = {"anyOf": branches}
+    else:
+        fields["next_actions"]["description"] = "The packet has NO eligible candidates. Return [] and a nonempty none_reason."
     return schema
 
 
@@ -592,7 +686,7 @@ def stage(root, *, now=None, _commissioning_recovery=False):
         folder = root / "reviews" / packet["packet_id"]
         atomic(folder / "evidence.json", packet)
         atomic(folder / "output-schema.json", output_schema())
-        atomic(folder / "wire-schema.json", wire_schema())
+        atomic(folder / "wire-schema.json", wire_schema(packet))
         return {"status": state, "packet_id": packet["packet_id"], "trigger": reason, "model_calls": 0, "capability_gate": gate}
 
 
@@ -829,10 +923,12 @@ def run_pending(root, *, now=None, _pilot=False, _recovery=False):
                     hold(root, "host_health_during_review")
                     raise ValueError("host health changed during review")
 
+            response_retention = {}
             try:
-                raw = review_transport.propose(root, packet, wire_schema(), timeout=300,
+                raw = review_transport.propose(root, packet, wire_schema(packet), timeout=300,
                                                on_dispatch=dispatched, on_complete=completed,
                                                on_checkpoint=checkpoint)
+                response_retention = _retain_private_response(root, identifier, raw)
                 record = db.execute("SELECT dispatch_started,completed FROM research_review_attempts WHERE review_id=?", (identifier,)).fetchone()
                 if record["dispatch_started"] is None or record["completed"] is None:
                     raise ValueError("transport completion receipt absent")
@@ -849,9 +945,10 @@ def run_pending(root, *, now=None, _pilot=False, _recovery=False):
                 attempted = db.execute("SELECT dispatch_started IS NOT NULL FROM research_review_attempts WHERE review_id=?", (identifier,)).fetchone()[0]
                 return {"status": "rejected", "reason": type(error).__name__, "attempts_reserved": 1,
                         "model_calls": int(attempted), "diagnostic": diagnostic,
+                        **response_retention,
                         **_retain_private_failure(root, identifier, error)}
             with db: db.execute("UPDATE research_review_attempts SET outcome='accepted' WHERE review_id=?", (identifier,))
-            return {**result, "model_calls": 1, "attempts_reserved": 1}
+            return {**result, "model_calls": 1, "attempts_reserved": 1, **response_retention}
 
 
 def apply_pending(root, *, now=None):
