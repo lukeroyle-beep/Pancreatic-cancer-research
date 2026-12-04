@@ -45,7 +45,20 @@ V8_REVISION = "409bb8454a6496fe51adece1c8cf50fd1a985fbd"
 V8_CONFIG = "9ea03d655d8870c60a19eaadc9ed637c066e2cc7a70a516a741785217f067210"
 REVIEW_STATES = {"pending", "blocked_capabilities", "attempt_reserved", "rejected", "interrupted", "accepted_metadata_plan", "reviewed_no_action", "applying", "applied", "superseded", "invalidated"}
 REVIEW_DISPOSITIONS = {"hold", "continue_metadata", "reserved_decision", "complete_existing_scope"}
-HEALTH_REASONS = {"household_service", "memory_pressure", "memory_available", "disk_space", "runtime_storage", "other_research_busy", "health_measurement_unavailable"}
+# Exact reason literals emitted by frozen v8 pdac/health.py:probe.
+HEALTH_REASONS = {"storage_below_30GB", "PDAC_disk_budget_250MB", "PDAC_RSS_1GB", "memory_pressure", "household_service", "other_research_active", "health_measurement_unavailable"}
+REVIEW_CONTROL_STATES = {"pilot_running", "pilot_passed", "active", "held"}
+CYCLE_STATES = {"completed", "partial", "operationally_deferred", "operational_fault", "interrupted"}
+REVIEW_STEP_STATES = REVIEW_STATES | {"not_installed", "busy", "paused", "unchanged", "not_due", "no_pending_review", "review_lane_held", "operationally_deferred", "pilot_identity_changed", "attempt_budget_exhausted", "reconciliation_pending", "review_fault"}
+REVIEW_ADMISSION_STATES = {"applied", "no_plan", "review_lane_held", "paused", "queue_sufficient", "superseded", "busy", "not_installed", "reconciliation_pending", "invalidated", "review_fault"}
+WORKER_RESULT_STATES = STATES | {"idle", "paused", "deferred", "other_research_busy", "busy"}
+REVIEW_FAILURE_TYPES = {
+    "ReviewTransportIncident": "transport_incident", "ReviewTransportHold": "transport_held",
+    "ReviewTransportBlocked": "transport_blocked", "ReviewTransportError": "transport_error",
+    "ValueError": "validation_failed", "TimeoutError": "timeout", "OSError": "io_error",
+    "TypeError": "invalid_type", "UnicodeError": "encoding_error", "UnicodeDecodeError": "encoding_error",
+    "FileNotFoundError": "io_error", "PermissionError": "io_error", "JSONDecodeError": "validation_failed",
+}
 PUBLIC_SOURCE = re.compile(r"^(?:MED:[1-9][0-9]{0,8}|PMC:PMC[1-9][0-9]{0,8}|GSE[1-9][0-9]{0,9}|FIGSHARE:[1-9][0-9]{0,11}\.v[1-9][0-9]{0,4})$")
 SHA = re.compile(r"^[a-f0-9]{64}$")
 REV = re.compile(r"^[a-f0-9]{40}$")
@@ -374,10 +387,10 @@ def clean_cycle(row, runtime=None, tracked=None):
     if runtime is not None and row.get("finished") is not None:
         stored = read_json(runtime / "cycles" / (str(integer(row["id"])) + ".json"), tracked)
         require(stored == receipt, "cycle receipt does not match copied ledger")
-    statuses = {"completed", "partial", "operationally_deferred", "operational_fault"}
-    review_stages = {"not_due", "pending", "blocked_capabilities", "no_pending_review", "accepted_metadata_plan", "reviewed_no_action", "rejected", "interrupted", "busy", "held", "paused", "staged", "awaiting_evidence", "unchanged", "budget_exhausted"}
-    admission_states = {"applied", "no_plan", "review_lane_held", "paused", "queue_sufficient", "superseded", "busy", "not_installed"}
-    worker_states = {"verified", "paused", "deferred", "other_research_busy", "busy", "empty", "no_job", "blocked", "failed"}
+    statuses = CYCLE_STATES
+    review_stages = REVIEW_STEP_STATES
+    admission_states = REVIEW_ADMISSION_STATES
+    worker_states = WORKER_RESULT_STATES
     return {
         "id": integer(row["id"]), "started_at": utc(row["started"]), "finished_at": utc(row.get("finished")),
         "trigger": row["trigger"] if row["trigger"] in {"launchd", "manual", "commissioning"} else "unclassified",
@@ -406,11 +419,11 @@ def verify_review(runtime, row, attempt, job_rows, cycles, tracked):
               "attempt": None, "dispositions": [], "ranked_candidates": [], "lineage": None}
     if attempt:
         require(attempt["kind"] == "production")
-        require(attempt["outcome"] in {"reserved", "accepted", "rejected", "interrupted", "failed", "blocked", "ReviewTransportIncident", "ValueError"})
+        require(attempt["outcome"] in {"reserved", "accepted", "interrupted"} | set(REVIEW_FAILURE_TYPES))
         purpose = attempt.get("purpose") or "initial_commissioning"
         require(purpose in {"initial_commissioning", "commissioning_recovery", "routine"})
         report["attempt"] = {"reserved_at": utc(attempt["started"]), "dispatched_at": utc(attempt.get("dispatch_started")),
-                             "completed_at": utc(attempt.get("completed")), "outcome": "rejected" if attempt["outcome"] in {"ReviewTransportIncident", "ValueError"} else attempt["outcome"], "purpose": purpose, "failure_category": {"ReviewTransportIncident": "transport_incident", "ValueError": "validation_failed"}.get(attempt["outcome"])}
+                             "completed_at": utc(attempt.get("completed")), "outcome": "rejected" if attempt["outcome"] in REVIEW_FAILURE_TYPES else attempt["outcome"], "purpose": purpose, "failure_category": REVIEW_FAILURE_TYPES.get(attempt["outcome"])}
     if not row.get("response"):
         require(not attempt or attempt["outcome"] != "accepted")
         return report
@@ -575,7 +588,7 @@ def capture_v8(runtime, reporting_manifest=None):
             control_rows = [dict(x) for x in programme.execute("SELECT state,config_sha256,pilot_id,reason,updated FROM research_review_control")]
             require(len(control_rows) == 1 and control_rows[0]["config_sha256"] == V8_CONFIG)
             control = control_rows[0]
-            require(control["state"] in {"inactive", "pilot_running", "pilot_accepted", "active", "held"})
+            require(control["state"] in REVIEW_CONTROL_STATES)
             attempts = {row["review_id"]: dict(row) for row in programme.execute("SELECT review_id,started,outcome,kind,dispatch_started,completed,purpose FROM research_review_attempts WHERE kind='production'")}
             commissioned = {row[0] for row in programme.execute("SELECT json_extract(receipt, '$.pilot_id') FROM research_review_control_history") if type(row[0]) is str and SHA.fullmatch(row[0])}
             for attempt in attempts.values():
@@ -710,11 +723,11 @@ _COUNT_SCHEMA = _object({k: _N for k in ("reservations", "dispatch_attempts", "c
 _CYCLE_SCHEMA = _object({
     "id": _N, "started_at": _T, "finished_at": _TN,
     "trigger": _enum("launchd", "manual", "commissioning", "unclassified"),
-    "state": _enum("completed", "partial", "operationally_deferred", "operational_fault", "unfinished", "unclassified"),
-    "worker_state": _enum("verified", "paused", "deferred", "other_research_busy", "busy", "empty", "no_job", "blocked", "failed", "unclassified"),
-    "review_admission": _enum("applied", "no_plan", "review_lane_held", "paused", "queue_sufficient", "superseded", "busy", "not_installed", "unclassified"),
-    "review_staging": _enum("not_due", "pending", "blocked_capabilities", "no_pending_review", "accepted_metadata_plan", "reviewed_no_action", "rejected", "interrupted", "busy", "held", "paused", "staged", "awaiting_evidence", "unchanged", "budget_exhausted", "unclassified"),
-    "review_reasoning": _enum("not_due", "pending", "blocked_capabilities", "no_pending_review", "accepted_metadata_plan", "reviewed_no_action", "rejected", "interrupted", "busy", "held", "paused", "staged", "awaiting_evidence", "unchanged", "budget_exhausted", "unclassified"),
+    "state": _enum(*sorted(CYCLE_STATES), "unfinished", "unclassified"),
+    "worker_state": _enum(*sorted(WORKER_RESULT_STATES), "unclassified"),
+    "review_admission": _enum(*sorted(REVIEW_ADMISSION_STATES), "unclassified"),
+    "review_staging": _enum(*sorted(REVIEW_STEP_STATES), "unclassified"),
+    "review_reasoning": _enum(*sorted(REVIEW_STEP_STATES), "unclassified"),
     "model_dispatches": _N, "postflight_healthy": _BN, "receipt_sha256": _HN,
 })
 _LINEAGE_SCHEMA = _object({
@@ -732,7 +745,7 @@ _REVIEW_SCHEMA = _object({
     "attempt": {"anyOf": [{"type": "null"}, _object({"reserved_at": _T, "dispatched_at": _TN, "completed_at": _TN,
          "outcome": _enum("reserved", "accepted", "rejected", "interrupted", "failed", "blocked"),
          "purpose": _enum("initial_commissioning", "commissioning_recovery", "routine"),
-         "failure_category": _enum("transport_incident", "validation_failed", None)})]},
+         "failure_category": _enum(*sorted(set(REVIEW_FAILURE_TYPES.values())), None)})]},
     "dispositions": {"type": "array", "maxItems": 5, "items": _object({"strand": _enum(*sorted(STREAMS)), "disposition": _enum(*sorted(REVIEW_DISPOSITIONS))})},
     "ranked_candidates": {"type": "array", "maxItems": 3, "items": _object({"rank": {"type": "integer", "minimum": 1, "maximum": 3}, "candidate_id": _H, "strand": _enum(*sorted(STREAMS)), "source_id": _SOURCE, "state": _enum("admitted", "proposed")})},
     "lineage": {"anyOf": [{"type": "null"}, _LINEAGE_SCHEMA]},
@@ -796,7 +809,7 @@ _REPORT_PROPERTIES = {
     "health_gate": _object({"observed_at": _T, "healthy": _B, "reasons": {"type": "array", "maxItems": 8, "items": _enum(*sorted(HEALTH_REASONS))}, "receipt_sha256": _H,
         "explanation": _enum("The last retained preflight failed a household-service health check, so useful work was deferred. This observation ran no new health probe.", "Retained health observation only; the exporter does not run a fresh health probe.")}),
     "review_lane": _object({
-        "state": _enum("inactive", "pilot_running", "pilot_accepted", "active", "held"), "updated_at": _T, "pilot_id": _H,
+        "state": _enum(*sorted(REVIEW_CONTROL_STATES)), "updated_at": _T, "pilot_id": _H,
         "counts": _COUNT_SCHEMA, "purpose_counts": _object({k: _COUNT_SCHEMA for k in ("initial_commissioning", "commissioning_recovery", "routine")}),
         "reviews": {"type": "array", "maxItems": 1000, "items": _REVIEW_SCHEMA}, "last_cycle": {"anyOf": [_CYCLE_SCHEMA, {"type": "null"}]},
         "scope": {"const": "Automated metadata-informed planning and allowlisted metadata admission; no scientific gate or publication approval."},

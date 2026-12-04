@@ -395,4 +395,62 @@ class FullV8ReportTests(unittest.TestCase):
             self.assertEqual(validate_report(d)['refresh_mode'],'scheduled_readonly_export')
 
 
+
+
+class PinnedSourceEnumContractTests(unittest.TestCase):
+    """Inspect repository source syntax only; never import or execute worker code."""
+    def tree(self, filename):
+        import ast
+        source = Path(__file__).resolve().parents[1] / 'phase2/pdac' / filename
+        return ast.parse(source.read_text())
+
+    def test_health_reason_allowlist_matches_source_exactly(self):
+        import ast
+        from export_worker_status import HEALTH_REASONS
+        probe = next(n for n in self.tree('health.py').body if isinstance(n, ast.FunctionDef) and n.name == 'probe')
+        emitted = set()
+        for node in ast.walk(probe):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name) and node.func.value.id == 'reasons' and node.func.attr == 'append':
+                self.assertIsInstance(node.args[0], ast.Constant)
+                emitted.add(node.args[0].value)
+            if isinstance(node, ast.Assign) and isinstance(node.value, ast.List):
+                for target in node.targets:
+                    if isinstance(target, ast.Subscript) and isinstance(target.slice, ast.Constant) and target.slice.value == 'reasons':
+                        emitted.update(x.value for x in node.value.elts if isinstance(x, ast.Constant))
+        self.assertEqual(HEALTH_REASONS, emitted)
+        self.assertEqual(len(emitted), 7)
+
+    def test_review_control_states_match_source_exactly(self):
+        import ast
+        from export_worker_status import REVIEW_CONTROL_STATES
+        states = {node.args[2].value for node in ast.walk(self.tree('review.py'))
+                  if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == '_control'
+                  and len(node.args) > 2 and isinstance(node.args[2], ast.Constant)}
+        self.assertEqual(REVIEW_CONTROL_STATES, states)
+        self.assertIn('pilot_passed', states)
+        self.assertNotIn('pilot_accepted', states)
+
+    def test_all_real_health_reasons_render_and_legacy_guesses_fail(self):
+        from export_worker_status import HEALTH_REASONS
+        for reason in HEALTH_REASONS:
+            with tempfile.TemporaryDirectory() as td:
+                report = full_synthetic_v8_report(Path(td)); report['health_gate']['reasons'] = [reason]
+                self.assertEqual(validate_report(report)['health_gate']['reasons'], [reason])
+        for guessed in ('memory_available','disk_space','runtime_storage','other_research_busy'):
+            with tempfile.TemporaryDirectory() as td:
+                report = full_synthetic_v8_report(Path(td)); report['health_gate']['reasons'] = [guessed]
+                with self.assertRaises(ValueError): validate_report(report)
+
+    def test_real_cycle_outcomes_are_preserved_without_authority_changes(self):
+        from export_worker_status import clean_cycle
+        row={'id':1,'started':1796292160,'finished':1796292429,'trigger':'launchd'}
+        row['receipt']=json.dumps({'status':'interrupted','worker':{'status':'idle'},'research_review':{'status':'review_fault'},'review_reasoning':{'status':'attempt_budget_exhausted'},'review_admission':{'status':'reconciliation_pending'}})
+        result=clean_cycle(row)
+        self.assertEqual(result['state'],'interrupted')
+        self.assertEqual(result['worker_state'],'idle')
+        self.assertEqual(result['review_staging'],'review_fault')
+        self.assertEqual(result['review_reasoning'],'attempt_budget_exhausted')
+        self.assertEqual(result['review_admission'],'reconciliation_pending')
+
+
 if __name__ == "__main__": unittest.main()
