@@ -404,7 +404,7 @@ class PinnedSourceEnumContractTests(unittest.TestCase):
         source = Path(__file__).resolve().parents[1] / 'phase2/pdac' / filename
         return ast.parse(source.read_text())
 
-    def test_health_reason_allowlist_matches_source_exactly(self):
+    def test_health_reason_allowlist_preserves_historical_household_receipts(self):
         import ast
         from export_worker_status import HEALTH_REASONS
         probe = next(n for n in self.tree('health.py').body if isinstance(n, ast.FunctionDef) and n.name == 'probe')
@@ -417,8 +417,10 @@ class PinnedSourceEnumContractTests(unittest.TestCase):
                 for target in node.targets:
                     if isinstance(target, ast.Subscript) and isinstance(target.slice, ast.Constant) and target.slice.value == 'reasons':
                         emitted.update(x.value for x in node.value.elts if isinstance(x, ast.Constant))
-        self.assertEqual(HEALTH_REASONS, emitted)
-        self.assertEqual(len(emitted), 7)
+        # Retained receipts from the old installed worker can still have this reason.
+        self.assertEqual(HEALTH_REASONS - emitted, {"household_service"})
+        self.assertFalse(emitted - HEALTH_REASONS)
+        self.assertEqual(len(emitted), 6)
 
     def test_review_control_states_match_source_exactly(self):
         import ast
