@@ -1,7 +1,5 @@
-"""Fault injection retains fail-closed checks without leaking command details."""
-import datetime as dt
+"""Host safeguards fail closed without coupling dispatch to household services."""
 import json
-from pathlib import Path
 import subprocess
 
 import pytest
@@ -9,40 +7,73 @@ import pytest
 from pdac import health
 
 
-@pytest.mark.parametrize("failed", ["home_assistant_http", "home_assistant_vm", "collector"])
-def test_service_measurement_failure_names_component_only(tmp_path, monkeypatch, failed):
-    monkeypatch.setattr(health, "resources", lambda *a: {"free_bytes": 40_000_000_000})
-    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+RESOURCES = {
+    "free_bytes": 40_000_000_000,
+    "runtime_bytes": 1000,
+    "rss_bytes": 1000,
+    "pressure": 1,
+    "available_percent": 50,
+}
+
+
+def test_preflight_and_group_measurements_use_only_host_commands(tmp_path, monkeypatch):
+    commands = {
+        ("/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level"): "1",
+        ("/usr/bin/memory_pressure", "-Q"): "System-wide memory free percentage: 50%",
+        ("/bin/ps", "-axo", "pid=,ppid=,pgid=,rss="): "123 1 123 100\n456 123 123 200\n789 1 456 300",
+        ("/bin/ps", "-axo", "pid=,command="): "123 /bin/python pdac",
+    }
+    calls = []
+    monkeypatch.setattr(health.os, "getpid", lambda: 123)
+    monkeypatch.setattr(health, "tree_bytes", lambda root: 1000)
+    monkeypatch.setattr(health.shutil, "disk_usage", lambda root: type("Usage", (), {"free": 40_000_000_000})())
+
     def command(argv):
-        component = "home_assistant_http" if Path(argv[0]).name == "curl" else "home_assistant_vm"
-        if component == failed:
-            raise subprocess.CalledProcessError(7, ["SECRET_ARGUMENT"], stderr="SECRET_OUTPUT")
-        return "home-assistant" if component == "home_assistant_http" else '"Home Assistant" {bed2196f-e139-45aa-8c78-c5885b358106}'
+        calls.append(tuple(argv))
+        return commands[tuple(argv)]
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("health checks must not read household logs")
+
+    # resource size is mocked above, so no filesystem file needs to be opened
+    monkeypatch.setattr(type(tmp_path), "open", forbidden)
     monkeypatch.setattr(health, "command", command)
+    for group, rss in ((None, 300 * 1024), (456, 600 * 1024)):
+        result = health.probe(tmp_path, group)
+        assert result["healthy"]
+        assert result["reasons"] == []
+        assert result["rss_bytes"] == rss
+        assert not ({"ha_ok", "vm_running", "ha_sha256", "collector_ok", "collector_age_seconds"} & result.keys())
+    assert calls == list(commands) * 2
+
+
+@pytest.mark.parametrize(("overrides", "processes", "reason"), [
+    ({"free_bytes": health.MIN_FREE - 1}, [], "storage_below_30GB"),
+    ({"runtime_bytes": health.MAX_DISK}, [], "PDAC_disk_budget_250MB"),
+    ({"rss_bytes": health.MAX_RSS}, [], "PDAC_RSS_1GB"),
+    ({"pressure": 4}, [], "memory_pressure"),
+    ({"available_percent": 34}, [], "memory_pressure"),
+    ({}, [{"pid": 42, "kind": "other_research"}], "other_research_active"),
+])
+def test_existing_host_admission_limits(tmp_path, monkeypatch, overrides, processes, reason):
+    monkeypatch.setattr(health, "resources", lambda *a: RESOURCES | overrides)
+    monkeypatch.setattr(health, "research_processes", lambda: processes)
+    result = health.probe(tmp_path)
+    assert result["reasons"] == [reason]
+    assert not result["healthy"]
+
+
+@pytest.mark.parametrize("failed", ["resources", "research_processes"])
+def test_missing_host_measurement_fails_closed_without_leaking(tmp_path, monkeypatch, failed):
+    monkeypatch.setattr(health, "resources", lambda *a: RESOURCES)
+    monkeypatch.setattr(health, "research_processes", lambda: [])
+
+    def fail(*args):
+        raise subprocess.CalledProcessError(7, ["SECRET_ARGUMENT"], stderr="SECRET_OUTPUT")
+
+    monkeypatch.setattr(health, failed, fail)
     result = health.probe(tmp_path)
     assert not result["healthy"]
     assert result["reasons"] == ["health_measurement_unavailable"]
-    assert result["measurement_failure"] == {
-        "component": failed,
-        "exception_type": "FileNotFoundError" if failed == "collector" else "CalledProcessError",
-    }
+    assert result["measurement_failure"] == {"component": failed, "exception_type": "CalledProcessError"}
     assert "SECRET" not in json.dumps(result)
-
-
-def test_healthy_measurements_still_require_fresh_delivered_collector(tmp_path, monkeypatch):
-    monkeypatch.setattr(Path, "home", lambda: tmp_path)
-    log = tmp_path / "Library/Application Support/HomeGreenhouseCollector/collector.log"
-    log.parent.mkdir(parents=True)
-    log.write_text(json.dumps({"status": "completed", "queuedBatches": 1,
-                               "deliveredBatches": 0,
-                               "completedAt": dt.datetime.now(dt.timezone.utc).isoformat()}))
-    monkeypatch.setattr(health, "command", lambda argv: "home-assistant" if Path(argv[0]).name == "curl" else '"Home Assistant" {bed2196f-e139-45aa-8c78-c5885b358106}')
-    monkeypatch.setattr(health, "resources", lambda *a: {
-        "free_bytes": 40_000_000_000, "runtime_bytes": 1000, "rss_bytes": 1000,
-        "pressure": 1, "available_percent": 50,
-    })
-    monkeypatch.setattr(health, "research_processes", lambda: [])
-    result = health.probe(tmp_path)
-    assert result["reasons"] == ["household_service"]
-    assert not result["healthy"]
-    assert "measurement_failure" not in result

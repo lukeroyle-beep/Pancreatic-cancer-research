@@ -97,9 +97,13 @@ The old runtime/source/results remain intact. A shared inherited predecessor
 lock protects pilot/cutover; schedule ownership is checked during lifecycle
 changes. There is one active PDAC job, two shared research cores at most,
 single-threaded numerical libraries, 30 GB minimum free space, 250 MB runtime
-budget and the accepted sampled 1 GB memory ceiling. Home Assistant, collector
-and A398769 coordination checks remain. Operational faults are separate from
-scientific blockers. These are conservative polling limits, not hard OS quotas.
+budget and the accepted sampled 1 GB memory ceiling. A398769 coordination
+checks remain. The worker does not probe Home Assistant, VirtualBox or the
+household collector. Those services are monitored separately and do not gate
+PDAC discovery, dispatch or postflight. Retained historical health observations
+and durable holds are not rewritten by this policy change. Operational faults
+are separate from scientific blockers. These are conservative polling limits,
+not hard OS quotas.
 
 ## Reasoning lane and zero additional spend
 
