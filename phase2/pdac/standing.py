@@ -153,6 +153,9 @@ def review_step(root, operation):
 
 
 def cycle(root, trigger="manual", force_discovery=False):
+    hold = runner.restart_safety.admission_hold(root)
+    if hold:
+        return hold
     with runner.exclusive(root / "cycle.lock") as fd:
         if fd is None: return {"status": "busy"}
         return _cycle_locked(root, fd, trigger, force_discovery)
@@ -160,10 +163,16 @@ def cycle(root, trigger="manual", force_discovery=False):
 
 def _cycle_locked(root, fd, trigger="manual", force_discovery=False):
     """Internal cycle body; caller must retain the existing cycle exclusion."""
+    hold = runner.restart_safety.admission_hold(root)
+    if hold:
+        return hold
     from .commissioning import blocked_reason
     if blocked_reason(root):
         return {"status": "paused", "reason": blocked_reason(root)}
     config = runner.verify_snapshot(root, require_execution=True)
+    hold = runner.restart_safety.config_hold(config)
+    if hold:
+        return hold
     recovered_cycles = recover_cycles(root, config["source_revision"])
     state = runner.status(root)
     if state["paused"]: return {"status": "paused", "recovered_cycles": recovered_cycles}

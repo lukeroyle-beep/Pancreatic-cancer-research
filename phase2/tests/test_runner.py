@@ -147,7 +147,7 @@ def test_real_pause_and_launchd_gates(tmp_path):
     runner.initialize(root, SOURCE, "real")
     command = [sys.executable, "-B", str(root / "snapshot/control.py"), "--root", str(root)]
     result = subprocess.run(command + ["dispatch"], capture_output=True, text=True)
-    assert json.loads(result.stdout) == {"status": "paused"}
+    assert json.loads(result.stdout) == {"status": "paused", "reason": runner.restart_safety.HOLD_REASON}
     with pytest.raises(ValueError, match="frozen execution identity"):
         runner.resume(root)
     denied = subprocess.run(command + ["resume"], capture_output=True, text=True)
@@ -224,12 +224,19 @@ def test_snapshot_worker_requires_running_matching_claim(runtime):
 
 def test_sigkill_dispatcher_and_workflow_then_restart(runtime):
     key = square_job(runtime, count=100, delay=0.04)
+    owned_group = runtime / "fixture-owned-process-group.pid"
     code = "\n".join([
         "import sys; sys.path.insert(0, " + repr(str(SOURCE)) + ")",
         "from pathlib import Path",
         "from pdac import runner, health",
         "health.probe=lambda *a,**k: {'healthy':True,'reasons':[],'fixture_probe':True}",
         "health.resources=lambda *a,**k: {'pressure':1,'available_percent':50,'free_bytes':40000000000,'rss_bytes':10000000,'runtime_bytes':1000000}",
+        "original_popen = runner.subprocess.Popen",
+        "def record_owned_group(*args, **kwargs):",
+        "    process = original_popen(*args, **kwargs)",
+        "    Path(" + repr(str(owned_group)) + ").write_text(str(process.pid))",
+        "    return process",
+        "runner.subprocess.Popen = record_owned_group",
         "runner.dispatch(Path(" + repr(str(runtime)) + "))",
     ])
     child = subprocess.Popen([sys.executable, "-B", "-c", code], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -241,7 +248,8 @@ def test_sigkill_dispatcher_and_workflow_then_restart(runtime):
             assert child.poll() is None
             time.sleep(0.02)
         assert checkpoint.exists()
-        group = psutil.Process(child.pid).children()[0].pid
+        # Record our fixture Popen identity directly; no whole-host process scan.
+        group = int(owned_group.read_text())
         child.kill()
         child.wait(timeout=5)
         assert runner.dispatch(runtime) == {"status": "busy"}  # inherited flock

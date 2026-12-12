@@ -16,7 +16,7 @@ import sys
 import time
 
 from .common import THREADS, atomic, digest, key_for, read
-from . import health, ledger
+from . import health, ledger, restart_safety
 from .jobs import ARCHIVE_SHA
 
 ENV = Path.home() / "Research/environments/phase1"
@@ -118,8 +118,9 @@ def verify_snapshot(root, require_execution=False):
 
 
 def status(root):
+    config = read(root / "config.json")
     db = ledger.connect(root)
-    result = {"mode": read(root / "config.json")["mode"], "paused": ledger.setting(db, "paused") != "0",
+    result = {"mode": config["mode"], "paused": ledger.setting(db, "paused") != "0",
               "released": ledger.setting(db, "released") == "1", "pause_reason": ledger.setting(db, "pause_reason"),
               "pilot_verified": ledger.setting(db, "pilot_verified") == "1",
               "jobs": [dict(r) for r in db.execute("SELECT key,stream,protocol,state,attempts,reason,output_hash FROM jobs ORDER BY priority,stream")],
@@ -130,10 +131,18 @@ def status(root):
     counts = attempt_counts(root)
     result["unattended_model_calls"] = counts["dispatch_attempts"]
     result["review_attempt_counts"] = counts
+    durable_paused, durable_reason = result["paused"], result["pause_reason"]
     from .commissioning import blocked_reason
     hold = blocked_reason(root)
     if hold:
         result.update(paused=True, pause_reason=hold)
+    restart_hold = restart_safety.config_hold(config)
+    if restart_hold:
+        result.update(paused=True, ledger_paused=durable_paused,
+                      durable_pause_reason=durable_reason,
+                      restart_safety_hold=restart_hold["reason"])
+        if not result["pause_reason"]:
+            result["pause_reason"] = restart_hold["reason"]
     return result
 
 
@@ -200,10 +209,16 @@ def terminate(child):
 
 def dispatch(root, extra_fds=()):
     root = Path(root).resolve()
+    hold = restart_safety.admission_hold(root)
+    if hold:
+        return hold
     with exclusive(root / "dispatcher.lock") as lock_fd:
         if lock_fd is None:
             return {"status": "busy"}
         config = verify_snapshot(root, require_execution=True)
+        hold = restart_safety.config_hold(config)
+        if hold:
+            return hold
         from .commissioning import blocked_reason
         if blocked_reason(root):
             return {"status": "paused", "reason": blocked_reason(root)}
@@ -221,14 +236,16 @@ def dispatch(root, extra_fds=()):
                     ledger.setting(db, "pilot_verified", "0")
             if not db.execute("SELECT 1 FROM jobs WHERE state='queued' AND attempts<max_attempts").fetchone():
                 return {"status": "idle"}
-            # Conservative integration: hold an existing mathematics dispatcher lock.
-            # The accepted mathematics runner itself limits its workload to one core.
+            # Real admission is held above. This fixture exclusion is not priority.
             math_root = Path.home() / "Research/runs/a398769" if config["mode"] == "real" else root / "fixture-mathematics"
-            if math_root.exists():
-                if not (math_root / "dispatcher.lock").exists():
-                    pause(root, "mathematics_coordination_unverified")
-                    return {"status": "deferred"}
-                with exclusive(math_root / "dispatcher.lock") as math_fd:
+            if math_root.exists() or config.get("mathematics_lock_identity") is not None:
+                with contextlib.ExitStack() as peers:
+                    try:
+                        math_fd = peers.enter_context(restart_safety.existing_peer_lock(
+                            math_root / "dispatcher.lock", config.get("mathematics_lock_identity")))
+                    except (OSError, ValueError):
+                        pause(root, "mathematics_coordination_unverified")
+                        return {"status": "deferred"}
                     if math_fd is None:
                         return {"status": "other_research_busy"}
                     return run_claim(root, config, db, [lock_fd, math_fd, *extra_fds])
