@@ -412,9 +412,10 @@ class Ordering(ProtectedState):
                 self.assertIsNone(proc.poll())
                 if interrupt:
                     proc.send_signal(signal.SIGINT)
-                    stdout, _ = proc.communicate(timeout=5)
-                    self.assertNotEqual(proc.returncode, 0)
-                    self.assertEqual(stdout, b"")
+                    # Hold stdin open until exit. EOF must not be the reason
+                    # the checker returned from the interrupted second read.
+                    self.assertNotEqual(proc.wait(timeout=5), 0)
+                    self.assertEqual(proc.stdout.read(), b"")
                 else:
                     stdout, err = proc.communicate(packet()[3678:], timeout=5)
                     self.assertEqual(proc.returncode, 0, err)
