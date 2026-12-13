@@ -517,8 +517,12 @@ def rollback(root):
 
 
 def command(root, args):
-    runner.verify_snapshot(root, require_execution=True)
+    config = runner.verify_snapshot(root, require_execution=True)
     name = args.command
+    if name not in runner.restart_safety.PASSIVE_COMMANDS:
+        hold = runner.restart_safety.config_hold(config)
+        if hold:
+            return hold
     if name == "status": return status(root)
     if name == "review-status": return review.status(root)
     if name == "review-commission": return review.commission(root, args.authorization)

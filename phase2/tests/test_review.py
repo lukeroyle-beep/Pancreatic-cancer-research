@@ -481,7 +481,8 @@ def test_cli_forwarding_preserves_response_symlink_for_frozen_reader_to_reject(t
     target = tmp_path / "target.json"; target.write_bytes(b"{}")
     alias = tmp_path / "alias.json"; alias.symlink_to(target)
     forwarded = []
-    monkeypatch.setattr(runner, "verify_snapshot", lambda _root: {"python": sys.executable})
+    (root / "config.json").write_text('{"mode":"fixture"}')
+    monkeypatch.setattr(runner, "verify_snapshot", lambda _root: {"python": sys.executable, "mode": "fixture"})
     def capture_exec(executable, argv):
         forwarded.append((executable, argv))
         raise RuntimeError("fixture intercepted frozen control exec")

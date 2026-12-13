@@ -171,7 +171,7 @@ class StandingTests(unittest.TestCase):
 
     def test_manual_schedule_command_does_not_count_as_launchd(self):
         command = Namespace(command="scheduled-cycle")
-        with patch.object(runner, "verify_snapshot"), patch.object(standing, "cycle") as cycle, \
+        with patch.object(runner, "verify_snapshot", return_value=self.cfg), patch.object(standing, "cycle") as cycle, \
                 patch.dict(standing.os.environ, {"XPC_SERVICE_NAME": standing.LABEL}), \
                 patch.object(standing.os, "getppid", return_value=123):
             standing.command(self.root, command)

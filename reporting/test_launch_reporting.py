@@ -190,7 +190,7 @@ class HookTests(unittest.TestCase):
 
     def test_bad_completion_descriptor_refuses_reporting(self):
         self.install(); fd=os.open(self.manifest,os.O_RDONLY)
-        with self.assertRaises(ValueError):hook.watch(self.manifest,self.manifest_sha,fd,entrypoint=self.folder/"launch_reporting.py")
+        with self.assertRaises(ValueError):hook.watch(self.manifest,self.manifest_sha,fd,popen=self.fail,entrypoint=self.folder/"launch_reporting.py")
 
     def test_failed_bootstrap_restores_original_bytes_and_registration(self):
         self.run.fail_bootstrap_once=True
@@ -207,6 +207,20 @@ class HookTests(unittest.TestCase):
         self.assertEqual(len(self.run.calls),before)
 
     def test_real_exec_and_pipe_order_with_synthetic_control_only(self):
+        # Exercise the original pipe/exec primitives with an explicit fixture
+        # driver. The operator entry point itself must now refuse both commands.
+        driver = self.sources / "launch_reporting.py"
+        driver.write_text(driver.read_text().split('if __name__ == "__main__":')[0] + """
+import sys
+if __name__ == "__main__":
+    path, digest_arg = Path(sys.argv[3]), sys.argv[5]
+    if sys.argv[1] == "launch":
+        launch(path, digest_arg, exec_fn=os.execv, spawn_fn=subprocess.Popen)
+    elif sys.argv[1] == "watch":
+        watch(path, digest_arg, int(sys.argv[7]), popen=subprocess.Popen)
+    else:
+        raise ValueError("unexpected fixture command")
+""")
         # This is a tiny invented control script, never a production worker.
         control = self.snapshot / "control.py"
         control.write_text("import os,json,sys\nfrom pathlib import Path\nroot=Path(sys.argv[sys.argv.index('--root')+1])\n(root/'synthetic-control.json').write_text(json.dumps({'pid':os.getpid(),'ppid':os.getppid()}))\nprint('SYNTHETIC_CONTROL_STDOUT')\n")

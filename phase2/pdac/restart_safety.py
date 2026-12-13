@@ -22,6 +22,12 @@ def config_hold(config):
     return None
 
 
+# Keep only observations and emergency holds. No calendar, release string,
+# or configuration field may grant operational command authority.
+PASSIVE_COMMANDS = frozenset({"status", "review-status", "pause", "stop", "review-hold"})
+FIXTURE_INPUTS = frozenset({"review-import", "submit"})
+
+
 def admission_hold(root):
     """Return before any workflow lock, discovery, review or ledger mutation."""
     try:

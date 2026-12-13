@@ -1,5 +1,9 @@
 # Standing successor operator instructions
 
+> **13 December 2026 hold.** Keep the Mac worker and evening review paused.
+> Treat local launch, reporting and rollback instructions below as historical.
+> Follow the [off-host engineering handoff](../../offhost/README.md).
+
 For the 2 December failed commissioning and its versioned recovery, follow
 [the autonomy correction](autonomy-recovery-2026-12-02.md). Preserve the failed
 runtime and its marker. Do not use the legacy rollback/uninstall commands below

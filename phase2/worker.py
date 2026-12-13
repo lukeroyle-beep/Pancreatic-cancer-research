@@ -7,7 +7,7 @@ import sys
 
 from pdac.common import THREADS, atomic, key_for, read
 from pdac.jobs import Retryable, perform
-from pdac import ledger
+from pdac import ledger, restart_safety
 from pdac.runner import exclusive, verify_snapshot
 
 for name, value in THREADS.items():
@@ -19,11 +19,16 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--key", required=True)
     args = parser.parse_args()
+    # A direct child invocation must not write failure.json into a held runtime.
+    if restart_safety.admission_hold(args.root):
+        return 2
     try:
         root = args.root.resolve()
         if Path(__file__).resolve() != root / "snapshot/worker.py":
             raise ValueError("worker must execute frozen source")
         config = verify_snapshot(root)
+        if restart_safety.config_hold(config):
+            return 2
         with exclusive(root / "worker.lock") as fd:
             if fd is None:
                 return 2

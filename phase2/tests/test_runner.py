@@ -151,9 +151,9 @@ def test_real_pause_and_launchd_gates(tmp_path):
     with pytest.raises(ValueError, match="frozen execution identity"):
         runner.resume(root)
     denied = subprocess.run(command + ["resume"], capture_output=True, text=True)
-    assert denied.returncode != 0 and "explicit Luke" in denied.stderr
+    assert denied.returncode == 2 and json.loads(denied.stdout)["reason"] == runner.restart_safety.HOLD_REASON
     denied = subprocess.run(command + ["install-launchd"], capture_output=True, text=True)
-    assert denied.returncode != 0 and "real pilot" in denied.stderr
+    assert denied.returncode == 2 and json.loads(denied.stdout)["reason"] == runner.restart_safety.HOLD_REASON
     assert not (root / "inputs/lockeddesign-1.0.0.csv").exists()
 
 

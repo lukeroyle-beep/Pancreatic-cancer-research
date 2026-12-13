@@ -1,5 +1,9 @@
 # Pancreatic cancer research
 
+> **13 December 2026 hold.** Keep the Mac worker and evening review paused.
+> Treat local launch, reporting and rollback instructions below as historical.
+> Follow the [off-host engineering handoff](offhost/README.md).
+
 Open computational research into pancreatic ductal adenocarcinoma (PDAC), using existing experimental datasets and reproducible methods. No clinical or therapeutic claims are made without appropriate validation.
 
 See [programme](research/README.md), [research standards](AGENTS.md), [ethics](RESEARCH_ETHICS.md) and [licensing proposal](LICENSING.md). Initial priority: literature review and genetic dependency analysis; RNA inverse folding is a parallel exploratory methods track.

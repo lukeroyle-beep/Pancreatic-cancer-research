@@ -1,5 +1,9 @@
 # PDAC Phase 2 local workflow
 
+> **13 December 2026 hold.** Keep the Mac worker and evening review paused.
+> Treat local launch, reporting and rollback instructions below as historical.
+> Follow the [off-host engineering handoff](../offhost/README.md).
+
 The versioned standing successor is documented in the
 [standing mandate](../research/phase2/standing-mandate.md) and
 [operator runbook](../research/phase2/standing-runbook.md). Its installation and

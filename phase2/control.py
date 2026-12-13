@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 
-from pdac import runner
+from pdac import runner, restart_safety
 
 
 def main():
@@ -42,49 +42,44 @@ def main():
     sub.add_parser("install-launchd")
     sub.add_parser("uninstall")
     args = parser.parse_args()
+    # A redirect can otherwise re-enter a pre-HOLD executable, even for
+    # rollback. Do not trust a mutable config or a fixture flag for authority.
+    # Keep status and emergency stop controls, never an activating operation.
+    # Retain non-executing submission/response contract tests on disposable
+    # fixtures only. Neither command is an authority to start or schedule work.
+    fixture_input = args.command in restart_safety.FIXTURE_INPUTS
+    if args.command not in restart_safety.PASSIVE_COMMANDS and (
+            not fixture_input or restart_safety.admission_hold(args.root)):
+        print(json.dumps({"status": "paused", "reason": restart_safety.HOLD_REASON}))
+        raise SystemExit(2)
     root = args.root.resolve()
-    # All operational commands execute the recorded snapshot, even if called
-    # through the editable checkout. init is the sole source-install operation.
-    if args.command != "init" and Path(__file__).resolve() != root / "snapshot/control.py":
+    if Path(__file__).resolve() != root / "snapshot/control.py":
         config = runner.verify_snapshot(root)
+        if fixture_input and restart_safety.config_hold(config):
+            parser.error("fixture identity changed")
         tail = [args.command]
-        if args.command == "resume" and args.release_pause:
-            tail += ["--release-pause", args.release_pause]
-        if args.command == "commission":
-            tail += ["--disposition", str(args.disposition.resolve())]
         if args.command == "review-import":
             tail += ["--packet-id", args.packet_id, "--response", str(args.response.absolute())]
-        if args.command in ("review-commission", "review-commission-recovery", "review-activate", "review-upgrade-release"):
-            tail += ["--authorization", args.authorization]
-        if args.command == "review-hold":
-            tail += ["--reason", args.reason]
         if args.command == "submit":
             tail += ["--assignment", str(args.assignment.resolve())]
+        if args.command == "review-hold":
+            tail += ["--reason", args.reason]
         os.execv(config["python"], [config["python"], "-B", str(root / "snapshot/control.py"),
                                    "--root", str(root)] + tail)
-    if args.command == "init":
-        result = runner.initialize(root, Path(__file__).resolve().parent, args.mode, args.predecessor)
-    elif json.loads((root / "config.json").read_text()).get("successor"):
+    config = json.loads((root / "config.json").read_text())
+    if fixture_input and restart_safety.config_hold(config):
+        parser.error("fixture identity changed")
+    if config.get("successor"):
         from pdac import standing
         result = standing.command(root, args)
     elif args.command == "status": result = runner.status(root)
-    elif args.command == "dispatch": result = runner.dispatch(root)
     elif args.command in ("pause", "stop"):
         runner.pause(root)
         result = {"status": "pause_requested", "note": "active job stops at the next monitor poll; check status"}
-    elif args.command == "resume":
-        runner.resume(root, args.release_pause)
-        result = {"status": "resumed"}
-    elif args.command == "install-launchd":
-        runner.install_launchd(root)
-        result = {"status": "launchd_registered"}
-    elif args.command == "uninstall":
-        runner.uninstall_launchd(root)
-        result = {"status": "launchd_removed_runtime_retained"}
     else:
         parser.error("this command requires a standing successor runtime")
     print(json.dumps(result, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
