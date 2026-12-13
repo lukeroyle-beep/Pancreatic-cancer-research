@@ -244,7 +244,7 @@ class V8LineageTests(unittest.TestCase):
     def test_unknown_runtime_revision_rejected_before_databases(self):
         with tempfile.TemporaryDirectory() as td:
             r = Path(td) / 'pdac-standing-v8'; r.mkdir(); (r / 'config.json').write_text(json.dumps({'source_revision':'0'*40}))
-            with self.assertRaises(ValueError): capture_v8(r)
+            with self.assertRaises(ValueError): capture_v8(r, run=self.fail)
             self.assertEqual([p.name for p in r.iterdir()], ['config.json'])
 
 

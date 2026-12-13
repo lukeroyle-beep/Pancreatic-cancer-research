@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-12",
+  "review_type": "metadata_and_published_methods_only",
+  "repository_base": "c647e5c797afe8cfb5d1f6abeb3eb2342bc74853",
+  "study": {
+    "doi": "10.1038/s41467-025-56818-6",
+    "pmcid": "PMC12041571",
+    "pmid": "40301300",
+    "article_url": "https://www.nature.com/articles/s41467-025-56818-6",
+    "article_locator": "Methods: assay and Synergy quantification; Fig2b/Fig3b captions; Data/Code availability; licence"
+  },
+  "custody": {
+    "repository": "https://github.com/ncats/PANC1",
+    "v1_commit": "8b65cb028e1b57b5f440ae0d5e4a93b49e7d3559",
+    "v1_tree": "2cd8238ebb4e2507214b43c301e19327d2a18d8b",
+    "v1_entry_count": 123,
+    "v1_truncated": false,
+    "current_main_commit": "4b99e6598cef84555535f19b0b0e33cbab882a77",
+    "current_entry_count": 125,
+    "current_truncated": false,
+    "tree_metadata_url": "https://api.github.com/repos/ncats/PANC1/git/trees/2cd8238ebb4e2507214b43c301e19327d2a18d8b?recursive=1",
+    "selected_inventory": [
+      {
+        "path": "LICENSE",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9c71866bf16760757ba7b0a9a14249a8d3da9eb9",
+        "size": 1109,
+        "url": "https://api.github.com/repos/ncats/PANC1/git/blobs/9c71866bf16760757ba7b0a9a14249a8d3da9eb9"
+      },
+      {
+        "path": "NCATS/9191/calc.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0fed45d763339cdbf25c1c46e2f9f91124860fa3",
+        "size": 24780,
+        "url": "https://api.github.com/repos/ncats/PANC1/git/blobs/0fed45d763339cdbf25c1c46e2f9f91124860fa3"
+      },
+      {
+        "path": "NCATS/9191/metadata.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e590b28f76f12cc2003c3d85a37e4a2f481b0e75",
+        "size": 80936,
+        "url": "https://api.github.com/repos/ncats/PANC1/git/blobs/e590b28f76f12cc2003c3d85a37e4a2f481b0e75"
+      },
+      {
+        "path": "NCATS/9191/metadata_smiles.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2d56b27dcdd49c9dd74288d8476c94c140313d86",
+        "size": 120243,
+        "url": "https://api.github.com/repos/ncats/PANC1/git/blobs/2d56b27dcdd49c9dd74288d8476c94c140313d86"
+      },
+      {
+        "path": "NCATS/9191/responses.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "41cf99e3578bfc5f8db8e27f78d4a1eca4ef603f",
+        "size": 760685,
+        "url": "https://api.github.com/repos/ncats/PANC1/git/blobs/41cf99e3578bfc5f8db8e27f78d4a1eca4ef603f"
+      },
+      {
+        "path": "NCATS/9197/calc.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "004cf94211cb1eb144e54493ef852da0c6edec64",
+        "size": 24165,
+        "url": "https://api.github.com/repos/ncats/PANC1/git/blobs/004cf94211cb1eb144e54493ef852da0c6edec64"
+      },
+      {
+        "path": "NCATS/9197/metadata.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3842953d3631fe47d76207467cb46f7916908498",
+        "size": 71459,
+        "url": "https://api.github.com/repos/ncats/PANC1/git/blobs/3842953d3631fe47d76207467cb46f7916908498"
+      },
+      {
+        "path": "NCATS/9197/metadata_smiles.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "73a485913f7bdf5d890f93dd266a6b157ec7d26a",
+        "size": 108941,
+        "url": "https://api.github.com/repos/ncats/PANC1/git/blobs/73a485913f7bdf5d890f93dd266a6b157ec7d26a"
+      },
+      {
+        "path": "NCATS/9197/responses.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e2039dae78e29549d9d8aba4f7a15f6bb8eb3b68",
+        "size": 750256,
+        "url": "https://api.github.com/repos/ncats/PANC1/git/blobs/e2039dae78e29549d9d8aba4f7a15f6bb8eb3b68"
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "737ded0a7d1b5440eafe2f4dcac0b3dc8df9abf3",
+        "size": 868,
+        "url": "https://api.github.com/repos/ncats/PANC1/git/blobs/737ded0a7d1b5440eafe2f4dcac0b3dc8df9abf3"
+      },
+      {
+        "path": "UNC/readme.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6d22c75aab4d0ace8b2d6dafbba4667b67219877",
+        "size": 238,
+        "url": "https://api.github.com/repos/ncats/PANC1/git/blobs/6d22c75aab4d0ace8b2d6dafbba4667b67219877"
+      },
+      {
+        "path": "datasets/307_synergisitc_combos.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "77230490d8a446bc09110e3d09d93f80b5524853",
+        "size": 24179,
+        "url": "https://api.github.com/repos/ncats/PANC1/git/blobs/77230490d8a446bc09110e3d09d93f80b5524853"
+      },
+      {
+        "path": "datasets/Training_set.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9f1801421928fc4eda2c7611f4369a074afe5374",
+        "size": 141463,
+        "url": "https://api.github.com/repos/ncats/PANC1/git/blobs/9f1801421928fc4eda2c7611f4369a074afe5374"
+      },
+      {
+        "path": "datasets/panc1_proliferate_single_agents.csv",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8ce3f817a86eca2a8df0e7331fe403cf11c1971c",
+        "size": 1686060,
+        "url": "https://api.github.com/repos/ncats/PANC1/git/blobs/8ce3f817a86eca2a8df0e7331fe403cf11c1971c"
+      }
+    ],
+    "current_changes_from_v1": [
+      {
+        "path": "README.md",
+        "type": "blob",
+        "sha": "e4905e2fe7362f90a0905500c0733d7161dd8aab",
+        "size": 959
+      },
+      {
+        "path": "SECURITY.md",
+        "type": "blob",
+        "sha": "1ef01537900bb36cfeb7568cf37eb51f6ae45f3c",
+        "size": 4791
+      },
+      {
+        "path": "datasets",
+        "type": "tree",
+        "sha": "6298f35cad46467c15212d26b690aef712f1190c"
+      },
+      {
+        "path": "datasets/MIT_testSet_prediction_Synergy_Score.csv.zip",
+        "type": "blob",
+        "sha": "97bf29cc1dc712d93be6995c3bef6b7d74bd6aca",
+        "size": 133
+      }
+    ],
+    "removed_paths": []
+  },
+  "archive": {
+    "doi": "10.5281/zenodo.14230973",
+    "url": "https://zenodo.org/records/14230973",
+    "version": "v1",
+    "publication_date": "2024-11-27",
+    "file_name": "ncats/PANC1-v1.zip",
+    "display_size": "2.3 GB",
+    "provider_checksum": "md5:9c01bf74d24c47cde8afab5386193d16",
+    "rights_statement": "CC-BY-4.0 at archive-record level; member-specific exceptions not inspected",
+    "downloaded": false
+  },
+  "publisher_source_data": {
+    "file_name": "41467_2025_56818_MOESM4_ESM.xlsx",
+    "display_size": "171.4KB",
+    "source": "PMC article Associated Data attachment inventory",
+    "downloaded": false,
+    "schema_inspected": false,
+    "sha256": null
+  },
+  "readme_and_licence": {
+    "read_paths": [
+      "README.md",
+      "LICENSE",
+      "UNC/readme.txt"
+    ],
+    "data_body_reads": false,
+    "notebook_reads": false,
+    "code_execution": false,
+    "file_rights_decision_made": false
+  },
+  "decisions": {
+    "metadata_and_fixture_protocol_preparation": "GO",
+    "published_correlation_reproduction": "NO-GO",
+    "repeat_classification_numerical_dispatch": "NO-GO",
+    "independent_biological_reproducibility": "NO-GO",
+    "novelty": "unknown",
+    "first_blocker": "Exact permitted input with stable pair identity and separately labelled unaveraged repeat scores; provenance distinguishes repeats from duplicated exports."
+  },
+  "boundaries": {
+    "outcome_datasets_downloaded": false,
+    "supplement_tables_opened": false,
+    "human_data_opened": false,
+    "scientific_analyses_run": false,
+    "wet_lab": false,
+    "contact": false,
+    "production_changes": false
+  },
+  "independent_review": {
+    "date": "2026-12-12",
+    "reviewer": "independent agent /root/rna_implications",
+    "verdict": "PASS metadata eligibility report; numerical gate remains NO-GO",
+    "checks": [
+      "Primary article method and published benchmark statements",
+      "v1 tag, commit and actual tree identity",
+      "All nine candidate NCATS and training file blob identities and sizes",
+      "Current complete inventory changes and no removals",
+      "README has no repeat map; software MIT statement scoped",
+      "Zenodo version, archive metadata and declared CC-BY-4.0"
+    ],
+    "outcome_bodies_opened": false
+  }
+}

@@ -72,8 +72,8 @@ def prepared(tmp_path, monkeypatch):
 
 def successful_cycle(root, fd, **_):
     assert fd is not None
-    # The existing lock excludes a concurrent ordinary manual cycle.
-    assert standing.cycle(root) == {"status": "busy"}
+    # A real-shaped fixture is now held even before ordinary cycle locking.
+    assert standing.cycle(root) == {"status": "paused", "reason": runner.restart_safety.HOLD_REASON}
     # A different call context cannot use the temporary open interval.
     with pytest.raises(ValueError, match="commissioning hold"):
         Context().run(runner.resume, root)

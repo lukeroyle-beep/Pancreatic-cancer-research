@@ -1,0 +1,113 @@
+{
+  "base_revision": "c647e5c797afe8cfb5d1f6abeb3eb2342bc74853",
+  "historical_source_sha256": {
+    "phase2/pdac/restart_safety.py": "54b13f1d2b30c1b96c7bc13b49476c2dbaefd4a6988595e0a797378e2041946d",
+    "phase2/pdac/runner.py": "3235d9d91173839d0d34e233e29b9c625dadea0f8f486bd21c99243b835328d9",
+    "phase2/pdac/standing.py": "09b98795587bca0165efa22c89946ae3d3d27619adeff7fbeb9453764210ed2e",
+    "phase2/tests/test_commissioning.py": "c40be3013d5d2f4c9e3b3062949c57a5f394907d4a873e8b8562e7e464c3309c",
+    "phase2/tests/test_process_cleanup.py": "13a4ab65905de307c6065dc37c701fba60f6d1b3f772d4c84bcca2f2ddcfc237",
+    "phase2/tests/test_restart_safety.py": "1b38c3565c50b6d1800593312faa3b6b67a3a8934df1afcc0ece0d9f3fce908c",
+    "phase2/tests/test_review_activation.py": "39b772bda653d676628283bf0e9906509d3fa60eaf87e314494f99d9abed22cb",
+    "phase2/tests/test_runner.py": "e8cc8e2f5f86f5870effa987b6677f670281683f95e6711c2d02fc0c634d38b8",
+    "research/phase2/restart-20261212/reproduce_lock_order.py": "78632bdad5894166870c9cdf22c81e18375ccbb1b0be4f49db670f8ac6d8287c"
+  },
+  "interpreter_metadata_correction": {
+    "cause": "The metadata-writing command used system python3 and captured its platform.python_version(); this was not the interpreter used by the retained pytest commands.",
+    "new_test_execution": false,
+    "observed_utc": "2026-12-12T17:09:59.000701+00:00",
+    "previous_python_version_field": "3.14.4",
+    "previous_receipt_sha256": "f41cc99c5cc03df3e4826ceaac102362450ab77c0c199846aa82b5814244db89",
+    "test_command_identity": "All recorded31/68/scoped pytest commands explicitly invoked the existing Phase1 environment bin/python with -B.",
+    "test_results_changed": false,
+    "verified_test_interpreter_version": "3.13.15"
+  },
+  "limits": "Historical receipts retain their original source bindings; latest focused68 validate the reviewed fixes. No final all-source suite is claimed here. Parent may run broader verification after source freeze; no fixture result authorizes deployment or establishes hard real-time priority.",
+  "live_lock_handles": 0,
+  "live_runtime_mutations": 0,
+  "model_calls": 0,
+  "numerical_library_threads": 1,
+  "observed_utc": "2026-12-12T17:03:55.617075+00:00",
+  "preserved_failures": [
+    {
+      "diagnosis": "isolated first test confirmed Snakemake PermissionError creating default user runtime cache",
+      "outcome": "exit143 after two early failures; interruption fixture terminated pytest after setup failure",
+      "remediation": "temporary SNAKEMAKE_PROFILE sets runtime-source-cache-path inside disposable scratch; identical first test passed1in2.20s",
+      "stage": "original scoped regression without scratch cache"
+    },
+    {
+      "failure": "old real pause assertion omitted new HOLD reason",
+      "remediation": "expected explicit safety reason",
+      "stage": "scoped regression with scratch cache"
+    },
+    {
+      "failure": "legacy test attempted whole-host psutil enumeration, denied by sandbox",
+      "remediation": "fixture records its own Popen process-group PID; no whole-host enumeration",
+      "stage": "scoped regression with scratch cache"
+    }
+  ],
+  "pytest_summaries": {
+    "corrected_cases": "2 passed in 8.15s",
+    "scoped_regression_before_corrections": "2 failed, 114 passed, 5 subtests passed in 32.76s",
+    "targeted": "31 passed in 16.11s"
+  },
+  "python_version": "3.13.15",
+  "real_jobs": 0,
+  "receipt_writer_python_version": "3.14.4",
+  "review_fix_validation": {
+    "errors": 0,
+    "failures": 0,
+    "fixes": [
+      "Recheck exact verified configuration before ledger/discovery; three fixture-to-real swap tests",
+      "Expose effective restart hold without changing ledger pause state or losing durable reason; four status cases",
+      "Narrow authority and safety claims to guarded dispatch/cycle entrypoints"
+    ],
+    "junit_sha256": "7ab85d9767aad1abad1473ec4a7cc9e7cf0e460542f70d383e596309d074ec53",
+    "observed_utc": "2026-12-12T17:07:05.640541+00:00",
+    "pytest_summary": "68 passed in 6.25s",
+    "reported_tests": 68,
+    "serialized_cases": 68,
+    "source_sha256": {
+      "phase2/pdac/restart_safety.py": "b73008f89d3038dbb923ce36429bb6fb00ad9a5fbd36c2bfc59c93b208f294d9",
+      "phase2/pdac/runner.py": "58535bb40c27d4d91ef9294b5336c75e3232521510a39a13e402e5addc795bf2",
+      "phase2/pdac/standing.py": "9885e96f8c823b2fc94be88c65abcb873633a2032c09948b47af7cd0d72238c9",
+      "phase2/tests/test_commissioning.py": "c40be3013d5d2f4c9e3b3062949c57a5f394907d4a873e8b8562e7e464c3309c",
+      "phase2/tests/test_process_cleanup.py": "13a4ab65905de307c6065dc37c701fba60f6d1b3f772d4c84bcca2f2ddcfc237",
+      "phase2/tests/test_restart_safety.py": "8c58d96cd99bb1848973633c00123f0b01b0a197bdb57fc0788c3da058deb4b8",
+      "phase2/tests/test_review_activation.py": "45d621ff23885820cc5b68c025a55777add6135057d0591654349712f83a2f71",
+      "phase2/tests/test_runner.py": "e8cc8e2f5f86f5870effa987b6677f670281683f95e6711c2d02fc0c634d38b8",
+      "research/phase2/restart-20261212/reproduce_lock_order.py": "78632bdad5894166870c9cdf22c81e18375ccbb1b0be4f49db670f8ac6d8287c"
+    }
+  },
+  "schema": "pdac-isolated-restart-tests-v1",
+  "test_only_integration_seam": "Historical review/admission integration monkeypatches candidate hold to test its separate fully stubbed layer; production code has no release flag. New boundary tests forbid all workflow entry operations.",
+  "test_outcomes": [
+    {
+      "errors": 0,
+      "failures": 0,
+      "junit_sha256": "88b5ea38e3c30ed3a6d3ae126223a73d61cd3264595c3b048aae3f4815282eea",
+      "kind": "targeted_safety_and_cleanup",
+      "reported_tests": 31,
+      "seconds": 15.617,
+      "serialized_cases": 31
+    },
+    {
+      "errors": 0,
+      "failures": 2,
+      "junit_sha256": "120cf8d703d69abdd87fb65956f06551ab9f6904085f1df7fc372a8d41b06222",
+      "kind": "initial_scoped_regression_with_scratch_cache",
+      "reported_tests": 121,
+      "seconds": 32.758,
+      "serialized_cases": 116
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "junit_sha256": "6de5c0042649c73c36a3d07c5f9c56dd82008970bd170de9276901dcfae9bcab",
+      "kind": "two_corrected_regression_cases",
+      "reported_tests": 2,
+      "seconds": 8.14,
+      "serialized_cases": 2
+    }
+  ],
+  "verdict": "PASS_REVIEW_FIX_FOCUSED_68; REAL_RESTART_HOLD"
+}

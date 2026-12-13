@@ -1,0 +1,100 @@
+{
+  "base_revision": "c647e5c797afe8cfb5d1f6abeb3eb2342bc74853",
+  "installed_worker_revision": "409bb8454a6496fe51adece1c8cf50fd1a985fbd",
+  "last_good_matches_receipt": true,
+  "ledger_observation": {
+    "durable_pause": "operator_pause",
+    "internal_model_status": "active/ready",
+    "internal_review_control": "active",
+    "interpretation": "No review invocation is scheduled by the disabled worker; internal active flags were preserved, not reset.",
+    "observed_utc": "2026-12-12T17:05:22.278992+00:00",
+    "paused": true,
+    "queued": 1,
+    "running": 0,
+    "source_qualification_verified": 146
+  },
+  "manifest_report_revision": "bcb8afca7e3ef583d25b400ccc9b05b2136fd587",
+  "maths_interval_seconds": 900,
+  "maths_launchagent_registered": true,
+  "maths_review_uk_times": [
+    "08:00",
+    "20:00"
+  ],
+  "mutation_boundary": "No service, job, setting, schedule, pause or live lock was changed/acquired; no outcome payload opened; no scientific/model execution.",
+  "observed_utc": "2026-12-12T17:07:28.614526+00:00",
+  "pdac_1800_review": "reported disabled by delegating review; independent schedule enumeration did not identify its object",
+  "pdac_launchagent_disabled": true,
+  "pdac_launchagent_registered": false,
+  "pr18_installed": false,
+  "publication_receipt": {
+    "observed_at": "2026-12-11T08:16:36.501318+00:00",
+    "readback_verified": true,
+    "reporting_attempt_at": "2026-12-11T08:16:38.356533+00:00",
+    "snapshot_sha256": "64e87144d2e46c43b5a15c263537d68bdad1ba69b167614afb987be122123ce3",
+    "status": "published",
+    "trigger": "scheduled-cycle"
+  },
+  "reporting_code": {
+    "export_worker_status.py": {
+      "matches_current_main": true,
+      "matches_manifest": true,
+      "matches_recorded_report_revision": false,
+      "sha256": "13b369f20287d96fe2675e33f17ea89d323e62d3482bd42c9175bc924e6c0bfd"
+    },
+    "launch_reporting.py": {
+      "matches_current_main": true,
+      "matches_manifest": true,
+      "matches_recorded_report_revision": false,
+      "sha256": "ed33757006255bfe8f90880fd8f76fb05ccd5b8dbd8da44431660fe00874941e"
+    },
+    "run_site_reporting.py": {
+      "matches_current_main": true,
+      "matches_manifest": true,
+      "matches_recorded_report_revision": false,
+      "sha256": "5e6f0f7f7d35f82a4a359a24f91ecbfd8a853581a34d69113e6b7b05b12bbd0b"
+    },
+    "site_credentials.py": {
+      "matches_current_main": true,
+      "matches_manifest": true,
+      "matches_recorded_report_revision": false,
+      "sha256": "a01c09d5274f6f63c1a4192712d8847ef1b82393096c853c1acac5db4f9e2951"
+    },
+    "upload_worker_status.py": {
+      "matches_current_main": true,
+      "matches_manifest": true,
+      "matches_recorded_report_revision": false,
+      "sha256": "5f1321e31c4af0d269e883cdfb8deb8dc2a3ccc5df7b9a7d1964692798c79ca5"
+    }
+  },
+  "retained_health": {
+    "healthy": false,
+    "observed_utc": "2026-12-11T08:16:35.515484+00:00",
+    "reasons": [
+      "storage_below_30GB",
+      "household_service"
+    ]
+  },
+  "schema": "pdac-restart-passive-inspection-v1",
+  "static_identity_checks": {
+    "maths_launchagent": {
+      "sha256": "0dbb54c27ba029fcdab1c246198fdb28bb9d7f2f49a279131fc165eb2440d7a0",
+      "unchanged_from_start": true
+    },
+    "maths_reviews": {
+      "sha256": "034fda447371f783d41e2a66b0dbd2d586fc1cfd8c72d7f505c1bd194ae2ca05",
+      "unchanged_from_start": true
+    },
+    "pdac_config": {
+      "sha256": "9ea03d655d8870c60a19eaadc9ed637c066e2cc7a70a516a741785217f067210",
+      "unchanged_from_start": true
+    },
+    "pdac_launchagent": {
+      "sha256": "b92a7d01690d6275dc6721a8583b8dc4b14711a8259bd6be3a0ee49446e5570a",
+      "unchanged_from_start": true
+    },
+    "pdac_manifest": {
+      "sha256": "7cb0cd95fa118eb9d37220276691894561c0148a5e6e85ef028ff575be4ab553",
+      "unchanged_from_start": true
+    }
+  }
+}

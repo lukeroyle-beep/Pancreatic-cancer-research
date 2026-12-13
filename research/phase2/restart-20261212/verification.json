@@ -1,0 +1,45 @@
+{
+  "additional_spend_gbp": 0,
+  "base_revision": "c647e5c797afe8cfb5d1f6abeb3eb2342bc74853",
+  "independent_review": {
+    "reporting": "Independent reader checked exporter/launcher tests and operational report against source contracts; no blocking finding. Tests exercise rejection before DB/exec/launchctl and report distinguishes fixtures, retained receipts and passive observations.",
+    "science": "Source owners cross-reviewed PANC-1 and Jaaks primary statements/inventories. Root checked classification rules, comparison direction and publication limitations against primary texts.",
+    "worker": "Independent reader identified config-reread race and status ambiguity; corrected sources re-reviewed with no remaining blocking issue for scoped dispatch/cycle HOLD."
+  },
+  "live_locks_acquired": 0,
+  "observed_utc": "2026-12-12T17:09:43.442865+00:00",
+  "outcome_files_opened": 0,
+  "production_changes": 0,
+  "python_version": "Python 3.13.15",
+  "real_jobs": 0,
+  "reporting_command": "PYTHONPATH=reporting python -B -m unittest test_restart_compatibility test_launch_reporting -v",
+  "reporting_log_sha256": "19abdbfae7beced93a34e1d1d300693142b86ac42ff3372f0ea342449bfe7ffa",
+  "reporting_result": "22 tests passed in 0.195s",
+  "schema": "pdac-restart-final-verification-v1",
+  "scope": "Deterministic synthetic fixtures and existing synthetic worker regression tests only; not real-time guarantees, a production release, biological analysis, or a natural scheduled acceptance. Prior failures remain in worker-tests.json.",
+  "source_sha256": {
+    "phase2/pdac/restart_safety.py": "b73008f89d3038dbb923ce36429bb6fb00ad9a5fbd36c2bfc59c93b208f294d9",
+    "phase2/pdac/runner.py": "58535bb40c27d4d91ef9294b5336c75e3232521510a39a13e402e5addc795bf2",
+    "phase2/pdac/standing.py": "9885e96f8c823b2fc94be88c65abcb873633a2032c09948b47af7cd0d72238c9",
+    "phase2/tests/test_commissioning.py": "c40be3013d5d2f4c9e3b3062949c57a5f394907d4a873e8b8562e7e464c3309c",
+    "phase2/tests/test_process_cleanup.py": "13a4ab65905de307c6065dc37c701fba60f6d1b3f772d4c84bcca2f2ddcfc237",
+    "phase2/tests/test_restart_safety.py": "8c58d96cd99bb1848973633c00123f0b01b0a197bdb57fc0788c3da058deb4b8",
+    "phase2/tests/test_review_activation.py": "45d621ff23885820cc5b68c025a55777add6135057d0591654349712f83a2f71",
+    "phase2/tests/test_runner.py": "e8cc8e2f5f86f5870effa987b6677f670281683f95e6711c2d02fc0c634d38b8",
+    "phase2/tests/test_standing.py": "1f9df4e31e2578a858f60c41c03b3bb931ea7c61a94dca75a2396f3400cdbe7f",
+    "reporting/export_worker_status.py": "13b369f20287d96fe2675e33f17ea89d323e62d3482bd42c9175bc924e6c0bfd",
+    "reporting/launch_reporting.py": "ed33757006255bfe8f90880fd8f76fb05ccd5b8dbd8da44431660fe00874941e",
+    "reporting/test_launch_reporting.py": "019cc8f3dc868f27634440cd7c47ee1f22f0c77231bae392586d039cf2bcbe0f",
+    "reporting/test_restart_compatibility.py": "752f8c7f8d32a9e4494e24b7cd1d32447c55d0f562018a2a8b30ce245ddfcf23"
+  },
+  "test_environment": "Existing Phase1 Python; Snakemake runtime-source-cache-path configured in temporary fixture profile; all six numerical thread limits=1; no production scheduler or workflow invoked.",
+  "unattended_model_calls": 0,
+  "worker_command": "python -B -m pytest -q phase2/tests/test_restart_safety.py phase2/tests/test_process_cleanup.py phase2/tests/test_runner.py phase2/tests/test_standing.py phase2/tests/test_commissioning.py phase2/tests/test_review_activation.py",
+  "worker_junit": {
+    "errors": 0,
+    "failures": 0,
+    "sha256": "a37994a985f1b9bd23ba4ee2e13870e9a152b1ade002f323c9fa95521b331c00",
+    "tests_reported": 159
+  },
+  "worker_result": "154 passed, 5 subtests passed in 55.98s"
+}

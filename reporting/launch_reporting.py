@@ -1,17 +1,10 @@
 #!/usr/bin/env python3
-"""Attach bounded read-only reporting to the existing PDAC timer, with no new timer.
+"""Retired Mac launcher. No real launch, watch, install or restore authority.
 
-The launch entry point execs the exact original research command. A detached
-waiter observes pipe EOF after that command exits and then runs reporting only.
-No research command is ever run as a subprocess by this module.
-
-IMPORTANT: the wrapped LaunchAgent intentionally differs from frozen worker
-ownership checks. Run `restore` at quiescence before using frozen worker install,
-uninstall, migration or rollback controls. The original plist is retained byte
-for byte. Install/restore never kickstart or manually dispatch research.
+Retain historical helpers for fake-service and protocol regression fixtures.
+Never use an older copy to roll back a disabled, unregistered service.
 """
 from __future__ import annotations
-import argparse
 from contextlib import ExitStack, contextmanager
 from datetime import datetime, timezone
 import fcntl
@@ -25,7 +18,6 @@ import select
 import signal
 import stat
 import subprocess
-import sys
 import time
 
 LABEL = "uk.lukeroyle.pdac.standing.v1"
@@ -156,7 +148,7 @@ def hook_receipt(m, status):
         pass
 
 
-def launch(manifest_path, manifest_sha, *, exec_fn=os.execv, spawn_fn=subprocess.Popen, entrypoint=None):
+def launch(manifest_path, manifest_sha, *, exec_fn, spawn_fn, entrypoint=None):
     m = read_manifest(manifest_path, manifest_sha)
     original_identity(m, entrypoint=entrypoint or __file__)
     reader = writer = None
@@ -189,7 +181,7 @@ def wait_for_eof(fd, timeout, *, monotonic=time.monotonic):
         if os.read(fd, 1024) == b"": return True
 
 
-def watch(manifest_path, manifest_sha, fd, *, popen=subprocess.Popen, wait_eof=wait_for_eof, entrypoint=None):
+def watch(manifest_path, manifest_sha, fd, *, popen, wait_eof=wait_for_eof, entrypoint=None):
     m = read_manifest(manifest_path, manifest_sha)
     try:
         original_identity(m, entrypoint=entrypoint or __file__)
@@ -218,11 +210,7 @@ def watch(manifest_path, manifest_sha, fd, *, popen=subprocess.Popen, wait_eof=w
     return 0
 
 
-def run_launchctl(*args):
-    return subprocess.run(["launchctl", *args], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=15)
-
-
-def registration(run=run_launchctl):
+def registration(run):
     result = run("print", f"gui/{os.getuid()}/{LABEL}")
     if result.returncode != 0: raise ValueError("standing registration unavailable")
     block = re.search(r"(?m)^\s*arguments = \{\s*\n(.*?)^\s*\}", result.stdout, re.DOTALL)
@@ -243,6 +231,10 @@ def existing_lock(path):
 
 
 def quiescent(expected, run):
+    # Historical tests must model both dimensions. Loaded and enabled are
+    # independent. A bare command runner cannot attest either override state.
+    if getattr(run, "disabled", None) is not False:
+        raise ValueError("disabled or unknown service override")
     current = registration(run)
     if current["arguments"] != expected: raise ValueError("standing launcher ownership mismatch")
     if current["active_count"] != 0: raise ValueError("standing worker must be quiescent")
@@ -278,7 +270,7 @@ def replace_registration(plist_path, before, after, before_args, after_args, run
         raise RuntimeError("launcher transition failed; previous registration restored") from None
 
 
-def install(root, installation_dir, state_dir, report_source_revision, *, plist_path=None, source_dir=None, run=run_launchctl):
+def install(root, installation_dir, state_dir, report_source_revision, *, plist_path, source_dir=None, run):
     root, folder, state = [plain_path(str(p)) for p in (root, installation_dir, state_dir)]
     if root.name != "pdac-standing-v8" or folder.exists() or (state.exists() and any(state.iterdir())):
         raise ValueError("require reviewed v8 and unused reporting directories")
@@ -287,7 +279,7 @@ def install(root, installation_dir, state_dir, report_source_revision, *, plist_
     if not re.fullmatch(r"[a-f0-9]{40}", report_source_revision or ""): raise ValueError("exact report source revision required")
     config_path = regular(root / "config.json"); cfg = json.loads(config_path.read_bytes())
     args = [cfg["python"], "-B", str(root / "snapshot/control.py"), "--root", str(root), "scheduled-cycle"]
-    plist_path = regular(plist_path or (Path.home() / "Library/LaunchAgents" / (LABEL + ".plist")))
+    plist_path = regular(plist_path)
     source_dir = Path(source_dir or Path(__file__).parent).resolve()
     with existing_lock(plist_path.with_suffix(".lock")), existing_lock(root / "cycle.lock"):
         original = plist_path.read_bytes(); plist = plist_constraints(original, args); quiescent(args, run)
@@ -320,9 +312,9 @@ def install(root, installation_dir, state_dir, report_source_revision, *, plist_
                 "lifecycle_warning": "Restore the original launcher before frozen worker install, uninstall, migration or rollback controls."}
 
 
-def restore(manifest_path, manifest_sha, *, plist_path=None, run=run_launchctl):
+def restore(manifest_path, manifest_sha, *, plist_path, run):
     m = read_manifest(manifest_path, manifest_sha); original_identity(m)
-    plist_path = regular(plist_path or (Path.home() / "Library/LaunchAgents" / (LABEL + ".plist")))
+    plist_path = regular(plist_path)
     original = regular(m["original_plist_backup"]).read_bytes()
     if hashlib.sha256(original).hexdigest() != m["original_plist_sha256"]: raise ValueError("original plist backup changed")
     plist_constraints(original, m["original_program_arguments"])
@@ -341,26 +333,11 @@ def restore(manifest_path, manifest_sha, *, plist_path=None, run=run_launchctl):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("launch", "watch", "restore"):
-        p = sub.add_parser(name); p.add_argument("--manifest", type=Path, required=True); p.add_argument("--manifest-sha256", required=True)
-        if name == "watch": p.add_argument("--completion-fd", type=int, required=True)
-    p = sub.add_parser("install")
-    for name in ("root", "installation-dir", "state-dir"): p.add_argument("--" + name, type=Path, required=True)
-    p.add_argument("--source-revision", required=True)
-    args = parser.parse_args(argv)
-    try:
-        if args.command == "launch": launch(args.manifest, args.manifest_sha256); return 0
-        if args.command == "watch": return watch(args.manifest, args.manifest_sha256, args.completion_fd)
-        if args.command == "restore": result = restore(args.manifest, args.manifest_sha256)
-        else: result = install(args.root, args.installation_dir, args.state_dir, args.source_revision)
-        print(json.dumps(result)); return 0
-    except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
-        # Launch failures cannot expose raw research output or exception paths.
-        if args.command not in ("launch", "watch"):
-            print(json.dumps({"status": "failed", "error_type": type(error).__name__, "reason": str(error) if isinstance(error, (ValueError, RuntimeError)) else "local_operation_failed"}))
-        return 1
+    # Even restore can bootstrap a job. Never inspect a manifest, lock or
+    # registration, exec the frozen worker, or create a detached waiter.
+    print(json.dumps({"status": "refused", "reason": "mac_reporting_held"}))
+    return 2
 
 
-if __name__ == "__main__": raise SystemExit(main())
+if __name__ == "__main__":
+    raise SystemExit(main())

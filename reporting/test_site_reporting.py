@@ -71,6 +71,6 @@ class ControllerTests(unittest.TestCase):
     def test_private_state_directory_required(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); root.chmod(0o755)
-            with self.assertRaises(ValueError): controller.run(root,root,REV,'controlled-reporting-only')
+            with self.assertRaises(ValueError): controller.run(root,root,REV,'controlled-reporting-only',capture=self.fail,upload=self.fail)
 
 if __name__=='__main__': unittest.main()

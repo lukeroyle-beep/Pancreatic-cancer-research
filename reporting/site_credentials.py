@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact-scope macOS Keychain access for the private reporting Site.
 
-Provision explicitly with ``provision --stdin``. This helper never enumerates
+The provisioning CLI is held. This helper never enumerates
 items, updates existing credentials, unlocks a keychain, or prints a secret.
 Routine reads suppress interactive authentication and fail closed when locked.
 """
@@ -10,7 +10,6 @@ from __future__ import annotations
 import argparse
 import ctypes
 import json
-import os
 import re
 import sys
 
@@ -175,16 +174,16 @@ class NativeKeychain:
             self.cf.CFRelease(query)
 
 
-def read_credential(*, allow_environment=False, provider=None, environ=None):
-    environment = os.environ if environ is None else environ
+def read_credential(*, allow_environment=False, provider, environ):
+    environment = environ
     if allow_environment and TOKEN_ENVIRONMENT in environment:
         return validate_token(environment[TOKEN_ENVIRONMENT])
-    return validate_token((provider or NativeKeychain()).read())
+    return validate_token(provider.read())
 
 
-def provision_credential(token, *, provider=None):
+def provision_credential(token, *, provider):
     token = validate_token(token)
-    keychain = provider or NativeKeychain()
+    keychain = provider
     # SecItemAdd itself rejects duplicates. Never call SecItemUpdate/Delete.
     keychain.add(token)
     if keychain.read() != token:
@@ -192,12 +191,15 @@ def provision_credential(token, *, provider=None):
 
 
 def main(argv=None, *, stdin=None, provider=None):
+    if provider is None or stdin is None:
+        print(json.dumps({"ok": False, "status": "refused", "reason": "mac_reporting_held"}))
+        return 2
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["provision"])
     parser.add_argument("--stdin", action="store_true", required=True, help="Read the existing supported service credential from standard input")
     args = parser.parse_args(argv)
     del args
-    stream = stdin or sys.stdin
+    stream = stdin
     try:
         if getattr(stream, "isatty", lambda: False)():
             raise CredentialError("noninteractive_stdin_required")

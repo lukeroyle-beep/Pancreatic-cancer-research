@@ -1,5 +1,9 @@
 # Read-only private programme reporting
 
+> **13 December 2026 hold.** Keep the Mac worker and evening review paused.
+> Treat local launch, reporting and rollback instructions below as historical.
+> Follow the [off-host engineering handoff](../offhost/README.md).
+
 The exporter, uploader and deterministic controller report allowlisted status to
 the existing owner-private Site. They do not run research or model turns, probe
 household services, release holds or read raw measurements. Real snapshots and

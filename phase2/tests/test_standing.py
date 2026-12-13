@@ -169,13 +169,14 @@ class StandingTests(unittest.TestCase):
         self.assertEqual(report["counts"]["interrupted_cycles"], 1)
         self.assertEqual(standing.recover_cycles(self.root, self.cfg["source_revision"]), [])
 
-    def test_manual_schedule_command_does_not_count_as_launchd(self):
+    def test_schedule_command_cannot_enter_a_cycle_even_in_fixture_mode(self):
         command = Namespace(command="scheduled-cycle")
-        with patch.object(runner, "verify_snapshot"), patch.object(standing, "cycle") as cycle, \
-                patch.dict(standing.os.environ, {"XPC_SERVICE_NAME": standing.LABEL}), \
-                patch.object(standing.os, "getppid", return_value=123):
-            standing.command(self.root, command)
-            cycle.assert_called_once_with(self.root, trigger="manual", force_discovery=False)
+        with patch.object(runner, "verify_snapshot", return_value=self.cfg), patch.object(standing, "cycle") as cycle, \
+                patch.dict(standing.os.environ, {"XPC_SERVICE_NAME": standing.LABEL}):
+            for parent in (1, 123):
+                with patch.object(standing.os, "getppid", return_value=parent):
+                    self.assertEqual(standing.command(self.root, command), runner.restart_safety.held())
+            cycle.assert_not_called()
 
 
 if __name__ == "__main__":

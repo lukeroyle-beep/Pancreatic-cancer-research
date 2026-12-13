@@ -1,0 +1,25 @@
+{
+  "claims_are_stub_calls": true,
+  "function_ast_sha256": {
+    "maths_dispatcher_lock": "0ec19055c67ae89c6980ee9df37e4d0d3af4eca7f9a1823565e0046037378908",
+    "pdac_exclusive_dispatch": "68c3d9cb256a1581b7660cb1b42a725cdb84d081714f4b14907bc2330b40a0e8"
+  },
+  "live_lock_handles": 0,
+  "maths_first": {
+    "status": "other_research_busy"
+  },
+  "missing_math_directory": {
+    "inherited_descriptors": 1,
+    "status": "synthetic_claim_reached"
+  },
+  "pdac_first": {
+    "status": "synthetic_pdc_holds_across_tick"
+  },
+  "protected_tick": "maths_protected_tick_busy",
+  "scientific_jobs": 0,
+  "scope": "Deterministic ordering counterexample, not a measurement of past live skipped ticks; no priority guarantee follows from mutual exclusion.",
+  "source_sha256": {
+    "maths_runner": "218ae95195ccc7d28bd894d37847fcec523d335076a2cc79299afa1687f3302f",
+    "pdac_runner": "479d948b91b239401b77c52ba577df99857ce37969a3aa61e056b8310652f884"
+  }
+}

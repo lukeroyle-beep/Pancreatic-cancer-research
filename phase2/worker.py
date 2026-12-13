@@ -7,7 +7,7 @@ import sys
 
 from pdac.common import THREADS, atomic, key_for, read
 from pdac.jobs import Retryable, perform
-from pdac import ledger
+from pdac import ledger, restart_safety
 from pdac.runner import exclusive, verify_snapshot
 
 for name, value in THREADS.items():
@@ -19,11 +19,17 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--key", required=True)
     args = parser.parse_args()
+    # A direct child invocation must not write failure.json into a held runtime.
+    if restart_safety.admission_hold(args.root):
+        return 2
+    claimed = False
     try:
         root = args.root.resolve()
         if Path(__file__).resolve() != root / "snapshot/worker.py":
             raise ValueError("worker must execute frozen source")
         config = verify_snapshot(root)
+        if restart_safety.config_hold(config):
+            return 2
         with exclusive(root / "worker.lock") as fd:
             if fd is None:
                 return 2
@@ -39,14 +45,19 @@ def main():
                 raise ValueError("active specification mismatch")
             from pdac.jobs import check_parent
             check_parent(root)
+            claimed = True
             result = perform(root, job, config["mode"])
             atomic(root / "results" / (args.key + ".json"), result)
             return 0
     except Retryable:
-        atomic(args.root / "failure.json", {"class": "transient_acquisition", "retryable": True})
+        if not claimed:
+            return 2
+        atomic(root / "failure.json", {"class": "transient_acquisition", "retryable": True})
         return 3
     except Exception as error:
-        atomic(args.root / "failure.json", {"class": type(error).__name__, "retryable": False})
+        if not claimed:
+            return 2
+        atomic(root / "failure.json", {"class": type(error).__name__, "retryable": False})
         return 2
 
 

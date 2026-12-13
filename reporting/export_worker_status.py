@@ -6,7 +6,6 @@ All SQLite work is on disposable DB/WAL copies. An unsuccessful refresh leaves t
 previous output byte-for-byte intact. Output contains only reporting fields.
 """
 from __future__ import annotations
-import argparse
 from collections import Counter
 from datetime import datetime, timezone
 import hashlib
@@ -245,12 +244,12 @@ def current_files(paths):
     return {str(p): digest(p) for p in files}
 
 
-def capture(runtime, reporting_manifest=None):
+def capture(runtime, reporting_manifest=None, *, run):
     runtime = runtime.resolve()
     if runtime.name not in {"pdac-standing-v2", "pdac-standing-v3", "pdac-standing-v8"}:
         raise ValueError("only explicitly reviewed runtimes are supported")
     if runtime.name == "pdac-standing-v8":
-        return capture_v8(runtime, reporting_manifest=reporting_manifest)
+        return capture_v8(runtime, reporting_manifest=reporting_manifest, run=run)
     predecessor = runtime.parent / "pdac"
     paths = [runtime / "jobs.sqlite3", runtime / "programme.sqlite3", predecessor / "jobs.sqlite3"]
     prior = runtime.parent / "pdac-standing-v2" if runtime.name == "pdac-standing-v3" else None
@@ -306,7 +305,7 @@ def capture(runtime, reporting_manifest=None):
             last = db.execute("SELECT id,started,finished,trigger FROM cycles ORDER BY id DESC LIMIT 1").fetchone()
             raw["cycles"] = {"last": dict(last) if last else {}}
         try:
-            proc = subprocess.run(["launchctl", "print", f"gui/{os.getuid()}/uk.lukeroyle.pdac.standing.v1"], capture_output=True, text=True, timeout=5)
+            proc = run(["launchctl", "print", f"gui/{os.getuid()}/uk.lukeroyle.pdac.standing.v1"], capture_output=True, text=True, timeout=5)
             schedule = {"service_not_found": "Could not find service" in proc.stderr, "returncode": proc.returncode, "expected_control": str(runtime / "control") in proc.stdout, "expected_action": "scheduled-cycle" in proc.stdout}
             for name, pattern in (("runs", r"\bruns = (\d+)"), ("last_exit_code", r"last exit code = (\d+)"), ("interval_seconds", r"run interval = (\d+)"), ("active_count", r"\bactive count = (\d+)")):
                 match = re.search(pattern, proc.stdout)
@@ -530,7 +529,7 @@ def verify_review(runtime, row, attempt, job_rows, cycles, tracked):
     return report
 
 
-def capture_v8(runtime, reporting_manifest=None):
+def capture_v8(runtime, reporting_manifest=None, *, run):
     """Only the exact reviewed v8 layout is admitted, including configuration pin."""
     require(runtime.name == "pdac-standing-v8")
     tracked = {}
@@ -620,7 +619,7 @@ def capture_v8(runtime, reporting_manifest=None):
             for db in dbs.values():
                 db.close()
     try:
-        proc = subprocess.run(["launchctl", "print", f"gui/{os.getuid()}/uk.lukeroyle.pdac.standing.v1"], capture_output=True, text=True, timeout=5)
+        proc = run(["launchctl", "print", f"gui/{os.getuid()}/uk.lukeroyle.pdac.standing.v1"], capture_output=True, text=True, timeout=5)
         match = re.search(r"\n\s*arguments = \{\n(.*?)\n\s*\}", proc.stdout, re.S)
         actual = [line.strip() for line in match[1].splitlines()] if match else []
         expected = [config["python"], "-B", str(runtime / "snapshot/control.py"), "--root", str(runtime), "scheduled-cycle"]
@@ -939,24 +938,8 @@ def validate_report(report):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--runtime", type=Path)
-    source.add_argument("--receipt", type=Path)
-    parser.add_argument("--source-revision", required=True)
-    parser.add_argument("--reporting-manifest", type=Path)
-    parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
-    try:
-        raw = capture(args.runtime, reporting_manifest=args.reporting_manifest) if args.runtime else json.loads(args.receipt.read_text())
-        report = validate_report(sanitize(raw, args.source_revision))
-        write_report(report, args.output)
-    except (OSError, ValueError, KeyError, sqlite3.Error) as exc:
-        # Do not echo paths or content from a possibly private source.
-        print(json.dumps({"ok": False, "error_type": type(exc).__name__, "last_observation_preserved": True}))
-        return 1
-    print(json.dumps({"ok": True, "observed_at": report["observed_at"], "counts": report["counts"], "worker_state": report["worker"]["state"], "timer_verified": report["worker"]["timer_verified"]}))
-    return 0
+    print(json.dumps({"ok": False, "status": "refused", "reason": "mac_reporting_held"}))
+    return 2
 
 
 if __name__ == "__main__":
