@@ -15,17 +15,23 @@ from .common import read
 HOLD_REASON = "restart_safety_mathematics_priority_unverified"
 
 
+FIXTURE_COMMANDS = frozenset({"status", "review-import", "submit"})
+
+
+def held():
+    return {"status": "paused", "reason": HOLD_REASON}
+
+
+def cycle_hold():
+    """Even fixture mode cannot authorise network discovery or review."""
+    return held()
+
+
 def config_hold(config):
     """Apply the hold to the exact configuration a caller will use."""
     if not isinstance(config, dict) or config.get("mode") != "fixture":
-        return {"status": "paused", "reason": HOLD_REASON}
+        return held()
     return None
-
-
-# Keep only observations and emergency holds. No calendar, release string,
-# or configuration field may grant operational command authority.
-PASSIVE_COMMANDS = frozenset({"status", "review-status", "pause", "stop", "review-hold"})
-FIXTURE_INPUTS = frozenset({"review-import", "submit"})
 
 
 def admission_hold(root):

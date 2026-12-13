@@ -10,7 +10,7 @@ The versioned standing successor is documented in the
 real scheduled evidence are reported separately; the following describes the
 preserved finite predecessor.
 
-Current operation, 29 November 2026: Luke released the real-work pause after
+Historical operation on 29 November 2026 — Luke released the real-work pause after
 PR #4 merged. The [real PCR-005 pilot](../research/phase2/real-pilot-2026-11-29.md)
 passed; the 900-second user LaunchAgent is registered. The finite queue is now
 idle with PCR-005 verified and PCR-001–004 blocked. Registration and manual
@@ -31,7 +31,7 @@ Read the [five-stream plan](../research/phase2/five-stream-plan.md),
 [RNA protocol](../research/phase2/pcr005-protocol.md) and
 [runbook](../research/phase2/runbook.md).
 
-Use the preserved Phase 1 environment:
+The original test command below is historical. Use the scoped engineering commands in the [handoff](../offhost/README.md).
 
 ```sh
 /Users/lukesmacminim41/Research/environments/phase1/bin/python -B -m pytest phase2/tests -q -p no:cacheprovider

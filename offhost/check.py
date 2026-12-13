@@ -34,7 +34,12 @@ def check(stream):
         and inspection["pdac_launchagent_disabled"] is True
         and inspection["pdac_launchagent_registered"] is False
         and ledger["paused"] is True and ledger["durable_pause"] == "operator_pause"
-        and ledger["running"] == 0
+        and ledger["running"] == 0 and ledger["queued"] == 1
+        and ledger["source_qualification_verified"] == 146
+        and inspection["installed_worker_revision"] == "409bb8454a6496fe51adece1c8cf50fd1a985fbd"
+        and inspection["pr18_installed"] is False
+        and inspection["last_good_matches_receipt"] is True
+        and inspection["maths_launchagent_registered"] is True
         and inspection["maths_interval_seconds"] == 900
         and inspection["maths_review_uk_times"] == ["08:00", "20:00"]
         and all(item["unchanged_from_start"] for item in inspection["static_identity_checks"].values())
@@ -45,6 +50,10 @@ def check(stream):
     return {
         "status": "historical_receipts_checked",
         "observed_utc": inspection["observed_utc"],
+        "historical_worker": "disabled_unregistered",
+        "historical_pause": ledger["durable_pause"],
+        "historical_queued": ledger["queued"],
+        "historical_verified_metadata": ledger["source_qualification_verified"],
         "matched_reporting_hashes": len(common),
         "report_revision_mismatches": sum(
             not item["matches_recorded_report_revision"] for item in reporting.values()

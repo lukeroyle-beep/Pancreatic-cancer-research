@@ -493,6 +493,7 @@ def test_scheduled_cycle_applies_pilot_plan_and_qualifies_metadata_without_secon
     # This old review/admission integration uses disposable real-shaped records
     # and a stub dispatcher. Exercise that layer independently of the new real
     # restart HOLD, whose no-work boundary is covered in test_restart_safety.
+    monkeypatch.setattr(runner.restart_safety, "cycle_hold", lambda: None)
     monkeypatch.setattr(runner.restart_safety, "config_hold", lambda _config: None)
     root, clock, candidate = runtime
     predecessor = tmp_path / "predecessor"

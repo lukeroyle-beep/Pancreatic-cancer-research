@@ -22,7 +22,7 @@ class RestartCompatibilityTests(unittest.TestCase):
                 before = config.read_bytes()
                 with patch.object(exporter.sqlite3, "connect", side_effect=AssertionError("no DB access")):
                     with self.assertRaisesRegex(ValueError, "unreviewed v8 revision/configuration"):
-                        exporter.capture(root)
+                        exporter.capture(root, run=self.fail)
                 self.assertEqual(config.read_bytes(), before)
                 self.assertEqual([p.name for p in root.iterdir()], ["config.json"])
 
@@ -33,7 +33,7 @@ class RestartCompatibilityTests(unittest.TestCase):
             (root / "config.json").write_text(json.dumps({"source_revision": exporter.V8_REVISION}))
             with patch.object(exporter.sqlite3, "connect", side_effect=AssertionError("no DB access")):
                 with self.assertRaisesRegex(ValueError, "unreviewed v8 revision/configuration"):
-                    exporter.capture(root)
+                    exporter.capture(root, run=self.fail)
 
     def test_changed_worker_cannot_use_old_launcher_or_rollback_identity(self):
         fixture = fixtures.HookTests()

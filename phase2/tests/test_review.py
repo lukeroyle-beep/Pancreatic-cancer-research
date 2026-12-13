@@ -476,28 +476,25 @@ def test_excessive_json_nesting_is_rejected_and_charged_to_fixture_attempt(tmp_p
     assert review.exercise_fixture(root, packet["packet_id"], raw, now=NOW + 2)["status"] == "not_admitted"
 
 
-def test_cli_forwarding_preserves_response_symlink_for_frozen_reader_to_reject(tmp_path, monkeypatch):
+def test_frozen_fixture_cli_preserves_response_symlink_for_reader_to_reject(tmp_path, monkeypatch):
     root = tmp_path / "runtime"; root.mkdir()
     target = tmp_path / "target.json"; target.write_bytes(b"{}")
     alias = tmp_path / "alias.json"; alias.symlink_to(target)
-    forwarded = []
-    (root / "config.json").write_text('{"mode":"fixture"}')
-    monkeypatch.setattr(runner, "verify_snapshot", lambda _root: {"python": sys.executable, "mode": "fixture"})
-    def capture_exec(executable, argv):
-        forwarded.append((executable, argv))
-        raise RuntimeError("fixture intercepted frozen control exec")
-    monkeypatch.setattr(control.os, "execv", capture_exec)
+    config = {"mode": "fixture", "successor": "standing-v1"}
+    atomic(root / "config.json", config)
+    monkeypatch.setattr(control, "__file__", str(root / "snapshot/control.py"))
+    monkeypatch.setattr(runner, "verify_snapshot", lambda *a, **kw: config)
     monkeypatch.setattr(sys, "argv", ["control", "--root", str(root), "review-import",
                                       "--packet-id", "a" * 64, "--response", str(alias)])
-    with pytest.raises(RuntimeError, match="intercepted"):
+    reader = review.read_response
+    seen = []
+    def inspect(path):
+        seen.append(path)
+        return reader(path)
+    monkeypatch.setattr(review, "read_response", inspect)
+    with pytest.raises(ValueError):
         control.main()
-    executable, argv = forwarded[0]
-    assert executable == sys.executable
-    assert str(root / "snapshot/control.py") in argv
-    response_path = argv[argv.index("--response") + 1]
-    assert response_path == str(alias.absolute())
-    assert response_path != str(alias.resolve())
-    with pytest.raises(ValueError): review.read_response(response_path)
+    assert seen == [alias]
 
 
 def test_optional_proposal_export_error_retains_accepted_response_and_attempt(tmp_path, monkeypatch):

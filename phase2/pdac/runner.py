@@ -237,7 +237,7 @@ def dispatch(root, extra_fds=()):
             if not db.execute("SELECT 1 FROM jobs WHERE state='queued' AND attempts<max_attempts").fetchone():
                 return {"status": "idle"}
             # Real admission is held above. This fixture exclusion is not priority.
-            math_root = Path.home() / "Research/runs/a398769" if config["mode"] == "real" else root / "fixture-mathematics"
+            math_root = root / "fixture-mathematics"
             if math_root.exists() or config.get("mathematics_lock_identity") is not None:
                 with contextlib.ExitStack() as peers:
                     try:

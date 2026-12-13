@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Upload a strictly validated export to the fixed owner-private reporting Site.
 
-Normal unattended use reads the exact Site credential from macOS Keychain.
---allow-environment-token explicitly enables one-shot environment compatibility.
+The CLI is held. Fixture tests supply their own credentials and transport.
 No secrets are printed, persisted to files, placed in argv, or sent to redirects.
 No acquisition, research execution, model call, scheduling or automatic retry.
 """
@@ -17,7 +16,7 @@ import urllib.error
 import urllib.request
 
 from export_worker_status import validate_report
-from site_credentials import CredentialError, SITE_ORIGIN, read_credential, validate_token
+from site_credentials import CredentialError, SITE_ORIGIN, validate_token
 
 ENDPOINT = SITE_ORIGIN + "/api/worker"
 MAX_BYTES = 2_000_000
@@ -117,13 +116,13 @@ def _readback(transport, token):
     return canonical_snapshot(received.get("snapshot", received))
 
 
-def upload_snapshot(report, token, *, transport=None):
+def upload_snapshot(report, token, *, transport):
     report = canonical_snapshot(report)
     token = validate_token(token)
     body = canonical_bytes(report)
     if len(body) > MAX_BYTES:
         raise UploadError("export_too_large")
-    channel = transport or HTTPTransport()
+    channel = transport
     previous = _readback(channel, token)
     incoming_time, previous_time = observation_time(report), observation_time(previous)
     if incoming_time < previous_time:
@@ -150,16 +149,14 @@ def upload_snapshot(report, token, *, transport=None):
             "snapshot_sha256": hashlib.sha256(canonical_bytes(saved)).hexdigest()}
 
 
-def upload_report(report, token=None, *, transport=None, credential_reader=None):
-    """Controller entry point: safe receipt only, with no automatic retry.
-
-    Omit token for the dedicated Keychain item. Passing an existing supported
-    token is an explicit in-memory one-shot; it is never stored here.
-    """
+def upload_report(report, token=None, *, transport, credential_reader=None):
+    """Fixture entry point with no implicit transport or credential lookup."""
     try:
         report = canonical_snapshot(report)
         if token is None:
-            token = (credential_reader or read_credential)()
+            if credential_reader is None:
+                raise UploadError("mac_reporting_held")
+            token = credential_reader()
         return upload_snapshot(report, token, transport=transport)
     except (UploadError, CredentialError) as exc:
         return {"ok": False, "reason": exc.code, "automatic_retry": False}
@@ -168,6 +165,9 @@ def upload_report(report, token=None, *, transport=None, credential_reader=None)
 
 
 def main(argv=None, *, credential_reader=None, transport=None):
+    if credential_reader is None or transport is None:
+        print(json.dumps({"ok": False, "status": "refused", "reason": "mac_reporting_held"}))
+        return 2
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--allow-environment-token", action="store_true", help="Explicit one-shot use of PDAC_SITE_SERVICE_TOKEN instead of normal Keychain lookup")
@@ -182,7 +182,7 @@ def main(argv=None, *, credential_reader=None, transport=None):
         except (UnicodeError, ValueError):
             raise UploadError("invalid_reporting_export") from None
         # No credential is touched and no data leaves the machine until validation passes.
-        token = (credential_reader or read_credential)(allow_environment=args.allow_environment_token)
+        token = credential_reader(allow_environment=args.allow_environment_token)
         result = upload_snapshot(report, token, transport=transport)
         print(json.dumps(result))
         return 0

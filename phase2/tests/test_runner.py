@@ -147,7 +147,9 @@ def test_real_pause_and_launchd_gates(tmp_path):
     runner.initialize(root, SOURCE, "real")
     command = [sys.executable, "-B", str(root / "snapshot/control.py"), "--root", str(root)]
     result = subprocess.run(command + ["dispatch"], capture_output=True, text=True)
-    assert json.loads(result.stdout) == {"status": "paused", "reason": runner.restart_safety.HOLD_REASON}
+    assert result.returncode == 2
+    assert json.loads(result.stdout) == {"status": "refused", "reason": runner.restart_safety.HOLD_REASON,
+                                         "live_status": "unknown"}
     with pytest.raises(ValueError, match="frozen execution identity"):
         runner.resume(root)
     denied = subprocess.run(command + ["resume"], capture_output=True, text=True)
@@ -205,13 +207,15 @@ def test_stale_snakemake_lock_is_not_an_execution_lock(runtime):
     assert runner.dispatch(runtime)["status"] == "verified"
 
 
-def test_repository_cli_redirects_to_frozen_snapshot(runtime):
-    # A changed editable entrypoint is not needed: operational status should be
-    # read via the installed snapshot, and snapshot drift must prevent dispatch.
-    result = subprocess.run([sys.executable, "-B", str(SOURCE / "control.py"),
-                             "--root", str(runtime), "status"], capture_output=True, text=True)
-    assert result.returncode == 0
-    assert json.loads(result.stdout)["mode"] == "fixture"
+def test_fixture_status_requires_direct_frozen_entry(runtime):
+    for entry, expected in ((SOURCE / "control.py", 2), (runtime / "snapshot/control.py", 0)):
+        result = subprocess.run([sys.executable, "-B", str(entry),
+                                 "--root", str(runtime), "status"], capture_output=True, text=True)
+        assert result.returncode == expected
+        if expected:
+            assert json.loads(result.stdout)["reason"] == runner.restart_safety.HOLD_REASON
+        else:
+            assert json.loads(result.stdout)["mode"] == "fixture"
 
 
 def test_snapshot_worker_requires_running_matching_claim(runtime):

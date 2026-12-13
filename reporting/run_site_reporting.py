@@ -93,8 +93,9 @@ def reconcile(report, state_dir, upload):
             "evidence_sha256": digest, "readback_verified": True}
 
 
-def run(root, state_dir, source_revision, trigger):
-    if trigger == "scheduled-cycle":
+def run(root, state_dir, source_revision, trigger, *, capture=None, upload=None):
+    # Historical outbox semantics can be exercised with explicit test doubles.
+    if trigger != "controlled-reporting-only" or capture is None or upload is None:
         raise ValueError("Mac reporting held for Mathematics")
     state_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
     if state_dir.is_symlink() or state_dir.stat().st_uid != os.getuid() or state_dir.stat().st_mode & 0o077:
@@ -106,13 +107,11 @@ def run(root, state_dir, source_revision, trigger):
             return {"ok": True, "status": "reporter_already_active"}
         try:
             manifest = state_dir / "manifest.json"
-            if trigger == "scheduled-cycle" and not manifest.is_file():
-                raise ValueError("scheduled reporter requires verified launcher manifest")
-            raw = exporter.capture(root, reporting_manifest=manifest if manifest.is_file() else None)
+            raw = capture(root, reporting_manifest=manifest if manifest.is_file() else None)
             report = exporter.sanitize(raw, source_revision)
             if report["counts"]["running_jobs"] or report["worker"]["active_invocations"] not in (0, None):
                 raise ValueError("worker still active; retain previous report")
-            result = reconcile(report, state_dir, uploader.upload_report)
+            result = reconcile(report, state_dir, upload)
         except Exception as exc:
             # No source text, paths, model output, HTTP content or credentials.
             result = {"ok": False, "status": "last_good_retained", "error_type": type(exc).__name__}

@@ -153,7 +153,7 @@ def review_step(root, operation):
 
 
 def cycle(root, trigger="manual", force_discovery=False):
-    hold = runner.restart_safety.admission_hold(root)
+    hold = runner.restart_safety.cycle_hold()
     if hold:
         return hold
     with runner.exclusive(root / "cycle.lock") as fd:
@@ -163,7 +163,7 @@ def cycle(root, trigger="manual", force_discovery=False):
 
 def _cycle_locked(root, fd, trigger="manual", force_discovery=False):
     """Internal cycle body; caller must retain the existing cycle exclusion."""
-    hold = runner.restart_safety.admission_hold(root)
+    hold = runner.restart_safety.cycle_hold()
     if hold:
         return hold
     from .commissioning import blocked_reason
@@ -483,81 +483,27 @@ def uninstall(root):
 
 
 def rollback(root):
-    config = runner.verify_snapshot(root, require_execution=True)
-    old = Path(config["predecessor"])
-    old_args = [str(old / "control"), "dispatch"]
-    new_args = schedule_arguments(root)
-    old_plist = schedule_path(runner.LABEL)
-    with lifecycle_lock():
-        uninstall_owned(root)
-        with runner.exclusive(root / "cycle.lock") as cycle_fd, runner.exclusive(root / "dispatcher.lock") as worker:
-            if cycle_fd is None or worker is None:
-                raise ValueError("wait for active successor work before rollback")
-            with runner.exclusive(old / "dispatcher.lock") as old_fd:
-                if old_fd is None:
-                    raise ValueError("wait for active predecessor worker before rollback")
-                check_predecessor(root)
-                saved = load_schedule(old_plist, runner.LABEL, old_args)
-                live = launch_state(runner.LABEL, old_args)
-                if live in ("unknown", "foreign") or (live == "owned" and saved is None):
-                    raise ValueError("predecessor registration ownership unverified")
-                subprocess.run([str(old / "control"), "resume"], check=True, capture_output=True, timeout=15)
-                if live == "absent":
-                    if saved is None:
-                        subprocess.run([str(old / "control"), "install-launchd"], check=True,
-                                       capture_output=True, timeout=30)
-                    else:
-                        bootstrap(old_plist)
-                if (launch_state(LABEL, new_args) != "absent" or launch_state(runner.LABEL, old_args) != "owned"
-                        or predecessor_paused(old) is not False):
-                    raise RuntimeError("exclusive predecessor rollback not verified")
-                atomic(root / "rollback.json", {"observed_uk": uk_time(time.time()), "new_registered": False,
-                                                "old_registered": True, "old_root": str(old)})
-    return {"status": "rolled_back", "predecessor_retained": True}
+    # Reinstalling or resuming a predecessor would undo a disabled service.
+    # A no-Mac rollout has no local transition to reverse.
+    return runner.restart_safety.held()
 
 
 def command(root, args):
-    config = runner.verify_snapshot(root, require_execution=True)
     name = args.command
-    if name not in runner.restart_safety.PASSIVE_COMMANDS:
-        hold = runner.restart_safety.config_hold(config)
-        if hold:
-            return hold
+    if name == "rollback":
+        return rollback(root)
+    if name not in runner.restart_safety.FIXTURE_COMMANDS:
+        return runner.restart_safety.held()
+    if runner.restart_safety.admission_hold(root):
+        return runner.restart_safety.held()
+    config = runner.verify_snapshot(root, require_execution=True)
+    if runner.restart_safety.config_hold(config):
+        return runner.restart_safety.held()
     if name == "status": return status(root)
-    if name == "review-status": return review.status(root)
-    if name == "review-commission": return review.commission(root, args.authorization)
-    if name == "review-commission-recovery": return review.commission(root, args.authorization, recovery=True)
-    if name == "review-activate": return review.activate(root, args.authorization)
-    if name == "review-hold": return review.hold(root, args.reason)
-    if name == "review-upgrade-release":
-        from .review_upgrade import release_upgrade
-        return release_upgrade(root, args.authorization)
     if name == "review-import":
         with runner.exclusive(root / "cycle.lock") as lock:
             if lock is None: return {"status": "busy"}
             return review.import_review(root, args.packet_id, review.read_response(args.response))
-    if name in ("dispatch", "scheduled-cycle", "discover"):
-        natural = name == "scheduled-cycle" and os.environ.get("XPC_SERVICE_NAME") == LABEL and os.getppid() == 1
-        return cycle(root, trigger="launchd" if natural else "manual", force_discovery=name == "discover")
-    if name == "commission":
-        from .commissioning import commission
-        return commission(root, read(args.disposition))
-    if name == "commission-stop":
-        from .commissioning import stop
-        return stop(root)
     if name == "submit":
         return admission.admit_assignment(root, read(args.assignment))
-    if name in ("pause", "stop"):
-        runner.pause(root); return {"status": "pause_requested"}
-    if name == "resume":
-        runner.resume(root, args.release_pause); return {"status": "resumed", "model_lane": "remains_paused"}
-    if name == "install-launchd":
-        install(root); return {"status": "registered", "label": LABEL}
-    if name == "uninstall":
-        uninstall(root); return {"status": "unregistered_runtime_retained"}
-    if name == "rollback": return rollback(root)
-    if name == "model-status":
-        report = review.model_status(root) if review.policy(root) is not None else model_guard.refresh(root)
-        report["checked_at"] = time.time()
-        atomic(root / "model-status.json", report); return report
     raise ValueError("unregistered successor command")

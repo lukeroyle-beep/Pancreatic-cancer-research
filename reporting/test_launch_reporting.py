@@ -20,6 +20,7 @@ class FakeLaunchctl:
         self.plist = plist
         self.arguments = plistlib.loads(plist.read_bytes())["ProgramArguments"]
         self.active = 0
+        self.disabled = False
         self.calls = []
         self.fail_bootstrap_once = False
 

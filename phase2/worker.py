@@ -22,6 +22,7 @@ def main():
     # A direct child invocation must not write failure.json into a held runtime.
     if restart_safety.admission_hold(args.root):
         return 2
+    claimed = False
     try:
         root = args.root.resolve()
         if Path(__file__).resolve() != root / "snapshot/worker.py":
@@ -44,14 +45,19 @@ def main():
                 raise ValueError("active specification mismatch")
             from pdac.jobs import check_parent
             check_parent(root)
+            claimed = True
             result = perform(root, job, config["mode"])
             atomic(root / "results" / (args.key + ".json"), result)
             return 0
     except Retryable:
-        atomic(args.root / "failure.json", {"class": "transient_acquisition", "retryable": True})
+        if not claimed:
+            return 2
+        atomic(root / "failure.json", {"class": "transient_acquisition", "retryable": True})
         return 3
     except Exception as error:
-        atomic(args.root / "failure.json", {"class": type(error).__name__, "retryable": False})
+        if not claimed:
+            return 2
+        atomic(root / "failure.json", {"class": type(error).__name__, "retryable": False})
         return 2
 
 

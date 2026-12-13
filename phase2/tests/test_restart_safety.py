@@ -40,6 +40,16 @@ def test_real_and_unknown_admission_hold_before_any_work(tmp_path, monkeypatch, 
     assert sorted(p.name for p in tmp_path.iterdir()) == ["config.json"]
 
 
+def test_fixture_mode_cannot_authorise_discovery_or_review(tmp_path, monkeypatch):
+    atomic(tmp_path / "config.json", {"mode": "fixture"})
+    monkeypatch.setattr(runner, "exclusive", forbidden)
+    monkeypatch.setattr(runner, "verify_snapshot", forbidden)
+    monkeypatch.setattr(standing.discovery, "discover", forbidden)
+    monkeypatch.setattr(standing.review, "run_pending", forbidden)
+    assert standing.cycle(tmp_path, trigger="launchd", force_discovery=True) == safety.held()
+    assert standing._cycle_locked(tmp_path, 123) == safety.held()
+
+
 @pytest.mark.parametrize("payload", [None, "invalid-json", "[]"])
 def test_missing_or_malformed_config_holds(tmp_path, payload):
     if payload is not None: (tmp_path / "config.json").write_text(payload)
@@ -48,6 +58,8 @@ def test_missing_or_malformed_config_holds(tmp_path, payload):
 
 @pytest.mark.parametrize("entry", ["dispatch", "cycle", "internal_cycle"])
 def test_verified_config_swap_to_real_holds_before_work(tmp_path, monkeypatch, entry):
+    # Separately exercise the inner verification beneath the whole-cycle ban.
+    monkeypatch.setattr(safety, "cycle_hold", lambda: None)
     atomic(tmp_path / "config.json", {"mode": "fixture"})
     def swapped(*_args, **_kwargs):
         atomic(tmp_path / "config.json", {"mode": "real"})

@@ -10,5 +10,5 @@ See [programme](research/README.md), [research standards](AGENTS.md), [ethics](R
 
 Status: the [first real Phase 2 pilot](research/phase2/real-pilot-2026-11-29.md)
 has reproduced a published synthetic RNA benchmark from its archived outputs.
-The bounded local worker is enabled; four scientific streams remain blocked.
+The local worker and evening review must remain paused.
 No original biological findings yet.

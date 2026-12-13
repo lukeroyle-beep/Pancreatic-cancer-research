@@ -30,7 +30,7 @@ def test_submitted_published_control_runs_once_and_metadata_stays_distinct(tmp_p
                     "sha256": digest(SOURCE / "fixtures/rna.csv"), "size_bytes": (SOURCE / "fixtures/rna.csv").stat().st_size}]}
     path = tmp_path / "assignment.json"
     atomic(path, assignment)
-    argv = [sys.executable, "-B", str(SOURCE / "control.py"), "--root", str(root), "submit", "--assignment", str(path)]
+    argv = [sys.executable, "-B", str(root / "snapshot/control.py"), "--root", str(root), "submit", "--assignment", str(path)]
     first = json.loads(subprocess.run(argv, check=True, capture_output=True, text=True).stdout)
     assert first["enqueued"] is True
     assert runner.dispatch(root)["status"] == "verified"

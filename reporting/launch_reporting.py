@@ -231,6 +231,10 @@ def existing_lock(path):
 
 
 def quiescent(expected, run):
+    # Historical tests must model both dimensions. Loaded and enabled are
+    # independent. A bare command runner cannot attest either override state.
+    if getattr(run, "disabled", None) is not False:
+        raise ValueError("disabled or unknown service override")
     current = registration(run)
     if current["arguments"] != expected: raise ValueError("standing launcher ownership mismatch")
     if current["active_count"] != 0: raise ValueError("standing worker must be quiescent")
@@ -266,7 +270,7 @@ def replace_registration(plist_path, before, after, before_args, after_args, run
         raise RuntimeError("launcher transition failed; previous registration restored") from None
 
 
-def install(root, installation_dir, state_dir, report_source_revision, *, plist_path=None, source_dir=None, run):
+def install(root, installation_dir, state_dir, report_source_revision, *, plist_path, source_dir=None, run):
     root, folder, state = [plain_path(str(p)) for p in (root, installation_dir, state_dir)]
     if root.name != "pdac-standing-v8" or folder.exists() or (state.exists() and any(state.iterdir())):
         raise ValueError("require reviewed v8 and unused reporting directories")
@@ -275,7 +279,7 @@ def install(root, installation_dir, state_dir, report_source_revision, *, plist_
     if not re.fullmatch(r"[a-f0-9]{40}", report_source_revision or ""): raise ValueError("exact report source revision required")
     config_path = regular(root / "config.json"); cfg = json.loads(config_path.read_bytes())
     args = [cfg["python"], "-B", str(root / "snapshot/control.py"), "--root", str(root), "scheduled-cycle"]
-    plist_path = regular(plist_path or (Path.home() / "Library/LaunchAgents" / (LABEL + ".plist")))
+    plist_path = regular(plist_path)
     source_dir = Path(source_dir or Path(__file__).parent).resolve()
     with existing_lock(plist_path.with_suffix(".lock")), existing_lock(root / "cycle.lock"):
         original = plist_path.read_bytes(); plist = plist_constraints(original, args); quiescent(args, run)
@@ -308,9 +312,9 @@ def install(root, installation_dir, state_dir, report_source_revision, *, plist_
                 "lifecycle_warning": "Restore the original launcher before frozen worker install, uninstall, migration or rollback controls."}
 
 
-def restore(manifest_path, manifest_sha, *, plist_path=None, run):
+def restore(manifest_path, manifest_sha, *, plist_path, run):
     m = read_manifest(manifest_path, manifest_sha); original_identity(m)
-    plist_path = regular(plist_path or (Path.home() / "Library/LaunchAgents" / (LABEL + ".plist")))
+    plist_path = regular(plist_path)
     original = regular(m["original_plist_backup"]).read_bytes()
     if hashlib.sha256(original).hexdigest() != m["original_plist_sha256"]: raise ValueError("original plist backup changed")
     plist_constraints(original, m["original_program_arguments"])
